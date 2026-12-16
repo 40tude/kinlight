@@ -75,7 +75,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 | Titulaire | owner | Owner | person who builds the vault |
 | Bénéficiaire | beneficiary | Beneficiary | person who may read part of it |
 | Coffre | vault | Vault | the HTML file |
-| Fiche | fiche / entry | Entry (pending, issue 1) | one element (URL, id, password, notes, optional procedure) |
+| Fiche | fiche / entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
 | Procédure | procedure | Procedure | checklist inside a fiche |
 | phrase de passe | passphrase | Passphrase | secret that **opens the vault** |
 | mot de passe | password | Password | secret **stored inside a fiche** |

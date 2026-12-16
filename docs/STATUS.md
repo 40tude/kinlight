@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, no WASM or UI yet.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM opens a vault, no UI yet.
 
 ## Done
 
@@ -26,12 +26,16 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## In progress
 
-- Nothing.
+- `kinlight-wasm`: opening a vault works (`Vault`, `View`, `Fiche`, error codes), tested natively and
+  in desktop Chrome. Missing: owner edits, passphrase generator, invitation.
+- Opening time (median): 0.12 s on a PC (Chrome, Edge), 0.10 s on a Galaxy S25 (Edge, file opened
+  from Gmail), about 1 s on a PC with a processor slowed down 6 times. The S25 is a high-end phone:
+  the measurement on a real entry-level phone is still to do. A build with WebAssembly SIMD is
+  slightly slower on both devices, so it is not used.
 
 ## Next (V1)
 
-1. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
-   compiles for wasm32 this way).
+1. `kinlight-wasm`: the remaining bindings, once the opening time is accepted (step 2).
 2. Measure the opening time in the browser on an entry-level phone. Prerequisite before `web/`,
    because Argon2id 64 MiB / 3 passes is frozen (spec S-01).
 3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
@@ -46,6 +50,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   written before is tracked in https://github.com/40tude/kinlight/issues/1.
 - The `web/` UI is ready for other languages from the start: all its texts are in one file, none is
   written directly in the pages. Only US English is provided for now. The CLI stays in US English.
+- The English word for *fiche* in every interface is "Entry", plural "Entries". The code keeps
+  `fiche`.
 
 ## Decided on 2026-12-16 (V1 core)
 
@@ -75,7 +81,6 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
-- English word for *fiche*: "entry" proposed, already used by the CLI. See issue 1.
 - English wording of the interface: the proposed en-US labels and example string keys are in spec
   section 2, table "Libellés d'interface cités dans ce document", pending validation (issue 1).
 - English name of the downloaded file: `coffre_YYYYMMDD_HHMMSS.html` today. If it changes, update
@@ -83,6 +88,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
+- 2026-12-16: `kinlight-wasm` opens a vault in the browser. First opening times on a PC.
+- 2026-12-16: "Entry / Entries" chosen as the English word for *fiche*.
 - 2026-12-16: Spec synced with the language decision (F-44) and the V1 core decisions; this file and
   `CLAUDE.md` brought in line.
 - 2026-12-16: Texts of the `web/` UI grouped in one file from the start, US English only for now.

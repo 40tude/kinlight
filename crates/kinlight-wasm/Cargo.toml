@@ -11,4 +11,12 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 kinlight-core.workspace = true
-# wasm-bindgen will be added when V1 starts
+wasm-bindgen = { workspace = true, features = ["std"] }
+zeroize = { workspace = true, features = ["alloc"] }
+
+# Not used directly: gives kinlight-core the random numbers of the browser.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { workspace = true, features = ["wasm_js"] }
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["std"] }
