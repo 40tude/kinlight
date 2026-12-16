@@ -33,14 +33,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 1. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
    compiles for wasm32 this way).
 2. Measure the opening time in the browser on an entry-level phone.
-3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens.
+3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
+   step: the single file of US English texts.
 4. Real-user tests: invitation with spouse (in person) and a remote person (by phone).
 
 ## Decided on 2026-12-16 (language)
 
-- Every message and user interface is in US English from now on, instead of French. Multi-language
-  support is not planned for now. What was written before is tracked in
-  https://github.com/40tude/kinlight/issues/1. The spec (F-44, vocabulary) is not updated yet.
+- Every message and user interface is in US English from now on, instead of French. What was
+  written before is tracked in https://github.com/40tude/kinlight/issues/1. The spec (F-44,
+  vocabulary) is not updated yet.
+- The `web/` UI is ready for other languages from the start: all its texts are in one file, none is
+  written directly in the pages. Only US English is provided for now. The CLI stays in US English.
 
 ## Decided on 2026-12-16 (V1 core)
 
@@ -75,6 +78,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
+- 2026-12-16: Texts of the `web/` UI grouped in one file from the start, US English only for now.
 - 2026-12-16: `kinlight-cli` written and tested. Messages and interfaces switch to US English.
 - 2026-12-16 — Developer guide started.
 - 2026-12-16 — Passphrases generated and imposed on everyone (6 words, English BIP-39). Damaged fiches block nobody; spec section 7 rewritten for V1.
