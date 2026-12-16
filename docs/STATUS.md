@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-17
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.1`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -62,6 +62,19 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-17 (alpha)
+
+- **Alpha starts with `v1.0.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
+  What is left to check needs real devices and real people.
+- **Who and how.** The author alone first (PC and old Galaxy), then a relative in the same room, then a relative
+  on the phone. The steps of the first day are in `docs/test_jeudi.md` (in French).
+- **Fake data only.** The format is not frozen before `v1.0.0`. Example: a vault filled today with real passwords
+  might not open with a later version. Real data waits for `v1.0.0`.
+- **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
+  removing a beneficiary, replacing a lost passphrase and tickable procedures are done; Firefox and Safari on
+  iPhone are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
+  be frozen.
 
 ## Decided on 2026-12-16 (invitation screens)
 
@@ -192,6 +205,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
 - 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
 - 2026-12-16: Invitation screens discussed step by step and decided.
 - 2026-12-16: The owner edits the entries, chooses who sees them and saves a new file. Rules for a late

@@ -10,4 +10,4 @@ No website can "grade" a crypto app automatically. Here's what exists, by cost:
 - **Public bug bounty:** YesWeHack (French) or HackerOne. It's only useful once you have users.
 - **Real independent audit** (the strongest argument): Cure53, Trail of Bits, NCC Group or Radically Open Security. They're expensive, but **NLnet** (EU grants) and **OSTIF** often fund audits of open-source projects like this one.
 
-My suggestion is to set up the free tools now and apply to NLnet before a public launch. Want a thread to add the free checks to the repo?
+Suggested order: set up the free tools now, then apply to NLnet before a public launch.
