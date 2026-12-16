@@ -411,7 +411,7 @@ fn relabeled_version_opens_nothing() {
 fn fiches_cannot_be_damaged_removed_or_swapped_silently() {
     let f = family();
     let cut = tampered(&f.vault, |json| json["fiches"] = json!([])).unwrap();
-    assert!(cut.unlock(&pass(PIERRE)).unwrap_err().is_invalid_vault());
+    assert_eq!(open_beneficiary(&cut, PIERRE).damaged_count(), 2);
     assert!(cut.unlock(&pass(OWNER)).unwrap_err().is_invalid_vault());
 
     let swapped = tampered(&f.vault, |json| {
@@ -441,6 +441,50 @@ fn fiches_cannot_be_damaged_removed_or_swapped_silently() {
 }
 
 #[test]
+fn beneficiary_reads_the_other_fiches_and_is_warned_of_the_damaged_one() {
+    let f = family();
+    assert_eq!(open_beneficiary(&f.vault, PIERRE).damaged_count(), 0);
+
+    let damages: [fn(&mut Value); 5] = [
+        |fiche| fiche["ct"] = json!("AAAA"),
+        |fiche| fiche["ct"] = json!("not base64!"),
+        |fiche| fiche["iv"] = json!("AAAA"),
+        |fiche| fiche["id"] = json!("</script>"),
+        |fiche| {
+            let ct = fiche["ct"].as_str().unwrap();
+            let flipped = if ct.starts_with('A') { "B" } else { "A" };
+            fiche["ct"] = json!(format!("{flipped}{}", &ct[1..]));
+        },
+    ];
+    for damage in damages {
+        let vault = tampered(&f.vault, |json| {
+            let mut fiches = json["fiches"].as_array_mut().unwrap().iter_mut();
+            damage(fiches.find(|fiche| fiche["id"] == f.bank.as_str()).unwrap());
+        })
+        .unwrap();
+        let pierre = open_beneficiary(&vault, PIERRE);
+        assert_eq!(titles(pierre.fiches()), ["Commune"]);
+        assert_eq!(pierre.damaged_count(), 1);
+        // Paul never had access to this fiche: no warning, which would reveal that it exists.
+        assert_eq!(open_beneficiary(&vault, PAUL).damaged_count(), 0);
+        // The owner would lose the fiche at the next save.
+        assert!(vault.unlock(&pass(OWNER)).unwrap_err().is_invalid_vault());
+        assert!(!vault.to_json().contains('<'));
+    }
+}
+
+#[test]
+fn damaged_slot_only_affects_its_owner() {
+    let f = family();
+    let vault = tampered(&f.vault, |json| {
+        json["slots"][0]["enc"] = json!("not base64!")
+    })
+    .unwrap();
+    let opened = [OWNER, PIERRE, PAUL].map(|text| vault.unlock(&pass(text)).is_ok());
+    assert_eq!(opened.iter().filter(|ok| **ok).count(), 2);
+}
+
+#[test]
 fn malformed_files_are_errors_not_panics() {
     let f = family();
     let text = f.vault.to_json();
@@ -451,7 +495,7 @@ fn malformed_files_are_errors_not_panics() {
     let other = tampered(&f.vault, |json| json["format"] = json!("kinlight-v0"));
     assert!(other.unwrap_err().is_unsupported_format());
 
-    let edits: [fn(&mut Value); 12] = [
+    let edits: [fn(&mut Value); 10] = [
         |j| j["version"] = json!("yesterday"),
         |j| j["kdf"]["alg"] = json!("pbkdf2"),
         |j| j["kdf"]["salt"] = json!("AAAA"),
@@ -461,8 +505,6 @@ fn malformed_files_are_errors_not_panics() {
         |j| j["kdf"]["parallelism"] = json!(0),
         |j| j["slots"] = json!([]),
         |j| j["slots"] = json!(vec![j["slots"][0].clone(); 1001]),
-        |j| j["slots"][0]["enc"] = json!("not base64!"),
-        |j| j["fiches"][0]["id"] = json!("</script>"),
         |j| j["fiches"][0] = j["fiches"][1].clone(),
     ];
     for (i, edit) in edits.into_iter().enumerate() {
