@@ -60,7 +60,7 @@ Readers must refuse key derivation parameters outside of these bounds: `memKiB` 
 4. **Find the slot**: for each slot, try HPKE `OpenBase(enc, sk, info = "kinlight-v1/slot", aad = version, ct)`. The one that succeeds is the slot of this person. If none does, the passphrase is wrong.
 5. **Decrypt the fiches**: for each entry of `keys` in the slot, take the fiche with this `id` and decrypt it with AES-256-GCM, using this key and `aad = "kinlight-v1/fiche/" + version + "/" + id`.
 
-If a fiche listed in `keys` is missing or fails to decrypt, a reader still shows the other fiches to a beneficiary, and must warn that one is missing. Nothing can tell which one, because its title is encrypted with it. An editor must not let the owner save in this state, because the fiche would be lost.
+If a fiche listed in `keys` is missing or fails to decrypt, a reader still shows the other fiches, to a beneficiary as well as to the owner. It must warn that one is damaged and suggest another copy of the vault. Nothing can tell which one, because its title is encrypted with it. Saving would erase this fiche for good, so an editor must refuse to save until the owner has explicitly accepted the loss.
 
 Each slot and each fiche contains UTF-8 JSON followed by spaces, up to a multiple of 1024 bytes. A JSON parser ignores these spaces. They hide the exact length of the content.
 

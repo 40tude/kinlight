@@ -412,32 +412,20 @@ fn fiches_cannot_be_damaged_removed_or_swapped_silently() {
     let f = family();
     let cut = tampered(&f.vault, |json| json["fiches"] = json!([])).unwrap();
     assert_eq!(open_beneficiary(&cut, PIERRE).damaged_count(), 2);
-    assert!(cut.unlock(&pass(OWNER)).unwrap_err().is_invalid_vault());
+    assert_eq!(open_owner(&cut, OWNER).damaged_count(), 3);
 
     let swapped = tampered(&f.vault, |json| {
         let first = json["fiches"][0]["id"].take();
         json["fiches"][0]["id"] = json["fiches"][1]["id"].take();
         json["fiches"][1]["id"] = first;
     });
-    assert!(
-        swapped
-            .unwrap()
-            .unlock(&pass(OWNER))
-            .unwrap_err()
-            .is_invalid_vault()
-    );
+    assert_eq!(open_owner(&swapped.unwrap(), OWNER).damaged_count(), 2);
 
     // Same content, taken from an older copy of the same fiches.
     let newer = f.owner.save(version("20270101_000000")).unwrap();
     let old: Value = serde_json::from_str(&f.vault.to_json()).unwrap();
     let mixed = tampered(&newer, |json| json["fiches"] = old["fiches"].clone());
-    assert!(
-        mixed
-            .unwrap()
-            .unlock(&pass(OWNER))
-            .unwrap_err()
-            .is_invalid_vault()
-    );
+    assert_eq!(open_owner(&mixed.unwrap(), OWNER).damaged_count(), 3);
 }
 
 #[test]
@@ -467,10 +455,32 @@ fn beneficiary_reads_the_other_fiches_and_is_warned_of_the_damaged_one() {
         assert_eq!(pierre.damaged_count(), 1);
         // Paul never had access to this fiche: no warning, which would reveal that it exists.
         assert_eq!(open_beneficiary(&vault, PAUL).damaged_count(), 0);
-        // The owner would lose the fiche at the next save.
-        assert!(vault.unlock(&pass(OWNER)).unwrap_err().is_invalid_vault());
+        let owner = open_owner(&vault, OWNER);
+        assert_eq!(titles(owner.fiches()), ["Commune", "Wallet"]);
+        assert_eq!(owner.damaged_count(), 1);
         assert!(!vault.to_json().contains('<'));
     }
+}
+
+#[test]
+fn owner_cannot_lose_a_damaged_fiche_by_accident() {
+    let f = family();
+    let vault = tampered(&f.vault, |json| {
+        let mut fiches = json["fiches"].as_array_mut().unwrap().iter_mut();
+        let bank = fiches.find(|fiche| fiche["id"] == f.bank.as_str()).unwrap();
+        bank["ct"] = json!("AAAA");
+    })
+    .unwrap();
+    let mut owner = open_owner(&vault, OWNER);
+    let later = version("20270101_000000");
+    assert!(owner.save(later.clone()).unwrap_err().is_damaged_fiches());
+
+    owner.accept_loss();
+    let saved = owner.save(later).unwrap();
+    assert_eq!(open_owner(&saved, OWNER).damaged_count(), 0);
+    let pierre = open_beneficiary(&saved, PIERRE);
+    assert_eq!(titles(pierre.fiches()), ["Commune"]);
+    assert_eq!(pierre.damaged_count(), 0);
 }
 
 #[test]

@@ -83,9 +83,9 @@ impl Vault {
     /// # Errors
     ///
     /// Fails when the passphrase opens nothing, see
-    /// [`Error::is_wrong_passphrase`](crate::Error::is_wrong_passphrase). The owner also gets an
-    /// error when a fiche is damaged, because saving would lose it for good. A beneficiary still
-    /// reads the other fiches, see [`BeneficiaryView::damaged_count`].
+    /// [`Error::is_wrong_passphrase`](crate::Error::is_wrong_passphrase). A damaged fiche is not an
+    /// error: the others stay readable, see [`BeneficiaryView::damaged_count`] and
+    /// [`OwnerVault::damaged_count`].
     pub fn unlock(&self, passphrase: &Passphrase) -> Result<Unlocked> {
         let person = Identity::from_seed(&self.kdf.derive(passphrase.as_bytes()));
         let plaintext = self
@@ -102,11 +102,10 @@ impl Vault {
                 visibility,
             } => {
                 let fiches = self.open_fiches(&keys);
-                if fiches.len() != keys.len() || fiches.len() != self.fiches.len() {
-                    return Err(Kind::InvalidVault("a fiche is missing or damaged").into());
-                }
+                let damaged = keys.len() - fiches.len();
                 let name = PersonName::new(&first_name, &last_name)?;
                 OwnerVault::restore(self.kdf, person.public(), name, fiches)
+                    .with_damaged(damaged)
                     .with_people(beneficiaries, visibility)
                     .map(Unlocked::Owner)
             }

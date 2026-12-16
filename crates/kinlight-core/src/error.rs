@@ -35,6 +35,7 @@ pub(crate) enum Kind {
     UnknownFiche,
     UnknownBeneficiary,
     OrphanFiches(Vec<FicheId>),
+    DamagedFiches,
     InvalidCode,
     ForeignCode,
     Randomness,
@@ -114,6 +115,12 @@ impl Error {
         matches!(self.kind, Kind::ForeignCode)
     }
 
+    /// Saving would erase damaged fiches, and the owner has not accepted this loss.
+    #[must_use]
+    pub fn is_damaged_fiches(&self) -> bool {
+        matches!(self.kind, Kind::DamagedFiches)
+    }
+
     /// Fiches that no beneficiary can see, when they are the reason a save was refused.
     #[must_use]
     pub fn orphan_fiches(&self) -> &[FicheId] {
@@ -165,6 +172,7 @@ impl Display for Error {
             Kind::OrphanFiches(ids) => {
                 write!(f, "{} fiche(s) are visible to no beneficiary", ids.len())
             }
+            Kind::DamagedFiches => f.write_str("saving would erase damaged fiches"),
             Kind::InvalidCode => f.write_str("the invitation code is mistyped or incomplete"),
             Kind::ForeignCode => f.write_str("the invitation code belongs to another vault"),
             Kind::Randomness => f.write_str("the system random number generator failed"),

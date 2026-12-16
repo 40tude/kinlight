@@ -41,6 +41,8 @@ pub struct OwnerVault {
     name: PersonName,
     fiches: Vec<Entry>,
     beneficiaries: Vec<Beneficiary>,
+    /// Fiches of the opened file that could not be read and that a save would erase.
+    damaged: usize,
 }
 
 struct Entry {
@@ -86,6 +88,7 @@ impl OwnerVault {
             name,
             fiches: Vec::new(),
             beneficiaries: Vec::new(),
+            damaged: 0,
         })
     }
 
@@ -107,7 +110,14 @@ impl OwnerVault {
             name,
             fiches: fiches.into_iter().map(entry).collect(),
             beneficiaries: Vec::new(),
+            damaged: 0,
         }
+    }
+
+    /// Completes [`restore`](Self::restore) with the number of fiches that could not be read.
+    pub(crate) fn with_damaged(mut self, count: usize) -> Self {
+        self.damaged = count;
+        self
     }
 
     /// Completes [`restore`](Self::restore) with the beneficiaries and what each one sees.
@@ -145,7 +155,24 @@ impl OwnerVault {
         &self.name
     }
 
-    /// Returns every fiche. Sorted by title when the vault is opened, new ones last.
+    /// Returns how many fiches of the opened file are missing or damaged.
+    ///
+    /// When it is not zero, the owner must be warned and told to try another copy of the vault:
+    /// [`save`](Self::save) fails until [`accept_loss`](Self::accept_loss) is called. The titles
+    /// are encrypted with the fiches, so nothing can tell which ones are affected.
+    #[must_use]
+    pub fn damaged_count(&self) -> usize {
+        self.damaged
+    }
+
+    /// Gives up the damaged fiches, which the next saved files will not contain.
+    ///
+    /// Call it only after the owner explicitly agreed: there is no way back from this file.
+    pub fn accept_loss(&mut self) {
+        self.damaged = 0;
+    }
+
+    /// Returns every readable fiche. Sorted by title when the vault is opened, new ones last.
     pub fn fiches(&self) -> impl ExactSizeIterator<Item = (&FicheId, &Fiche)> {
         self.fiches.iter().map(|entry| (&entry.id, &entry.fiche))
     }
@@ -311,8 +338,12 @@ impl OwnerVault {
     /// # Errors
     ///
     /// Fails when the vault has beneficiaries and a fiche is visible to none of them, see
-    /// [`Error::orphan_fiches`](crate::Error::orphan_fiches).
+    /// [`Error::orphan_fiches`](crate::Error::orphan_fiches). Also fails when saving would erase
+    /// damaged fiches and the owner has not called [`accept_loss`](Self::accept_loss).
     pub fn save(&self, version: Version) -> Result<Vault> {
+        if self.damaged > 0 {
+            return Err(Kind::DamagedFiches.into());
+        }
         self.check_no_orphan()?;
 
         let mut keys = KeyRing::new();
@@ -432,6 +463,7 @@ impl Debug for OwnerVault {
         f.debug_struct("OwnerVault")
             .field("fiches", &self.fiches.len())
             .field("beneficiaries", &self.beneficiaries.len())
+            .field("damaged", &self.damaged)
             .finish_non_exhaustive()
     }
 }
