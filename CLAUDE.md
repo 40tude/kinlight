@@ -18,7 +18,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 - `docs/STATUS.md` — progress, single source of truth.
 - `docs/DEVELOPERS.md` - guide for a developer new to the project; keep it true when the code moves.
-- `docs/cahier_des_charges.md` — full specification (French). Sections 4.9 (views) and
+- `docs/cahier_des_charges.md` — full specification (French), the only version: edit it here. Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
 - `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format
   `kinlight-v1` is documented the same way in `docs/FORMAT-v1.md`.
@@ -106,7 +106,7 @@ Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "e
 
 ## Safety rules (public repo)
 
-- **Never commit a real vault.** `kinlight_2*.html`, `coffre_2*.html` (V0) and
+- **Never commit a real vault.** `kinlight_vault_*`, `kinlight_2*.html`, `coffre_2*.html` (V0) and
   `*.kinlight.html` are git-ignored; keep it so.
 - Fake data only, and only in `prototypes/` and `test-vectors/` (GitGuardian excludes them).
 - Never print, log or persist passphrases or decrypted content (including in tests' output).
@@ -119,5 +119,5 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 cargo run -p xtask -- dist test-vectors/v1/family.vault.json   # one HTML file, path printed
-cargo run -p xtask -- dist                                     # blank page, offers to create a vault
+cargo run -p xtask -- dist                                     # kinlight_creator.html, creates a vault
 ```

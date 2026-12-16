@@ -121,12 +121,36 @@ function newVersion() {
   return new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
 }
 
+/**
+ * Returns the name of a vault file, such as kinlight_vault_Pierre_DURAND_20261216_112543.html.
+ * `owner` is the full name given by the engine. Git ignores kinlight_vault_*, to keep real vaults
+ * out of the public repository: change both together.
+ */
+function vaultFileName(owner, version) {
+  // Accents, spaces and signs do not survive every mail program, USB stick or operating system.
+  const plain = owner.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+  const safe = plain.replace(/[^\p{L}\p{M}\p{N}-]+/gu, "_");
+  // File systems refuse names above 255 bytes, and a letter takes up to 4.
+  const short = [...safe].slice(0, 50).join("").replace(/^_+|_+$/g, "");
+  return ["kinlight_vault", short, version].filter(Boolean).join("_") + ".html";
+}
+
+/** Returns the file name of this page, or "" when the browser hides it, as some phones do. */
+function pageFileName() {
+  try {
+    const name = decodeURIComponent(location.pathname).split("/").pop();
+    return /\.html?$/i.test(name) ? name : "";
+  } catch {
+    return "";
+  }
+}
+
 /** Builds the file of a vault: this page, with another vault inside. */
-function vaultFile(json, version) {
+function vaultFile(json, owner, version) {
   const page = PRISTINE_PAGE.cloneNode(true);
   // The engine never writes "<" in this block, so it cannot close its element.
   page.querySelector("#kinlight-vault").textContent = `\n${json}\n`;
-  return { name: `kinlight_${version}.html`, html: `<!DOCTYPE html>\n${page.outerHTML}\n` };
+  return { name: vaultFileName(owner, version), html: `<!DOCTYPE html>\n${page.outerHTML}\n` };
 }
 
 function download({ name, html }) {
@@ -193,13 +217,17 @@ async function submitCopy(event) {
   try {
     const version = newVersion();
     const argument = { ...ownerName(), passphrase: typed, version };
-    createdFile = vaultFile(await askEngine($("check-step"), "createVault", argument), version);
+    const { json, owner } = await askEngine($("check-step"), "createVault", argument);
+    createdFile = vaultFile(json, owner, version);
   } catch {
     setStatus("check-status", text("create.unexpected"), true);
     return;
   }
   drawnPassphrase = "";
+  const creator = pageFileName();
   $("file-name").textContent = createdFile.name;
+  $("keep-file").textContent = text("create.done_keep", { vault: createdFile.name });
+  $("delete-file").textContent = creator ? text("create.done_delete", { creator }) : text("create.done_delete_unnamed");
   showStep("done-step");
   download(createdFile);
 }
@@ -314,7 +342,7 @@ $("change-name").addEventListener("click", () => showStep("name-step"));
 $("written").addEventListener("click", () => showStep("check-step"));
 $("show-again").addEventListener("click", () => showStep("passphrase-step"));
 $("check-step").addEventListener("submit", submitCopy);
-$("download-again").addEventListener("click", () => download(createdFile));
+$("save-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
 $("file-version").textContent = versionText();
 if (HAS_NO_VAULT) showStep("name-step");

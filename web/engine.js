@@ -28,13 +28,13 @@ function startEngine(wasm) {
       return wasm_bindgen.generatePassphrase();
     },
 
-    /** Creates an empty vault and returns its JSON block. `version` is the UTC save time. */
+    /** Creates an empty vault: its JSON block and the name of its owner. `version` is the UTC save time. */
     createVault({ firstName, lastName, passphrase, version }) {
       const owner = wasm_bindgen.OwnerVault.create(firstName, lastName, passphrase);
       try {
         const vault = owner.save(version);
         try {
-          return vault.toJson();
+          return { json: vault.toJson(), owner: owner.name };
         } finally { vault.free(); }
       } finally { owner.free(); }
     },

@@ -57,6 +57,23 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   was typed, and the input is not trimmed: a space stays an error. This relaxes spec S-10; nothing
   else about the expected form may be revealed. Spec S-10 updated.
 
+## Decided on 2026-12-16 (creation screen)
+
+- The page says "save", never "download", when it writes a vault file: nothing comes from the web.
+  "Downloads" is only the name of the folder.
+- Changing the name during the creation keeps the same passphrase: it does not depend on the name, and
+  the person may already have written it down.
+- The page that creates a vault is `kinlight_creator.html`. A vault is saved as
+  `kinlight_vault_Pierre_DURAND_20261216_112543.html`: first and last name of the owner, then the UTC
+  version, so that a person who receives several vaults can tell them apart. Accents are removed, spaces
+  and signs become `_`. Git ignores `kinlight_vault_*`.
+- Accepted consequence: whoever sees the file knows whose vault it is. No name is readable inside the
+  file, and renaming the file changes nothing else.
+- The last screen names the file to keep and the file that can be deleted.
+- Spec updated (S-10, F-42, F-43, A-04, S-07, S-12, labels).
+- `docs/cahier_des_charges.md` is the only version of the spec from now on. The claude.ai project reads
+  it too; there is no other copy to keep in sync.
+
 ## Decided on 2026-12-16 (language)
 
 - Every message and user interface is in US English from now on, instead of French. What was
@@ -67,7 +84,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   `fiche`.
 - The en-US labels and string keys of spec section 2, table "Libellés d'interface cités dans ce
   document", are validated.
-- The downloaded file is named `kinlight_YYYYMMDD_HHMMSS.html` (git-ignored).
+- The saved file is named `kinlight_YYYYMMDD_HHMMSS.html` (git-ignored). Replaced on the same day, see
+  "creation screen".
 
 ## Decided on 2026-12-16 (V1 core)
 
@@ -105,6 +123,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
+- 2026-12-16: Vault files carry the name of the owner, blank page renamed `kinlight_creator.html`. The
+  spec in this repository becomes the only one.
 - 2026-12-16: "Create my vault" screen, blank page built by `xtask dist` without a vault. Advice about
   spaces added to the wrong passphrase message.
 - 2026-12-16: The page works on an old Galaxy. Developer guide completed for `web/` and `xtask`.

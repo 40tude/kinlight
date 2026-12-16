@@ -49,8 +49,8 @@ fn main() -> ExitCode {
 fn dist(vault: Option<&Path>) -> Result<PathBuf> {
     let vault = vault.map(read_vault).transpose()?;
     let name = vault.as_ref().map_or_else(
-        || "kinlight_blank.html".to_owned(),
-        |vault| format!("kinlight_{}.html", vault.version()),
+        || "kinlight_creator.html".to_owned(),
+        |vault| format!("kinlight_vault_{}.html", vault.version()),
     );
     let root = workspace_root()?;
     let web = |name: &str| read(&root.join("web").join(name));

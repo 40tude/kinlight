@@ -70,13 +70,13 @@ The second command prints the path of one HTML file, which holds the page, the e
 
 ### Create a vault
 
-Without a vault, the same command builds a blank page, `kinlight_blank.html`:
+Without a vault, the same command builds a blank page, `kinlight_creator.html`:
 
 ```powershell
 cargo run -p xtask -- dist
 ```
 
-Open it in a browser: it offers to create a vault, then downloads it as `kinlight_YYYYMMDD_HHMMSS.html`. The downloaded file opens in the browser, in the command-line decoder and in the Node.js decoder.
+Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Pierre_DURAND_20261216_112543.html`. The name of the owner is in the file name, but never readable inside the file. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
 
 ### Build the command-line decoder
 

@@ -14,7 +14,7 @@ Source of the browser UI (plain HTML, CSS, JavaScript, no framework, no npm).
 `kinlight-wasm` and an encrypted vault into one self-contained HTML file, outside of this folder.
 Nothing built goes here.
 
-Without a vault, `cargo run -p xtask -- dist` builds a blank page: its vault element holds `null`, and
+Without a vault, `cargo run -p xtask -- dist` builds a blank page, `kinlight_creator.html`: its vault element holds `null`, and
 the page offers to create a vault. Any other unreadable content is a damaged vault.
 
 To write a file, `app.js` copies the page as it was opened and only replaces the vault in the copy
