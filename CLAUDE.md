@@ -48,11 +48,15 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 **Invitation (V1)**
 - The page draws the beneficiary's passphrase on their own device; the owner never knows it.
-- Remote flow: beneficiary opens the file, clicks "Je suis invité(e)", gets a generated
-  passphrase, gets an **invitation code** = X25519 public key derived from that passphrase
-  via Argon2id. Code is sent in clear; both sides confirm **4 control words** by phone.
+- Remote flow: beneficiary opens the file, clicks `invite.start` ("I've been invited"), gets a
+  generated passphrase, gets an **invitation code** = X25519 public key derived from that
+  passphrase via Argon2id. Code is sent in clear with `invite.send_to_owner` ("Send to owner");
+  both sides confirm **4 control words** (`invite.control_words`, "Control words") by phone.
   The owner adds the person and sends a new file. File and passphrase never travel on the
-  same channel. Hide all crypto words in the UI ("code d'invitation", "mots de contrôle").
+  same channel. Hide all crypto words in the UI: say "Invitation code" and "Control words".
+- The UI must never let people confuse the 4 control words (not secret, read aloud, open nothing)
+  with the 6 passphrase words (secret, never read aloud or sent): different titles, instructions
+  and visual style (spec I-09).
 
 **V1 architecture**
 - `crates/kinlight-core`: pure Rust, no I/O — format `kinlight-v1`, crypto, invitation.
@@ -66,15 +70,20 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 ## Vocabulary
 
-| FR (spec, V0) | EN (code) | Meaning |
-|---|---|---|
-| Titulaire | owner | person who builds the vault |
-| Bénéficiaire | beneficiary | person who may read part of it |
-| Coffre | vault | the HTML file |
-| Fiche | fiche / entry | one element (URL, id, password, notes, optional procedure) |
-| Procédure | procedure | checklist inside a fiche |
-| phrase de passe | passphrase | secret that **opens the vault** |
-| mot de passe | password | secret **stored inside a fiche** |
+| FR (spec, V0) | EN (code) | UI (en-US) | Meaning |
+|---|---|---|---|
+| Titulaire | owner | Owner | person who builds the vault |
+| Bénéficiaire | beneficiary | Beneficiary | person who may read part of it |
+| Coffre | vault | Vault | the HTML file |
+| Fiche | fiche / entry | Entry (pending, issue 1) | one element (URL, id, password, notes, optional procedure) |
+| Procédure | procedure | Procedure | checklist inside a fiche |
+| phrase de passe | passphrase | Passphrase | secret that **opens the vault** |
+| mot de passe | password | Password | secret **stored inside a fiche** |
+| code d'invitation | invitation code | Invitation code | code a future beneficiary sends to the owner; not a secret |
+| mots de contrôle | control words | Control words | 4 words read aloud to check the invitation code; not a secret |
+| Vue | view | View | what one person sees when opening the vault |
+| Copie | copy | Copy | one copy of the vault file, given to a beneficiary or a third party |
+| Modèle | template | Template | fiche model for a given service (later) |
 
 Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "entry".
 
@@ -84,6 +93,8 @@ Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "e
   This replaces the earlier rule "UI text in French". French labels quoted in this file, in the
   spec and in `docs/STATUS.md` are waiting for their English wording:
   https://github.com/40tude/kinlight/issues/1. Do not write new French UI text.
+- Web UI strings are looked up by dotted keys (`area.name`, e.g. `unlock.wrong_passphrase`); the real
+  text lives only in the strings file.
 - Code comments, identifiers, commit messages and docs for developers in US English.
 - Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`).
 - Platform: Windows 11, PowerShell 7 (give PowerShell commands, not bash). Repo lives in OneDrive.

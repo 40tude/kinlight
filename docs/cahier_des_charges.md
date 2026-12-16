@@ -54,9 +54,10 @@ Kinlight tient dans **un seul fichier HTML chiffré et autonome** : les données
 
 **Prochaines étapes**
 
-1. Tester la procédure d'invitation (section 4.10) avec de vraies personnes : un conjoint sans compétence technique, en personne ; une personne âgée à distance, guidée au téléphone.
-2. Traiter le backlog V0 (section 10).
-3. À terme, réécrire le moteur en Rust compilé en WebAssembly, sans changer le principe ni le format documenté.
+1. V1 en cours (suivi : docs/STATUS.md du dépôt). Fait : cœur Rust (kinlight-core) et décodeur en ligne de commande (kinlight-cli). Suivant : kinlight-wasm.
+2. Mesurer l’ouverture dans le navigateur sur un téléphone d’entrée de gamme, avant l’interface web : prérequis, car les paramètres Argon2id sont figés (S-01).
+3. Interface web en anglais américain, textes dans un seul fichier (F-44), écrans d'invitation compris.
+4. Tester la procédure d'invitation (section 4.10) avec de vraies personnes : un conjoint sans compétence technique, en personne ; une personne âgée à distance, guidée au téléphone. Vérifier au passage la phrase de passe imposée (S-04) et la distinction avec les mots de contrôle (I-09).
 
 Critère de succès : un proche réel ouvre le fichier sans aide et retrouve l'accès à un compte critique en moins de 15 minutes (durée à valider).
 
@@ -81,25 +82,40 @@ L'outil permet à une personne de préparer, de son vivant, tout ce dont ses pro
 
 ## 2. Vocabulaire
 
-Ces sept termes sont validés et s'appliquent partout : interface, documentation, code.
+Ces sept termes sont validés et s'appliquent partout. Ce cahier des charges reste en français ; l’interface et le code emploient le terme de la colonne « Interface (en-US) » (F-44). Les libellés d’interface cités en français dans ce document sont des exemples : le texte réel vient du fichier de textes, sous une clé (tableau des libellés ci-dessous).
 
-| Terme | Définition | Exemples |
-| --- | --- | --- |
-| Titulaire | La personne qui remplit et tient à jour le coffre. Elle seule peut le modifier. | Un parent, un indépendant, un retraité |
-| Bénéficiaire | Une personne choisie par le titulaire pour recevoir le coffre, identifiée par NOM et Prénom. Aucune compétence technique supposée. | Conjoint, enfant, tiers de confiance |
-| Coffre | Le fichier HTML chiffré et autonome qui contient toutes les fiches d'un titulaire, avec un numéro de version. Chaque copie du fichier est le coffre entier. | « coffre\_20261216\_150350.html » |
-| Fiche | Un élément du coffre. En V0 : titre, URL, identifiant, mot de passe, procédure et notes, saisis à la main dans l'éditeur. Plus tard, des fiches plus riches (2FA, codes de récupération) et un import CSV. | Compte Microsoft, téléphone Samsung, contrat d'assurance vie, phrase de récupération Ledger |
-| Procédure | Une checklist en texte, à cocher, rangée dans une fiche, qui décrit les opérations à réaliser sur cet élément. Une procédure qui concerne plusieurs éléments (ex. procédure d'urgence) vit dans une fiche dédiée qui cite les autres. | Renouveler Microsoft 365 pour garder 30 ans de photos ; reconstruire le téléphone |
-| Phrase de passe | La clé personnelle qui ouvre le coffre : une par personne (titulaire, chaque bénéficiaire), 6 mots tirés au hasard par la page. Elle n'est stockée nulle part. Ne jamais l'abréger en « phrase ». | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
-| Mot de passe | Un secret rangé dans une fiche, qui ouvre un compte. Il ne sert jamais à ouvrir le coffre. | Le mot de passe du compte Microsoft |
+| Terme | Interface (en-US) | Définition | Exemples |
+| --- | --- | --- | --- |
+| Titulaire | Owner | La personne qui remplit et tient à jour le coffre. Elle seule peut le modifier. | Un parent, un indépendant, un retraité |
+| Bénéficiaire | Beneficiary | Une personne choisie par le titulaire pour recevoir le coffre, identifiée par NOM et Prénom. Aucune compétence technique supposée. | Conjoint, enfant, tiers de confiance |
+| Coffre | Vault | Le fichier HTML chiffré et autonome qui contient toutes les fiches d'un titulaire, avec un numéro de version. Chaque copie du fichier est le coffre entier. | « coffre\_20261216\_150350.html » (nom anglais à décider, voir les libellés) |
+| Fiche | Entry (à valider, issue 1) | Un élément du coffre. En V0 : titre, URL, identifiant, mot de passe, procédure et notes, saisis à la main dans l'éditeur. Plus tard, des fiches plus riches (2FA, codes de récupération) et un import CSV. | Compte Microsoft, téléphone Samsung, contrat d'assurance vie, phrase de récupération Ledger |
+| Procédure | Procedure | Une checklist en texte, à cocher, rangée dans une fiche, qui décrit les opérations à réaliser sur cet élément. Une procédure qui concerne plusieurs éléments (ex. procédure d'urgence) vit dans une fiche dédiée qui cite les autres. | Renouveler Microsoft 365 pour garder 30 ans de photos ; reconstruire le téléphone |
+| Phrase de passe | Passphrase | La clé personnelle qui ouvre le coffre : une par personne (titulaire, chaque bénéficiaire), 6 mots tirés au hasard par la page (S-04). Elle n'est stockée nulle part. Ne jamais l'abréger en « phrase », ni l’appeler « password » en anglais. | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
+| Mot de passe | Password | Un secret rangé dans une fiche, qui ouvre un compte. Il ne sert jamais à ouvrir le coffre. | Le mot de passe du compte Microsoft |
 
 Glossaire complémentaire :
 
-- Copie : un exemplaire du fichier coffre remis à un bénéficiaire ou à un tiers (e-mail, clé USB, cloud, notaire). Toutes les copies d'une même version sont identiques.
-- Vue : ce qu'une personne voit en ouvrant le coffre avec sa phrase de passe. Un seul fichier, autant de vues que de personnes.
-- Code d'invitation : le code que la page calcule à partir de la phrase de passe tirée au hasard pour un futur bénéficiaire, et qu'il envoie au titulaire. Ce n'est pas un secret (techniquement, une clé publique ; ce mot n'apparaît jamais dans l'interface).
-- Mots de contrôle : 4 mots tirés du code d'invitation, lus à voix haute au téléphone pour vérifier que le code n'a pas été remplacé en route.
-- Modèle (plus tard) : gabarit de fiche par service, qui pose les bonnes questions et signale ce qui manque (ex. Microsoft : « Double authentification », « Codes de récupération », « Abonnement »).
+- Copie (Copy) : un exemplaire du fichier coffre remis à un bénéficiaire ou à un tiers (e-mail, clé USB, cloud, notaire). Toutes les copies d'une même version sont identiques.
+- Vue (View) : ce qu'une personne voit en ouvrant le coffre avec sa phrase de passe. Un seul fichier, autant de vues que de personnes.
+- Code d'invitation (Invitation code) : le code que la page calcule à partir de la phrase de passe tirée au hasard pour un futur bénéficiaire, et qu'il envoie au titulaire. Ce n'est pas un secret (techniquement, une clé publique ; ce mot n'apparaît jamais dans l'interface).
+- Mots de contrôle (Control words) : 4 mots de la liste anglaise BIP-39, calculés à partir du code d'invitation, lus à voix haute au téléphone pour vérifier que le code n'a pas été remplacé en route. Ils ne sont pas secrets et n’ouvrent rien : à ne jamais confondre avec les 6 mots de la phrase de passe (I-09).
+- Modèle (Template, plus tard) : gabarit de fiche par service, qui pose les bonnes questions et signale ce qui manque (ex. Microsoft : « Double authentification », « Codes de récupération », « Abonnement »).
+
+**Libellés d’interface cités dans ce document.** Propositions en anglais américain, à valider avec le mot retenu pour « fiche » (issue 1). La clé est un exemple de nommage ; le fichier de textes fait foi.
+
+| Libellé cité (FR) | Proposition en-US | Clé de texte (exemple) | Où |
+| --- | --- | --- | --- |
+| « Je suis invité(e) » | I’ve been invited | invite.start | 4.10 |
+| « Envoyer au titulaire » | Send to owner | invite.send\_to\_owner | 4.10 |
+| « Visible par » | Visible to | entry.visible\_to | V-02, V-10 |
+| « Enregistrer » | Save | vault.save | F-42 |
+| « Créer mon coffre » | Create my vault | vault.create | F-43 |
+| « Phrase de passe incorrecte. » | Wrong passphrase. | unlock.wrong\_passphrase | S-10 |
+| « Voir » + nom de fiche | See + entry name | entry.see\_ref | 3 |
+| Rouge / Orange / Vert | Red / Orange / Green | criticality.red, .orange, .green | K-01 |
+| Mots de contrôle | Control words | invite.control\_words | 4.10, I-09 |
+| Fichier coffre\_AAAAMMJJ\_HHMMSS.html | à décider (ex. kinlight\_YYYYMMDD\_HHMMSS.html) | sans objet (nom de fichier) | F-42, A-04 |
 
 ## 3. Acteurs et cas d'usage
 
@@ -113,7 +129,7 @@ Deux acteurs, un tiers de secours.
 
 | Persona | Rôle | Profil | Besoin principal |
 | --- | --- | --- | --- |
-| Le développeur | Titulaire | \~200 mots de passe dans plusieurs navigateurs, \~10 comptes critiques (Microsoft, Google, GitHub, banques, crypto), 2FA par application, clé Ledger | Ne rien oublier dans les dépendances 2FA et téléphone.&#32; |
+| Le développeur | Titulaire | \~200 mots de passe dans plusieurs navigateurs, \~10 comptes critiques (Microsoft, Google, GitHub, banques, crypto), 2FA par application, clé Ledger | Ne rien oublier dans les dépendances 2FA et téléphone.  |
 | La retraitée | Titulaire | \~30 comptes, carnet papier, banque et impôts en ligne, un smartphone | Être guidée pas à pas ; aucune notion technique |
 | Le parent indépendant | Titulaire | Comptes perso et pro mélangés, contrats, assurance vie, abonnements | Procédures claires pour le conjoint et le comptable |
 | Le conjoint | Bénéficiaire | Aucune compétence technique, sous le choc du deuil | Savoir par où commencer, ne perdre ni les photos ni l'accès à la banque |
@@ -139,20 +155,20 @@ Publication en ligne : abandonnée. Un titulaire non technique n'a besoin d'aucu
 4. Vérifier que sa copie est à jour : la version affichée (date) se compare à celle de la dernière copie envoyée par le titulaire.
 5. Pour être ajouté : cliquer « Je suis invité(e) » dans le fichier reçu et suivre la procédure d'invitation (4.10).
 
-**Déclenchement de l'accès.**&#32;
+**Déclenchement de l'accès.** 
 
-- V0: Accès immédiat. Les bénéficiaires sont de confiance et détiennent leur phrase de passe et une copie du fichier dès maintenant.&#32;
-- En Vn le titulaire pourra décider accès immédiat, après un délai, après présentation d'un certificat de decès...&#32;
+- V0: Accès immédiat. Les bénéficiaires sont de confiance et détiennent leur phrase de passe et une copie du fichier dès maintenant. 
+- En Vn le titulaire pourra décider accès immédiat, après un délai, après présentation d'un certificat de decès... 
 - En Vn+1: Accès différé via une copie et une phrase de passe déposées chez un notaire.
 
 ## 4. Exigences fonctionnelles
 
-Le cœur de l'outil, c'est&#32;
+Le cœur de l'outil, c'est 
 
 - Un coffre
-- Une ou plusieurs fiche&#32;
+- Une ou plusieurs fiche 
 - Chaque fiche comprend (ou pas) une procédure (syntaxe Markdown même si les gens utilisent que la syntaxe txt). La procédure peut être comporter des cases à cocher.
-- Le bénéficiaire peut insérer ses propres notes (syntaxe Markdown)&#32;
+- Le bénéficiaire peut insérer ses propres notes (syntaxe Markdown) 
 - Priorités : **M** = indispensable en v0, **S** = souhaitable, **C** = plus tard.
 
 ### 4.1 Types de fiches
@@ -209,7 +225,7 @@ En V0, un seul type de fiche, saisi à la main dans l'éditeur : titre, URL, ide
 - F-41 (M) Ajouter, modifier, supprimer une fiche ; une procédure est optionnelle. Fait en V0.
 - F-42 (M) Enregistrer = télécharger un nouveau fichier coffre\_AAAAMMJJ\_HHMMSS.html. Un bandeau signale les modifications non enregistrées. Fait en V0. Backlog : renommer le bouton « Enregistrer (télécharger) » en « Enregistrer ».
 - F-43 (M) Premier lancement : écran « créer mon coffre » qui affiche la phrase de passe du titulaire, tirée au hasard, la fait noter puis retaper, et avertit qu'elle est irrécupérable. À faire.
-- F-44 (M) Interface en français pour la V0. (C) Anglais et autres langues pour un outil générique.
+- F-44 (M) Langue, décidée le 16 décembre 2026. Tous les textes visibles sont en anglais américain (en-US) : interface web, outil en ligne de commande, messages d’erreur. Plus aucun texte d’interface n’est écrit en français. (M) L’interface web est prête pour d’autres langues dès le départ : tous ses textes sont dans un seul fichier, appelés par une clé (ex. invite.send\_to\_owner), et aucun texte n’est écrit en dur dans les pages. Seul l’en-US est livré en V1 ; l’outil en ligne de commande reste en anglais. (C) Autres langues ensuite, le français en premier, par simple ajout d’un fichier de textes, langue choisie d’après le navigateur et modifiable. La liste de mots BIP-39 (phrases de passe, mots de contrôle) reste anglaise quelle que soit la langue de l’interface, car elle fait partie du format (S-04).
 - F-45 (C) Import CSV des mots de passe exportés des navigateurs (Chrome, Edge, Firefox, Bitwarden), souvent plusieurs centaines, avec choix des colonnes et aperçu.
 - F-46 (S) Recherche plein texte et filtres (criticité, type de fiche).
 
@@ -284,7 +300,7 @@ Principe : la page tire de la phrase de passe du bénéficiaire un code d'invita
 
 1. Le titulaire envoie le fichier Kinlight (e-mail, clé USB ou en mains propres). Ce fichier ne contient rien de lisible pour l'invité.
 2. L'invité ouvre le fichier, clique « Je suis invité(e) », reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
-3. La page affiche un code d'invitation et un bouton « Envoyer au titulaire » (sans son nom, car aucun nom n'est lisible dans le fichier). L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
+3. La page affiche un code d'invitation et un bouton « Envoyer au titulaire » (en-US : « Send to owner », clé invite.send\_to\_owner), sans son nom, car aucun nom n’est lisible dans le fichier. L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
 4. Au téléphone, l'invité lit les 4 mots de contrôle affichés par sa page ; le titulaire vérifie que son éditeur affiche les mêmes. Les deux voix servent de signature : personne n'a remplacé le code en route.
 5. Le titulaire colle le code dans son éditeur, coche les fiches visibles et enregistre.
 6. Le titulaire envoie le nouveau fichier. L'invité l'ouvre avec sa phrase de passe : c'est fini.
@@ -295,7 +311,7 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 
 | Cas | Déroulé |
 | --- | --- |
-| Conjoint sans compétence technique | Étapes 2 et 5 côte à côte sur l'ordinateur du titulaire ; c'est le conjoint qui tape sa phrase de passe. Les étapes 3 et 4 disparaissent. |
+| Conjoint sans compétence technique | Étapes 2 et 5 côte à côte sur l'ordinateur du titulaire ; c'est le conjoint qui note et retape sa phrase de passe, sans que le titulaire la voie. Les étapes 3 et 4 disparaissent. |
 | Proche technique à distance | Les 6 étapes, en autonomie. |
 | Personne âgée à distance | Les 6 étapes, guidée au téléphone par le titulaire. Elle fait seule une chose : écrire sur sa carte la phrase de passe affichée, puis la retaper. Repli : en personne à la prochaine visite. |
 
@@ -308,7 +324,8 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 - I-05 (M) Phrase de passe perdue : le bénéficiaire refait une invitation ; le titulaire le réintègre au prochain enregistrement.
 - I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés de la liste anglaise BIP-39 (2048 mots, 66 bits). Fait dans le cœur Rust, interface à faire.
 - I-07 (C) Double de secours sous enveloppe chez le notaire.
-- I-08 (M) Tests réels avant de figer : un conjoint en personne, une personne âgée guidée au téléphone ; noter les blocages et le temps passé.
+- I-08 (M) Tests réels avant de figer : un conjoint en personne, une personne âgée guidée au téléphone ; noter les blocages et le temps passé. Mesurer en particulier la recopie et la saisie des 6 mots anglais de la phrase de passe (S-04), et vérifier que personne ne confond phrase de passe et mots de contrôle (I-09).
+- I-09 (M) L’interface ne laisse pas confondre les 4 mots de contrôle et les 6 mots de la phrase de passe, tous tirés de la même liste anglaise. Mots de contrôle : pas un secret, n’ouvrent rien, à lire à voix haute. Phrase de passe : secrète, ne jamais la lire au téléphone ni l’envoyer. Titres, consignes et présentation visuelle différents sur chaque écran.
 
 ## 5. Biométrie, téléphone, 2FA : les trous dans la raquette
 
@@ -344,7 +361,7 @@ Le coffre est un seul fichier HTML autonome : interface, moteur de déchiffremen
 
 Le titulaire ouvre le fichier avec sa phrase de passe, le modifie, puis l'enregistre : la page télécharge un nouveau fichier, qui remplace l'ancien. Il en distribue des copies identiques ; chaque bénéficiaire y voit sa propre vue.
 
-- A-01 (M) V0 : HTML et JavaScript sans framework, WebCrypto du navigateur pour AES-256-GCM, Argon2id par hash-wasm 4.13.0 (licence MIT, WebAssembly incorporé dans la page). (S) À terme : moteur réécrit en Rust compilé en WebAssembly. Le bénéficiaire ne voit jamais rien de technique.
+- A-01 (M) V0 : HTML et JavaScript sans framework, WebCrypto du navigateur pour AES-256-GCM, Argon2id par hash-wasm 4.13.0 (licence MIT, WebAssembly incorporé dans la page). (M) V1, décidée le 16 décembre 2026 : cœur en Rust (kinlight-core : format, chiffrement, invitation), compilé en WebAssembly pour la page (kinlight-wasm) et en outil en ligne de commande qui sert de décodeur (kinlight-cli) ; interface en HTML, CSS et JavaScript sans framework, avec tous ses textes dans un seul fichier (F-44) ; un outil de construction assemble le tout en un seul fichier HTML. Le bénéficiaire ne voit jamais rien de technique.
 - A-02 (M) Aucun hébergement : la piste GitHub Pages est abandonnée (longévité de l'hébergeur, coût, compte requis).
 - A-03 (M) Un seul fichier autonome contient la page, le moteur et le coffre chiffré (bloc JSON dans la page). Il ne charge aucune ressource externe et fonctionne sans réseau. Fait en V0.
 - A-04 (M) Version automatique et invisible pour le titulaire : horodatage UTC de l'enregistrement, au format AAAAMMJJ\_HHMMSS, repris dans le nom du fichier téléchargé. Chaque fichier affiche sa version ; une valeur plus grande signifie un fichier plus récent.
@@ -372,22 +389,24 @@ Aucune cryptographie maison : uniquement des algorithmes standard, documentés e
 | Paire de clés de chaque personne (titulaire compris) | X25519, recalculée à partir de la phrase de passe | RFC 7748, RFC 9180 |
 | Chiffrement du tiroir de chaque personne | HPKE : X25519, HKDF-SHA256, AES-256-GCM | RFC 9180 |
 | Chiffrement de chaque fiche | AES-256-GCM, clé aléatoire de 256 bits par fiche et par enregistrement | NIST SP 800-38D |
-| Empreinte du coffre et somme de contrôle du code d'invitation | SHA-256 | FIPS 180-4 |
+| Empreinte du coffre et somme de contrôle du code d’invitation | SHA-256 | FIPS 180-4 |
 
-Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519-dalek`, `hpke`. La bibliothèque `hpke` n'a pas d'audit formel connu, seulement une revue de sécurité par Cloudflare sur une version antérieure (0.8).
+Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519-dalek`, `hpke`. La bibliothèque `hpke` n’a pas d’audit formel connu, seulement une revue de sécurité par Cloudflare sur une version antérieure (0.8).
 
 **Ordinateurs quantiques**
 
-- Argon2id, SHA-256 et AES-256 résistent aux attaques quantiques connues. L'algorithme de Grover réduit la sécurité d'une clé AES de 256 bits à l'équivalent de 128 bits, ce qui reste hors de portée.
-- X25519 ne résiste pas : un grand ordinateur quantique, qui n'existe pas aujourd'hui, pourrait retrouver une clé privée à partir de la clé publique.
-- Conséquence : celui qui possède à la fois le fichier et le code d'invitation d'un bénéficiaire pourrait un jour ouvrir le tiroir de ce bénéficiaire, donc lire les fiches que cette personne voit, et elles seules.
-- Le fichier seul ne suffit pas, car aucune clé publique de bénéficiaire ou de titulaire n'y est lisible. Le tiroir du titulaire n'est pas concerné, car sa clé publique ne circule jamais.
-- Une variante résistante existe (X25519 combiné à ML-KEM-768), mais le code d'invitation passerait de 83 à environ 2000 caractères. Elle n'est pas retenue pour la V1.
+- Argon2id, SHA-256 et AES-256 résistent aux attaques quantiques connues. L'algorithme de Grover réduit la sécurité d’une clé AES de 256 bits à l’équivalent de 128 bits, ce qui reste hors de portée.
+- X25519 ne résiste pas : un grand ordinateur quantique, qui n’existe pas aujourd’hui, pourrait retrouver une clé privée à partir de la clé publique.
+- Conséquence : celui qui possède à la fois le fichier et le code d’invitation d’un bénéficiaire pourrait un jour ouvrir le tiroir de ce bénéficiaire, donc lire les fiches que cette personne voit, et elles seules.
+- Le fichier seul ne suffit pas, car aucune clé publique de bénéficiaire ou de titulaire n’y est lisible. Le tiroir du titulaire n'est pas concerné, car sa clé publique ne circule jamais.
+- Une variante résistante existe (X25519 combiné à ML-KEM-768), mais le code d’invitation passerait de 83 à environ 2000 caractères. Elle n'est pas retenue pour la V1.
 
-- S-01 (M) Dérivation de clé : Argon2id (RFC 9106), 64 Mio, 3 passes, parallélisme 1. Valeurs retenues pour la V1, identiques à la V0 (ouverture en moins de 1 s sur PC et sur téléphone, Chrome mobile). Le sel est propre au coffre et ne change jamais : le changer obligerait à réinviter tous les bénéficiaires.
-- S-02 (M) Chiffrement authentifié : AES-256-GCM, en V0 comme en V1. XChaCha20-Poly1305 n'est pas retenu : chaque clé de fiche ne sert qu'une fois, donc son avantage sur les nonces aléatoires est sans objet. La version du fichier est authentifiée : on ne peut pas faire passer une vieille copie pour une récente.
-- S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot), chiffré avec HPKE vers la clé publique tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé publique de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. En V0, il contenait leur clé secrète ; ce n'est plus le cas en V1.
-- S-04 (M) Phrase de passe : générée et imposée par l'outil, pour le titulaire comme pour les bénéficiaires. 6 mots tirés au hasard dans la liste anglaise BIP-39 (2048 mots, 66 bits), par exemple `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER`. Aucune phrase de passe inventée par la personne n'est acceptée.
+**Exigences**
+
+- S-01 (M) Dérivation de clé : Argon2id (RFC 9106), 64 Mio, 3 passes, parallélisme 1. Valeurs figées pour la V1, identiques à la V0 (ouverture en moins de 1 s sur PC et sur téléphone, Chrome mobile). Le sel est propre au coffre et ne change jamais : changer sel ou paramètres obligerait à réinviter tous les bénéficiaires. Prérequis : mesurer le temps d’ouverture dans le navigateur sur un téléphone d'entrée de gamme juste après kinlight-wasm, avant de construire l’interface web. Si c’est trop lent, c’est le dernier moment pour changer ces valeurs.
+- S-02 (M) Chiffrement authentifié : AES-256-GCM, en V0 comme en V1. XChaCha20-Poly1305 n’est pas retenu : chaque clé de fiche ne sert qu’une fois, donc son avantage sur les nonces aléatoires est sans objet. La version du fichier est authentifiée : on ne peut pas faire passer une vieille copie pour une récente.
+- S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot), chiffré avec HPKE vers la clé publique tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé publique de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. En V0, il contenait leur clé secrète ; ce n’est plus le cas en V1.
+- S-04 (M) Phrase de passe : générée et imposée par l'outil, pour le titulaire comme pour les bénéficiaires. 6 mots tirés au hasard dans la liste anglaise BIP-39 (2048 mots, 66 bits), en majuscules, séparés par des tirets, par exemple BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER. Aucune phrase de passe inventée par la personne n’est acceptée. À l’ouverture, seule la casse est tolérée, jamais un espace à la place d’un tiret. La liste fait partie du format : elle reste anglaise quelle que soit la langue de l’interface. Risque d’usage, à vérifier lors des tests réels (I-08) : recopier et retaper sans erreur 6 mots anglais en majuscules peut bloquer un bénéficiaire sans compétence technique ou non anglophone. Mesurer les erreurs de saisie et le temps passé avant de figer l’interface.
 - S-05 (M) ZIP chiffré et ZIP classique rejetés (chiffrement faible ou mal implémenté selon les outils).
 - S-06 (M) Rien ne quitte le navigateur en clair : pas de serveur, pas d'analyse d'audience, pas de ressource externe chargée par la page.
 - S-07 (M) Chaque enregistrement tire de nouvelles clés de fiches et de nouveaux vecteurs d'initialisation, et mélange l'ordre des tiroirs et des fiches. Aucun nom n'apparaît en clair. Fait en V0.
@@ -395,9 +414,9 @@ Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519
 - S-09 (M) Garantie « zéro connaissance » : personne d'autre que les détenteurs d'une phrase de passe ne peut lire le coffre, car tout se passe dans le navigateur et aucune phrase de passe ni clé ne quitte l'appareil. Garantie vérifiable (code ouvert, pas de serveur), à expliquer en langage simple. ??? Audit de sécurité externe avant une diffusion publique ?
 - S-10 (M) Mauvaise phrase de passe : le seul message est « Phrase de passe incorrecte. », sans aucun indice sur la forme attendue (mots, tirets, longueur). Fait en V0.
 - S-11 (M) Le titulaire a sa propre phrase de passe, qui ouvre tout et permet de modifier. Il peut la changer. Perdue, le coffre est perdu : aucun mécanisme de récupération. Fait en V0.
-- S-12 (S) Ce qui reste visible sans phrase de passe : date d'enregistrement, nombre de tiroirs (≈ personnes), nombre de fiches, et taille de chacun arrondie au Kio supérieur (V1).
-- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d'un faux code donnant les mêmes mots. Fait dans le cœur Rust, interface à faire.
-- S-14 (M) Fiche abîmée : le bénéficiaire et le titulaire lisent les autres fiches, et l'interface les avertit clairement qu'une fiche (ou plusieurs) est abîmée et qu'il faut essayer une autre copie du coffre. Côté titulaire, l'enregistrement est bloqué tant qu'il n'a pas accepté explicitement de perdre cette fiche, car elle disparaîtrait des fichiers suivants. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle.
+- S-12 (S) Ce qui reste visible sans phrase de passe : date d’enregistrement, nombre de tiroirs (≈ personnes), nombre de fiches, et taille de chacun arrondie au Kio supérieur (V1).
+- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d’un faux code donnant les mêmes mots. L’interface ne doit pas les laisser confondre avec la phrase de passe (I-09). Fait dans le cœur Rust, interface à faire.
+- S-14 (M) Fiche abîmée : le bénéficiaire et le titulaire lisent les autres fiches, et l’interface les avertit clairement qu’une fiche (ou plusieurs) est abîmée et qu’il faut essayer une autre copie du coffre. Côté titulaire, l’enregistrement est bloqué tant qu’il n’a pas accepté explicitement de perdre cette fiche, car elle disparaîtrait des fichiers suivants. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle.
 
 **Points ouverts**
 
@@ -471,7 +490,7 @@ Les cinq bloquants du prototype sont levés, sauf le stockage des notes du bén�
 - [ ] Stockage des notes privées du bénéficiaire (F-31).
 - [x] Phrase de passe perdue d'un bénéficiaire : nouvelle invitation (I-05) ; notaire et Shamir plus tard (section 7).
 - [x] Format du conteneur : maison, documenté, relu par un décodeur indépendant (L-01, L-05).
-- [x] Paramètres V0 : Argon2id 64 Mio / 3 passes, AES-256-GCM (S-01, S-02) ; à revoir pour la v1.
+- [x] Paramètres : Argon2id 64 Mio / 3 passes, AES-256-GCM, retenus et figés pour la V1 (S-01, S-02).
 
 **Téléphone, biométrie, 2FA**
 
@@ -492,7 +511,7 @@ Les cinq bloquants du prototype sont levés, sauf le stockage des notes du bén�
 - [ ] Taille maximale du fichier ; pièces jointes.
 - [ ] Retrait d'un bénéficiaire : alerte et rotation des mots de passe critiques (S-08).
 - [ ] Avertissement juridique (connexion au compte d'un défunt).
-- [ ] Langues, format des modèles, licence, navigateurs minimaux.
+- [ ] Format des modèles, licence, navigateurs minimaux. La langue est décidée (F-44).
 - [ ] Kinlight : vérifier marque, domaine et nom de dépôt (section 11).
 - [ ] Canal des rappels « je ne sais pas encore » sans serveur (W-03).
 - [ ] Maintien de la ligne mobile après décès : règles réelles des opérateurs (section 4.8).
@@ -501,15 +520,18 @@ Les cinq bloquants du prototype sont levés, sauf le stockage des notes du bén�
 
 **Backlog V0**
 
+- [ ] Mesurer l’ouverture sur un téléphone d’entrée de gamme, juste après kinlight-wasm et avant l’interface web (S-01).
+- [ ] Valider le mot anglais pour « fiche » (« entry » proposé) et les libellés en-US de la section 2 (issue 1 du dépôt).
+- [ ] Créer le fichier de textes en-US de l’interface web, avec une clé par texte (F-44).
 - [ ] Tester la procédure d'invitation (4.10) avec de vraies personnes, puis la prototyper (S-13).
-- [ ] Générateur de phrases de passe (I-06).
+- [ ] Générateur de phrases de passe (I-06) : fait dans le cœur Rust, écran à faire.
 - [ ] « Visible par » en liste déroulante à choix multiples avec recherche, indispensable au-delà d'une dizaine de bénéficiaires (V-10).
 - [ ] Renommer « Enregistrer (télécharger) » en « Enregistrer » (F-42).
 - [ ] Écran « créer mon coffre » au premier lancement (F-43).
 - [ ] Champ criticité Rouge / Orange / Vert dans la fiche (K-01).
 - [ ] Enregistrer les étapes cochées et les notes du bénéficiaire (F-21, F-31).
 - [ ] Tester Firefox et Safari / iOS (C-03).
-- [ ] Plus tard : import CSV (F-45), réécriture Rust vers WebAssembly (A-01), Git embarqué et page en ligne (abandonnés pour l'instant).
+- [ ] Plus tard : import CSV (F-45), Git embarqué et page en ligne (abandonnés pour l'instant).
 
 ## 11. Nom du produit (???)
 

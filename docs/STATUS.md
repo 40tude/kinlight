@@ -32,16 +32,18 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 1. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
    compiles for wasm32 this way).
-2. Measure the opening time in the browser on an entry-level phone.
+2. Measure the opening time in the browser on an entry-level phone. Prerequisite before `web/`,
+   because Argon2id 64 MiB / 3 passes is frozen (spec S-01).
 3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
    step: the single file of US English texts.
-4. Real-user tests: invitation with spouse (in person) and a remote person (by phone).
+4. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
+   check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
+   that nobody confuses the control words with the passphrase (spec I-09).
 
 ## Decided on 2026-12-16 (language)
 
 - Every message and user interface is in US English from now on, instead of French. What was
-  written before is tracked in https://github.com/40tude/kinlight/issues/1. The spec (F-44,
-  vocabulary) is not updated yet.
+  written before is tracked in https://github.com/40tude/kinlight/issues/1.
 - The `web/` UI is ready for other languages from the start: all its texts are in one file, none is
   written directly in the pages. Only US English is provided for now. The CLI stays in US English.
 
@@ -61,9 +63,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - A damaged fiche blocks nobody: the other fiches are shown, and the UI must warn clearly and
   suggest another copy (`damaged_count`). The owner cannot save until they accept the loss
   (`OwnerVault::accept_loss`). Documented in `docs/FORMAT-v1.md` section 4 and spec S-14.
-- The invitation button reads "Envoyer au titulaire": no name is readable in the file.
-- Spec updated for V1: section 7 (algorithms, quantum limits) and section 4.10 (invitation). To copy
-  into the living spec on claude.ai, of which `docs/cahier_des_charges.md` is an export.
+- The invitation button is a string key, `invite.send_to_owner` ("Send to owner"), with no name in
+  it because no name is readable in the file.
+- Spec updated for V1: section 7 (algorithms, quantum limits) and section 4.10 (invitation).
 
 ## Backlog
 
@@ -73,11 +75,16 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
-- English wording of the interface: the labels decided in French, and the word for *fiche* (the CLI
-  uses "entry" for now). See issue 1.
+- English word for *fiche*: "entry" proposed, already used by the CLI. See issue 1.
+- English wording of the interface: the proposed en-US labels and example string keys are in spec
+  section 2, table "Libellés d'interface cités dans ce document", pending validation (issue 1).
+- English name of the downloaded file: `coffre_YYYYMMDD_HHMMSS.html` today. If it changes, update
+  `.gitignore`.
 
 ## Log
 
+- 2026-12-16: Spec synced with the language decision (F-44) and the V1 core decisions; this file and
+  `CLAUDE.md` brought in line.
 - 2026-12-16: Texts of the `web/` UI grouped in one file from the start, US English only for now.
 - 2026-12-16: `kinlight-cli` written and tested. Messages and interfaces switch to US English.
 - 2026-12-16 — Developer guide started.
