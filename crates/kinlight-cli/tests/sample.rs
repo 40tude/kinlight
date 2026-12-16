@@ -165,6 +165,16 @@ fn unusable_files_are_explained() {
             "<html><script>1</script></html>",
             "no Kinlight vault",
         ),
+        (
+            "blank.html",
+            r#"<script id="kinlight-vault" type="application/json">null</script>"#,
+            "no Kinlight vault",
+        ),
+        (
+            "emptied.html",
+            r#"<script id="kinlight-vault" type="application/json"></script>"#,
+            "damaged",
+        ),
         ("v0.json", r#"{"format":"kinlight-v0"}"#, "kinlight-v1"),
         (
             "v0.html",

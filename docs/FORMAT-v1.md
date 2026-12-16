@@ -20,6 +20,8 @@ A vault is a single self-contained HTML file. The encrypted data lives in one el
 <script id="kinlight-vault" type="application/json"> ...JSON... </script>
 ```
 
+A page in which no vault was created yet holds `null` in this element. An empty or missing element is not a blank page: it means that the file is damaged.
+
 Everything else in the file is a convenience. This JSON block, this page and a passphrase are enough to recover the data.
 
 ## 2. JSON structure
@@ -68,7 +70,7 @@ Each slot and each fiche contains UTF-8 JSON followed by spaces, up to a multipl
 
 Nobody picks their passphrase, whether owner or beneficiary. The page draws 6 words at random, with repetition, from the English word list of BIP-39 (2048 words), and writes them in uppercase separated by hyphens: `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER`. This gives 66 bits of chance.
 
-An editor refuses to give access with a passphrase that does not have this form. A reader does not check it: whatever is typed, the only possible answer is "wrong passphrase", without any hint.
+An editor refuses to give access with a passphrase that does not have this form. A reader does not check it: whatever is typed, the only possible answer is "wrong passphrase", always with the same text and without any hint about what was typed.
 
 The list is `crates/kinlight-core/src/bip39_english.txt`, SHA-256 `2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda`. It is part of the format.
 

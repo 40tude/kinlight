@@ -14,10 +14,11 @@ use kinlight_core::Vault;
 use crate::page::{Parts, Strings};
 
 const USAGE: &str = "\
-Usage: cargo run -p xtask -- dist <VAULT.json>
+Usage: cargo run -p xtask -- dist [VAULT.json]
 
 Builds kinlight-wasm and combines it with web/ and the encrypted vault into one
-self-contained HTML file, in the dist folder of the cargo target directory.";
+self-contained HTML file, in the dist folder of the cargo target directory.
+Without a vault, the page is blank and offers to create one.";
 
 /// Exit code for a wrong command line, as most command-line tools do.
 const EXIT_USAGE: u8 = 2;
@@ -25,7 +26,8 @@ const EXIT_USAGE: u8 = 2;
 fn main() -> ExitCode {
     let args: Vec<_> = env::args_os().skip(1).collect();
     let result = match args.as_slice() {
-        [task, vault] if task == "dist" => dist(Path::new(vault)),
+        [task] if task == "dist" => dist(None),
+        [task, vault] if task == "dist" => dist(Some(Path::new(vault))),
         _ => {
             eprintln!("{USAGE}");
             return ExitCode::from(EXIT_USAGE);
@@ -43,10 +45,13 @@ fn main() -> ExitCode {
     }
 }
 
-/// Builds the HTML file and returns its path.
-fn dist(vault: &Path) -> Result<PathBuf> {
-    let vault = Vault::from_json(read(vault)?)
-        .map_err(|error| anyhow!("{} is not a usable vault: {error}", vault.display()))?;
+/// Builds the HTML file, blank when there is no vault, and returns its path.
+fn dist(vault: Option<&Path>) -> Result<PathBuf> {
+    let vault = vault.map(read_vault).transpose()?;
+    let name = vault.as_ref().map_or_else(
+        || "kinlight_blank.html".to_owned(),
+        |vault| format!("kinlight_{}.html", vault.version()),
+    );
     let root = workspace_root()?;
     let web = |name: &str| read(&root.join("web").join(name));
     let engine = engine::build(&root)?;
@@ -57,14 +62,19 @@ fn dist(vault: &Path) -> Result<PathBuf> {
         engine: format!("{}\n{}", engine.glue, web("engine.js")?),
         wasm: engine.wasm,
         strings: Strings::parse(&web("strings.en-US.json")?)?,
-        vault: vault.to_json(),
+        vault: vault.as_ref().map(Vault::to_json),
     })?;
 
     let folder = engine.target_dir.join("dist");
     fs::create_dir_all(&folder).with_context(|| format!("cannot create {}", folder.display()))?;
-    let path = folder.join(format!("kinlight_{}.html", vault.version()));
+    let path = folder.join(name);
     fs::write(&path, html).with_context(|| format!("cannot write {}", path.display()))?;
     Ok(path)
+}
+
+fn read_vault(path: &Path) -> Result<Vault> {
+    Vault::from_json(read(path)?)
+        .map_err(|error| anyhow!("{} is not a usable vault: {error}", path.display()))
 }
 
 /// Reads a text file, with the same line ends on every system.

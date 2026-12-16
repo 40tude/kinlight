@@ -35,7 +35,9 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Argon2id (KDF) + AES-256-GCM. Standard, audited libraries only. No homemade crypto.
 - Envelope encryption: one random key per fiche; one **slot** per person (owner + each
   beneficiary) wraps the keys that person may read. Same file, different views.
-- Wrong passphrase gives **no hints** (no "close", no per-slot info).
+- Wrong passphrase gives **no hints** (no "close", no per-slot info). Only exception, decided on
+  2026-12-16: the page always adds the same advice, to check that there is no space before or after
+  the passphrase. The input is never trimmed. Reveal nothing else about the expected form.
 - Passphrases are imposed on everyone, owner included: 6 random words from the English BIP-39
   list, uppercase, separated by hyphens. Never chosen by the person.
 - Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
@@ -117,4 +119,5 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 cargo run -p xtask -- dist test-vectors/v1/family.vault.json   # one HTML file, path printed
+cargo run -p xtask -- dist                                     # blank page, offers to create a vault
 ```

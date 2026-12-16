@@ -2,6 +2,10 @@
 // Every visible text comes from the strings file, through text() or a data-text attribute.
 "use strict";
 
+// Copy of the page as it was opened, to write the next file. Must stay the first statement: any
+// change made to the page before this line would end up in every saved file.
+const PRISTINE_PAGE = document.documentElement.cloneNode(true);
+
 const $ = (id) => document.getElementById(id);
 
 // ---------- texts ----------
@@ -71,54 +75,162 @@ function startWorker(code, wasm) {
 }
 
 const engine = loadEngine();
-engine.catch(() => {}); // Reported when the person tries to open the vault.
+engine.catch(() => {}); // Reported when the person sends a form.
+
+/** Sends a request to the engine. The form is disabled meanwhile, to send it only once. */
+async function askEngine(form, operation, argument) {
+  const controls = [...form.elements];
+  for (const control of controls) control.disabled = true;
+  try {
+    const call = await engine;
+    return await call(operation, argument);
+  } finally {
+    for (const control of controls) control.disabled = false;
+  }
+}
+
+// ---------- forms ----------
+
+function setStatus(id, message, isError = false) {
+  $(id).textContent = message;
+  $(id).classList.toggle("error", isError);
+  $(id).classList.toggle("muted", !isError);
+}
+
+/** Shows or hides what is typed in a passphrase field, which has a "show-" checkbox. */
+function setPassphraseVisible(id, visible) {
+  $(`show-${id}`).checked = visible;
+  $(id).type = visible ? "text" : "password";
+}
+
+function resetPassphrase(id) {
+  $(id).value = "";
+  setPassphraseVisible(id, false);
+}
+
+// ---------- vault file ----------
+
+// A missing or empty block is a damaged vault, never an invitation to create one.
+const VAULT_JSON = $("kinlight-vault")?.textContent ?? "";
+
+/** Only the build writes null, in a page where no vault was created yet. */
+const HAS_NO_VAULT = VAULT_JSON.trim() === "null";
+
+/** Returns the current UTC time as a vault version, YYYYMMDD_HHMMSS. */
+function newVersion() {
+  return new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
+}
+
+/** Builds the file of a vault: this page, with another vault inside. */
+function vaultFile(json, version) {
+  const page = PRISTINE_PAGE.cloneNode(true);
+  // The engine never writes "<" in this block, so it cannot close its element.
+  page.querySelector("#kinlight-vault").textContent = `\n${json}\n`;
+  return { name: `kinlight_${version}.html`, html: `<!DOCTYPE html>\n${page.outerHTML}\n` };
+}
+
+function download({ name, html }) {
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  const link = el("a", { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // The browser may still be reading the file just after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+// ---------- create screen ----------
+
+/** The passphrase drawn for the owner. Drawn once, forgotten when the vault is created. */
+let drawnPassphrase = "";
+let createdFile;
+
+function showStep(id) {
+  for (const step of ["name-step", "passphrase-step", "check-step", "done-step"]) $(step).hidden = step !== id;
+  // Outside of its own step, the passphrase is not in the page.
+  $("drawn-passphrase").textContent = id === "passphrase-step" ? drawnPassphrase : "";
+  resetPassphrase("copy");
+  setStatus("name-status", "");
+  setStatus("check-status", "");
+  $("create-screen").hidden = false;
+  $(id).querySelector("h2, input").focus();
+  window.scrollTo(0, 0);
+}
+
+const ownerName = () => ({ firstName: $("first-name").value.trim(), lastName: $("last-name").value.trim() });
+
+async function submitName(event) {
+  event.preventDefault();
+  const { firstName, lastName } = ownerName();
+  if (!firstName || !lastName) {
+    setStatus("name-status", text("create.missing_name"), true);
+    $(firstName ? "last-name" : "first-name").focus();
+    return;
+  }
+  try {
+    if (!drawnPassphrase) {
+      setStatus("name-status", text("create.draw_wait"));
+      drawnPassphrase = await askEngine($("name-step"), "drawPassphrase");
+    }
+  } catch {
+    setStatus("name-status", text("create.unexpected"), true);
+    return;
+  }
+  $("owner-name").textContent = text("create.owner", { name: `${firstName} ${lastName}` });
+  showStep("passphrase-step");
+}
+
+async function submitCopy(event) {
+  event.preventDefault();
+  // As when opening a vault: only the case of A to Z is forgiven, never a space.
+  const typed = $("copy").value.replace(/[a-z]/g, (letter) => letter.toUpperCase());
+  if (typed !== drawnPassphrase) {
+    setStatus("check-status", text("create.mismatch"), true);
+    $("copy").select();
+    return;
+  }
+  setStatus("check-status", text("create.wait"));
+  try {
+    const version = newVersion();
+    const argument = { ...ownerName(), passphrase: typed, version };
+    createdFile = vaultFile(await askEngine($("check-step"), "createVault", argument), version);
+  } catch {
+    setStatus("check-status", text("create.unexpected"), true);
+    return;
+  }
+  drawnPassphrase = "";
+  $("file-name").textContent = createdFile.name;
+  showStep("done-step");
+  download(createdFile);
+}
 
 // ---------- lock screen ----------
-
-const VAULT_JSON = $("kinlight-vault").textContent;
 
 function showLockScreen() {
   $("vault-screen").hidden = true;
   $("vault-screen").replaceChildren();
-  $("passphrase").value = "";
-  setPassphraseVisible(false);
-  setStatus("");
+  resetPassphrase("passphrase");
+  setStatus("unlock-status", "");
   $("lock-screen").hidden = false;
   $("passphrase").focus();
 }
 
-function setPassphraseVisible(visible) {
-  $("show-passphrase").checked = visible;
-  $("passphrase").type = visible ? "text" : "password";
-}
-
-function setStatus(message, isError = false) {
-  $("unlock-status").textContent = message;
-  $("unlock-status").className = isError ? "error" : "muted";
-}
-
 async function unlock(event) {
   event.preventDefault();
-  const controls = [$("passphrase"), $("show-passphrase"), $("unlock-button")];
-  for (const control of controls) control.disabled = true;
-  setStatus(text("unlock.wait"));
-  let view, failure;
+  setStatus("unlock-status", text("unlock.wait"));
+  const argument = { json: VAULT_JSON, passphrase: $("passphrase").value };
+  let view;
   try {
-    const call = await engine;
-    view = await call("unlock", { json: VAULT_JSON, passphrase: $("passphrase").value });
-  } catch (error) {
-    failure = error;
-  }
-  for (const control of controls) control.disabled = false;
-  if (failure) {
-    const known = Object.hasOwn(UNLOCK_ERRORS, failure.message);
-    setStatus(text(known ? UNLOCK_ERRORS[failure.message] : "unlock.unexpected"), true);
+    view = await askEngine($("unlock-form"), "unlock", argument);
+  } catch ({ message }) {
+    const known = Object.hasOwn(UNLOCK_ERRORS, message);
+    setStatus("unlock-status", text(known ? UNLOCK_ERRORS[message] : "unlock.unexpected"), true);
     $("passphrase").select();
-  } else {
-    $("passphrase").value = "";
-    $("lock-screen").hidden = true;
-    showVault(view);
+    return;
   }
+  $("passphrase").value = "";
+  $("lock-screen").hidden = true;
+  showVault(view);
 }
 
 // ---------- vault screen ----------
@@ -142,7 +254,7 @@ function showVault(view) {
   if (view.fiches.length > 0) {
     parts.push(el("h2", {}, text("entry.list")), ...view.fiches.map(ficheCard));
   } else if (view.damagedCount === 0) {
-    parts.push(el("p", { className: "card" }, text("vault.empty")));
+    parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
   parts.push(el("p", { className: "muted" }, versionText()));
   $("vault-screen").replaceChildren(...parts);
@@ -194,7 +306,16 @@ function versionText() {
 
 // ---------- start ----------
 
-$("show-passphrase").addEventListener("change", (event) => setPassphraseVisible(event.target.checked));
+for (const id of ["passphrase", "copy"]) {
+  $(`show-${id}`).addEventListener("change", (event) => setPassphraseVisible(id, event.target.checked));
+}
+$("name-step").addEventListener("submit", submitName);
+$("change-name").addEventListener("click", () => showStep("name-step"));
+$("written").addEventListener("click", () => showStep("check-step"));
+$("show-again").addEventListener("click", () => showStep("passphrase-step"));
+$("check-step").addEventListener("submit", submitCopy);
+$("download-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
 $("file-version").textContent = versionText();
-showLockScreen();
+if (HAS_NO_VAULT) showStep("name-step");
+else showLockScreen();

@@ -22,6 +22,22 @@ function startEngine(wasm) {
         } finally { view.free(); }
       } finally { vault.free(); }
     },
+
+    /** Draws the passphrase of a new person. */
+    drawPassphrase() {
+      return wasm_bindgen.generatePassphrase();
+    },
+
+    /** Creates an empty vault and returns its JSON block. `version` is the UTC save time. */
+    createVault({ firstName, lastName, passphrase, version }) {
+      const owner = wasm_bindgen.OwnerVault.create(firstName, lastName, passphrase);
+      try {
+        const vault = owner.save(version);
+        try {
+          return vault.toJson();
+        } finally { vault.free(); }
+      } finally { owner.free(); }
+    },
   };
 }
 

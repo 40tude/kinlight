@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can open a vault and show it. It cannot create or change one yet.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault, open a vault and show it. It cannot change one yet.
 
 | Part | Role | State |
 |---|---|---|
@@ -16,7 +16,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `crates/kinlight-cli` | Command-line decoder, read only | Working |
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
 | `xtask` | Builds the single HTML file | Working |
-| `web` | Browser interface | Opens a vault, read only |
+| `web` | Browser interface | Creates an empty vault, opens a vault read only |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
@@ -67,6 +67,16 @@ cargo run -p xtask -- dist test-vectors/v1/family.vault.json
 ```
 
 The second command prints the path of one HTML file, which holds the page, the engine and the sample vault. Open it in a browser and type one of the passphrases above. `web/README.md` explains the files of the page.
+
+### Create a vault
+
+Without a vault, the same command builds a blank page, `kinlight_blank.html`:
+
+```powershell
+cargo run -p xtask -- dist
+```
+
+Open it in a browser: it offers to create a vault, then downloads it as `kinlight_YYYYMMDD_HHMMSS.html`. The downloaded file opens in the browser, in the command-line decoder and in the Node.js decoder.
 
 ### Build the command-line decoder
 
@@ -192,6 +202,10 @@ The browser side has three parts:
 
 The page never touches the vault itself. `app.js` sends each request to `engine.js`, which runs in a Web Worker because opening a vault is slow on purpose. If a browser refuses the worker, the page runs the same code itself.
 
+A vault file is always written by the page that is open. The first statement of `app.js` copies the page before anything changes it. `vaultFile` puts a new vault in this copy, and `download` gives the result to the person. Keep this copy first: a change made to the page before it would end up in every saved file.
+
+The vault element of a blank page holds `null`. This is the only value that shows the creation screen. An empty, cut or missing vault is a damaged one, and the page says so when the person tries to open it.
+
 To understand the behavior quickly, start with `crates/kinlight-core/tests/vault.rs`. Each test is a short story, such as `removed_beneficiary_cannot_open_the_next_file`.
 
 ## Tests
@@ -206,7 +220,7 @@ To understand the behavior quickly, start with `crates/kinlight-core/tests/vault
 | `cargo test -p xtask` | The assembly of the HTML file |
 | `node test-vectors/v1/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
 
-The page itself has no automated test yet. After a change in `web`, build the file with `xtask` and try it in a browser.
+The page itself has no automated test yet. After a change in `web`, build the file with `xtask` and try it in a browser, with a vault and without one.
 
 To run one test, add part of its name: `cargo test -p kinlight-core --test vault removed`.
 
@@ -244,7 +258,7 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 - Never commit a real vault. Use fake data only, and only in `prototypes/` and `test-vectors/`.
 - Never print or log a passphrase or decrypted content, even in a test.
 - Do not write your own cryptography. If `crypto.rs` is not enough, discuss it first.
-- A wrong passphrase gives one message, without any hint.
+- A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
 - The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule.
 - Put decrypted content in the page as text, never as HTML.
 - Product decisions are recorded in `docs/STATUS.md`. If one is missing, ask instead of guessing.

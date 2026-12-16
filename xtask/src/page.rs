@@ -6,6 +6,12 @@ use std::collections::BTreeMap;
 use anyhow::{Context, Result, bail, ensure};
 use base64ct::{Base64, Encoding};
 
+/// Content of the vault element in a blank page, see section 1 of `docs/FORMAT-v1.md`.
+///
+/// `web/app.js` offers to create a vault only when it finds exactly this value. An empty element is
+/// a damaged vault.
+const NO_VAULT: &str = "null";
+
 /// Everything that ends up in the file.
 pub struct Parts {
     /// HTML with `{{name}}` and `{{text:key}}` marks.
@@ -15,8 +21,8 @@ pub struct Parts {
     pub engine: String,
     pub wasm: Vec<u8>,
     pub strings: Strings,
-    /// JSON block written by the core, which never contains `<`.
-    pub vault: String,
+    /// JSON block written by the core, which never contains `<`. `None` builds a blank page.
+    pub vault: Option<String>,
 }
 
 /// Every visible text, by key.
@@ -66,7 +72,7 @@ pub fn assemble(parts: &Parts) -> Result<String> {
             "engine" => inline(&parts.engine, "</script")?.to_owned(),
             "wasm" => Base64::encode_string(&parts.wasm),
             "strings" => parts.strings.to_json()?,
-            "vault" => parts.vault.clone(),
+            "vault" => parts.vault.as_deref().unwrap_or(NO_VAULT).to_owned(),
             _ => match mark.strip_prefix("text:") {
                 Some(key) => escape(parts.strings.get(key)?),
                 None => bail!("unknown mark {{{{{mark}}}}} in the template"),
@@ -119,7 +125,7 @@ mod tests {
             engine: String::new(),
             wasm: vec![1, 2, 3],
             strings: Strings::parse(r#"{"a.b": "Tom & <Jerry>"}"#).unwrap(),
-            vault: "{}".into(),
+            vault: Some("{}".into()),
         }
     }
 
@@ -136,6 +142,15 @@ mod tests {
             format!("<Tom &amp; &lt;Jerry&gt;|{app}|AQID>"),
             "a mark inside an inserted source must stay as it is"
         );
+    }
+
+    #[test]
+    fn a_page_without_vault_says_so() {
+        let blank = Parts {
+            vault: None,
+            ..parts("<{{vault}}>", r#"text("a.b")"#)
+        };
+        assert_eq!(assemble(&blank).unwrap(), "<null>");
     }
 
     #[test]

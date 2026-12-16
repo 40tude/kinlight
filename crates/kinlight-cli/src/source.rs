@@ -7,6 +7,9 @@ use kinlight_core::{Error, Vault};
 /// Attribute of the HTML element that holds the vault, see section 1 of `docs/FORMAT-v1.md`.
 const VAULT_ID: &str = r#"id="kinlight-vault""#;
 
+/// Content of the same element in a page where no vault was created yet.
+const NO_VAULT: &str = "null";
+
 /// Reads a vault from the JSON block alone or from the whole HTML page.
 pub fn parse(text: &str) -> Result<Vault> {
     // Some Windows editors add a byte order mark, which JSON refuses.
@@ -15,7 +18,7 @@ pub fn parse(text: &str) -> Result<Vault> {
         return Vault::from_json(text).map_err(|error| explain(&error));
     }
     let mut failure: Option<Error> = None;
-    for block in blocks(text) {
+    for block in blocks(text).filter(|block| block.trim() != NO_VAULT) {
         match Vault::from_json(block) {
             Ok(vault) => return Ok(vault),
             // A quoted tag always fails as malformed, which must not hide the real reason.

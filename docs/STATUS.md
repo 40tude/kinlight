@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page opens a vault.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates an empty vault and opens a vault.
 
 ## Done
 
@@ -31,19 +31,31 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 ## In progress
 
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, read-only view of the
-  entries, engine in a Web Worker, network requests forbidden by the page itself.
-  `cargo run -p xtask -- dist <vault.json>` builds the single HTML file. Checked by hand in Chrome
-  and Edge on a PC, and on an old Galaxy (4 GB): opening, typing and pasting the 6 words, locking,
-  then opening as another person all work. No automated test of the page yet.
+  entries, "Create my vault" screen (F-43), engine in a Web Worker, network requests forbidden by the
+  page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
+  it builds a blank page that offers to create one.
+- Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
+  pasting the 6 words, locking, then opening as another person all work.
+- Creation was checked in headless Chrome with a phone-sized screen, from the blank page to the
+  downloaded file, which opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real
+  phone yet. No automated test of the page in the repository yet.
 
 ## Next (V1)
 
 1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. Left:
-   create a vault, edit and save, beneficiaries, invitation, tickable procedures. An invitation
-   runs Argon2id twice, about 2.5 s on an old phone: show a waiting message.
+   edit and save (`vaultFile` and `download` in `app.js` are ready for it), beneficiaries,
+   invitation, tickable procedures. An invitation runs Argon2id twice, about 2.5 s on an old phone:
+   show a waiting message.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
+
+## Decided on 2026-12-16 (wrong passphrase)
+
+- After "Wrong passphrase.", the page advises to check that there is no space before or after the
+  passphrase, which copy and paste or a phone keyboard can add. The text is always the same, whatever
+  was typed, and the input is not trimmed: a space stays an error. This relaxes spec S-10; nothing
+  else about the expected form may be revealed. Spec S-10 updated.
 
 ## Decided on 2026-12-16 (language)
 
@@ -87,10 +99,14 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
+- Name of the owner: nothing can change it once the vault is created, the core has no function for it.
+  For now the creation screen shows the name and lets the person go back. Should it be editable later?
 - Wording of `invite.start`: "I've been invited" is used for now and may change later.
 
 ## Log
 
+- 2026-12-16: "Create my vault" screen, blank page built by `xtask dist` without a vault. Advice about
+  spaces added to the wrong passphrase message.
 - 2026-12-16: The page works on an old Galaxy. Developer guide completed for `web/` and `xtask`.
 - 2026-12-16: First page in `web/`: opens a vault, read only. `xtask dist` builds the single file.
 - 2026-12-16: en-US labels of the spec validated, `invite.start` provisionally.

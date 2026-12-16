@@ -2,7 +2,7 @@
 // the Rust crates and uses nothing but the modules built into Node.js (24.7 or later, for Argon2).
 //
 //   node test-vectors/v1/decode.mjs                  checks the sample vault
-//   node test-vectors/v1/decode.mjs <vault.json>     decrypts a vault, passphrase asked on stdin
+//   node test-vectors/v1/decode.mjs <vault file>     decrypts a vault (HTML or JSON), passphrase asked on stdin
 import assert from "node:assert/strict";
 import * as crypto from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -13,6 +13,15 @@ const b64 = (text) => Buffer.from(text, "base64");
 const u16 = (n) => Buffer.from([n >> 8, n & 255]);
 const sha256 = (...parts) => crypto.createHash("sha256").update(Buffer.concat(parts)).digest();
 const hmac = (key, data) => crypto.createHmac("sha256", key).update(data).digest();
+
+// ---------- section 1: container ----------
+
+// Accepts the whole page or its JSON block alone.
+function readVault(path) {
+  const text = readFileSync(path, "utf8");
+  const block = /<script id="kinlight-vault"[^>]*>([^<]*)<\/script>/.exec(text);
+  return JSON.parse(block ? block[1] : text);
+}
 
 // ---------- section 3: standard algorithms ----------
 
@@ -150,7 +159,7 @@ function checkSample() {
 const [file] = process.argv.slice(2);
 if (file) {
   const input = createInterface({ input: process.stdin, output: process.stderr });
-  const opened = openVault(readJson(file), await input.question("Passphrase: "));
+  const opened = openVault(readVault(file), await input.question("Passphrase: "));
   input.close();
   console.log(opened ? JSON.stringify(opened, null, 2) : "Wrong passphrase.");
   process.exitCode = opened ? 0 : 1;
