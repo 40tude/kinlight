@@ -44,8 +44,9 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Edit/delete beneficiaries and change passphrases are supported.
 
 **Invitation (V1)**
-- The beneficiary always chooses their own passphrase; the owner never knows it.
-- Remote flow: beneficiary opens the file, clicks "Je suis invité(e)", chooses/generates a
+- The beneficiary's passphrase is imposed, never chosen: 6 random words drawn by the page on
+  their own device (Ledger style). The owner never knows it.
+- Remote flow: beneficiary opens the file, clicks "Je suis invité(e)", gets a generated
   passphrase, gets an **invitation code** = X25519 public key derived from that passphrase
   via Argon2id. Code is sent in clear; both sides confirm **4 control words** by phone.
   The owner adds the person and sends a new file. File and passphrase never travel on the

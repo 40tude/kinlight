@@ -97,7 +97,7 @@ Glossaire complémentaire :
 
 - Copie : un exemplaire du fichier coffre remis à un bénéficiaire ou à un tiers (e-mail, clé USB, cloud, notaire). Toutes les copies d'une même version sont identiques.
 - Vue : ce qu'une personne voit en ouvrant le coffre avec sa phrase de passe. Un seul fichier, autant de vues que de personnes.
-- Code d'invitation : le code que la page calcule à partir de la phrase de passe choisie par un futur bénéficiaire, et qu'il envoie au titulaire. Ce n'est pas un secret (techniquement, une clé publique ; ce mot n'apparaît jamais dans l'interface).
+- Code d'invitation : le code que la page calcule à partir de la phrase de passe tirée au hasard pour un futur bénéficiaire, et qu'il envoie au titulaire. Ce n'est pas un secret (techniquement, une clé publique ; ce mot n'apparaît jamais dans l'interface).
 - Mots de contrôle : 4 mots tirés du code d'invitation, lus à voix haute au téléphone pour vérifier que le code n'a pas été remplacé en route.
 - Modèle (plus tard) : gabarit de fiche par service, qui pose les bonnes questions et signale ce qui manque (ex. Microsoft : « Double authentification », « Codes de récupération », « Abonnement »).
 
@@ -106,7 +106,7 @@ Glossaire complémentaire :
 Deux acteurs, un tiers de secours.
 
 - **Titulaire** : Crée, modifie, versionne le coffre ; désigne les bénéficiaires ; enregistre le fichier coffre et en distribue les copies ; ajoute les bénéficiaires par la procédure d'invitation (4.10).
-- **Bénéficiaire** : choisi par le titulaire. Choisit lui-même sa phrase de passe, que le titulaire ne connaît jamais. Lecture seule sur le contenu auquel il a droit d'accéder ; coche les étapes des procédures ; prend des notes privées par fiche.
+- **Bénéficiaire** : choisi par le titulaire. Reçoit de la page une phrase de passe tirée au hasard, que le titulaire ne connaît jamais. Lecture seule sur le contenu auquel il a droit d'accéder ; coche les étapes des procédures ; prend des notes privées par fiche.
 - **Tiers de secours** : notaire ou coffre bancaire, qui conserve une copie du fichier coffre (clé USB) et éventuellement les secrets vitaux sur papier si les bénéficiaires perdent le leur.
 
 **Profils types (personas)**
@@ -276,14 +276,14 @@ Le coffre reste unique, mais chaque bénéficiaire ne voit que les entrées que 
 
 ### 4.10 Remise de la phrase de passe : procédure d'invitation
 
-C'est toujours le bénéficiaire qui choisit sa phrase de passe, et le titulaire ne la connaît jamais : aucun secret ne circule. Proposée et jugée bonne le 16 décembre 2026, cette procédure reste à tester avec de vraies personnes.
+La page tire au hasard la phrase de passe du bénéficiaire sur son propre appareil, et le titulaire ne la connaît jamais : aucun secret ne circule. Le bénéficiaire ne la choisit pas, comme avec un portefeuille Ledger, car une phrase inventée par une personne est souvent facile à deviner. Proposée et jugée bonne le 16 décembre 2026, cette procédure reste à tester avec de vraies personnes.
 
 Principe : la page tire de la phrase de passe du bénéficiaire un code d'invitation (une clé publique), qu'il envoie en clair au titulaire. Le titulaire s'en sert pour ranger dans le fichier les clés des fiches que ce bénéficiaire peut voir. Seule la phrase de passe permet de les ressortir.
 
 **La procédure, identique pour tout le monde**
 
 1. Le titulaire envoie le fichier Kinlight (e-mail, clé USB ou en mains propres). Ce fichier ne contient rien de lisible pour l'invité.
-2. L'invité ouvre le fichier, clique « Je suis invité(e) », choisit ou génère sa phrase de passe (5 mots proposés), la tape deux fois et la note sur une carte.
+2. L'invité ouvre le fichier, clique « Je suis invité(e) », reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
 3. La page affiche un code d'invitation et un bouton « Envoyer au titulaire » (sans son nom, car aucun nom n'est lisible dans le fichier). L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
 4. Au téléphone, l'invité lit les 4 mots de contrôle affichés par sa page ; le titulaire vérifie que son éditeur affiche les mêmes. Les deux voix servent de signature : personne n'a remplacé le code en route.
 5. Le titulaire colle le code dans son éditeur, coche les fiches visibles et enregistre.
@@ -297,16 +297,16 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 | --- | --- |
 | Conjoint sans compétence technique | Étapes 2 et 5 côte à côte sur l'ordinateur du titulaire ; c'est le conjoint qui tape sa phrase de passe. Les étapes 3 et 4 disparaissent. |
 | Proche technique à distance | Les 6 étapes, en autonomie. |
-| Personne âgée à distance | Les 6 étapes, guidée au téléphone par le titulaire. Elle fait seule une chose : choisir sa phrase de passe et l'écrire sur sa carte. Repli : en personne à la prochaine visite. |
+| Personne âgée à distance | Les 6 étapes, guidée au téléphone par le titulaire. Elle fait seule une chose : écrire sur sa carte la phrase de passe affichée, puis la retaper. Repli : en personne à la prochaine visite. |
 
 **Exigences**
 
-- I-01 (M) Le bénéficiaire choisit toujours sa propre phrase de passe ; le titulaire ne la voit jamais, même en personne.
+- I-01 (M) La phrase de passe du bénéficiaire est imposée : 6 mots tirés au hasard par la page. Il ne peut ni la choisir ni la modifier. Le titulaire ne la voit jamais, même en personne.
 - I-02 (M) Règle d'or : le fichier et la phrase de passe ne passent jamais par le même canal.
 - I-03 (M) Le code d'invitation peut circuler en clair ; aucun terme technique (« clé publique ») dans l'interface.
 - I-04 (M) 4 mots de contrôle dérivés du code, affichés des deux côtés, vérifiés de vive voix.
 - I-05 (M) Phrase de passe perdue : le bénéficiaire refait une invitation ; le titulaire le réintègre au prochain enregistrement.
-- I-06 (S) Générateur de phrases de passe (backlog) : propose plusieurs phrases de 5 mots, la personne garde celle qu'elle préfère.
+- I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés d'une liste de 2048 mots (66 bits). ??? Liste de mots à choisir.
 - I-07 (C) Double de secours sous enveloppe chez le notaire.
 - I-08 (M) Tests réels avant de figer : un conjoint en personne, une personne âgée guidée au téléphone ; noter les blocages et le temps passé.
 
@@ -387,7 +387,7 @@ Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519
 - S-01 (M) Dérivation de clé : Argon2id (RFC 9106), 64 Mio, 3 passes, parallélisme 1. Valeurs retenues pour la V1, identiques à la V0 (ouverture en moins de 1 s sur PC et sur téléphone, Chrome mobile). Le sel est propre au coffre et ne change jamais : le changer obligerait à réinviter tous les bénéficiaires.
 - S-02 (M) Chiffrement authentifié : AES-256-GCM, en V0 comme en V1. XChaCha20-Poly1305 n'est pas retenu : chaque clé de fiche ne sert qu'une fois, donc son avantage sur les nonces aléatoires est sans objet. La version du fichier est authentifiée : on ne peut pas faire passer une vieille copie pour une récente.
 - S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot), chiffré avec HPKE vers la clé publique tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé publique de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. En V0, il contenait leur clé secrète ; ce n'est plus le cas en V1.
-- S-04 (M) Phrase de passe : plusieurs mots ; l'outil refuse les phrases de passe trop faibles. Cible : générée par l'outil, environ 5 à 6 mots tirés au hasard (type Diceware). Générateur au backlog.
+- S-04 (M) Phrase de passe d'un bénéficiaire : générée et imposée par l'outil, 6 mots tirés au hasard parmi 2048 (66 bits). Aucune phrase de passe choisie par la personne n'est acceptée. ??? Même règle pour le titulaire ?
 - S-05 (M) ZIP chiffré et ZIP classique rejetés (chiffrement faible ou mal implémenté selon les outils).
 - S-06 (M) Rien ne quitte le navigateur en clair : pas de serveur, pas d'analyse d'audience, pas de ressource externe chargée par la page.
 - S-07 (M) Chaque enregistrement tire de nouvelles clés de fiches et de nouveaux vecteurs d'initialisation, et mélange l'ordre des tiroirs et des fiches. Aucun nom n'apparaît en clair. Fait en V0.
@@ -397,7 +397,7 @@ Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519
 - S-11 (M) Le titulaire a sa propre phrase de passe, qui ouvre tout et permet de modifier. Il peut la changer. Perdue, le coffre est perdu : aucun mécanisme de récupération. Fait en V0.
 - S-12 (S) Ce qui reste visible sans phrase de passe : date d'enregistrement, nombre de tiroirs (≈ personnes), nombre de fiches, et taille de chacun arrondie au Kio supérieur (V1).
 - S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d'un faux code donnant les mêmes mots. Fait dans le cœur Rust, interface à faire.
-- S-14 (M) Fiche abîmée : le bénéficiaire lit les autres fiches, et l'interface l'avertit clairement qu'une fiche (ou plusieurs) est abîmée et qu'il faut essayer une autre copie du coffre. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle.
+- S-14 (M) Fiche abîmée : le bénéficiaire et le titulaire lisent les autres fiches, et l'interface les avertit clairement qu'une fiche (ou plusieurs) est abîmée et qu'il faut essayer une autre copie du coffre. Côté titulaire, l'enregistrement est bloqué tant qu'il n'a pas accepté explicitement de perdre cette fiche, car elle disparaîtrait des fichiers suivants. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle.
 
 **Points ouverts**
 
