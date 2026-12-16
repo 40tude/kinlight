@@ -1,0 +1,9 @@
+# Copy to .cargo/config.toml (git-ignored) and adapt.
+# Useful on Windows when the repo lives in OneDrive: keep build output out of the synced folder.
+
+[build]
+# target-dir = "C:/Users/<you>/git_dirs_NEVER_TOUCH/rust/030_kinlight/target"
+
+# Optional: native CPU tuning for local builds only
+# [target.x86_64-pc-windows-msvc]
+# rustflags = ["-C", "target-cpu=native"]

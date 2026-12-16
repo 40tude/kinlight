@@ -1,0 +1,23 @@
+# Build output (normally outside OneDrive via .cargo/config.toml, but just in case)
+target/
+temp/
+dist/
+pkg/
+
+# Local machine config
+.env
+.cargo/config.toml
+.claude/settings.local.json
+
+# NEVER commit saved vaults (coffre_demo.html stays tracked)
+coffre_2*.html
+*.kinlight.html
+
+# Private notes
+docs/private/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+desktop.ini

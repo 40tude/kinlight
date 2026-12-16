@@ -1,0 +1,38 @@
+{
+  "_warning": "FAKE DATA ONLY. These passphrases are public test values, never reuse them.",
+  "kdf": { "alg": "argon2id", "memKiB": 65536, "iterations": 3, "parallelism": 1, "hashLen": 32 },
+  "owner": { "firstName": "Titulaire", "lastName": "EXEMPLE", "passphrase": "cerise-montagne-lampe-orage-violon" },
+  "beneficiaries": [
+    { "id": "pierre", "firstName": "Pierre", "lastName": "DURAND", "passphrase": "velo-nuage-tartine-phare-girafe" },
+    { "id": "paul", "firstName": "Paul", "lastName": "DURAND", "passphrase": "sable-hibou-guitare-neige-moulin" }
+  ],
+  "fiches": [
+    {
+      "visibleTo": ["pierre", "paul"],
+      "title": "Compte Microsoft (EXEMPLE)",
+      "url": "https://account.microsoft.com",
+      "login": "titulaire.exemple@outlook.example",
+      "password": "Faux-Soleil-Biscuit-42",
+      "procedure": "Se connecter avec l'identifiant et le mot de passe ci-dessus\nAller dans Services et abonnements\nVérifier que Microsoft 365 Famille est renouvelé (garde les photos OneDrive)\nTélécharger les photos OneDrive sur un disque dur",
+      "notes": "Fiche commune : Pierre ET Paul doivent la voir."
+    },
+    {
+      "visibleTo": ["pierre"],
+      "title": "Banque Exemple — compte courant (PIERRE SEUL)",
+      "url": "https://banque.example",
+      "login": "12345678",
+      "password": "Faux-Nuage-Train-77",
+      "procedure": "Appeler la banque au numéro au dos de la carte\nDemander le service successions\nEnvoyer l'acte de décès et le livret de famille",
+      "notes": "Seul Pierre doit voir cette fiche. Mot repère : ZEBRE-PIERRE."
+    },
+    {
+      "visibleTo": ["paul"],
+      "title": "Wallet Ledger (PAUL SEUL)",
+      "url": "",
+      "login": "",
+      "password": "Faux-Code-PIN-2580",
+      "procedure": "Le Ledger est dans le tiroir du bureau (EXEMPLE)\nLa phrase de récupération papier est chez le notaire (EXEMPLE)",
+      "notes": "Seul Paul doit voir cette fiche. Mot repère : KOALA-PAUL."
+    }
+  ]
+}

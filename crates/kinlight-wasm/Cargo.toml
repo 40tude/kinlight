@@ -1,0 +1,14 @@
+[package]
+name = "kinlight-wasm"
+description = "Thin WebAssembly wrapper around kinlight-core for the browser UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+kinlight-core.workspace = true
+# wasm-bindgen will be added when V1 starts

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coffre Kinlight</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --accent:#2f5d8a; --err:#b3261e; --ok:#1e6b3a; --line:#dcdad5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); font-size:17px; line-height:1.45; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.5rem; margin: .2em 0 .6em; }
+  h2 { font-size: 1.2rem; margin: 0 0 .4em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin: 0 0 14px; }
+  label { display:block; font-weight:600; margin: 10px 0 4px; }
+  input[type=text], input[type=password], input[type=url], textarea, select { width:100%; font:inherit; padding:10px 12px; border:1px solid #b9b7b1; border-radius:8px; background:#fff; }
+  textarea { min-height: 90px; }
+  button { font:inherit; padding:10px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin: 6px 6px 0 0; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button.danger { background:#fff; color:var(--err); border-color:var(--err); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .err { color:var(--err); font-weight:600; }
+  .ok { color:var(--ok); font-weight:600; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .field { margin: 6px 0; word-break: break-word; }
+  .field b { display:inline-block; min-width: 9em; }
+  .secret { font-family: ui-monospace, Consolas, monospace; background:#f0efe9; padding:2px 6px; border-radius:6px; }
+  .procedure { list-style:none; padding-left:0; }
+  .procedure li { margin: 6px 0; }
+  .badge { display:inline-block; font-size:.8rem; padding:2px 8px; border-radius:999px; background:#e8eef5; color:var(--accent); margin-right:4px; }
+  .banner { background:#fff6d6; border:1px solid #e6cf7a; border-radius:8px; padding:8px 12px; margin-bottom:12px; }
+  .hidden { display:none !important; }
+  .vis label { display:flex; gap:8px; align-items:center; font-weight:400; margin: 4px 0; }
+  .vis { margin-top: 8px; }
+  .ben-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid var(--line); padding:6px 0; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Locked screen: the only thing readable without a passphrase. -->
+  <section id="lock-screen" class="card">
+    <h1>Coffre Kinlight</h1>
+    <p>Ce fichier est verrouillé. Tapez la phrase de passe qui vous a été confiée.</p>
+    <form id="unlock-form" autocomplete="off">
+      <label for="passphrase">Phrase de passe</label>
+      <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row">
+        <label class="muted" style="font-weight:400"><input id="show-pass" type="checkbox"> Afficher ce que je tape</label>
+      </div>
+      <button id="unlock-btn" type="submit">Ouvrir</button>
+      <p id="unlock-status" class="muted" aria-live="polite"></p>
+    </form>
+    <p class="muted" id="file-version"></p>
+  </section>
+
+  <!-- Unlocked screen, filled by the script. -->
+  <section id="vault-screen" class="hidden"></section>
+</main>
+
+<!-- Encrypted vault data (format documented in FORMAT.md). -->
+<script id="kinlight-vault" type="application/json">__VAULT_JSON__</script>
+
+<!-- hash-wasm (MIT, Dani Biro) — Argon2id implementation, vendored and inlined. -->
+<script>
+/*__ARGON2_LIB__*/
+</script>
+
+<script>
+"use strict";
+// Capture the pristine page before any DOM change: "save" re-uses it as the template.
+const PAGE_TEMPLATE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+const FORMAT_ID = "kinlight-v0";
+const SLOT_AAD = new TextEncoder().encode("kinlight-v0/slot");
+const MIN_WORDS = 5;
+const MIN_CHARS = 20;
+const MAX_BENEFICIARIES = 999;  // hard limit, change here only
+
+// ---------- small helpers ----------
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function b64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function unb64(str) {
+  const s = atob(str);
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+function randomBytes(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+function randomId(prefix) { return prefix + b64(randomBytes(9)).replace(/[+/=]/g, "x"); }
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+function utcVersion() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}_${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}`;
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function passphraseIsStrong(p) {
+  const words = p.trim().split(/[\s\-_.,;]+/).filter((w) => w.length >= 2);
+  return words.length >= MIN_WORDS && p.length >= MIN_CHARS;
+}
+
+// ---------- crypto ----------
+async function deriveKek(passphrase, kdf) {
+  // Argon2id(passphrase NFC-normalized, salt) -> 32-byte key-encryption key.
+  return hashwasm.argon2id({
+    password: passphrase.normalize("NFC"),
+    salt: unb64(kdf.salt),
+    parallelism: kdf.parallelism,
+    iterations: kdf.iterations,
+    memorySize: kdf.memKiB,
+    hashLength: kdf.hashLen,
+    outputType: "binary",
+  });
+}
+async function aesKey(raw) {
+  return crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+async function seal(rawKey, plainBytes, aad) {
+  const iv = randomBytes(12);
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, await aesKey(rawKey), plainBytes);
+  return { iv: b64(iv), ct: b64(new Uint8Array(ct)) };
+}
+async function open(rawKey, box, aad) {
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv), additionalData: aad }, await aesKey(rawKey), unb64(box.ct));
+  return new Uint8Array(pt);
+}
+
+// ---------- state ----------
+const vault = JSON.parse($("kinlight-vault").textContent);
+let session = null;   // { kind, name, kek, fiches: [{id, data, visibleTo:Set}], beneficiaries:[{id,firstName,lastName,kek}] }
+
+// "Firstname LASTNAME": last name in capitals so homonyms and families stay easy to tell apart.
+const fullName = (b) => [b.firstName, (b.lastName || "").toLocaleUpperCase("fr")].filter(Boolean).join(" ");
+// Accepts the newer {firstName,lastName} shape and the older {name} shape.
+const normalizePerson = (o) => ({ firstName: o.firstName ?? o.name ?? "", lastName: o.lastName ?? "" });
+function sortBeneficiaries() {
+  const key = (b) => (b.lastName + " " + b.firstName).toLocaleLowerCase("fr");
+  session.beneficiaries.sort((a, b) => key(a).localeCompare(key(b), "fr"));
+}
+let dirty = false;
+let previewAs = "";   // owner only: beneficiary id whose view is previewed
+
+$("file-version").textContent = vault.version ? "Version du fichier : " + vault.version : "";
+$("show-pass").addEventListener("change", (e) => { $("passphrase").type = e.target.checked ? "text" : "password"; });
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+if (!window.crypto || !crypto.subtle) {
+  $("unlock-status").innerHTML = "";
+  $("unlock-status").append(el("span", { class: "err" },
+    "Ce navigateur refuse le déchiffrement ici (contexte non sécurisé). Enregistrez le fichier sur l'appareil puis ouvrez-le avec Chrome, Edge, Firefox ou Safari."));
+  $("unlock-btn").disabled = true;
+}
+
+$("unlock-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pass = $("passphrase").value;
+  if (!pass) return;
+  const status = $("unlock-status");
+  $("unlock-btn").disabled = true;
+  status.className = "muted";
+  status.textContent = "Vérification… (quelques secondes)";
+  try {
+    if (vault.format !== FORMAT_ID) throw new Error("format");
+    const kek = await deriveKek(pass, vault.kdf);
+    let slot = null;
+    for (const s of vault.slots) {
+      try { slot = JSON.parse(dec.decode(await open(kek, s, SLOT_AAD))); break; } catch (_) { /* not this slot */ }
+    }
+    if (!slot) {
+      status.className = "err";
+      status.textContent = "Phrase de passe incorrecte.";
+      return;
+    }
+    // Decrypt every fiche this person holds a key for.
+    const fiches = [];
+    for (const f of vault.fiches) {
+      const keyB64 = slot.keys[f.id];
+      if (!keyB64) continue;
+      const data = JSON.parse(dec.decode(await open(unb64(keyB64), f, enc.encode(f.id))));
+      fiches.push({ id: f.id, data, visibleTo: new Set() });
+    }
+    const me = normalizePerson(slot);
+    session = { kind: slot.kind, name: slot.kind === "owner" ? fullName(me) : me.firstName, kek, fiches, beneficiaries: [] };
+    if (slot.kind === "owner") {
+      session.beneficiaries = slot.beneficiaries.map((b) => ({ id: b.id, ...normalizePerson(b), kek: unb64(b.kek) }));
+      session.ownerPerson = me;
+      sortBeneficiaries();
+      for (const fi of fiches) for (const id of (slot.visibility[fi.id] || [])) fi.visibleTo.add(id);
+    }
+    $("passphrase").value = "";
+    $("lock-screen").classList.add("hidden");
+    $("vault-screen").classList.remove("hidden");
+    render();
+  } catch (err) {
+    status.className = "err";
+    status.textContent = err.message === "format" ? "Fichier non reconnu (format inconnu)." : "Erreur pendant le déchiffrement : " + err.message;
+  } finally {
+    $("unlock-btn").disabled = false;
+  }
+});
+
+function lock() {
+  if (dirty && !confirm("Des modifications ne sont pas enregistrées. Verrouiller quand même ?")) return;
+  dirty = false;
+  location.reload();
+}
+
+// ---------- rendering ----------
+function render() {
+  const root = $("vault-screen");
+  root.replaceChildren();
+  const isOwner = session.kind === "owner";
+  const benName = (id) => fullName(session.beneficiaries.find((b) => b.id === id) || { firstName: "?" });
+
+  root.append(el("div", { class: "card" },
+    el("h1", {}, "Coffre Kinlight"),
+    el("p", {}, isOwner ? `Vous êtes le titulaire (${session.name}). Vous voyez et modifiez tout.` : `Bonjour ${session.name}. Voici les fiches qui vous sont destinées.`),
+    el("p", { class: "muted" }, `Version du fichier : ${vault.version} · ${session.fiches.length} fiche(s) visible(s)`),
+    el("button", { class: "secondary", onclick: lock }, "Verrouiller")));
+
+  if (isOwner) renderOwnerTools(root);
+
+  let list = session.fiches;
+  if (isOwner && previewAs) list = list.filter((f) => f.visibleTo.has(previewAs));
+  if (isOwner && previewAs) root.append(el("div", { class: "banner" }, `Aperçu : ce que voit ${benName(previewAs)} (${list.length} fiche(s)).`));
+  if (list.length === 0) root.append(el("div", { class: "card muted" }, "Aucune fiche."));
+  for (const f of list) root.append(renderFiche(f, isOwner && !previewAs));
+}
+
+function renderFiche(f, editable) {
+  const d = f.data;
+  const card = el("div", { class: "card" }, el("h2", {}, d.title || "(sans titre)"));
+  if (d.url) card.append(el("div", { class: "field" }, el("b", {}, "Site : "), el("a", { href: d.url, target: "_blank", rel: "noopener noreferrer" }, d.url)));
+  if (d.login) card.append(el("div", { class: "field" }, el("b", {}, "Identifiant : "), el("span", { class: "secret" }, d.login)));
+  if (d.password) {
+    const secret = el("span", { class: "secret" }, "••••••••");
+    let shown = false;
+    const toggle = el("button", { class: "secondary", onclick: () => { shown = !shown; secret.textContent = shown ? d.password : "••••••••"; toggle.textContent = shown ? "Masquer" : "Afficher"; } }, "Afficher");
+    const copy = el("button", { class: "secondary", onclick: async () => {
+      try { await navigator.clipboard.writeText(d.password); copy.textContent = "Copié ✓"; } catch (_) { copy.textContent = "Copie impossible"; }
+      setTimeout(() => (copy.textContent = "Copier"), 2000);
+    } }, "Copier");
+    card.append(el("div", { class: "field" }, el("b", {}, "Mot de passe : "), secret, " ", toggle, copy));
+  }
+  if (d.procedure && d.procedure.trim()) {
+    const ul = el("ul", { class: "procedure" });
+    for (const line of d.procedure.split("\n").map((l) => l.replace(/^\s*(-\s*)?(\[[ xX]?\]\s*)?/, "").trim()).filter(Boolean)) {
+      ul.append(el("li", {}, el("label", { style: "font-weight:400;display:flex;gap:8px;margin:0" }, el("input", { type: "checkbox" }), line)));
+    }
+    card.append(el("div", { class: "field" }, el("b", {}, "Procédure"), el("div", { class: "muted" }, "(les coches ne sont pas enregistrées dans cette version)"), ul));
+  }
+  if (d.notes && d.notes.trim()) card.append(el("div", { class: "field" }, el("b", {}, "Notes : "), el("div", { style: "white-space:pre-wrap" }, d.notes)));
+
+  if (editable) {
+    const vis = el("div", { class: "vis" }, el("b", {}, "Visible par : "));
+    if (session.beneficiaries.length === 0) vis.append(el("span", { class: "muted" }, "aucun bénéficiaire pour l'instant"));
+    for (const b of session.beneficiaries) {
+      const cb = el("input", { type: "checkbox", checked: f.visibleTo.has(b.id), onchange: (e) => {
+        if (e.target.checked) f.visibleTo.add(b.id); else f.visibleTo.delete(b.id);
+        markDirty();
+      } });
+      vis.append(el("label", {}, cb, fullName(b)));
+    }
+    if (session.beneficiaries.length > 0 && f.visibleTo.size === 0) vis.append(el("div", { class: "err" }, "Cette fiche n'est visible par personne : cochez au moins un bénéficiaire."));
+    card.append(vis,
+      el("button", { class: "secondary", onclick: () => openEditor(f) }, "Modifier"),
+      el("button", { class: "danger", onclick: () => {
+        if (!confirm(`Supprimer la fiche « ${d.title} » ?`)) return;
+        session.fiches = session.fiches.filter((x) => x !== f);
+        markDirty(); render();
+      } }, "Supprimer"));
+  }
+  return card;
+}
+
+function markDirty() { dirty = true; const b = $("dirty-banner"); if (b) b.classList.remove("hidden"); }
+
+function renderOwnerTools(root) {
+  const sel = el("select", { onchange: (e) => { previewAs = e.target.value; render(); } },
+    el("option", { value: "" }, "Moi (titulaire) — tout voir et modifier"),
+    session.beneficiaries.map((b) => el("option", { value: b.id, selected: previewAs === b.id }, `Aperçu : ${fullName(b)}`)));
+  root.append(el("div", { class: "card" },
+    el("div", { id: "dirty-banner", class: "banner" + (dirty ? "" : " hidden") }, "Modifications non enregistrées. Cliquez sur « Enregistrer » pour télécharger le nouveau fichier."),
+    el("label", {}, "Afficher le coffre comme…"), sel,
+    el("div", { class: "row" },
+      el("button", { onclick: () => openEditor(null) }, "Nouvelle fiche"),
+      el("button", { id: "save-btn", onclick: save }, "Enregistrer (télécharger)")),
+    el("p", { id: "save-status", class: "muted" }),
+    el("div", { id: "editor-slot" })),
+    renderBeneficiaries());
+}
+
+function renderBeneficiaries() {
+  const count = (b) => session.fiches.filter((f) => f.visibleTo.has(b.id)).length;
+  const card = el("div", { class: "card", id: "beneficiaries" }, el("h2", {}, `Bénéficiaires (${session.beneficiaries.length})`));
+  if (session.beneficiaries.length === 0) card.append(el("p", { class: "muted" }, "Aucun bénéficiaire pour l'instant."));
+  for (const b of session.beneficiaries) {
+    card.append(el("div", { class: "ben-row" },
+      el("span", {}, el("b", {}, fullName(b)), el("span", { class: "muted" }, ` · voit ${count(b)} fiche(s)`)),
+      el("span", {},
+        el("button", { class: "secondary", onclick: () => openBeneficiaryForm(b) }, "Modifier"),
+        el("button", { class: "danger", onclick: () => deleteBeneficiary(b) }, "Supprimer"))));
+  }
+  card.append(el("div", { class: "row" },
+    el("button", { class: "secondary", disabled: session.beneficiaries.length >= MAX_BENEFICIARIES, onclick: () => openBeneficiaryForm(null) }, "Ajouter un bénéficiaire"),
+    el("button", { class: "secondary", onclick: openOwnerPassForm }, "Changer ma phrase de passe (titulaire)")));
+  if (session.beneficiaries.length >= MAX_BENEFICIARIES) card.append(el("p", { class: "err" }, `Maximum atteint : ${MAX_BENEFICIARIES} bénéficiaires.`));
+  return card;
+}
+
+function deleteBeneficiary(b) {
+  if (!confirm(`Supprimer ${fullName(b)} ? Il ne pourra plus ouvrir les PROCHAINES versions du fichier (les anciennes copies restent lisibles).`)) return;
+  session.beneficiaries = session.beneficiaries.filter((x) => x !== b);
+  for (const f of session.fiches) f.visibleTo.delete(b.id);
+  markDirty(); render();
+}
+
+const sameBytes = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+// Derive a KEK for a new passphrase and make sure nobody else already uses it.
+async function newUniqueKek(pass, except) {
+  const kek = await deriveKek(pass, vault.kdf);
+  const others = [session.kek, ...session.beneficiaries.map((b) => b.kek)].filter((k) => k !== except);
+  return others.some((k) => sameBytes(k, kek)) ? null : kek;
+}
+
+function passError(p1, p2) {
+  if (p1 !== p2) return "Les deux phrases de passe ne sont pas identiques.";
+  if (!passphraseIsStrong(p1)) return `Phrase de passe trop faible : au moins ${MIN_WORDS} mots séparés par des tirets ou des espaces, ${MIN_CHARS} caractères minimum.`;
+  return null;
+}
+
+function openOwnerPassForm() {
+  const slot = $("editor-slot");
+  const p1 = el("input", { type: "password", autocomplete: "new-password" });
+  const p2 = el("input", { type: "password", autocomplete: "new-password" });
+  const msg = el("p", { class: "err" });
+  const ok = el("button", { onclick: async () => {
+    msg.className = "err";
+    const e = passError(p1.value, p2.value); if (e) { msg.textContent = e; return; }
+    ok.disabled = true; msg.className = "muted"; msg.textContent = "Calcul de la clé…";
+    const kek = await newUniqueKek(p1.value, session.kek);
+    ok.disabled = false;
+    if (!kek) { msg.className = "err"; msg.textContent = "Cette phrase de passe est déjà utilisée. Choisissez-en une autre."; return; }
+    session.kek = kek;
+    markDirty(); render();
+  } }, "Changer");
+  slot.replaceChildren(el("div", { class: "card", style: "background:#fafaf7" },
+    el("h2", {}, "Nouvelle phrase de passe du titulaire"),
+    el("p", { class: "err" }, "Si vous la perdez, tout est perdu. Notez-la avant d'enregistrer."),
+    el("label", {}, "Nouvelle phrase de passe"), p1, el("label", {}, "Répéter la phrase de passe"), p2,
+    msg, ok, el("button", { class: "secondary", onclick: () => slot.replaceChildren() }, "Annuler")));
+  p1.focus();
+}
+
+function openEditor(fiche) {
+  const slot = $("editor-slot");
+  const d = fiche ? fiche.data : { title: "", url: "", login: "", password: "", procedure: "", notes: "" };
+  const inputs = {
+    title: el("input", { type: "text", value: d.title }),
+    url: el("input", { type: "url", value: d.url, placeholder: "https://…" }),
+    login: el("input", { type: "text", value: d.login }),
+    password: el("input", { type: "text", value: d.password }),
+    procedure: el("textarea", { placeholder: "Une étape par ligne" }),
+    notes: el("textarea", {}),
+  };
+  inputs.procedure.value = d.procedure || "";
+  inputs.notes.value = d.notes || "";
+  const checks = session.beneficiaries.map((b) => ({ b, cb: el("input", { type: "checkbox", checked: fiche ? fiche.visibleTo.has(b.id) : false }) }));
+  const msg = el("p", { class: "err" });
+  slot.replaceChildren(el("div", { class: "card", style: "background:#fafaf7" },
+    el("h2", {}, fiche ? "Modifier la fiche" : "Nouvelle fiche"),
+    el("label", {}, "Titre"), inputs.title,
+    el("label", {}, "Site (URL)"), inputs.url,
+    el("label", {}, "Identifiant"), inputs.login,
+    el("label", {}, "Mot de passe"), inputs.password,
+    el("label", {}, "Procédure (optionnelle, une étape par ligne)"), inputs.procedure,
+    el("label", {}, "Notes"), inputs.notes,
+    el("div", { class: "vis" }, el("b", {}, "Visible par : "), checks.map(({ b, cb }) => el("label", {}, cb, fullName(b)))),
+    msg,
+    el("button", { onclick: () => {
+      const data = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value]));
+      if (!data.title.trim()) { msg.textContent = "Le titre est obligatoire."; return; }
+      const visibleTo = new Set(checks.filter((c) => c.cb.checked).map((c) => c.b.id));
+      if (session.beneficiaries.length > 0 && visibleTo.size === 0) { msg.textContent = "Cochez au moins un bénéficiaire."; return; }
+      if (fiche) { fiche.data = data; fiche.visibleTo = visibleTo; }
+      else session.fiches.push({ id: randomId("f_"), data, visibleTo });
+      markDirty(); render();
+    } }, "Valider"),
+    el("button", { class: "secondary", onclick: () => slot.replaceChildren() }, "Annuler")));
+  inputs.title.focus();
+}
+
+function openBeneficiaryForm(ben) {
+  const slot = $("editor-slot");
+  const lastName = el("input", { type: "text", value: ben ? ben.lastName : "", autocapitalize: "characters" });
+  const firstName = el("input", { type: "text", value: ben ? ben.firstName : "" });
+  const p1 = el("input", { type: "password", autocomplete: "new-password" });
+  const p2 = el("input", { type: "password", autocomplete: "new-password" });
+  const msg = el("p", { class: "err" });
+  const ok = el("button", { onclick: async () => {
+    msg.className = "err";
+    const person = { firstName: firstName.value.trim(), lastName: lastName.value.trim().toLocaleUpperCase("fr") };
+    if (!person.lastName || !person.firstName) { msg.textContent = "Le nom et le prénom sont obligatoires."; return; }
+    const same = (b) => b !== ben && b.lastName.toLocaleLowerCase("fr") === person.lastName.toLocaleLowerCase("fr") && b.firstName.toLocaleLowerCase("fr") === person.firstName.toLocaleLowerCase("fr");
+    if (session.beneficiaries.some(same)) { msg.textContent = `${fullName(person)} existe déjà.`; return; }
+    if (!ben && session.beneficiaries.length >= MAX_BENEFICIARIES) { msg.textContent = `Maximum atteint : ${MAX_BENEFICIARIES} bénéficiaires.`; return; }
+    const changePass = !ben || p1.value || p2.value;
+    let kek = ben ? ben.kek : null;
+    if (changePass) {
+      const e = passError(p1.value, p2.value); if (e) { msg.textContent = e; return; }
+      ok.disabled = true; msg.className = "muted"; msg.textContent = "Calcul de la clé…";
+      kek = await newUniqueKek(p1.value, ben ? ben.kek : null);
+      ok.disabled = false;
+      if (!kek) { msg.className = "err"; msg.textContent = "Cette phrase de passe est déjà utilisée. Choisissez-en une autre."; return; }
+    }
+    if (ben) Object.assign(ben, person, { kek });
+    else session.beneficiaries.push({ id: randomId("b_"), ...person, kek });
+    sortBeneficiaries();
+    markDirty(); render();
+  } }, ben ? "Valider" : "Ajouter");
+  slot.replaceChildren(el("div", { class: "card", style: "background:#fafaf7" },
+    el("h2", {}, ben ? `Modifier ${fullName(ben)}` : "Nouveau bénéficiaire"),
+    el("p", { class: "muted" }, ben
+      ? "Laissez les deux champs de phrase de passe vides pour la garder. Une nouvelle phrase de passe ne vaut que pour les PROCHAINES versions du fichier."
+      : "Il ne voit rien tant que vous ne cochez pas « Visible par » sur des fiches."),
+    el("label", {}, "Nom"), lastName,
+    el("label", {}, "Prénom"), firstName,
+    el("label", {}, ben ? "Nouvelle phrase de passe (optionnel)" : "Sa phrase de passe (à lui transmettre par un autre canal)"), p1,
+    el("label", {}, "Répéter la phrase de passe"), p2,
+    msg, ok, el("button", { class: "secondary", onclick: () => slot.replaceChildren() }, "Annuler")));
+  lastName.focus();
+}
+
+// ---------- save: rebuild the whole encrypted file ----------
+async function save() {
+  const status = $("save-status");
+  if (session.beneficiaries.length > 0) {
+    const orphans = session.fiches.filter((f) => f.visibleTo.size === 0);
+    if (orphans.length) {
+      status.className = "err";
+      status.textContent = "Enregistrement bloqué : visible par personne → " + orphans.map((f) => f.data.title).join(", ");
+      return;
+    }
+  }
+  // Fresh random key + IV for every fiche at each save: keys leaked from an older copy are useless here.
+  const newFiches = [];
+  const keyOf = {};
+  for (const f of session.fiches) {
+    const key = randomBytes(32);
+    keyOf[f.id] = b64(key);
+    newFiches.push({ id: f.id, ...(await seal(key, enc.encode(JSON.stringify(f.data)), enc.encode(f.id))) });
+  }
+  const slots = [];
+  const ownerSlot = {
+    kind: "owner", ...session.ownerPerson, keys: keyOf,
+    beneficiaries: session.beneficiaries.map((b) => ({ id: b.id, firstName: b.firstName, lastName: b.lastName, kek: b64(b.kek) })),
+    visibility: Object.fromEntries(session.fiches.map((f) => [f.id, [...f.visibleTo]])),
+  };
+  slots.push(await seal(session.kek, enc.encode(JSON.stringify(ownerSlot)), SLOT_AAD));
+  for (const b of session.beneficiaries) {
+    const keys = {};
+    for (const f of session.fiches) if (f.visibleTo.has(b.id)) keys[f.id] = keyOf[f.id];
+    slots.push(await seal(b.kek, enc.encode(JSON.stringify({ kind: "beneficiary", firstName: b.firstName, lastName: b.lastName, keys })), SLOT_AAD));
+  }
+  const newVault = { format: FORMAT_ID, version: utcVersion(), kdf: vault.kdf, slots: shuffle(slots), fiches: shuffle(newFiches) };
+  const marker = '<script id="kinlight-vault" type="application/json">';
+  const start = PAGE_TEMPLATE.indexOf(marker) + marker.length;
+  const end = PAGE_TEMPLATE.indexOf("</" + "script>", start);
+  const html = PAGE_TEMPLATE.slice(0, start) + JSON.stringify(newVault) + PAGE_TEMPLATE.slice(end);
+  const a = el("a", { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: `coffre_${newVault.version}.html` });
+  document.body.append(a); a.click(); a.remove();
+  Object.assign(vault, newVault);
+  dirty = false;
+  render();
+  $("save-status").className = "ok";
+  $("save-status").textContent = `Fichier coffre_${newVault.version}.html téléchargé. C'est lui qu'il faut distribuer ; l'ancien est périmé.`;
+}
+</script>
+</body>
+</html>
