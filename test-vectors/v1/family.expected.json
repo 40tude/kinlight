@@ -31,7 +31,7 @@
       "firstName": "Titulaire",
       "kind": "owner",
       "lastName": "Exemple",
-      "passphrase": "CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON"
+      "passphrase": "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER"
     },
     {
       "fiches": [
@@ -54,17 +54,17 @@
       ],
       "firstName": "Pierre",
       "invitation": {
-        "code": "KL1-N2HG-TBL6-4E76-BHBD-WGHE-LKIX-JL32-3AYD-3YIO-FGJA-X2VN-AFGK-XTOL-NLL6-FE4J-X3ES",
+        "code": "KL1-3ZFG-D3I4-F2GH-KTQK-O4ZI-VR6D-ZNYB-BFCC-J2XK-4VRF-FL4L-ZVT4-6U2V-QC4H-EFZC-77PJ",
         "controlWords": [
-          "mention",
-          "enact",
-          "tribe",
-          "half"
+          "hobby",
+          "boy",
+          "home",
+          "amazing"
         ]
       },
       "kind": "beneficiary",
       "lastName": "Durand",
-      "passphrase": "velo-nuage-tartine-phare-girafe"
+      "passphrase": "bicycle-cloud-toast-castle-giraffe-river"
     },
     {
       "fiches": [
@@ -87,24 +87,24 @@
       ],
       "firstName": "Paul",
       "invitation": {
-        "code": "KL1-N2HG-TBIM-FZZR-FM44-VAQP-EED2-OGYL-D5XV-7NYN-X37I-T3QZ-X7F4-RA6V-4RBL-HTQN-UVRS",
+        "code": "KL1-3ZFG-D3JC-WH4R-6UE4-PLPJ-S3UC-MAS6-X6VD-KTMH-FQNA-O6FZ-6J63-YEGL-LIG7-PX23-CLBQ",
         "controlWords": [
-          "drift",
-          "spirit",
-          "oyster",
-          "cover"
+          "trouble",
+          "cereal",
+          "focus",
+          "unfair"
         ]
       },
       "kind": "beneficiary",
       "lastName": "Durand",
-      "passphrase": "SABLE-HIBOU-GUITARE-NEIGE-FORÊT"
+      "passphrase": "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW"
     }
   ],
   "version": "20261216_112543",
   "wrongPassphrases": [
     "",
-    "VELO-NUAGE-TARTINE-PHARE-GIRAFE ",
-    "VELO NUAGE TARTINE PHARE GIRAFE",
-    "SABLE-HIBOU-GUITARE-NEIGE-FORET"
+    "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER ",
+    "BICYCLE CLOUD TOAST CASTLE GIRAFFE RIVER",
+    "SAND-GUITAR-SNOW-FOREST-BANANA"
   ]
 }

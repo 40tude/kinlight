@@ -14,6 +14,7 @@ mod owner;
 mod passphrase;
 mod slot;
 mod vault;
+mod words;
 
 #[doc(inline)]
 pub use error::{Error, Result};

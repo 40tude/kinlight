@@ -54,7 +54,7 @@ Readers must refuse key derivation parameters outside of these bounds: `memKiB` 
 
 ## 4. Opening a vault
 
-1. **Normalize the passphrase**: Unicode NFC, then conversion to uppercase (full Unicode mapping, not tied to a language), then NFC again. Encode it in UTF-8. Nothing else changes: spaces, hyphens and accents count.
+1. **Normalize the passphrase**: convert the letters `a` to `z` to uppercase and encode the text in UTF-8. Nothing else changes: spaces and hyphens count.
 2. **Derive the seed**: `seed = Argon2id(password = passphrase, salt = kdf.salt, m = kdf.memKiB, t = kdf.iterations, p = kdf.parallelism)`.
 3. **Derive the key pair**: `(sk, pk) = DeriveKeyPair(seed)`.
 4. **Find the slot**: for each slot, try HPKE `OpenBase(enc, sk, info = "kinlight-v1/slot", aad = version, ct)`. The one that succeeds is the slot of this person. If none does, the passphrase is wrong.
@@ -64,7 +64,13 @@ If a fiche listed in `keys` is missing or fails to decrypt, a reader still shows
 
 Each slot and each fiche contains UTF-8 JSON followed by spaces, up to a multiple of 1024 bytes. A JSON parser ignores these spaces. They hide the exact length of the content.
 
-The passphrase rules for a person who *picks* a passphrase are stricter: it cannot be empty and cannot contain a space or a control character. The reader does not mention it, and reports a wrong passphrase.
+### Passphrases
+
+Nobody picks their passphrase, whether owner or beneficiary. The page draws 6 words at random, with repetition, from the English word list of BIP-39 (2048 words), and writes them in uppercase separated by hyphens: `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER`. This gives 66 bits of chance.
+
+An editor refuses to give access with a passphrase that does not have this form. A reader does not check it: whatever is typed, the only possible answer is "wrong passphrase", without any hint.
+
+The list is `crates/kinlight-core/src/bip39_english.txt`, SHA-256 `2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda`. It is part of the format.
 
 ### HPKE in detail
 
@@ -126,14 +132,14 @@ Only `title` is always filled in. A missing field is an empty one.
 ## 6. Save rules
 
 - Each save draws a new key and a new IV for every fiche, and encrypts every slot again. Keys taken from an older copy do not open a newer file.
-- The salt and the Argon2id parameters never change during the life of a vault. Changing them would make every beneficiary pick a passphrase again.
+- The salt and the Argon2id parameters never change during the life of a vault. Changing them would mean inviting every beneficiary again.
 - As soon as there is a beneficiary, each fiche must be visible to at least one of them.
 - A vault has at most 999 beneficiaries. First name and last name are both required, and two beneficiaries cannot have the same names (ignoring case).
 - Two people of the same vault cannot have the same passphrase.
 
 ## 7. Invitation
 
-A future beneficiary opens any file of the vault, picks a passphrase, and the page computes `(sk, pk)` with steps 1 to 3 of section 4. The owner only receives `pk`.
+A future beneficiary opens any file of the vault, the page draws their passphrase, and computes `(sk, pk)` with steps 1 to 3 of section 4. The owner only receives `pk`.
 
 ### Invitation code
 
@@ -153,7 +159,7 @@ The tag detects a code computed with the file of another vault. The checksum det
 digest = Argon2id(password = "kinlight-v1/control-words" || pk, salt and parameters of the vault)
 ```
 
-The first 44 bits of `digest`, most significant bit first, give four 11-bit numbers. Each one is an index, starting at 0, in the English word list of BIP-39 (`crates/kinlight-core/src/bip39_english.txt`, SHA-256 `2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda`).
+The first 44 bits of `digest`, most significant bit first, give four 11-bit numbers. Each one is an index, starting at 0, in the word list of section 4.
 
 Both sides compute the words on their own and compare them by voice. This detects a code that was replaced on the way. Argon2id makes it slow to search for another key pair that gives the same four words.
 
@@ -167,7 +173,7 @@ Both sides compute the words on their own and compare them by voice. This detect
 ## 9. Known limits
 
 - **No revocation.** A person who keeps an old copy keeps what it showed them.
-- **Offline guessing.** Anyone who holds the file can try passphrases. Argon2id slows this down, but only a strong passphrase prevents it.
+- **Offline guessing.** Anyone who holds the file can try passphrases. Argon2id slows this down, and 66 random bits put the search out of reach. This is why nobody can pick a passphrase.
 - **No proof of origin.** Someone who knows an invitation code can build a fake vault that opens with the passphrase of that beneficiary. A beneficiary can also alter a fiche that they are able to read. More generally, whoever can replace the HTML file can replace the page itself.
 - **Quantum computers.** A large quantum computer could open the slot of a beneficiary if it has both the file and the invitation code of that person. The fiches of the owner alone and the slots whose invitation code was never intercepted do not have this weakness.
 - **Memory.** Secrets are wiped from memory when possible. Copies made by the browser or by the JSON parser are out of reach.

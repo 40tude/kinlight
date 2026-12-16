@@ -7,9 +7,14 @@ use kinlight_core::{
 };
 use serde_json::{Value, json};
 
-const OWNER: &str = "CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON";
-const PIERRE: &str = "VELO-NUAGE-TARTINE-PHARE-GIRAFE";
-const PAUL: &str = "SABLE-HIBOU-GUITARE-NEIGE-MOULIN";
+const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
+const PIERRE: &str = "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER";
+const PAUL: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
+const NEWCOMER: &str = "ROCKET-PENCIL-MAPLE-ISLAND-COPPER-VELVET";
+const SECOND: &str = "WINTER-CANDY-PLANET-RABBIT-SILVER-TRUMPET";
+const NEW_OWNER: &str = "ARROW-BASKET-CAMERA-DOLPHIN-ENGINE-FABRIC";
+const ATTACKER: &str = "GALAXY-HAMMER-BRIDGE-AUTUMN-BEACH-LEMON";
+const OTHER: &str = "GARDEN-WINTER-OCEAN-SNOW-LAMP-CLOUD";
 
 fn pass(text: &str) -> Passphrase {
     Passphrase::new(text)
@@ -139,10 +144,10 @@ fn passphrase_ignores_case_but_nothing_else() {
     assert!(f.vault.unlock(&pass(&PIERRE.to_lowercase())).is_ok());
     for wrong in [
         "",
-        "VELO-NUAGE-TARTINE-PHARE",
-        "VELO NUAGE TARTINE PHARE GIRAFE",
-        "VELO-NUAGE-TARTINE-PHARE-GIRAFE ",
-        "V\u{c9}LO-NUAGE-TARTINE-PHARE-GIRAFE",
+        "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE",
+        "BICYCLE CLOUD TOAST CASTLE GIRAFFE RIVER",
+        "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER ",
+        "B\u{cd}CYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER",
     ] {
         let err = f.vault.unlock(&pass(wrong)).unwrap_err();
         assert!(err.is_wrong_passphrase());
@@ -226,12 +231,12 @@ fn owner_edits_survive_a_round_trip() {
 #[test]
 fn new_beneficiary_sees_an_empty_vault() {
     let mut f = family();
-    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let code = *f.vault.invite(&pass(NEWCOMER)).unwrap().code();
     f.owner
         .add_beneficiary(name("Alice", "Martin"), &code)
         .unwrap();
     let vault = f.owner.save(version("20270101_000000")).unwrap();
-    assert_eq!(open_beneficiary(&vault, "FAKE-NEWCOMER").fiches().len(), 0);
+    assert_eq!(open_beneficiary(&vault, NEWCOMER).fiches().len(), 0);
 }
 
 #[test]
@@ -257,7 +262,7 @@ fn removed_beneficiary_cannot_open_the_next_file() {
 #[test]
 fn lost_passphrase_is_fixed_by_a_new_invitation() {
     let mut f = family();
-    let code = *f.vault.invite(&pass("FAKE-SECOND-CHOICE")).unwrap().code();
+    let code = *f.vault.invite(&pass(SECOND)).unwrap().code();
     f.owner.replace_code(&f.pierre, &code).unwrap();
     let vault = f.owner.save(version("20270101_000000")).unwrap();
     assert!(
@@ -266,7 +271,7 @@ fn lost_passphrase_is_fixed_by_a_new_invitation() {
             .unwrap_err()
             .is_wrong_passphrase()
     );
-    let view = open_beneficiary(&vault, "FAKE-SECOND-CHOICE");
+    let view = open_beneficiary(&vault, SECOND);
     assert_eq!(titles(view.fiches()), ["Banque", "Commune"]);
 }
 
@@ -274,7 +279,7 @@ fn lost_passphrase_is_fixed_by_a_new_invitation() {
 fn owner_changes_their_passphrase() {
     let f = family();
     let mut owner = open_owner(&f.vault, OWNER);
-    owner.change_passphrase(&pass("FAKE-NEW-OWNER")).unwrap();
+    owner.change_passphrase(&pass(NEW_OWNER)).unwrap();
     let vault = owner.save(version("20270101_000000")).unwrap();
     assert!(
         vault
@@ -282,7 +287,7 @@ fn owner_changes_their_passphrase() {
             .unwrap_err()
             .is_wrong_passphrase()
     );
-    assert_eq!(open_owner(&vault, "FAKE-NEW-OWNER").fiches().len(), 3);
+    assert_eq!(open_owner(&vault, NEW_OWNER).fiches().len(), 3);
     assert_eq!(open_beneficiary(&vault, PAUL).fiches().len(), 2);
 }
 
@@ -306,7 +311,7 @@ fn two_people_cannot_share_a_passphrase() {
 #[test]
 fn homonyms_are_refused_whatever_the_case() {
     let mut f = family();
-    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let code = *f.vault.invite(&pass(NEWCOMER)).unwrap().code();
     let err = f
         .owner
         .add_beneficiary(name("PIERRE", "durand"), &code)
@@ -324,21 +329,21 @@ fn homonyms_are_refused_whatever_the_case() {
 }
 
 #[test]
-fn passphrase_with_a_space_cannot_be_chosen() {
+fn nobody_can_choose_their_passphrase() {
     let f = family();
-    let spaced = pass("VELO NUAGE TARTINE");
+    let invented = pass("JE-VOUS-AIME-TOUS-MES-ENFANTS");
     assert!(
         f.vault
-            .invite(&spaced)
+            .invite(&invented)
             .unwrap_err()
             .is_unusable_passphrase()
     );
-    let err = OwnerVault::create(name("A", "B"), &spaced).unwrap_err();
+    let err = OwnerVault::create(name("A", "B"), &invented).unwrap_err();
     assert!(err.is_unusable_passphrase());
     let mut owner = f.owner;
     assert!(
         owner
-            .change_passphrase(&spaced)
+            .change_passphrase(&invented)
             .unwrap_err()
             .is_unusable_passphrase()
     );
@@ -347,8 +352,8 @@ fn passphrase_with_a_space_cannot_be_chosen() {
 #[test]
 fn control_words_match_on_both_sides_and_expose_a_swapped_code() {
     let f = family();
-    let honest = f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap();
-    let swapped = f.vault.invite(&pass("FAKE-ATTACKER")).unwrap();
+    let honest = f.vault.invite(&pass(NEWCOMER)).unwrap();
+    let swapped = f.vault.invite(&pass(ATTACKER)).unwrap();
     assert_eq!(
         f.owner.control_words(honest.code()).unwrap(),
         *honest.control_words()
@@ -362,8 +367,8 @@ fn control_words_match_on_both_sides_and_expose_a_swapped_code() {
 #[test]
 fn code_of_another_vault_is_refused() {
     let f = family();
-    let mut other = OwnerVault::create(name("Autre", "Exemple"), &pass("FAKE-OTHER")).unwrap();
-    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let mut other = OwnerVault::create(name("Autre", "Exemple"), &pass(OTHER)).unwrap();
+    let code = *f.vault.invite(&pass(NEWCOMER)).unwrap().code();
     assert!(other.control_words(&code).unwrap_err().is_foreign_code());
     let err = other
         .add_beneficiary(name("Alice", "Martin"), &code)
@@ -374,14 +379,14 @@ fn code_of_another_vault_is_refused() {
 #[test]
 fn invitation_stays_valid_after_later_saves() {
     let mut f = family();
-    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let code = *f.vault.invite(&pass(NEWCOMER)).unwrap().code();
     let vault = f.owner.save(version("20270101_000000")).unwrap();
     let mut owner = open_owner(&vault, OWNER);
     owner
         .add_beneficiary(name("Alice", "Martin"), &code)
         .unwrap();
     let vault = owner.save(version("20270102_000000")).unwrap();
-    assert!(vault.unlock(&pass("FAKE-NEWCOMER")).is_ok());
+    assert!(vault.unlock(&pass(NEWCOMER)).is_ok());
     f.owner.remove_beneficiary(&f.pierre).unwrap();
 }
 
@@ -541,7 +546,7 @@ fn debug_output_shows_no_content() {
         f.vault.unlock(&pass(PIERRE)),
         f.vault.unlock(&pass("FAKE-WRONG")),
     );
-    for secret in ["Pierre", "Durand", "Banque", "Faux", "VELO", "WRONG"] {
+    for secret in ["Pierre", "Durand", "Banque", "Faux", "BICYCLE", "WRONG"] {
         assert!(!shown.contains(secret), "{secret} is shown");
     }
 }

@@ -1,7 +1,7 @@
 // Rust guideline compliant 2026-11-30
 //! Invitation codes and control words.
 //!
-//! A future beneficiary picks a passphrase; the page turns it into an invitation code, which is
+//! The page draws a passphrase for a future beneficiary and turns it into an invitation code, which is
 //! not a secret and travels in clear. Both sides then compare four control words by voice, which
 //! proves that nobody replaced the code on the way.
 
@@ -14,6 +14,7 @@ use sha2::{Digest, Sha256};
 use crate::crypto::{KEY_LEN, Kdf, PublicKey, SealedSlot};
 use crate::error::{Error, Kind, Result};
 use crate::owner::derive_public;
+use crate::words::{WORD_BITS, word};
 use crate::{BeneficiaryId, OwnerVault, Passphrase, PersonName, Vault};
 
 /// Start of every code; the digit is the version of the code layout.
@@ -24,11 +25,7 @@ const GROUP: usize = 4;
 const TAG_LEN: usize = 4;
 const CODE_LEN: usize = TAG_LEN + KEY_LEN + TAG_LEN;
 
-/// English word list of BIP-39 (MIT license): 2048 words, unique by their first four letters.
-///
-/// Part of the format: changing a word would make both sides disagree.
-const WORDS: &str = include_str!("bip39_english.txt");
-const WORD_BITS: usize = 11;
+/// Four words are quick to read aloud and carry 44 bits.
 const WORD_COUNT: usize = 4;
 
 /// What the page shows to a future beneficiary.
@@ -141,12 +138,8 @@ impl ControlWords {
         let bits = u64::from_be_bytes(first);
         Self(std::array::from_fn(|i| {
             // 11 bits per word, from the most significant ones.
-            let shift = 64 - WORD_BITS * (i + 1);
-            let index = (bits >> shift) % (1 << WORD_BITS);
-            WORDS
-                .lines()
-                .nth(usize::try_from(index).expect("11 bits fit in usize"))
-                .expect("the list has 2048 words")
+            let shifted = bits >> (64 - WORD_BITS * (i + 1));
+            word(u16::try_from(shifted & 0x7ff).expect("11 bits fit in 16"))
         }))
     }
 
@@ -164,7 +157,7 @@ impl Display for ControlWords {
 }
 
 impl Vault {
-    /// Turns the passphrase picked by a future beneficiary into an invitation. Slow on purpose.
+    /// Turns the passphrase drawn for a future beneficiary into an invitation. Slow on purpose.
     ///
     /// The vault does not change: the owner adds the person from the code. The same steps apply in
     /// person, without sending the code.
@@ -175,11 +168,11 @@ impl Vault {
     /// use kinlight_core::{InvitationCode, OwnerVault, Passphrase, PersonName};
     ///
     /// # fn main() -> kinlight_core::Result<()> {
-    /// # let passphrase = Passphrase::new("CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON");
+    /// # let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
     /// # let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &passphrase)?;
     /// # let vault = owner.save("20261216_112543".parse()?)?;
     /// // On the device of the beneficiary, who received the vault.
-    /// let invitation = vault.invite(&Passphrase::new("VELO-NUAGE-TARTINE-PHARE-GIRAFE"))?;
+    /// let invitation = vault.invite(&Passphrase::new("BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER"))?;
     /// let sent = invitation.code().to_string();
     ///
     /// // On the device of the owner.
@@ -192,9 +185,9 @@ impl Vault {
     ///
     /// # Errors
     ///
-    /// Fails when the passphrase is empty or contains a space.
+    /// Fails when the passphrase does not come from [`Passphrase::generate`].
     pub fn invite(&self, passphrase: &Passphrase) -> Result<Invitation> {
-        passphrase.check_usable()?;
+        passphrase.check_drawn()?;
         let key = derive_public(&self.kdf, passphrase);
         Ok(Invitation {
             code: InvitationCode::new(&self.kdf, key),
@@ -276,21 +269,6 @@ mod tests {
         }
     }
 
-    /// The published SHA-256 of `english.txt` in the BIP-39 repository.
-    #[test]
-    fn word_list_is_the_official_one() {
-        let mut text = WORDS.lines().collect::<Vec<_>>().join("\n");
-        text.push('\n');
-        let digest: String = Sha256::digest(text)
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect();
-        assert_eq!(
-            digest,
-            "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda"
-        );
-    }
-
     #[test]
     fn code_survives_mail_and_phone_formatting() {
         let code = InvitationCode::new(&kdf(), PublicKey([9; KEY_LEN]));
@@ -343,7 +321,11 @@ mod tests {
     #[test]
     fn forged_code_with_a_degenerate_key_is_refused() {
         let name = || PersonName::new("Fake", "Person").unwrap();
-        let mut owner = OwnerVault::create(name(), &Passphrase::new("FAKE-OWNER")).unwrap();
+        let mut owner = OwnerVault::create(
+            name(),
+            &Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER"),
+        )
+        .unwrap();
         let forged = InvitationCode::new(owner.kdf(), PublicKey([0; KEY_LEN]));
         let err = owner.add_beneficiary(name(), &forged).unwrap_err();
         assert!(err.is_invalid_code());

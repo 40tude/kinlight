@@ -80,8 +80,8 @@ function openBase(enc, { sk, pk }, info, aad, ct) {
 // ---------- section 4: opening a vault ----------
 
 function personKeys(vault, passphrase) {
-  const normalized = passphrase.normalize("NFC").toUpperCase().normalize("NFC");
-  return deriveKeyPair(argon2id(utf8(normalized), vault.kdf));
+  const upper = passphrase.replace(/[a-z]/g, (c) => c.toUpperCase());
+  return deriveKeyPair(argon2id(utf8(upper), vault.kdf));
 }
 
 // Returns null when the passphrase is wrong.

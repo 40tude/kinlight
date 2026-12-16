@@ -23,7 +23,7 @@ use crate::{
 /// use kinlight_core::{Fiche, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
 ///
 /// # fn main() -> kinlight_core::Result<()> {
-/// let passphrase = Passphrase::new("CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON");
+/// let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
 /// let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &passphrase)?;
 /// owner.add_fiche(Fiche::new("Banque (EXEMPLE)"))?;
 /// let json = owner.save("20261216_112543".parse()?)?.to_json();
@@ -78,9 +78,9 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the passphrase is empty or contains a space.
+    /// Fails when the passphrase does not come from [`Passphrase::generate`].
     pub fn create(name: PersonName, passphrase: &Passphrase) -> Result<Self> {
-        passphrase.check_usable()?;
+        passphrase.check_drawn()?;
         let kdf = Kdf::generate()?;
         Ok(Self {
             kdf,
@@ -320,9 +320,10 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the passphrase is empty, contains a space or is the one of a beneficiary.
+    /// Fails when the passphrase does not come from [`Passphrase::generate`] or is the one of a
+    /// beneficiary.
     pub fn change_passphrase(&mut self, passphrase: &Passphrase) -> Result<()> {
-        passphrase.check_usable()?;
+        passphrase.check_drawn()?;
         let key = derive_public(&self.kdf, passphrase);
         if self.beneficiaries.iter().any(|b| b.key == key) {
             return Err(Kind::PassphraseInUse.into());

@@ -49,7 +49,7 @@ impl Error {
         matches!(self.kind, Kind::WrongPassphrase)
     }
 
-    /// The chosen passphrase is empty or contains a space.
+    /// The passphrase given to a person is not six words of the list.
     #[must_use]
     pub fn is_unusable_passphrase(&self) -> bool {
         matches!(self.kind, Kind::UnusablePassphrase)
@@ -157,7 +157,7 @@ impl Display for Error {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         match &self.kind {
             Kind::WrongPassphrase => f.write_str("wrong passphrase"),
-            Kind::UnusablePassphrase => f.write_str("the passphrase is empty or contains a space"),
+            Kind::UnusablePassphrase => f.write_str("the passphrase is not six words of the list"),
             Kind::PassphraseInUse => f.write_str("another person already uses this passphrase"),
             Kind::UnsupportedFormat => f.write_str("not a kinlight-v1 vault"),
             Kind::InvalidVault(reason) => write!(f, "invalid vault: {reason}"),

@@ -15,11 +15,10 @@ use std::{env, fs};
 use kinlight_core::{Fiche, OwnerVault, Passphrase, PersonName};
 use serde_json::{Value, json};
 
-const OWNER: &str = "CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON";
+const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
 /// Lowercase, as a person may type it.
-const PIERRE: &str = "velo-nuage-tartine-phare-girafe";
-/// The accent checks Unicode handling in other decoders.
-const PAUL: &str = "SABLE-HIBOU-GUITARE-NEIGE-FOR\u{ca}T";
+const PIERRE: &str = "bicycle-cloud-toast-castle-giraffe-river";
+const PAUL: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let folder: PathBuf = env::args_os()
@@ -98,9 +97,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         ],
         "wrongPassphrases": [
             "",
-            "VELO-NUAGE-TARTINE-PHARE-GIRAFE ",
-            "VELO NUAGE TARTINE PHARE GIRAFE",
-            "SABLE-HIBOU-GUITARE-NEIGE-FORET",
+            "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER ",
+            "BICYCLE CLOUD TOAST CASTLE GIRAFFE RIVER",
+            "SAND-GUITAR-SNOW-FOREST-BANANA",
         ],
     });
 
