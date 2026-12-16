@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Forbids every network request: nothing can be loaded or sent by this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{text:app.title}}</title>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<main>
+  <noscript><p class="card">{{text:app.no_script}}</p></noscript>
+
+  <section id="lock-screen" class="card" hidden>
+    <h1 data-text="app.title"></h1>
+    <p data-text="unlock.intro"></p>
+    <form id="unlock-form" autocomplete="off">
+      <label for="passphrase" data-text="unlock.passphrase"></label>
+      <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="unlock-status">
+      <label class="check"><input id="show-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
+      <button id="unlock-button" type="submit" data-text="unlock.open"></button>
+      <p id="unlock-status" role="status"></p>
+    </form>
+    <p id="file-version" class="muted"></p>
+  </section>
+
+  <section id="vault-screen" hidden></section>
+</main>
+
+<!-- The encrypted vault. Its format is public: docs/FORMAT-v1.md in https://github.com/40tude/kinlight -->
+<script id="kinlight-vault" type="application/json">
+{{vault}}
+</script>
+<!-- Every text of the interface, by key. -->
+<script id="kinlight-strings" type="application/json">
+{{strings}}
+</script>
+<!-- The engine: kinlight-core compiled to WebAssembly, in base64, then the code that runs it. -->
+<script id="kinlight-wasm" type="text/plain">{{wasm}}</script>
+<script id="kinlight-engine" type="text/plain">
+{{engine}}
+</script>
+<script>
+{{app}}
+</script>
+</body>
+</html>

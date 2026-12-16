@@ -25,6 +25,8 @@ serde_json = { version = "1.0.145", default-features = false }
 sha2 = { version = "0.11.0", default-features = false }
 unicode-normalization = { version = "0.1.24", default-features = false }
 wasm-bindgen = { version = "0.2.130", default-features = false }
+# Must be the same version as wasm-bindgen: the build fails otherwise.
+wasm-bindgen-cli-support = "0.2.130"
 zeroize = { version = "1.8.2", default-features = false }
 
 [profile.release]

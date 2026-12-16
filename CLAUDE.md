@@ -104,7 +104,8 @@ Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "e
 
 ## Safety rules (public repo)
 
-- **Never commit a real vault.** `coffre_2*.html` and `*.kinlight.html` are git-ignored; keep it so.
+- **Never commit a real vault.** `kinlight_2*.html`, `coffre_2*.html` (V0) and
+  `*.kinlight.html` are git-ignored; keep it so.
 - Fake data only, and only in `prototypes/` and `test-vectors/` (GitGuardian excludes them).
 - Never print, log or persist passphrases or decrypted content (including in tests' output).
 
@@ -115,4 +116,5 @@ cargo build --workspace
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
+cargo run -p xtask -- dist test-vectors/v1/family.vault.json   # one HTML file, path printed
 ```

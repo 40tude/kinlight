@@ -7,3 +7,8 @@ license.workspace = true
 publish = false
 
 [dependencies]
+anyhow = { workspace = true, features = ["std"] }
+base64ct = { workspace = true, features = ["alloc"] }
+kinlight-core.workspace = true
+serde_json = { workspace = true, features = ["std"] }
+wasm-bindgen-cli-support.workspace = true

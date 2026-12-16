@@ -1,13 +1,81 @@
+// Rust guideline compliant 2026-11-30
 //! Build helper, run with `cargo run -p xtask -- <task>`.
-//! Planned task: `dist` = build kinlight-wasm, inline it with web/ into a single HTML file.
 
-fn main() {
-    let task = std::env::args().nth(1);
-    match task.as_deref() {
-        None => println!("usage: cargo run -p xtask -- <task>   (no task implemented yet)"),
-        Some(other) => {
-            eprintln!("unknown task: {other}");
-            std::process::exit(1);
+mod engine;
+mod page;
+
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+use std::{env, fs};
+
+use anyhow::{Context, Result, anyhow};
+use kinlight_core::Vault;
+
+use crate::page::{Parts, Strings};
+
+const USAGE: &str = "\
+Usage: cargo run -p xtask -- dist <VAULT.json>
+
+Builds kinlight-wasm and combines it with web/ and the encrypted vault into one
+self-contained HTML file, in the dist folder of the cargo target directory.";
+
+/// Exit code for a wrong command line, as most command-line tools do.
+const EXIT_USAGE: u8 = 2;
+
+fn main() -> ExitCode {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    let result = match args.as_slice() {
+        [task, vault] if task == "dist" => dist(Path::new(vault)),
+        _ => {
+            eprintln!("{USAGE}");
+            return ExitCode::from(EXIT_USAGE);
+        }
+    };
+    match result {
+        Ok(path) => {
+            println!("{}", path.display());
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("error: {error:#}");
+            ExitCode::FAILURE
         }
     }
+}
+
+/// Builds the HTML file and returns its path.
+fn dist(vault: &Path) -> Result<PathBuf> {
+    let vault = Vault::from_json(read(vault)?)
+        .map_err(|error| anyhow!("{} is not a usable vault: {error}", vault.display()))?;
+    let root = workspace_root()?;
+    let web = |name: &str| read(&root.join("web").join(name));
+    let engine = engine::build(&root)?;
+    let html = page::assemble(&Parts {
+        template: web("index.html")?,
+        style: web("style.css")?,
+        app: web("app.js")?,
+        engine: format!("{}\n{}", engine.glue, web("engine.js")?),
+        wasm: engine.wasm,
+        strings: Strings::parse(&web("strings.en-US.json")?)?,
+        vault: vault.to_json(),
+    })?;
+
+    let folder = engine.target_dir.join("dist");
+    fs::create_dir_all(&folder).with_context(|| format!("cannot create {}", folder.display()))?;
+    let path = folder.join(format!("kinlight_{}.html", vault.version()));
+    fs::write(&path, html).with_context(|| format!("cannot write {}", path.display()))?;
+    Ok(path)
+}
+
+/// Reads a text file, with the same line ends on every system.
+fn read(path: &Path) -> Result<String> {
+    let text =
+        fs::read_to_string(path).with_context(|| format!("cannot read {}", path.display()))?;
+    Ok(text.replace("\r\n", "\n"))
+}
+
+fn workspace_root() -> Result<PathBuf> {
+    let xtask = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = xtask.parent().context("xtask has no parent folder")?;
+    Ok(root.to_path_buf())
 }

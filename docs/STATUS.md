@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, no UI yet.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page opens a vault.
 
 ## Done
 
@@ -30,13 +30,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## In progress
 
-- Nothing.
+- `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, read-only view of the
+  entries, engine in a Web Worker, network requests forbidden by the page itself.
+  `cargo run -p xtask -- dist <vault.json>` builds the single HTML file. Checked by hand in Chrome
+  and Edge on a PC, and on an old Galaxy (4 GB): opening, typing and pasting the 6 words, locking,
+  then opening as another person all work. No automated test of the page yet.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
-   step: the single file of US English texts. An invitation runs Argon2id twice, about 2.5 s on an
-   old phone: show a waiting message and compute in a Web Worker.
+1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. Left:
+   create a vault, edit and save, beneficiaries, invitation, tickable procedures. An invitation
+   runs Argon2id twice, about 2.5 s on an old phone: show a waiting message.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
@@ -49,6 +53,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   written directly in the pages. Only US English is provided for now. The CLI stays in US English.
 - The English word for *fiche* in every interface is "Entry", plural "Entries". The code keeps
   `fiche`.
+- The en-US labels and string keys of spec section 2, table "Libellés d'interface cités dans ce
+  document", are validated.
+- The downloaded file is named `kinlight_YYYYMMDD_HHMMSS.html` (git-ignored).
 
 ## Decided on 2026-12-16 (V1 core)
 
@@ -76,17 +83,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 - "Visible par": dropdown multi-select with search (scales to ~50 beneficiaries).
 - Rename button "Enregistrer (télécharger)" -> "Enregistrer".
-- Test on Firefox (desktop + mobile).
+- Test on Firefox (desktop + mobile) and Safari (iPhone).
 
 ## Open decisions
 
-- English wording of the interface: the proposed en-US labels and example string keys are in spec
-  section 2, table "Libellés d'interface cités dans ce document", pending validation (issue 1).
-- English name of the downloaded file: `coffre_YYYYMMDD_HHMMSS.html` today. If it changes, update
-  `.gitignore`.
+- Wording of `invite.start`: "I've been invited" is used for now and may change later.
 
 ## Log
 
+- 2026-12-16: The page works on an old Galaxy. Developer guide completed for `web/` and `xtask`.
+- 2026-12-16: First page in `web/`: opens a vault, read only. `xtask dist` builds the single file.
+- 2026-12-16: en-US labels of the spec validated, `invite.start` provisionally.
 - 2026-12-16: Argon2id 64 MiB / 3 passes confirmed after the phone measurements. `web/` can start.
 - 2026-12-16: `kinlight-wasm` written and tested. Opening time measured on a PC and two phones.
 - 2026-12-16: "Entry / Entries" chosen as the English word for *fiche*.

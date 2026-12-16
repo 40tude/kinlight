@@ -8,15 +8,15 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. There is no graphical interface yet, so you cannot create a vault in a browser with this version.
+The engine and a command-line decoder are written and tested. The browser interface can open a vault and show it. It cannot create or change one yet.
 
 | Part | Role | State |
 |---|---|---|
 | `crates/kinlight-core` | File format, encryption, invitations | Working |
 | `crates/kinlight-cli` | Command-line decoder, read only | Working |
-| `crates/kinlight-wasm` | Bridge between the engine and the browser | Working, not used by a page yet |
-| `xtask` | Will build the single HTML file | Placeholder |
-| `web` | Browser interface | Empty |
+| `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
+| `xtask` | Builds the single HTML file | Working |
+| `web` | Browser interface | Opens a vault, read only |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
@@ -57,6 +57,19 @@ Type the passphrase, then press Enter. Nothing appears while you type and the cu
 
 Same file, three different views: this is the heart of the project.
 
+### See it in a browser
+
+This needs the WebAssembly target of Rust, installed once:
+
+```powershell
+rustup target add wasm32-unknown-unknown
+cargo run -p xtask -- dist test-vectors/v1/family.vault.json
+```
+
+The second command prints the path of one HTML file, which holds the page, the engine and the sample vault. Open it in a browser and type one of the passphrases above. `web/README.md` explains the files of the page.
+
+### Build the command-line decoder
+
 The program also accepts the complete HTML file of a vault. The command below builds the executable (`kinlight.exe` on Windows) in the `release` folder of your target directory:
 
 ```powershell
@@ -79,7 +92,7 @@ It prints passwords in clear on the screen: with a real vault, do not redirect t
 | Invitation code | What a future beneficiary sends to the owner. Not a secret |
 | Control words | 4 words read by phone to check that the code was not replaced. Not a secret |
 
-Everything is in US English: interfaces, messages, code, comments and developer documentation. Two things are still in French: the specification and the sample data. [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. In its messages, the command-line decoder calls a fiche an "entry".
+Everything is in US English: interfaces, messages, code, comments and developer documentation. Two things are still in French: the specification and the sample data. [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. In every interface, a fiche is called an "Entry"; only the code says `fiche`.
 
 ## How a vault works
 
@@ -169,6 +182,16 @@ The command-line decoder is in `crates/kinlight-cli/src`:
 | `source.rs` | Finding the vault in an HTML or JSON file, and the error messages |
 | `render.rs` | Printing what the person can see |
 
+The browser side has three parts:
+
+| Folder | What you find there |
+|---|---|
+| `web` | The page: HTML template, style, texts, screens (`app.js`) and the code that runs the engine (`engine.js`) |
+| `crates/kinlight-wasm/src` | The classes that JavaScript sees. They only translate: every rule stays in `kinlight-core` |
+| `xtask/src` | The `dist` task: `engine.rs` compiles the WebAssembly, `page.rs` puts everything into one file |
+
+The page never touches the vault itself. `app.js` sends each request to `engine.js`, which runs in a Web Worker because opening a vault is slow on purpose. If a browser refuses the worker, the page runs the same code itself.
+
 To understand the behavior quickly, start with `crates/kinlight-core/tests/vault.rs`. Each test is a short story, such as `removed_beneficiary_cannot_open_the_next_file`.
 
 ## Tests
@@ -179,7 +202,11 @@ To understand the behavior quickly, start with `crates/kinlight-core/tests/vault
 | `cargo test -p kinlight-core --test vault` | The life of a vault, through the public API |
 | `cargo test -p kinlight-core --test vectors` | The committed sample vault still opens |
 | `cargo test -p kinlight-cli` | The command-line decoder, run on the sample vault |
+| `cargo test -p kinlight-wasm` | The classes given to JavaScript, run natively |
+| `cargo test -p xtask` | The assembly of the HTML file |
 | `node test-vectors/v1/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
+
+The page itself has no automated test yet. After a change in `web`, build the file with `xtask` and try it in a browser.
 
 To run one test, add part of its name: `cargo test -p kinlight-core --test vault removed`.
 
@@ -206,9 +233,11 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 
 **Add a field to a fiche.** Edit the `Fiche` struct in `fiche.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
 
-**Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`.
+**Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`.
 
-**Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is meant for developers. `explain` in the `source.rs` file of `kinlight-cli` is an example.
+**Show a text in the page.** Add it to `web/strings.en-US.json` under a key such as `unlock.open`. Then use `data-text="unlock.open"` in the HTML or `text("unlock.open")` in JavaScript. Never write a visible text anywhere else. The build fails when a key is missing or no longer used.
+
+**Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is meant for developers. `explain` in the `source.rs` file of `kinlight-cli` is an example. The page receives a code instead, such as `wrong_passphrase`, and `app.js` gives the text of each code.
 
 ## Rules that protect users
 
@@ -216,6 +245,8 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 - Never print or log a passphrase or decrypted content, even in a test.
 - Do not write your own cryptography. If `crypto.rs` is not enough, discuss it first.
 - A wrong passphrase gives one message, without any hint.
+- The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule.
+- Put decrypted content in the page as text, never as HTML.
 - Product decisions are recorded in `docs/STATUS.md`. If one is missing, ask instead of guessing.
 
 ## Other documents

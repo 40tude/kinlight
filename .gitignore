@@ -11,6 +11,7 @@ pkg/
 
 # NEVER commit saved vaults (coffre_demo.html stays tracked)
 coffre_2*.html
+kinlight_2*.html
 *.kinlight.html
 
 # Private notes
