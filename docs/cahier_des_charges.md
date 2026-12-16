@@ -90,7 +90,7 @@ Ces sept termes sont validés et s'appliquent partout : interface, documentation
 | Coffre | Le fichier HTML chiffré et autonome qui contient toutes les fiches d'un titulaire, avec un numéro de version. Chaque copie du fichier est le coffre entier. | « coffre\_20261216\_150350.html » |
 | Fiche | Un élément du coffre. En V0 : titre, URL, identifiant, mot de passe, procédure et notes, saisis à la main dans l'éditeur. Plus tard, des fiches plus riches (2FA, codes de récupération) et un import CSV. | Compte Microsoft, téléphone Samsung, contrat d'assurance vie, phrase de récupération Ledger |
 | Procédure | Une checklist en texte, à cocher, rangée dans une fiche, qui décrit les opérations à réaliser sur cet élément. Une procédure qui concerne plusieurs éléments (ex. procédure d'urgence) vit dans une fiche dédiée qui cite les autres. | Renouveler Microsoft 365 pour garder 30 ans de photos ; reconstruire le téléphone |
-| Phrase de passe | La clé personnelle qui ouvre le coffre : une par personne (titulaire, chaque bénéficiaire), plusieurs mots. Elle n'est stockée nulle part. Ne jamais l'abréger en « phrase ». | velo-nuage-tartine-phare-girafe |
+| Phrase de passe | La clé personnelle qui ouvre le coffre : une par personne (titulaire, chaque bénéficiaire), 6 mots tirés au hasard par la page. Elle n'est stockée nulle part. Ne jamais l'abréger en « phrase ». | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
 | Mot de passe | Un secret rangé dans une fiche, qui ouvre un compte. Il ne sert jamais à ouvrir le coffre. | Le mot de passe du compte Microsoft |
 
 Glossaire complémentaire :
@@ -123,7 +123,7 @@ Publication en ligne : abandonnée. Un titulaire non technique n'a besoin d'aucu
 
 **Cas d'usage du titulaire**
 
-1. Créer le coffre : choisir sa phrase de passe de titulaire. Perdue, tout est perdu, comme une clé Ledger.
+1. Créer le coffre : noter la phrase de passe de titulaire tirée au hasard par la page. Perdue, tout est perdu, comme une clé Ledger.
 2. Créer des fiches à la main dans l'éditeur (V0). L'import CSV (formats Chrome, Edge, Firefox, Bitwarden, avec choix des colonnes et aperçu) est reporté.
 3. Rédiger une procédure dans les fiches qui en ont besoin. Pour renvoyer vers une autre fiche : « Voir » suivi du nom de la fiche, par ex. « Voir Google perso ». Chaque fiche a un identifiant interne caché et un nom lisible unique ; l'outil refuse un nom en double, signale un renvoi introuvable et met à jour les renvois quand une fiche est renommée (hors V0).
 4. Consulter le tableau des manques (hors V0) : fiches sans criticité, renvois introuvables, taux de couverture par couleur ; plus tard, biométrie sans code de secours, codes de récupération absents, dépendances circulaires.
@@ -208,7 +208,7 @@ En V0, un seul type de fiche, saisi à la main dans l'éditeur : titre, URL, ide
 - F-40 (M) Le titulaire saisit dans le même fichier : ouvert avec sa phrase de passe, la page passe en mode édition. Pas d'outil séparé. Fait en V0.
 - F-41 (M) Ajouter, modifier, supprimer une fiche ; une procédure est optionnelle. Fait en V0.
 - F-42 (M) Enregistrer = télécharger un nouveau fichier coffre\_AAAAMMJJ\_HHMMSS.html. Un bandeau signale les modifications non enregistrées. Fait en V0. Backlog : renommer le bouton « Enregistrer (télécharger) » en « Enregistrer ».
-- F-43 (M) Premier lancement : écran « créer mon coffre » qui fait choisir la phrase de passe du titulaire et avertit qu'elle est irrécupérable. À faire.
+- F-43 (M) Premier lancement : écran « créer mon coffre » qui affiche la phrase de passe du titulaire, tirée au hasard, la fait noter puis retaper, et avertit qu'elle est irrécupérable. À faire.
 - F-44 (M) Interface en français pour la V0. (C) Anglais et autres langues pour un outil générique.
 - F-45 (C) Import CSV des mots de passe exportés des navigateurs (Chrome, Edge, Firefox, Bitwarden), souvent plusieurs centaines, avec choix des colonnes et aperçu.
 - F-46 (S) Recherche plein texte et filtres (criticité, type de fiche).
@@ -306,7 +306,7 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 - I-03 (M) Le code d'invitation peut circuler en clair ; aucun terme technique (« clé publique ») dans l'interface.
 - I-04 (M) 4 mots de contrôle dérivés du code, affichés des deux côtés, vérifiés de vive voix.
 - I-05 (M) Phrase de passe perdue : le bénéficiaire refait une invitation ; le titulaire le réintègre au prochain enregistrement.
-- I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés d'une liste de 2048 mots (66 bits). ??? Liste de mots à choisir.
+- I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés de la liste anglaise BIP-39 (2048 mots, 66 bits). Fait dans le cœur Rust, interface à faire.
 - I-07 (C) Double de secours sous enveloppe chez le notaire.
 - I-08 (M) Tests réels avant de figer : un conjoint en personne, une personne âgée guidée au téléphone ; noter les blocages et le temps passé.
 
@@ -387,7 +387,7 @@ Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519
 - S-01 (M) Dérivation de clé : Argon2id (RFC 9106), 64 Mio, 3 passes, parallélisme 1. Valeurs retenues pour la V1, identiques à la V0 (ouverture en moins de 1 s sur PC et sur téléphone, Chrome mobile). Le sel est propre au coffre et ne change jamais : le changer obligerait à réinviter tous les bénéficiaires.
 - S-02 (M) Chiffrement authentifié : AES-256-GCM, en V0 comme en V1. XChaCha20-Poly1305 n'est pas retenu : chaque clé de fiche ne sert qu'une fois, donc son avantage sur les nonces aléatoires est sans objet. La version du fichier est authentifiée : on ne peut pas faire passer une vieille copie pour une récente.
 - S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot), chiffré avec HPKE vers la clé publique tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé publique de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. En V0, il contenait leur clé secrète ; ce n'est plus le cas en V1.
-- S-04 (M) Phrase de passe d'un bénéficiaire : générée et imposée par l'outil, 6 mots tirés au hasard parmi 2048 (66 bits). Aucune phrase de passe choisie par la personne n'est acceptée. ??? Même règle pour le titulaire ?
+- S-04 (M) Phrase de passe : générée et imposée par l'outil, pour le titulaire comme pour les bénéficiaires. 6 mots tirés au hasard dans la liste anglaise BIP-39 (2048 mots, 66 bits), par exemple `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER`. Aucune phrase de passe inventée par la personne n'est acceptée.
 - S-05 (M) ZIP chiffré et ZIP classique rejetés (chiffrement faible ou mal implémenté selon les outils).
 - S-06 (M) Rien ne quitte le navigateur en clair : pas de serveur, pas d'analyse d'audience, pas de ressource externe chargée par la page.
 - S-07 (M) Chaque enregistrement tire de nouvelles clés de fiches et de nouveaux vecteurs d'initialisation, et mélange l'ordre des tiroirs et des fiches. Aucun nom n'apparaît en clair. Fait en V0.
