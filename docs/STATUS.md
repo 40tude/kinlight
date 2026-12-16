@@ -69,6 +69,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   and signs become `_`. Git ignores `kinlight_vault_*`.
 - Accepted consequence: whoever sees the file knows whose vault it is. No name is readable inside the
   file, and renaming the file changes nothing else.
+- The name of the owner cannot be changed once the vault is created. Accepted limit: the creation screen
+  shows the name and lets the person correct it before the vault is created. After that, the only way is
+  to create another vault.
 - The last screen names the file to keep and the file that can be deleted.
 - Spec updated (S-10, F-42, F-43, A-04, S-07, S-12, labels).
 - `docs/cahier_des_charges.md` is the only version of the spec from now on. The claude.ai project reads
@@ -117,8 +120,6 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
-- Name of the owner: nothing can change it once the vault is created, the core has no function for it.
-  For now the creation screen shows the name and lets the person go back. Should it be editable later?
 - Wording of `invite.start`: "I've been invited" is used for now and may change later.
 
 ## Log
