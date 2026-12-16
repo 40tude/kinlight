@@ -31,7 +31,7 @@ New here? Start with the [developer guide](docs/DEVELOPERS.md).
 ```powershell
 cargo build --workspace
 cargo test --workspace
-cargo run -p kinlight-cli
+cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 ```
 
 On Windows with the repo inside OneDrive, copy `.cargo/config.toml.example` to

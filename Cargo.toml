@@ -12,11 +12,13 @@ repository = "https://github.com/40tude/kinlight"
 kinlight-core = { path = "crates/kinlight-core" }
 
 aes-gcm = { version = "0.11.1", default-features = false }
+anyhow = { version = "1.0.105", default-features = false }
 argon2 = { version = "0.6.0", default-features = false }
 base32ct = { version = "0.3.1", default-features = false }
 base64ct = { version = "1.8.3", default-features = false }
 getrandom = { version = "0.4.3", default-features = false }
 hpke = { version = "0.15.3", default-features = false }
+rpassword = "7.5.5"
 serde = { version = "1.0.228", default-features = false }
 serde_json = { version = "1.0.145", default-features = false }
 sha2 = { version = "0.11.0", default-features = false }

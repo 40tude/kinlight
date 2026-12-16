@@ -11,4 +11,10 @@ name = "kinlight"
 path = "src/main.rs"
 
 [dependencies]
+anyhow = { workspace = true, features = ["std"] }
 kinlight-core.workspace = true
+rpassword.workspace = true
+zeroize = { workspace = true, features = ["alloc"] }
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["std"] }

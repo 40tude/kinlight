@@ -64,9 +64,9 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Versioning: milestones are git tags (`proto-v-1`, `proto-v0`, `v1.0.0`…). The format id
   is stored in every vault. Vault content version = timestamp `YYYYMMDD_HHMMSS`.
 
-## Vocabulary (French UI)
+## Vocabulary
 
-| FR (UI) | EN (code) | Meaning |
+| FR (spec, V0) | EN (code) | Meaning |
 |---|---|---|
 | Titulaire | owner | person who builds the vault |
 | Bénéficiaire | beneficiary | person who may read part of it |
@@ -76,11 +76,15 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 | phrase de passe | passphrase | secret that **opens the vault** |
 | mot de passe | password | secret **stored inside a fiche** |
 
-Never mix "phrase de passe" and "mot de passe" in UI text.
+Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "entry".
 
 ## Conventions
 
-- UI text in French. Code comments, identifiers, commit messages and docs for developers in US English.
+- Since 2026-12-16, every message and every user interface (web, CLI, errors) is in US English.
+  This replaces the earlier rule "UI text in French". French labels quoted in this file, in the
+  spec and in `docs/STATUS.md` are waiting for their English wording:
+  https://github.com/40tude/kinlight/issues/1. Do not write new French UI text.
+- Code comments, identifiers, commit messages and docs for developers in US English.
 - Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`).
 - Platform: Windows 11, PowerShell 7 (give PowerShell commands, not bash). Repo lives in OneDrive.
 - Build output must stay **outside OneDrive**: `.cargo/config.toml` (git-ignored, see
@@ -99,5 +103,5 @@ Never mix "phrase de passe" and "mot de passe" in UI text.
 cargo build --workspace
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
-cargo run -p kinlight-cli
+cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 ```

@@ -8,12 +8,12 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine is written and tested. There is no user interface yet, so you cannot create a vault in a browser with this version.
+The engine and a command-line decoder are written and tested. There is no graphical interface yet, so you cannot create a vault in a browser with this version.
 
 | Part | Role | State |
 |---|---|---|
 | `crates/kinlight-core` | File format, encryption, invitations | Working |
-| `crates/kinlight-cli` | Command-line decoder | Placeholder, prints the format name |
+| `crates/kinlight-cli` | Command-line decoder, read only | Working |
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Placeholder |
 | `xtask` | Will build the single HTML file | Placeholder |
 | `web` | Browser interface | Empty |
@@ -44,8 +44,10 @@ If the repository is in a folder synced by OneDrive, first copy `.cargo/config.t
 The sample vault contains fake data. This command asks for a passphrase and prints what the person sees:
 
 ```powershell
-node test-vectors/v1/decode.mjs test-vectors/v1/family.vault.json
+cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 ```
+
+The passphrase stays invisible while you type. Letter case does not matter, but hyphens do.
 
 | Passphrase | Who | Fiches |
 |---|---|---|
@@ -54,6 +56,14 @@ node test-vectors/v1/decode.mjs test-vectors/v1/family.vault.json
 | `SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW` | Paul | 2 |
 
 Same file, three different views: this is the heart of the project.
+
+The program also accepts the complete HTML file of a vault. The command below builds the executable (`kinlight.exe` on Windows) in the `release` folder of your target directory:
+
+```powershell
+cargo build --release -p kinlight-cli
+```
+
+It prints passwords in clear on the screen: with a real vault, do not redirect the output to a file. If an entry is damaged, the others are still shown, with a warning. The exit code is 0 when the vault opens, 1 when it does not, and 2 when the command line is wrong.
 
 ## The words used in the code
 
@@ -69,7 +79,7 @@ Same file, three different views: this is the heart of the project.
 | Invitation code | What a future beneficiary sends to the owner. Not a secret |
 | Control words | 4 words read by phone to check that the code was not replaced. Not a secret |
 
-The interface is in French. The code, the comments and the developer documentation are in English.
+Everything is in US English: interfaces, messages, code, comments and developer documentation. Two things are still in French: the specification and the sample data. [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. In its messages, the command-line decoder calls a fiche an "entry".
 
 ## How a vault works
 
@@ -151,6 +161,14 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 | `crypto.rs` | The only file that calls the cryptography libraries |
 | `error.rs`, `id.rs`, `words.rs` | Errors, identifiers and save time, word list |
 
+The command-line decoder is in `crates/kinlight-cli/src`:
+
+| File | What you find there |
+|---|---|
+| `main.rs` | Command line, passphrase input, warnings |
+| `source.rs` | Finding the vault in an HTML or JSON file, and the error messages |
+| `render.rs` | Printing what the person can see |
+
 To understand the behavior quickly, start with `crates/kinlight-core/tests/vault.rs`. Each test is a short story, such as `removed_beneficiary_cannot_open_the_next_file`.
 
 ## Tests
@@ -160,6 +178,7 @@ To understand the behavior quickly, start with `crates/kinlight-core/tests/vault
 | `cargo test --workspace` | Everything in Rust |
 | `cargo test -p kinlight-core --test vault` | The life of a vault, through the public API |
 | `cargo test -p kinlight-core --test vectors` | The committed sample vault still opens |
+| `cargo test -p kinlight-cli` | The command-line decoder, run on the sample vault |
 | `node test-vectors/v1/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
 
 To run one test, add part of its name: `cargo test -p kinlight-core --test vault removed`.
@@ -185,11 +204,11 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 
 ## Common tasks
 
-**Add a field to a fiche.** Edit the `Fiche` struct in `fiche.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, the example that creates the sample vault, and the tests.
+**Add a field to a fiche.** Edit the `Fiche` struct in `fiche.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`.
 
-**Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is in English and meant for developers.
+**Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is meant for developers. `explain` in the `source.rs` file of `kinlight-cli` is an example.
 
 ## Rules that protect users
 

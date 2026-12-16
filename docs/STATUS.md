@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core done, no CLI decoder, WASM or UI yet.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, no WASM or UI yet.
 
 ## Done
 
@@ -20,6 +20,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
   with the Rust crates.
+- `kinlight-cli`: `kinlight <FILE>` opens an HTML or JSON vault, asks for the passphrase without
+  showing it, and prints what this person can see. Tested on `test-vectors/v1`. The hidden input
+  itself has no automated test.
 
 ## In progress
 
@@ -27,12 +30,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-1. `kinlight-cli`: decode a vault from its HTML or JSON file, tested on the test vectors.
-2. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
+1. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
    compiles for wasm32 this way).
-3. Measure the opening time in the browser on an entry-level phone.
-4. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens.
-5. Real-user tests: invitation with spouse (in person) and a remote person (by phone).
+2. Measure the opening time in the browser on an entry-level phone.
+3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens.
+4. Real-user tests: invitation with spouse (in person) and a remote person (by phone).
+
+## Decided on 2026-12-16 (language)
+
+- Every message and user interface is in US English from now on, instead of French. Multi-language
+  support is not planned for now. What was written before is tracked in
+  https://github.com/40tude/kinlight/issues/1. The spec (F-44, vocabulary) is not updated yet.
 
 ## Decided on 2026-12-16 (V1 core)
 
@@ -62,10 +70,12 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
-- None.
+- English wording of the interface: the labels decided in French, and the word for *fiche* (the CLI
+  uses "entry" for now). See issue 1.
 
 ## Log
 
+- 2026-12-16: `kinlight-cli` written and tested. Messages and interfaces switch to US English.
 - 2026-12-16 — Developer guide started.
 - 2026-12-16 — Passphrases generated and imposed on everyone (6 words, English BIP-39). Damaged fiches block nobody; spec section 7 rewritten for V1.
 - 2026-12-16 — `kinlight-core` written and tested, format documented, test vectors cross-checked
