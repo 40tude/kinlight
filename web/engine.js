@@ -6,20 +6,74 @@
 /** Starts the engine. Returns the operations that the page can call, each with one argument. */
 function startEngine(wasm) {
   wasm_bindgen.initSync({ module: wasm });
+  /** The vault opened by its owner, with the changes not saved yet. Freed by lock(). */
+  let owner;
+
+  function lock() {
+    owner?.free();
+    owner = undefined;
+  }
+
   return {
-    /** Opens a vault and copies what the person may read. */
+    /** Opens a vault and copies what the person may read. An owner can then use the edit operations. */
     unlock({ json, passphrase }) {
+      lock();
       const vault = new wasm_bindgen.Vault(json);
       try {
         const view = vault.unlock(passphrase);
+        if (view.isOwner) {
+          owner = view.intoOwner(); // Takes the view: it must not be freed.
+          return readOwner(owner);
+        }
         try {
-          return {
-            name: view.name,
-            isOwner: view.isOwner,
-            damagedCount: view.damagedCount,
-            fiches: view.fiches().map(readFiche),
-          };
+          const { name, damagedCount } = view;
+          return { name, isOwner: false, damagedCount, fiches: view.fiches().map(readFiche) };
         } finally { view.free(); }
+      } finally { vault.free(); }
+    },
+
+    /** Wipes the opened vault from the memory of the engine. Changes not saved are lost. */
+    lock,
+
+    /**
+     * Adds a fiche, or replaces the one that has this `id`. `visibleTo` lists the beneficiaries who
+     * see it. Returns the identifier and the new state of the vault.
+     */
+    putFiche({ id, content, visibleTo }) {
+      const fiche = new wasm_bindgen.Fiche(content.title);
+      try {
+        for (const field of ["url", "login", "password", "procedure", "notes"]) fiche[field] = content[field];
+        if (id) owner.updateFiche(id, fiche);
+        else id = owner.addFiche(fiche);
+      } finally { fiche.free(); }
+      for (const person of readBeneficiaries(owner)) owner.setVisible(id, person.id, visibleTo.includes(person.id));
+      return { id, view: readOwner(owner) };
+    },
+
+    /** Deletes a fiche and returns the new state of the vault. */
+    removeFiche(id) {
+      owner.removeFiche(id);
+      return readOwner(owner);
+    },
+
+    setVisible({ fiche, beneficiary, visible }) {
+      owner.setVisible(fiche, beneficiary, visible);
+    },
+
+    /** Gives up the damaged fiches, only after the owner agreed. */
+    acceptLoss() {
+      owner.acceptLoss();
+    },
+
+    /**
+     * Encrypts the opened vault, which stays open. `now` is the UTC time. Use the returned version,
+     * not `now`: the core moves it forward when the clock is behind.
+     */
+    save(now) {
+      const clockBehind = owner.isClockBehind(now);
+      const vault = owner.save(now);
+      try {
+        return { json: vault.toJson(), owner: owner.name, version: vault.version, clockBehind };
       } finally { vault.free(); }
     },
 
@@ -41,6 +95,28 @@ function startEngine(wasm) {
   };
 }
 
+/** Copies everything the owner sees, with the identifiers of the people who see each fiche. */
+function readOwner(owner) {
+  const beneficiaries = readBeneficiaries(owner);
+  const fiches = owner.fiches().map((fiche) => ({ ...readFiche(fiche), visibleTo: [] }));
+  const byId = new Map(fiches.map((fiche) => [fiche.id, fiche]));
+  for (const person of beneficiaries) {
+    for (const seen of owner.viewAs(person.id)) {
+      byId.get(seen.id).visibleTo.push(person.id);
+      seen.free();
+    }
+  }
+  return { name: owner.name, isOwner: true, damagedCount: owner.damagedCount, fiches, beneficiaries };
+}
+
+function readBeneficiaries(owner) {
+  return owner.beneficiaries().map((person) => {
+    const { id, name } = person;
+    person.free();
+    return { id, name };
+  });
+}
+
 /** Copies a fiche into a plain object, then wipes the original. */
 function readFiche(fiche) {
   const { id, title, url, login, password, procedure, notes } = fiche;
@@ -60,7 +136,8 @@ if (typeof document === "undefined") {
         self.postMessage({ id: data.id, result: engine[data.operation](data.argument) });
       }
     } catch (error) {
-      self.postMessage({ id: data.id, error: error.message });
+      // An error object would lose ficheIds on its way to the page.
+      self.postMessage({ id: data.id, error: error.message, ficheIds: error.ficheIds });
     }
   };
 }

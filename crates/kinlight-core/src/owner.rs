@@ -13,6 +13,12 @@ use crate::{
     BeneficiaryId, Fiche, FicheId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault, Version,
 };
 
+/// How many seconds a clock may be behind before the owner is told.
+///
+/// Two devices on time commonly differ by a few seconds, and quick saves move the version a little
+/// ahead of the clock: neither deserves a warning. Agreed with the product owner on 2026-12-16.
+const CLOCK_TOLERANCE: u32 = 60;
+
 /// A vault opened by its owner, who can read and change everything.
 ///
 /// Changes stay in memory until [`save`](Self::save) produces a new encrypted [`Vault`].
@@ -36,6 +42,8 @@ use crate::{
 /// # }
 /// ```
 pub struct OwnerVault {
+    /// Version of the opened file, then of the last save. The next one must be higher.
+    latest: Option<Version>,
     kdf: Kdf,
     key: PublicKey,
     name: PersonName,
@@ -83,6 +91,7 @@ impl OwnerVault {
         passphrase.check_drawn()?;
         let kdf = Kdf::generate()?;
         Ok(Self {
+            latest: None,
             kdf,
             key: derive_public(&kdf, passphrase),
             name,
@@ -94,6 +103,7 @@ impl OwnerVault {
 
     /// Rebuilds a vault that nobody else can read yet, from the content of the owner slot.
     pub(crate) fn restore(
+        version: Version,
         kdf: Kdf,
         key: PublicKey,
         name: PersonName,
@@ -105,6 +115,7 @@ impl OwnerVault {
             visible_to: BTreeSet::new(),
         };
         Self {
+            latest: Some(version),
             kdf,
             key,
             name,
@@ -334,18 +345,29 @@ impl OwnerVault {
 
     /// Encrypts everything into a new vault, with new fiche keys and a new order.
     ///
-    /// `version` is the current UTC time.
+    /// `now` is the current UTC time. It becomes the version of the new vault, unless the opened or
+    /// last saved file already has this version or a higher one. The new version is then one second
+    /// after that file, because a higher version must always mean a newer file: people keep the
+    /// highest one. Read the result with [`Vault::version`].
+    ///
+    /// For example, a file saved on 2026-12-16 and changed on an old phone that believes it is 2024
+    /// would otherwise look older than the file it replaces. Two saves in the same second follow
+    /// the same rule. See [`is_clock_behind`](Self::is_clock_behind) to warn the owner.
     ///
     /// # Errors
     ///
     /// Fails when the vault has beneficiaries and a fiche is visible to none of them, see
     /// [`Error::orphan_fiches`](crate::Error::orphan_fiches). Also fails when saving would erase
     /// damaged fiches and the owner has not called [`accept_loss`](Self::accept_loss).
-    pub fn save(&self, version: Version) -> Result<Vault> {
+    pub fn save(&mut self, now: Version) -> Result<Vault> {
         if self.damaged > 0 {
             return Err(Kind::DamagedFiches.into());
         }
         self.check_no_orphan()?;
+        let version = match &self.latest {
+            Some(latest) if now <= *latest => latest.plus_seconds(1)?,
+            _ => now,
+        };
 
         let mut keys = KeyRing::new();
         let mut fiches = BTreeMap::new();
@@ -369,13 +391,28 @@ impl OwnerVault {
         }
         slots.push(self.owner_slot(keys).seal(self.key, &version)?);
 
-        Ok(Vault {
+        let vault = Vault {
             version,
             kdf: self.kdf,
             slots: shuffle(slots)?,
             order: shuffle(fiches.keys().cloned().collect())?,
             fiches,
-        })
+        };
+        self.latest = Some(vault.version.clone());
+        Ok(vault)
+    }
+
+    /// Tells whether `now` is clearly earlier than the opened or last saved file.
+    ///
+    /// The clock of this device, or of the one that wrote the file, is then wrong.
+    /// [`save`](Self::save) still works, but the version it writes is not the real time: the owner
+    /// should be told to check the date of the device. Ask before saving.
+    #[must_use]
+    pub fn is_clock_behind(&self, now: &Version) -> bool {
+        let limit = now.plus_seconds(CLOCK_TOLERANCE);
+        self.latest
+            .as_ref()
+            .is_some_and(|latest| limit.is_ok_and(|limit| limit < *latest))
     }
 
     fn owner_slot(&self, keys: KeyRing) -> SlotBody {

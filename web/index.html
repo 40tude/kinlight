@@ -81,6 +81,33 @@
   </section>
 
   <section id="vault-screen" hidden></section>
+
+  <!-- Shown instead of the vault while its owner adds or edits an entry. No spell check: some
+       browsers send the text to a server. -->
+  <section id="entry-screen" hidden>
+    <div id="entry-top" class="card top"></div>
+    <form id="entry-form" class="card" autocomplete="off">
+      <label for="entry-title" data-text="entry.title"></label>
+      <input id="entry-title" type="text" autocomplete="off" spellcheck="false" aria-describedby="entry-status">
+      <label for="entry-url" data-text="entry.url"></label>
+      <input id="entry-url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="entry-login" data-text="entry.login"></label>
+      <input id="entry-login" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="entry-password" data-text="entry.password"></label>
+      <input id="entry-password" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="entry-procedure" data-text="entry.procedure_label"></label>
+      <textarea id="entry-procedure" rows="5" autocomplete="off" spellcheck="false"></textarea>
+      <label for="entry-notes" data-text="entry.notes"></label>
+      <textarea id="entry-notes" rows="4" autocomplete="off" spellcheck="false"></textarea>
+      <div id="entry-visible"></div>
+      <p id="entry-status" class="status" role="status"></p>
+      <p class="muted" data-text="entry.not_saved_yet"></p>
+      <div class="actions">
+        <button id="entry-apply" type="submit"></button>
+        <button id="entry-cancel" type="button" class="secondary" data-text="entry.cancel"></button>
+      </div>
+    </form>
+  </section>
 </main>
 
 <!-- The encrypted vault, or null when none was created yet. Its format is public: docs/FORMAT-v1.md in https://github.com/40tude/kinlight -->

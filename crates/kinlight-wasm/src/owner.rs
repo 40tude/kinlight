@@ -198,15 +198,30 @@ impl OwnerVault {
         Ok(self.0.change_passphrase(&read_passphrase(passphrase))?)
     }
 
-    /// Encrypts everything into a new vault. `version` is the UTC time, as `YYYYMMDD_HHMMSS`.
+    /// Encrypts everything into a new vault. `now` is the UTC time, as `YYYYMMDD_HHMMSS`.
+    ///
+    /// Read `version` on the result: it is later than `now` when the clock is behind the opened or
+    /// last saved file, so that a higher version always means a newer file.
     ///
     /// # Errors
     ///
     /// Fails with `damaged_fiches` until `acceptLoss` is called. Fails with `orphan_fiches` when
     /// there are beneficiaries and none of them sees a fiche: the `ficheIds` property of the error
     /// lists these fiches.
-    pub fn save(&self, version: &str) -> Result<Vault, Error> {
-        Ok(Vault(self.0.save(version.parse()?)?))
+    pub fn save(&mut self, now: &str) -> Result<Vault, Error> {
+        Ok(Vault(self.0.save(now.parse()?)?))
+    }
+
+    /// Tells whether `now` is clearly earlier than the opened or last saved file.
+    ///
+    /// The page must then tell the owner to check the date of the device. Ask before `save`.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `unexpected` when `now` is not written as `YYYYMMDD_HHMMSS`.
+    #[wasm_bindgen(js_name = isClockBehind)]
+    pub fn is_clock_behind(&self, now: &str) -> Result<bool, Error> {
+        Ok(self.0.is_clock_behind(&now.parse()?))
     }
 }
 

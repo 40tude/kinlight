@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates an empty vault and opens a vault.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, and lets the owner edit and save the entries.
 
 ## Done
 
@@ -16,7 +16,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `CLAUDE.md` + this file.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
 - `kinlight-core`: key derivation, fiche encryption, one slot per person, JSON container,
-  owner edits, passphrase generator, invitation code and 4 control words. 52 tests, clippy clean.
+  owner edits, passphrase generator, invitation code and 4 control words. 55 tests, clippy clean.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
   with the Rust crates.
@@ -30,25 +30,48 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## In progress
 
-- `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, read-only view of the
-  entries, "Create my vault" screen (F-43), engine in a Web Worker, network requests forbidden by the
+- `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
+  entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
+  (V-01 to V-03), save (F-42), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
   page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
   it builds a blank page that offers to create one.
 - Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
   pasting the 6 words, locking, then opening as another person all work.
 - Creation was checked in headless Chrome with a phone-sized screen, from the blank page to the
   downloaded file, which opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real
-  phone yet. No automated test of the page in the repository yet.
+  phone yet.
+- Editing and saving were checked the same way on 2026-12-16: add, edit, delete, several saves in a row,
+  "Visible to" and a refused entry, the view of each beneficiary, a damaged entry, unsaved changes, a
+  device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
+  the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet. No automated test of
+  the page in the repository yet.
 
 ## Next (V1)
 
 1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. Left:
-   edit and save (`vaultFile` and `download` in `app.js` are ready for it), beneficiaries,
-   invitation, tickable procedures. An invitation runs Argon2id twice, about 2.5 s on an old phone:
+   beneficiaries, invitation, tickable procedures. An invitation runs Argon2id twice, about 2.5 s on an old phone:
    show a waiting message.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
+3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
+   next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-16 (save)
+
+The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not always the real time" and
+"Why the page reopens the last saved vault".
+
+- **Late clock.** The highest version must always be the newest file, even when a device believes it is
+  2024. The new version is the time of the device or, when this is not later than the opened or last
+  saved file, the version of that file plus one second. If the device is more than one minute behind, the
+  page says so and asks to check its date. Rejected: saying nothing (the owner would not know), and
+  refusing to save (one save on a device set to 2031 would block the vault until 2031).
+- **Lock after a save.** The same page then opens the last saved vault, not the one of its file.
+  Otherwise the owner would see the old content, and the next save would write it as the newest file.
+  Rejected: asking to open the new file instead, too hard on a phone.
+- Known limits: a page that is reloaded shows the vault of its own file again; the same old file opened
+  twice on a device with a late clock can give two files with the same version.
 
 ## Decided on 2026-12-16 (wrong passphrase)
 
@@ -115,7 +138,6 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 ## Backlog
 
 - "Visible par": dropdown multi-select with search (scales to ~50 beneficiaries).
-- Rename button "Enregistrer (télécharger)" -> "Enregistrer".
 - Test on Firefox (desktop + mobile) and Safari (iPhone).
 
 ## Open decisions
@@ -124,6 +146,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
+- 2026-12-16: The owner edits the entries, chooses who sees them and saves a new file. Rules for a late
+  clock and for a lock after a save decided and documented.
 - 2026-12-16: Vault files carry the name of the owner, blank page renamed `kinlight_creator.html`. The
   spec in this repository becomes the only one.
 - 2026-12-16: "Create my vault" screen, blank page built by `xtask dist` without a vault. Advice about

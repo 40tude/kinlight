@@ -125,6 +125,18 @@ fn each_refusal_has_its_code() {
 }
 
 #[test]
+fn the_page_learns_the_version_and_that_the_clock_is_behind() {
+    let (mut owner, _) = owner();
+    owner.save("20261216_112543").unwrap();
+    assert!(owner.is_clock_behind("20240303_091500").unwrap());
+    assert!(!owner.is_clock_behind("20261216_112543").unwrap());
+    let saved = owner.save("20240303_091500").unwrap();
+    assert_eq!(saved.version(), "20261216_112544");
+    let garbage = owner.is_clock_behind("today");
+    assert_eq!(garbage.unwrap_err().code(), "unexpected");
+}
+
+#[test]
 fn losing_damaged_fiches_needs_an_agreement() {
     let (mut owner, passphrase) = owner();
     owner

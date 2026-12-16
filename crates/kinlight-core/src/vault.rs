@@ -104,10 +104,16 @@ impl Vault {
                 let fiches = self.open_fiches(&keys);
                 let damaged = keys.len() - fiches.len();
                 let name = PersonName::new(&first_name, &last_name)?;
-                OwnerVault::restore(self.kdf, person.public(), name, fiches)
-                    .with_damaged(damaged)
-                    .with_people(beneficiaries, visibility)
-                    .map(Unlocked::Owner)
+                OwnerVault::restore(
+                    self.version.clone(),
+                    self.kdf,
+                    person.public(),
+                    name,
+                    fiches,
+                )
+                .with_damaged(damaged)
+                .with_people(beneficiaries, visibility)
+                .map(Unlocked::Owner)
             }
             SlotBody::Beneficiary {
                 first_name,

@@ -68,7 +68,7 @@ function startWorker(code, wasm) {
       const { done, fail } = pending.get(data.id);
       pending.delete(data.id);
       if (data.error === undefined) done(data.result);
-      else fail(new Error(data.error));
+      else fail(Object.assign(new Error(data.error), { ficheIds: data.ficheIds }));
     };
     worker.postMessage({ wasm });
   });
@@ -77,9 +77,9 @@ function startWorker(code, wasm) {
 const engine = loadEngine();
 engine.catch(() => {}); // Reported when the person sends a form.
 
-/** Sends a request to the engine. The form is disabled meanwhile, to send it only once. */
-async function askEngine(form, operation, argument) {
-  const controls = [...form.elements];
+/** Sends a request to the engine. The controls of `area` are disabled meanwhile, to send it only once. */
+async function askEngine(area, operation, argument) {
+  const controls = [...area.querySelectorAll("button, input, textarea")];
   for (const control of controls) control.disabled = true;
   try {
     const call = await engine;
@@ -110,14 +110,20 @@ function resetPassphrase(id) {
 
 // ---------- vault file ----------
 
+/**
+ * The encrypted vault that the lock screen opens: the one of this file, then the last one saved from
+ * this page. Without this, "Save, Lock, Open" in the same page would show the old content, and the
+ * next save would write it again as the newest file: the changes would be lost. A reloaded page
+ * starts again from its own file, which never changes.
+ */
 // A missing or empty block is a damaged vault, never an invitation to create one.
-const VAULT_JSON = $("kinlight-vault")?.textContent ?? "";
+let vaultJson = $("kinlight-vault")?.textContent ?? "";
 
 /** Only the build writes null, in a page where no vault was created yet. */
-const HAS_NO_VAULT = VAULT_JSON.trim() === "null";
+const HAS_NO_VAULT = vaultJson.trim() === "null";
 
-/** Returns the current UTC time as a vault version, YYYYMMDD_HHMMSS. */
-function newVersion() {
+/** Returns the current UTC time, written as a vault version, YYYYMMDD_HHMMSS. */
+function currentTime() {
   return new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
 }
 
@@ -215,7 +221,7 @@ async function submitCopy(event) {
   }
   setStatus("check-status", text("create.wait"));
   try {
-    const version = newVersion();
+    const version = currentTime();
     const argument = { ...ownerName(), passphrase: typed, version };
     const { json, owner } = await askEngine($("check-step"), "createVault", argument);
     createdFile = vaultFile(json, owner, version);
@@ -235,9 +241,11 @@ async function submitCopy(event) {
 // ---------- lock screen ----------
 
 function showLockScreen() {
-  $("vault-screen").hidden = true;
+  for (const id of ["vault-screen", "entry-screen"]) $(id).hidden = true;
   $("vault-screen").replaceChildren();
+  clearEntryForm();
   resetPassphrase("passphrase");
+  $("file-version").textContent = versionText();
   setStatus("unlock-status", "");
   $("lock-screen").hidden = false;
   $("passphrase").focus();
@@ -246,7 +254,7 @@ function showLockScreen() {
 async function unlock(event) {
   event.preventDefault();
   setStatus("unlock-status", text("unlock.wait"));
-  const argument = { json: VAULT_JSON, passphrase: $("passphrase").value };
+  const argument = { json: vaultJson, passphrase: $("passphrase").value };
   let view;
   try {
     view = await askEngine($("unlock-form"), "unlock", argument);
@@ -258,10 +266,37 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  showVault(view);
+  session = { view, changed: false, saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session.saveStatus.setAttribute("role", "status");
+  showVault();
+  $("vault-screen").querySelector("h1").focus();
+}
+
+/** Asks first when changes would be lost. */
+function askToLock(button) {
+  if (!hasUnsavedWork()) return lock();
+  askBefore(button, {
+    question: text("vault.lock_unsaved"), confirm: text("vault.lock_anyway"), keep: text("vault.keep_editing"), action: lock,
+  });
+}
+
+async function lock() {
+  session = undefined;
+  showLockScreen();
+  try {
+    await (await engine)("lock");
+  } catch {
+    // The engine stopped: its memory is already gone.
+  }
 }
 
 // ---------- vault screen ----------
+
+/**
+ * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
+ * `saveStatus` the element that tells how the last save went. Undefined when the vault is locked.
+ */
+let session;
 
 /** Creates an element. Children are nodes or plain text, never HTML. */
 function el(tag, properties, ...children) {
@@ -270,28 +305,165 @@ function el(tag, properties, ...children) {
   return node;
 }
 
-function showVault(view) {
-  const lock = el("button", { type: "button", className: "secondary" }, text("vault.lock"));
-  lock.addEventListener("click", showLockScreen);
+function button(label, onClick, className = "secondary") {
+  const node = el("button", { type: "button", className }, label);
+  node.addEventListener("click", () => onClick(node));
+  return node;
+}
+
+/** Replaces a button by a question, in the page. The safe answer brings the button back. */
+function askBefore(asked, { question, confirm, keep, action }) {
+  const back = button(keep, () => {
+    panel.replaceWith(asked);
+    asked.focus();
+  });
+  const panel = el("div", { className: "question" },
+    el("p", { className: "warning" }, question),
+    el("div", { className: "actions" }, back, button(confirm, action, "danger")));
+  panel.setAttribute("role", "group");
+  asked.replaceWith(panel);
+  back.focus();
+}
+
+/** Draws the opened vault again. Entries that were open stay open. */
+function showVault() {
+  const { view } = session;
+  const open = new Set([...$("vault-screen").querySelectorAll("details[open]")].map((card) => card.dataset.id));
   const title = el("h1", { tabIndex: -1 }, text("vault.opened_as", { name: view.name }));
-  const parts = [el("div", { className: "card top" }, title, lock)];
-  if (view.damagedCount > 0) {
-    const message = text("vault.damaged", { count: view.damagedCount });
-    parts.push(el("p", { className: "card error", role: "alert" }, message));
-  }
-  if (view.fiches.length > 0) {
-    parts.push(el("h2", {}, text("entry.list")), ...view.fiches.map(ficheCard));
-  } else if (view.damagedCount === 0) {
+  const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
+  if (view.damagedCount > 0) parts.push(damagedCard(view));
+  if (view.isOwner) parts.push(saveBar(), session.saveStatus);
+  if (view.fiches.length > 0) parts.push(el("h2", {}, text("entry.list")));
+  if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), () => editEntry())));
+  if (view.fiches.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
-  parts.push(el("p", { className: "muted" }, versionText()));
+  for (const fiche of view.fiches) {
+    const card = ficheCard(fiche);
+    card.open = open.has(fiche.id);
+    parts.push(card);
+  }
+  parts.push(el("p", { id: "open-version", className: "muted" }, versionText()));
   $("vault-screen").replaceChildren(...parts);
   $("vault-screen").hidden = false;
-  title.focus();
 }
+
+const cardOf = (id) => [...$("vault-screen").querySelectorAll("details")].find((card) => card.dataset.id === id);
+
+/** Opens the card of an entry and puts the focus on it. */
+function showEntry(id) {
+  const card = cardOf(id);
+  card.open = true;
+  card.querySelector("summary").focus();
+  card.scrollIntoView({ block: "center" });
+}
+
+function damagedCard(view) {
+  const card = el("div", { id: "damaged", className: "card", tabIndex: -1 },
+    el("p", { className: "error" }, text("vault.damaged", { count: view.damagedCount })));
+  if (!view.isOwner) {
+    card.setAttribute("role", "alert");
+    return card;
+  }
+  const accept = async () => {
+    try {
+      await askEngine($("vault-screen"), "acceptLoss");
+    } catch {
+      showSaveStatus(true, text("vault.unexpected"));
+      return;
+    }
+    view.damagedCount = 0;
+    const notice = el("p", { id: "loss-accepted", className: "card warning", tabIndex: -1 }, text("vault.loss_accepted"));
+    card.replaceWith(notice);
+    showSaveStatus(false);
+    markChanged();
+    notice.focus();
+  };
+  card.append(el("p", {}, text("vault.damaged_owner")), button(text("vault.accept_loss"), accept, "danger"));
+  return card;
+}
+
+// ---------- save ----------
+
+function saveBar() {
+  const banner = el("p", { id: "unsaved", className: "warning", hidden: !session.changed }, text("vault.unsaved"));
+  banner.setAttribute("role", "status");
+  const bar = el("div", { id: "save-bar", className: "card top" }, banner, button(text("vault.save"), saveVault, ""));
+  bar.classList.toggle("sticky", session.changed);
+  return bar;
+}
+
+/** Tells that the vault differs, or not, from the last file. */
+function markChanged(changed = true) {
+  // "Use this file from now on" is no longer true once something changed again.
+  if (changed && !session.changed && !session.saveStatus.classList.contains("error")) showSaveStatus(false);
+  session.changed = changed;
+  // The save bar is not there while the form of an entry is open.
+  if ($("save-bar")) {
+    $("unsaved").hidden = !changed;
+    $("save-bar").classList.toggle("sticky", changed);
+  }
+}
+
+/** Tells how a save went, in paragraphs or other nodes. Without any, the message disappears. */
+function showSaveStatus(isError, ...parts) {
+  const { saveStatus } = session;
+  saveStatus.className = parts.length ? "card save-status" : "save-status";
+  saveStatus.classList.toggle("error", isError);
+  saveStatus.replaceChildren(...parts.map((part) => (part instanceof Node ? part : el("p", {}, part))));
+  if (!parts.length) return;
+  saveStatus.focus();
+  saveStatus.scrollIntoView({ block: "center" });
+}
+
+/** Writes the opened vault in a new file. The vault stays open. */
+async function saveVault() {
+  let saved;
+  try {
+    saved = await askEngine($("vault-screen"), "save", currentTime());
+  } catch (error) {
+    showRefusal(error);
+    return;
+  }
+  const file = vaultFile(saved.json, saved.owner, saved.version);
+  vaultJson = saved.json;
+  $("open-version").textContent = versionText();
+  $("loss-accepted")?.remove(); // It spoke about this save.
+  markChanged(false);
+  const opened = pageFileName();
+  const parts = [
+    text("vault.saved"),
+    el("p", { className: "value secret" }, file.name),
+    opened ? text("vault.saved_replaces", { opened }) : text("vault.saved_replaces_unnamed"),
+  ];
+  if (saved.clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
+  showSaveStatus(false, ...parts);
+  download(file);
+}
+
+/** Explains why the engine refused to save, and what to do. */
+function showRefusal({ message, ficheIds }) {
+  if (message === "damaged_fiches") {
+    showSaveStatus(true, text("vault.save_damaged"));
+    $("damaged").scrollIntoView({ block: "center" });
+  } else if (message === "orphan_fiches") {
+    const titles = session.view.fiches.filter(({ id }) => ficheIds.includes(id)).map(({ title }) => el("li", {}, title));
+    for (const id of ficheIds) cardOf(id).open = true;
+    showSaveStatus(true, text("vault.save_orphans"), el("ul", {}, ...titles), text("vault.save_orphans_fix"));
+  } else {
+    showSaveStatus(true, text("vault.unexpected"));
+  }
+}
+
+function hasUnsavedWork() {
+  return Boolean(session) && (session.changed || entryFormChanged());
+}
+
+// ---------- entries ----------
 
 function ficheCard(fiche) {
   const card = el("details", { className: "card" }, el("summary", {}, fiche.title));
+  card.dataset.id = fiche.id;
   const add = (key, value, content) => {
     if (value.trim()) card.append(el("h3", {}, text(key)), content(value));
   };
@@ -301,7 +473,123 @@ function ficheCard(fiche) {
   add("entry.password", fiche.password, passwordField);
   add("entry.procedure", fiche.procedure, stepList);
   add("entry.notes", fiche.notes, plain);
+  if (!session.view.isOwner) return card;
+
+  card.append(...visibleTo(fiche.visibleTo, (person, box) => changeVisibility(fiche, person, box)));
+  const remove = button(text("entry.delete"), (asked) => askBefore(asked, {
+    question: text("entry.delete_question", { title: fiche.title }),
+    confirm: text("entry.delete"), keep: text("entry.keep"), action: () => deleteEntry(fiche),
+  }));
+  card.append(el("div", { className: "actions" }, button(text("entry.edit"), () => editEntry(fiche)), remove));
   return card;
+}
+
+/** Returns one checkbox per beneficiary, or nothing when the vault has none. */
+function visibleTo(ids, onChange = () => {}) {
+  const { beneficiaries } = session.view;
+  if (beneficiaries.length === 0) return [];
+  const boxes = beneficiaries.map((person) => {
+    const box = el("input", { type: "checkbox", value: person.id, checked: ids.includes(person.id) });
+    box.addEventListener("change", () => onChange(person.id, box));
+    return el("label", { className: "check" }, box, " ", el("span", {}, person.name));
+  });
+  return [el("fieldset", {}, el("legend", {}, text("entry.visible_to")), ...boxes)];
+}
+
+async function changeVisibility(fiche, beneficiary, box) {
+  const visible = box.checked;
+  markChanged();
+  try {
+    // Nothing is disabled here, to keep the focus on the box. The engine answers in order, so a
+    // save asked just after includes this change.
+    await (await engine)("setVisible", { fiche: fiche.id, beneficiary, visible });
+    fiche.visibleTo = fiche.visibleTo.filter((id) => id !== beneficiary).concat(visible ? beneficiary : []);
+  } catch {
+    box.checked = !visible;
+    if (session) showSaveStatus(true, text("vault.unexpected"));
+  }
+}
+
+async function deleteEntry({ id }) {
+  try {
+    session.view = await askEngine($("vault-screen"), "removeFiche", id);
+  } catch {
+    showSaveStatus(true, text("vault.unexpected"));
+    return;
+  }
+  markChanged();
+  showVault();
+  $("vault-screen").querySelector("h1").focus();
+}
+
+// ---------- entry form ----------
+
+const ENTRY_FIELDS = ["title", "url", "login", "password", "procedure", "notes"];
+
+/** Identifier of the entry in the form, undefined for a new one. */
+let editedId;
+/** Content of the form when it was opened, to know whether something was typed. */
+let untouchedForm;
+
+function readEntryForm() {
+  const content = Object.fromEntries(ENTRY_FIELDS.map((field) => [field, $(`entry-${field}`).value]));
+  const boxes = [...$("entry-visible").querySelectorAll("input:checked")];
+  return { content, visibleTo: boxes.map((box) => box.value) };
+}
+
+const entryFormChanged = () => !$("entry-screen").hidden && JSON.stringify(readEntryForm()) !== untouchedForm;
+
+/** Leaves no decrypted content in the hidden form. */
+function clearEntryForm() {
+  editedId = undefined;
+  untouchedForm = undefined;
+  for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = "";
+  $("entry-visible").replaceChildren();
+  $("entry-top").replaceChildren();
+  setStatus("entry-status", "");
+}
+
+/** Shows the form of an entry, or an empty form. The vault screen is hidden, with its Save button. */
+function editEntry(fiche) {
+  clearEntryForm();
+  editedId = fiche?.id;
+  for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = fiche?.[field] ?? "";
+  $("entry-visible").replaceChildren(...visibleTo(fiche?.visibleTo ?? []));
+  const title = el("h1", { tabIndex: -1 }, fiche ? text("entry.edit_title") : text("entry.add_title"));
+  $("entry-top").replaceChildren(title, button(text("vault.lock"), askToLock));
+  $("entry-apply").textContent = fiche ? text("entry.apply") : text("entry.add_this");
+  untouchedForm = JSON.stringify(readEntryForm());
+  $("vault-screen").hidden = true;
+  $("entry-screen").hidden = false;
+  window.scrollTo(0, 0);
+  if (fiche) title.focus();
+  else $("entry-title").focus();
+}
+
+/** Goes back to the vault, on the entry that was edited when there is one. */
+function closeEntryForm(id = editedId) {
+  $("entry-screen").hidden = true;
+  clearEntryForm();
+  showVault();
+  if (id) showEntry(id);
+  else $("vault-screen").querySelector("h1").focus();
+}
+
+async function submitEntry(event) {
+  event.preventDefault();
+  if (!entryFormChanged() && editedId) return closeEntryForm();
+  let result;
+  try {
+    result = await askEngine($("entry-screen"), "putFiche", { id: editedId, ...readEntryForm() });
+  } catch ({ message }) {
+    const untitled = message === "missing_title";
+    setStatus("entry-status", untitled ? text("entry.missing_title") : text("vault.unexpected"), true);
+    if (untitled) $("entry-title").focus();
+    return;
+  }
+  session.view = result.view;
+  markChanged();
+  closeEntryForm(result.id);
 }
 
 function passwordField(password) {
@@ -325,7 +613,7 @@ function stepList(procedure) {
 /** The version is readable without a passphrase. A damaged vault may have none. */
 function versionText() {
   try {
-    const { version } = JSON.parse(VAULT_JSON);
+    const { version } = JSON.parse(vaultJson);
     return /^\d{8}_\d{6}$/.test(version) ? text("vault.version", { version }) : "";
   } catch {
     return "";
@@ -344,6 +632,11 @@ $("show-again").addEventListener("click", () => showStep("passphrase-step"));
 $("check-step").addEventListener("submit", submitCopy);
 $("save-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
-$("file-version").textContent = versionText();
+$("entry-form").addEventListener("submit", submitEntry);
+$("entry-cancel").addEventListener("click", () => closeEntryForm());
+// The browser shows its own message before it closes or reloads the page.
+window.addEventListener("beforeunload", (event) => {
+  if (hasUnsavedWork()) event.preventDefault();
+});
 if (HAS_NO_VAULT) showStep("name-step");
 else showLockScreen();

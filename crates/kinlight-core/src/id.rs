@@ -125,16 +125,56 @@ impl Display for BeneficiaryId {
 
 /// UTC save time of a vault, written `YYYYMMDD_HHMMSS`. A higher value is a newer file.
 ///
-/// The crate does not read the clock: the caller provides the value at each save.
+/// The crate does not read the clock: the caller provides the value at each save, and
+/// [`OwnerVault::save`](crate::OwnerVault::save) moves it forward when the clock is behind.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
 pub struct Version(String);
+
+/// Seconds in a day. Leap seconds are ignored: a version only has to grow.
+const DAY: u32 = 24 * 60 * 60;
 
 impl Version {
     /// Returns the version as text.
     #[must_use]
     pub fn as_str(&self) -> &str {
         &self.0
+    }
+
+    /// Returns the version some seconds later, always higher. `seconds` is at most one day.
+    ///
+    /// # Errors
+    ///
+    /// Fails after the year 9999, which the format cannot write.
+    pub(crate) fn plus_seconds(&self, seconds: u32) -> Result<Self> {
+        let number = |from: usize, to: usize| {
+            let digits = &self.0[from..to];
+            digits.parse::<u32>().expect("a version only holds digits")
+        };
+        let (mut year, mut month, mut day) = (number(0, 4), number(4, 6), number(6, 8));
+        let time = number(9, 11) * 3600 + number(11, 13) * 60 + number(13, 15) + seconds;
+        if time >= DAY {
+            day += 1;
+            if day > days_in_month(year, month) {
+                (month, day) = (month + 1, 1);
+            }
+            if month > 12 {
+                (year, month) = (year + 1, 1);
+            }
+        }
+        let time = time % DAY;
+        let (hour, minute, second) = (time / 3600, time / 60 % 60, time % 60);
+        format!("{year:04}{month:02}{day:02}_{hour:02}{minute:02}{second:02}").parse()
+    }
+}
+
+fn days_in_month(year: u32, month: u32) -> u32 {
+    let leap = year.is_multiple_of(4) && !year.is_multiple_of(100) || year.is_multiple_of(400);
+    match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
     }
 }
 
@@ -226,5 +266,30 @@ mod tests {
         ] {
             assert!(parse(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn a_later_version_is_a_real_date() {
+        for (from, seconds, to) in [
+            ("20261216_112543", 1, "20261216_112544"),
+            ("20261216_112559", 1, "20261216_112600"),
+            ("20261216_115959", 1, "20261216_120000"),
+            ("20261216_235930", 60, "20261217_000030"),
+            ("20260430_235959", 1, "20260501_000000"),
+            ("20270228_235959", 1, "20270301_000000"),
+            ("20280228_235959", 1, "20280229_000000"),
+            ("21000228_235959", 1, "21000301_000000"),
+            ("20261231_235959", 1, "20270101_000000"),
+            // Accepted when reading, although they do not exist or are leap seconds.
+            ("20260231_235959", 1, "20260301_000000"),
+            ("20261231_235960", 1, "20270101_000001"),
+        ] {
+            let from: Version = from.parse().unwrap();
+            let later = from.plus_seconds(seconds).unwrap();
+            assert_eq!(later.as_str(), to);
+            assert!(later > from);
+        }
+        let last: Version = "99991231_235959".parse().unwrap();
+        assert!(last.plus_seconds(1).is_err());
     }
 }

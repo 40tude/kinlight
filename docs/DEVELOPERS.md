@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault, open a vault and show it. It cannot change one yet.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them and save a new file. It cannot add or change beneficiaries yet.
 
 | Part | Role | State |
 |---|---|---|
@@ -16,7 +16,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `crates/kinlight-cli` | Command-line decoder, read only | Working |
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
 | `xtask` | Builds the single HTML file | Working |
-| `web` | Browser interface | Creates an empty vault, opens a vault read only |
+| `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
@@ -128,6 +128,30 @@ The owner must never know the passphrase of a beneficiary, yet must be able to f
 4. Both compare the control words by phone.
 5. The owner adds the person, chooses the fiches they see, saves, and sends the new file.
 
+### Why a version is not always the real time
+
+The version of a vault is the time of the device when the owner saves. Everyone relies on one rule: **the highest version is the newest file**. A wrong clock would break it. Here is an example with two devices:
+
+1. On a PC that is on time, the owner saves on December 16, 2026 at 11:25:43. The version is `20261216_112543`.
+2. The owner opens this file on an old phone found in a drawer. Its battery was empty and it has no network, so it believes that it is March 3, 2024.
+3. The owner changes the password of the bank and saves. With the time of the phone, the version would be `20240303_091500`.
+
+The newest file would look like the oldest one. A beneficiary who receives both would keep the highest version, and so **the old password**, and nobody would notice. The opposite mistake has the same effect: after one save on a device that is a year ahead, all the next files, saved at the right time, would look older. This is rare, but a vault must last for decades and go through old devices.
+
+So `OwnerVault::save` compares the time of the device with the version of the opened file, or of the last save:
+
+- The time of the device is later, the normal case: it becomes the version.
+- The time of the device is the same or earlier: the version is the one of that file plus one second, here `20261216_112544`. The date is not the real one, but the order is right. Two saves in the same second follow this rule too.
+
+When the device is more than one minute behind, the page also tells the owner to check its date (`is_clock_behind`). Below one minute it says nothing: two devices that are on time often differ by a few seconds.
+
+Two other solutions were rejected:
+
+- Doing the same without a message: the owner would not know that the clock is wrong.
+- Refusing to save until the clock is right: after one save on a device set to 2031, the vault would be blocked until 2031.
+
+One limit remains. A page knows only the file that it opened. If the owner opens the same old file twice on a device that is behind, the two new files can have the same version. The message about the clock is there to avoid this.
+
 The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ## Use the engine from Rust
@@ -201,6 +225,27 @@ The browser side has three parts:
 | `xtask/src` | The `dist` task: `engine.rs` compiles the WebAssembly, `page.rs` puts everything into one file |
 
 The page never touches the vault itself. `app.js` sends each request to `engine.js`, which runs in a Web Worker because opening a vault is slow on purpose. If a browser refuses the worker, the page runs the same code itself.
+
+### How the owner edits
+
+The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putFiche`, `removeFiche`, `setVisible`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
+
+In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
+
+### Why the page reopens the last saved vault
+
+Saving writes a new file, but the open page is still the old one, with the old vault inside. Without care, this would happen:
+
+1. The owner changes a password and saves. The new file is right.
+2. The owner locks the vault, then types the passphrase again in the same page.
+3. The page opens the vault that it contains: the old one. The change seems to be lost.
+4. The owner changes something else and saves. This file is the newest, but it has the old password. **The first change is really lost.**
+
+So the page keeps the last saved vault in memory, still encrypted, and opens this one after a lock (`vaultJson` in `app.js`). The lock screen shows its version. The other solution was to refuse to open the page again and to ask for the new file. It was rejected because finding a file again is hard on a phone.
+
+One limit remains: a page that is reloaded, or opened again from the old file, shows the old vault, because a page cannot change its own file. This is why the message after a save names the file that is replaced.
+
+### How a file is written
 
 A vault file is always written by the page that is open. The first statement of `app.js` copies the page before anything changes it. `vaultFile` puts a new vault in this copy, and `download` gives the result to the person. Keep this copy first: a change made to the page before it would end up in every saved file.
 

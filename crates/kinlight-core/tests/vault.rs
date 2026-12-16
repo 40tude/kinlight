@@ -178,7 +178,7 @@ fn nothing_readable_leaks_in_the_file() {
 
 #[test]
 fn every_save_renews_all_ciphertexts_but_not_the_salt() {
-    let f = family();
+    let mut f = family();
     let before: Value = serde_json::from_str(&f.vault.to_json()).unwrap();
     let again = f.owner.save(f.vault.version().clone()).unwrap();
     let again: Value = serde_json::from_str(&again.to_json()).unwrap();
@@ -194,6 +194,43 @@ fn every_save_renews_all_ciphertexts_but_not_the_salt() {
             assert!(new.all(|new| new[field] != old[field]));
         }
     }
+}
+
+#[test]
+fn a_late_clock_never_makes_a_new_file_look_old() {
+    let f = family();
+    // The file of 2026 is changed on an old phone that believes it is 2024.
+    let mut owner = open_owner(&f.vault, OWNER);
+    let wrong = version("20240303_091500");
+    assert!(owner.is_clock_behind(&wrong));
+    let saved = owner.save(wrong.clone()).unwrap();
+    assert_eq!(saved.version().as_str(), "20261216_112544");
+
+    // A second save, still on this phone, is newer again.
+    let again = owner.save(wrong).unwrap();
+    assert_eq!(again.version().as_str(), "20261216_112545");
+    assert!(open_beneficiary(&again, PIERRE).fiches().len() > 0);
+
+    // Back on a device on time, the version is the real time again.
+    let mut owner = open_owner(&again, OWNER);
+    let now = version("20261217_080000");
+    assert!(!owner.is_clock_behind(&now));
+    assert_eq!(owner.save(now.clone()).unwrap().version(), &now);
+}
+
+#[test]
+fn quick_saves_are_ordered_without_a_warning() {
+    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    let now = version("20261216_112543");
+    assert!(!owner.is_clock_behind(&version("20000101_000000")));
+    let first = owner.save(now.clone()).unwrap();
+    assert_eq!(first.version(), &now);
+    let second = owner.save(now.clone()).unwrap();
+    assert!(second.version() > first.version());
+    assert!(!owner.is_clock_behind(&now));
+    // One minute is tolerated after the last save, at 11:25:44, and no more.
+    assert!(!owner.is_clock_behind(&version("20261216_112444")));
+    assert!(owner.is_clock_behind(&version("20261216_112443")));
 }
 
 #[test]
@@ -414,7 +451,7 @@ fn relabeled_version_opens_nothing() {
 
 #[test]
 fn fiches_cannot_be_damaged_removed_or_swapped_silently() {
-    let f = family();
+    let mut f = family();
     let cut = tampered(&f.vault, |json| json["fiches"] = json!([])).unwrap();
     assert_eq!(open_beneficiary(&cut, PIERRE).damaged_count(), 2);
     assert_eq!(open_owner(&cut, OWNER).damaged_count(), 3);

@@ -37,7 +37,9 @@ Everything else in the file is a convenience. This JSON block, this page and a p
 ```
 
 - Byte strings are in standard Base64 with padding (RFC 4648, section 4).
-- `version` is the UTC save time, `YYYYMMDD_HHMMSS`. A higher value means a newer file.
+- `version` is the UTC save time, `YYYYMMDD_HHMMSS`. A higher value means a newer file. When the clock
+  of the device is behind the opened file, the writer uses the version of that file plus one second, so
+  the value is not always the real time. `docs/DEVELOPERS.md` explains why, with an example.
 - `slots` holds one entry per person, owner included, so 1 to 1000 entries. Nothing tells which entry belongs to whom.
 - `slots` and `fiches` are shuffled at each save.
 - A fiche `id` is `f_` followed by 32 lowercase hexadecimal digits. It is random and does not change from one save to the next.
