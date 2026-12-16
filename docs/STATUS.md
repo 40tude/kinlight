@@ -57,6 +57,33 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-16 (invitation screens)
+
+Not written yet. Example: Marie is the owner, Pierre is the guest.
+
+- **What travels.** Pierre sends Marie a code. Marie sends Pierre a new file, never a code: the entries are
+  in the file, and the first file holds nothing for him. He opens the new file with his own 6 words.
+- **Two choices on the lock screen.** "I have my passphrase" (the current field) and "I've been invited
+  and I don't have a passphrase yet". The wording may change. Reason: a guest who types the 6 words in
+  the first file gets "Wrong passphrase", because only the next file knows them.
+- **Sending the code.** One button copies the code, and the page says what to do next: paste it in a
+  message to the owner, then wait for a call. Key `invite.copy_code` ("Copy the code"), which replaces
+  `invite.send_to_owner`. Rejected: a button that opens an email. The page cannot know which mail the
+  person uses: someone on Gmail in the browser would see Outlook open.
+- **Closing the page too early.** Pierre copies the code and closes the page, then Marie calls to compare
+  the control words, which were on that page. He opens the file again, types his 6 words, and finds the
+  same code and the same control words: they are always computed the same way. Rejected: writing the
+  control words down, because they could be confused with the 6 words, and sending them with the code,
+  because whoever replaces the code would replace them too.
+  Limit: if he types a wrong word that is also in the word list, the page cannot know it and shows another
+  code and other control words. When the words differ on the phone, first check the 6 words on his paper.
+- **Side by side on one computer.** No special screen: the code is copied from one tab to the other, and
+  the page of the owner says that comparing the control words is not needed when the guest is there. The
+  guest still writes down the 6 words without showing them.
+- **Updates, for the guide and not for the page.** The owner first lists every account, then sends a new
+  file about once a year and after each important change (bank, phone, email). The beneficiary keeps the
+  messages received and opens the most recent file when the day comes. No automatic reminder in V1.
+
 ## Decided on 2026-12-16 (save)
 
 The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not always the real time" and
@@ -131,12 +158,14 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - A damaged fiche blocks nobody: the other fiches are shown, and the UI must warn clearly and
   suggest another copy (`damaged_count`). The owner cannot save until they accept the loss
   (`OwnerVault::accept_loss`). Documented in `docs/FORMAT-v1.md` section 4 and spec S-14.
-- The invitation button is a string key, `invite.send_to_owner` ("Send to owner"), with no name in
+- Replaced, see "invitation screens". The invitation button is a string key, `invite.send_to_owner` ("Send to owner"), with no name in
   it because no name is readable in the file.
 - Spec updated for V1: section 7 (algorithms, quantum limits) and section 4.10 (invitation).
 
 ## Backlog
 
+- Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
+  which file to keep.
 - "Visible par": dropdown multi-select with search (scales to ~50 beneficiaries).
 - Test on Firefox (desktop + mobile) and Safari (iPhone).
 
@@ -146,6 +175,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-16: Invitation screens discussed step by step and decided.
 - 2026-12-16: The owner edits the entries, chooses who sees them and saves a new file. Rules for a late
   clock and for a lock after a save decided and documented.
 - 2026-12-16: Vault files carry the name of the owner, blank page renamed `kinlight_creator.html`. The

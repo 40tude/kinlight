@@ -107,7 +107,7 @@ Glossaire complémentaire :
 | Libellé cité (FR) | Proposition en-US | Clé de texte (exemple) | Où |
 | --- | --- | --- | --- |
 | « Je suis invité(e) » | I’ve been invited | invite.start | 4.10 |
-| « Envoyer au titulaire » | Send to owner | invite.send\_to\_owner | 4.10 |
+| « Copier le code » | Copy the code | invite.copy\_code | 4.10 |
 | « Visible par » | Visible to | entry.visible\_to | V-02, V-10 |
 | « Enregistrer » | Save | vault.save | F-42 |
 | « Créer mon coffre » | Create my vault | vault.create | F-43 |
@@ -225,7 +225,7 @@ En V0, un seul type de fiche, saisi à la main dans l'éditeur : titre, URL, ide
 - F-41 (M) Ajouter, modifier, supprimer une fiche ; une procédure est optionnelle. La suppression demande une confirmation. Fait en V0 et en V1.
 - F-42 (M) Enregistrer = télécharger un nouveau fichier kinlight\_vault\_Prénom\_NOM\_AAAAMMJJ\_HHMMSS.html, au nom du titulaire, pour qu'un bénéficiaire distingue les coffres qu'il reçoit (décidé le 16 décembre 2026). L'interface dit « Save », jamais « download ». Un bandeau signale les modifications non enregistrées, et la page avertit avant qu'elles soient perdues (verrouillage, fermeture, rechargement). Après un enregistrement, la page nomme le nouveau fichier et dit qu'il remplace celui qui a été ouvert. Si le titulaire verrouille puis rouvre la même page, elle ouvre le dernier coffre enregistré, et non celui du fichier d'origine : sinon il verrait l'ancien contenu, et l'enregistrement suivant effacerait ses modifications (décidé le 16 décembre 2026). Une page rechargée rouvre toujours son propre fichier. Fait en V0 et en V1.
 - F-43 (M) Premier lancement : écran « créer mon coffre » qui affiche la phrase de passe du titulaire, tirée au hasard, la fait noter puis retaper, et avertit qu'elle est irrécupérable. Le nom du titulaire se corrige pendant la création, sans changer la phrase de passe ; une fois le coffre créé, il ne peut plus être modifié (limite acceptée le 16 décembre 2026). Fait en V1.
-- F-44 (M) Langue, décidée le 16 décembre 2026. Tous les textes visibles sont en anglais américain (en-US) : interface web, outil en ligne de commande, messages d’erreur. Plus aucun texte d’interface n’est écrit en français. (M) L’interface web est prête pour d’autres langues dès le départ : tous ses textes sont dans un seul fichier, appelés par une clé (ex. invite.send\_to\_owner), et aucun texte n’est écrit en dur dans les pages. Seul l’en-US est livré en V1 ; l’outil en ligne de commande reste en anglais. (C) Autres langues ensuite, le français en premier, par simple ajout d’un fichier de textes, langue choisie d’après le navigateur et modifiable. La liste de mots BIP-39 (phrases de passe, mots de contrôle) reste anglaise quelle que soit la langue de l’interface, car elle fait partie du format (S-04).
+- F-44 (M) Langue, décidée le 16 décembre 2026. Tous les textes visibles sont en anglais américain (en-US) : interface web, outil en ligne de commande, messages d’erreur. Plus aucun texte d’interface n’est écrit en français. (M) L’interface web est prête pour d’autres langues dès le départ : tous ses textes sont dans un seul fichier, appelés par une clé (ex. invite.copy\_code), et aucun texte n’est écrit en dur dans les pages. Seul l’en-US est livré en V1 ; l’outil en ligne de commande reste en anglais. (C) Autres langues ensuite, le français en premier, par simple ajout d’un fichier de textes, langue choisie d’après le navigateur et modifiable. La liste de mots BIP-39 (phrases de passe, mots de contrôle) reste anglaise quelle que soit la langue de l’interface, car elle fait partie du format (S-04).
 - F-45 (C) Import CSV des mots de passe exportés des navigateurs (Chrome, Edge, Firefox, Bitwarden), souvent plusieurs centaines, avec choix des colonnes et aperçu.
 - F-46 (S) Recherche plein texte et filtres (criticité, type de fiche).
 
@@ -299,11 +299,11 @@ Principe : la page tire de la phrase de passe du bénéficiaire un code d'invita
 **La procédure, identique pour tout le monde**
 
 1. Le titulaire envoie le fichier Kinlight (e-mail, clé USB ou en mains propres). Ce fichier ne contient rien de lisible pour l'invité.
-2. L'invité ouvre le fichier, clique « Je suis invité(e) », reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
-3. La page affiche un code d'invitation et un bouton « Envoyer au titulaire » (en-US : « Send to owner », clé invite.send\_to\_owner), sans son nom, car aucun nom n’est lisible dans le fichier. L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
+2. L'invité ouvre le fichier. L'écran distingue deux cas : « j'ai ma phrase de passe » et « je suis invité(e) et je n'en ai pas encore ». Il clique « Je suis invité(e) », reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
+3. La page affiche un code d'invitation et un bouton « Copier le code » (en-US : « Copy the code », clé invite.copy\_code), et explique la suite : coller le code dans un message au titulaire, puis attendre son appel. L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret. La page n'ouvre pas d'e-mail elle-même, car elle ne peut pas savoir quelle messagerie la personne utilise (décidé le 16 décembre 2026). L'invité peut ensuite fermer la page : s'il rouvre le fichier et retape sa phrase de passe, il retrouve le même code et les mêmes mots de contrôle.
 4. Au téléphone, l'invité lit les 4 mots de contrôle affichés par sa page ; le titulaire vérifie que son éditeur affiche les mêmes. Les deux voix servent de signature : personne n'a remplacé le code en route.
 5. Le titulaire colle le code dans son éditeur, coche les fiches visibles et enregistre.
-6. Le titulaire envoie le nouveau fichier. L'invité l'ouvre avec sa phrase de passe : c'est fini.
+6. Le titulaire envoie le nouveau fichier (un fichier, pas un code). L'invité l'ouvre avec sa phrase de passe : c'est fini. Le premier fichier, lui, refuse toujours cette phrase de passe.
 
 L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le nouveau le remplace) et aucune clé privée à garder : sa phrase de passe est sa clé, recalculée à chaque ouverture.
 
@@ -311,7 +311,7 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 
 | Cas | Déroulé |
 | --- | --- |
-| Conjoint sans compétence technique | Étapes 2 et 5 côte à côte sur l'ordinateur du titulaire ; c'est le conjoint qui note et retape sa phrase de passe, sans que le titulaire la voie. Les étapes 3 et 4 disparaissent. |
+| Conjoint sans compétence technique | Étapes 2 et 5 côte à côte sur l'ordinateur du titulaire ; c'est le conjoint qui note et retape sa phrase de passe, sans que le titulaire la voie. Le code passe d'un onglet à l'autre par copier-coller, sans écran spécial, et la comparaison des mots de contrôle est inutile. |
 | Proche technique à distance | Les 6 étapes, en autonomie. |
 | Personne âgée à distance | Les 6 étapes, guidée au téléphone par le titulaire. Elle fait seule une chose : écrire sur sa carte la phrase de passe affichée, puis la retaper. Repli : en personne à la prochaine visite. |
 

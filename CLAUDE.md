@@ -53,7 +53,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - The page draws the beneficiary's passphrase on their own device; the owner never knows it.
 - Remote flow: beneficiary opens the file, clicks `invite.start` ("I've been invited"), gets a
   generated passphrase, gets an **invitation code** = X25519 public key derived from that
-  passphrase via Argon2id. Code is sent in clear with `invite.send_to_owner` ("Send to owner");
+  passphrase via Argon2id. The page copies the code (`invite.copy_code`, "Copy the code") and
+  the beneficiary sends it in clear, with the tool of their choice;
   both sides confirm **4 control words** (`invite.control_words`, "Control words") by phone.
   The owner adds the person and sends a new file. File and passphrase never travel on the
   same channel. Hide all crypto words in the UI: say "Invitation code" and "Control words".

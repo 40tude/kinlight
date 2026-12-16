@@ -122,11 +122,37 @@ When the owner saves, all the fiche keys are drawn again and all the slots are r
 
 The owner must never know the passphrase of a beneficiary, yet must be able to fill their slot. Public-key encryption solves this: the passphrase gives a pair of keys, one secret and one public. The public key can only lock.
 
-1. The beneficiary opens the file. The page draws a passphrase for them.
-2. The page computes the invitation code, which contains the public key.
-3. The beneficiary sends the code to the owner, by email for example.
-4. Both compare the control words by phone.
-5. The owner adds the person, chooses the fiches they see, saves, and sends the new file.
+Here is the whole story with two people who are far from each other. Marie is the owner, Pierre is the guest. **The screens of steps 4 to 8 are not written yet**; the engine is ready.
+
+**Prepare**
+
+1. Marie opens `kinlight_creator.html`, only once. The page draws her 6 words, she writes them down and types them back. Her vault is saved as a new file.
+2. Marie adds her entries and saves. Each save writes a new file, and only the last one counts. She is still the only person who can open it.
+
+**Invite**
+
+3. Marie sends this file to Pierre, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
+4. Pierre opens the file and says that he has been invited. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
+5. The page computes an **invitation code** from his passphrase. Pierre copies it and sends it to Marie in a message. It is not a secret: it can only lock a slot for Pierre, not open it. He can then close the page.
+6. Marie opens her vault and pastes the code. Her page shows **4 control words**.
+7. They compare the control words by phone. If Pierre closed the page, he opens the file again and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
+8. Marie types the name of Pierre, ticks the entries that he can see, and saves. The new file has a slot for him.
+9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more.
+
+**Later**
+
+10. Marie changes her vault, saves and sends the new file, about once a year and after each important change. Pierre keeps the same passphrase. No new invitation is needed.
+11. When something serious happens to Marie, Pierre opens the last file that he received, with his paper.
+
+When both people share one computer, the code is copied from one tab to the other and step 7 is not needed.
+
+Three traps for a developer:
+
+- **Pierre is in no file before step 8.** If he types his 6 words in the first file to open it, he gets "Wrong passphrase".
+- **The page of Pierre saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
+- **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
+
+The reasons for these choices are in [STATUS.md](STATUS.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ### Why a version is not always the real time
 
@@ -151,8 +177,6 @@ Two other solutions were rejected:
 - Refusing to save until the clock is right: after one save on a device set to 2031, the vault would be blocked until 2031.
 
 One limit remains. A page knows only the file that it opened. If the owner opens the same old file twice on a device that is behind, the two new files can have the same version. The message about the clock is there to avoid this.
-
-The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ## Use the engine from Rust
 
