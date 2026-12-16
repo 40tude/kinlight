@@ -20,7 +20,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - `docs/cahier_des_charges.md` — full specification (French). Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
 - `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format
-  `kinlight-v1` must be documented the same way in `docs/FORMAT.md`.
+  `kinlight-v1` is documented the same way in `docs/FORMAT-v1.md`.
 - `prototypes/v0/tools/` — working JS mockup (vanilla JS + WebCrypto + hash-wasm). Frozen: read it, do not extend it.
 
 ## Decisions already made (do not revisit without the user)

@@ -284,7 +284,7 @@ Principe : la page tire de la phrase de passe du bénéficiaire un code d'invita
 
 1. Le titulaire envoie le fichier Kinlight (e-mail, clé USB ou en mains propres). Ce fichier ne contient rien de lisible pour l'invité.
 2. L'invité ouvre le fichier, clique « Je suis invité(e) », choisit ou génère sa phrase de passe (5 mots proposés), la tape deux fois et la note sur une carte.
-3. La page affiche un code d'invitation et un bouton « Envoyer à \<titulaire> ». L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
+3. La page affiche un code d'invitation et un bouton « Envoyer au titulaire » (sans son nom, car aucun nom n'est lisible dans le fichier). L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret.
 4. Au téléphone, l'invité lit les 4 mots de contrôle affichés par sa page ; le titulaire vérifie que son éditeur affiche les mêmes. Les deux voix servent de signature : personne n'a remplacé le code en route.
 5. Le titulaire colle le code dans son éditeur, coche les fiches visibles et enregistre.
 6. Le titulaire envoie le nouveau fichier. L'invité l'ouvre avec sa phrase de passe : c'est fini.
@@ -362,11 +362,31 @@ Le titulaire ouvre le fichier avec sa phrase de passe, le modifie, puis l'enregi
 
 ## 7. Sécurité et cryptographie
 
-Aucune cryptographie maison : uniquement des primitives standard, auditées, documentées. Avec une phrase de passe longue, cette combinaison résiste aussi aux ordinateurs quantiques connus (le chiffrement symétrique 256 bits n'est affaibli que de moitié par l'algorithme de Grover).
+Aucune cryptographie maison : uniquement des algorithmes standard, documentés et publics, assemblés selon des normes publiées. Le détail exact, suffisant pour écrire un décodeur, est dans `docs/FORMAT-v1.md`.
 
-- S-01 (M) Dérivation de clé : Argon2id (RFC 9106). V0 : 64 Mio, 3 passes, parallélisme 1, un sel par fichier ; ouverture en moins de 1 s sur PC et sur téléphone (Chrome mobile). ??? Valeurs définitives pour la v1, à vérifier sur un téléphone d'entrée de gamme.
-- S-02 (M) Chiffrement authentifié : AES-256-GCM (WebCrypto) en V0. XChaCha20-Poly1305, qui tolère mieux les nonces aléatoires, est envisagé pour la v1.
-- S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot) chiffré avec la clé tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. Fait en V0.
+**Ce qui est utilisé en V1 (format « kinlight-v1 »)**
+
+| Étape | Algorithme | Norme |
+| --- | --- | --- |
+| Phrase de passe vers clé | Argon2id, 64 Mio, 3 passes, parallélisme 1, sel de 16 octets propre au coffre | RFC 9106 |
+| Paire de clés de chaque personne (titulaire compris) | X25519, recalculée à partir de la phrase de passe | RFC 7748, RFC 9180 |
+| Chiffrement du tiroir de chaque personne | HPKE : X25519, HKDF-SHA256, AES-256-GCM | RFC 9180 |
+| Chiffrement de chaque fiche | AES-256-GCM, clé aléatoire de 256 bits par fiche et par enregistrement | NIST SP 800-38D |
+| Empreinte du coffre et somme de contrôle du code d'invitation | SHA-256 | FIPS 180-4 |
+
+Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519-dalek`, `hpke`. La bibliothèque `hpke` n'a pas d'audit formel connu, seulement une revue de sécurité par Cloudflare sur une version antérieure (0.8).
+
+**Ordinateurs quantiques**
+
+- Argon2id, SHA-256 et AES-256 résistent aux attaques quantiques connues. L'algorithme de Grover réduit la sécurité d'une clé AES de 256 bits à l'équivalent de 128 bits, ce qui reste hors de portée.
+- X25519 ne résiste pas : un grand ordinateur quantique, qui n'existe pas aujourd'hui, pourrait retrouver une clé privée à partir de la clé publique.
+- Conséquence : celui qui possède à la fois le fichier et le code d'invitation d'un bénéficiaire pourrait un jour ouvrir le tiroir de ce bénéficiaire, donc lire les fiches que cette personne voit, et elles seules.
+- Le fichier seul ne suffit pas, car aucune clé publique de bénéficiaire ou de titulaire n'y est lisible. Le tiroir du titulaire n'est pas concerné, car sa clé publique ne circule jamais.
+- Une variante résistante existe (X25519 combiné à ML-KEM-768), mais le code d'invitation passerait de 83 à environ 2000 caractères. Elle n'est pas retenue pour la V1.
+
+- S-01 (M) Dérivation de clé : Argon2id (RFC 9106), 64 Mio, 3 passes, parallélisme 1. Valeurs retenues pour la V1, identiques à la V0 (ouverture en moins de 1 s sur PC et sur téléphone, Chrome mobile). Le sel est propre au coffre et ne change jamais : le changer obligerait à réinviter tous les bénéficiaires.
+- S-02 (M) Chiffrement authentifié : AES-256-GCM, en V0 comme en V1. XChaCha20-Poly1305 n'est pas retenu : chaque clé de fiche ne sert qu'une fois, donc son avantage sur les nonces aléatoires est sans objet. La version du fichier est authentifiée : on ne peut pas faire passer une vieille copie pour une récente.
+- S-03 (M) Chiffrement par enveloppe : chaque fiche a sa propre clé aléatoire. Chaque personne a un « tiroir » (slot), chiffré avec HPKE vers la clé publique tirée de sa phrase de passe, qui contient les clés des fiches qu'elle peut lire. Le tiroir du titulaire contient en plus la clé publique de chaque bénéficiaire et la table « qui voit quoi », ce qui lui permet de réenregistrer sans connaître leurs phrases de passe. En V0, il contenait leur clé secrète ; ce n'est plus le cas en V1.
 - S-04 (M) Phrase de passe : plusieurs mots ; l'outil refuse les phrases de passe trop faibles. Cible : générée par l'outil, environ 5 à 6 mots tirés au hasard (type Diceware). Générateur au backlog.
 - S-05 (M) ZIP chiffré et ZIP classique rejetés (chiffrement faible ou mal implémenté selon les outils).
 - S-06 (M) Rien ne quitte le navigateur en clair : pas de serveur, pas d'analyse d'audience, pas de ressource externe chargée par la page.
@@ -375,8 +395,9 @@ Aucune cryptographie maison : uniquement des primitives standard, auditées, doc
 - S-09 (M) Garantie « zéro connaissance » : personne d'autre que les détenteurs d'une phrase de passe ne peut lire le coffre, car tout se passe dans le navigateur et aucune phrase de passe ni clé ne quitte l'appareil. Garantie vérifiable (code ouvert, pas de serveur), à expliquer en langage simple. ??? Audit de sécurité externe avant une diffusion publique ?
 - S-10 (M) Mauvaise phrase de passe : le seul message est « Phrase de passe incorrecte. », sans aucun indice sur la forme attendue (mots, tirets, longueur). Fait en V0.
 - S-11 (M) Le titulaire a sa propre phrase de passe, qui ouvre tout et permet de modifier. Il peut la changer. Perdue, le coffre est perdu : aucun mécanisme de récupération. Fait en V0.
-- S-12 (S) Ce qui reste visible sans phrase de passe : nombre de tiroirs (≈ personnes), nombre de fiches et taille approximative. ??? Bourrage (padding) des fiches en v1.
-- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id. Le titulaire y chiffre le tiroir du bénéficiaire ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle tirés d'une empreinte du code protègent contre sa substitution. À prototyper.
+- S-12 (S) Ce qui reste visible sans phrase de passe : date d'enregistrement, nombre de tiroirs (≈ personnes), nombre de fiches, et taille de chacun arrondie au Kio supérieur (V1).
+- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d'un faux code donnant les mêmes mots. Fait dans le cœur Rust, interface à faire.
+- S-14 (M) Fiche abîmée : le bénéficiaire lit les autres fiches, et l'interface l'avertit clairement qu'une fiche (ou plusieurs) est abîmée et qu'il faut essayer une autre copie du coffre. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle.
 
 **Points ouverts**
 

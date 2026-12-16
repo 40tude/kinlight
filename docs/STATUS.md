@@ -16,7 +16,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `CLAUDE.md` + this file.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
 - `kinlight-core`: key derivation, fiche encryption, one slot per person, JSON container,
-  owner edits, invitation code and 4 control words. 50 tests, clippy clean.
+  owner edits, invitation code and 4 control words. 52 tests, clippy clean.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
   with the Rust crates.
 
@@ -29,7 +29,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 1. `kinlight-cli`: decode a vault from its HTML or JSON file, tested on the test vectors.
 2. `kinlight-wasm`: bindings. Needs `getrandom` with the `wasm_js` feature (checked: the core
    compiles for wasm32 this way).
-3. Measure Argon2id in the browser on an entry-level phone (see open decisions).
+3. Measure the opening time in the browser on an entry-level phone.
 4. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens.
 5. Real-user tests: invitation with spouse (in person) and a remote person (by phone).
 
@@ -44,6 +44,14 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Control words come from the English BIP-39 list (same list as Ledger). The UI must say that
   they are not a recovery phrase and open nothing.
 
+- Argon2id stays at 64 MiB and 3 passes, as in V0. Final: changing it later would mean inviting
+  every beneficiary again.
+- A damaged fiche does not block a beneficiary: the other fiches are shown, and the UI must warn
+  clearly and suggest another copy (`BeneficiaryView::damaged_count`).
+- The invitation button reads "Envoyer au titulaire": no name is readable in the file.
+- Spec updated for V1: section 7 (algorithms, quantum limits) and section 4.10, step 3. To copy
+  into the living spec on claude.ai, of which `docs/cahier_des_charges.md` is an export.
+
 ## Backlog
 
 - Passphrase generator (words, uppercase, hyphens).
@@ -53,22 +61,19 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Open decisions
 
-None blocks the CLI decoder. The first one must be settled before `v1.0.0`, because it cannot
-change afterwards without inviting every beneficiary again.
+None blocks the CLI decoder.
 
-1. **Argon2id cost.** 64 MiB and 3 passes, as in V0. To confirm on an entry-level phone.
-2. **Weak passphrases.** The core refuses only an empty passphrase or one with a space. V0 also
-   asked for a minimum number of words and characters. Which rule for V1, and is it blocking?
-3. **Damaged fiche.** Today one damaged fiche prevents the whole vault from opening. Should a
-   beneficiary see the other fiches, with a warning?
-4. **"Envoyer à \<titulaire>" button (spec 4.10).** The page cannot show the name of the owner
-   to a guest, because no name is readable in the file. Use "Envoyer au titulaire"?
-5. **Spec section 7, quantum computers.** The claim no longer fully holds: an intercepted
-   invitation code plus the file would let a future quantum computer open that slot. Known limit,
-   documented in `docs/FORMAT-v1.md`. The sentence in the spec needs an update.
+1. **Weak passphrases.** The core refuses only an empty passphrase or one with a space. V0 asked
+   for 5 words and 20 characters, judged not enough. Proposal, to be confirmed: the page offers 6
+   words drawn at random from 2048 (66 bits); a passphrase picked by hand needs at least 6
+   different words of 3 letters or more, otherwise it is refused.
+2. **Damaged fiche, owner side.** A beneficiary reads the other fiches and is warned. The owner
+   still cannot open such a file, because saving would lose the fiche. Should the owner open it
+   too, with saving blocked until they accept the loss?
 
 ## Log
 
+- 2026-12-16 — Damaged fiches no longer block beneficiaries; spec section 7 rewritten for V1.
 - 2026-12-16 — `kinlight-core` written and tested, format documented, test vectors cross-checked
   by an independent decoder.
 - 2026-12-16 — Repo public, tags `proto-v-1`, `proto-v0`. V1 = Rust -> WASM core decided.
