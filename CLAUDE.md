@@ -1,0 +1,100 @@
+# CLAUDE.md — Kinlight
+
+Kinlight is a digital legacy vault: an owner stores passwords and step-by-step procedures
+that loved ones will need if something serious happens. Everything lives in **one
+self-contained encrypted HTML file** that opens offline, in any browser, for decades.
+
+## Session protocol (mandatory)
+
+1. **At session start**: read `docs/STATUS.md` (where the project stands) before doing anything.
+2. **At session end** (or after any milestone): update `docs/STATUS.md` (phase, done, in progress,
+   next, open decisions, one dated log line) and commit it with the work.
+3. Product decisions are made in a separate planning space (claude.ai project) that reads
+   `docs/STATUS.md` from the public GitHub repo. If a task needs a product decision not
+   recorded here or in the spec, ask the user and record the answer in `docs/STATUS.md`
+   under "Open decisions" — do not invent one.
+
+## Key references
+
+- `docs/STATUS.md` — progress, single source of truth.
+- `docs/cahier_des_charges.md` — full specification (French). Sections 4.9 (views) and
+  4.10 (invitation procedure) are the most relevant for V1.
+- `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format
+  `kinlight-v1` must be documented the same way in `docs/FORMAT.md`.
+- `prototypes/v0/tools/` — working JS mockup (vanilla JS + WebCrypto + hash-wasm). Frozen: read it, do not extend it.
+
+## Decisions already made (do not revisit without the user)
+
+**Form factor**
+- One self-contained HTML file = app + encrypted data. No server, no hosting, no account,
+  no native app. Copies are spread via email, USB, cloud, notary.
+- Must stay readable without our code: open, documented format; an independent decoder must exist.
+
+**Crypto**
+- Argon2id (KDF) + AES-256-GCM. Standard, audited libraries only. No homemade crypto.
+- Envelope encryption: one random key per fiche; one **slot** per person (owner + each
+  beneficiary) wraps the keys that person may read. Same file, different views.
+- Wrong passphrase gives **no hints** (no "close", no per-slot info).
+- Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
+
+**People and views**
+- Owner (*Titulaire*) edits; beneficiaries (*Bénéficiaires*) read only.
+- Beneficiary requires NOM + Prénom. Cap `MAX_BENEFICIARIES = 999`; warn above 10.
+- A new beneficiary sees nothing by default; the owner ticks what each person sees.
+- Edit/delete beneficiaries and change passphrases are supported.
+
+**Invitation (V1)**
+- The beneficiary always chooses their own passphrase; the owner never knows it.
+- Remote flow: beneficiary opens the file, clicks "Je suis invité(e)", chooses/generates a
+  passphrase, gets an **invitation code** = X25519 public key derived from that passphrase
+  via Argon2id. Code is sent in clear; both sides confirm **4 control words** by phone.
+  The owner adds the person and sends a new file. File and passphrase never travel on the
+  same channel. Hide all crypto words in the UI ("code d'invitation", "mots de contrôle").
+
+**V1 architecture**
+- `crates/kinlight-core`: pure Rust, no I/O — format `kinlight-v1`, crypto, invitation.
+  RustCrypto crates (`argon2`, `aes-gcm`) + `x25519-dalek`.
+- `crates/kinlight-wasm`: wasm-bindgen wrapper used by the browser UI.
+- `crates/kinlight-cli`: native independent decoder built from the same core.
+- `web/`: UI in plain HTML/CSS/JS (no framework). `xtask` inlines the WASM (base64) and
+  the vault into **one** HTML file.
+- Versioning: milestones are git tags (`proto-v-1`, `proto-v0`, `v1.0.0`…). The format id
+  is stored in every vault. Vault content version = timestamp `YYYYMMDD_HHMMSS`.
+
+## Vocabulary (French UI)
+
+| FR (UI) | EN (code) | Meaning |
+|---|---|---|
+| Titulaire | owner | person who builds the vault |
+| Bénéficiaire | beneficiary | person who may read part of it |
+| Coffre | vault | the HTML file |
+| Fiche | fiche / entry | one element (URL, id, password, notes, optional procedure) |
+| Procédure | procedure | checklist inside a fiche |
+| phrase de passe | passphrase | secret that **opens the vault** |
+| mot de passe | password | secret **stored inside a fiche** |
+
+Never mix "phrase de passe" and "mot de passe" in UI text.
+
+## Conventions
+
+- UI text in French. Code comments, identifiers, commit messages and docs for developers in US English.
+- Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`).
+- Platform: Windows 11, PowerShell 7 (give PowerShell commands, not bash). Repo lives in OneDrive.
+- Build output must stay **outside OneDrive**: `.cargo/config.toml` (git-ignored, see
+  `.cargo/config.toml.example`) sets `target-dir`. `-C target-cpu=native` is scoped to
+  `x86_64-pc-windows-msvc` only — never for wasm32 or binaries shipped to others.
+
+## Safety rules (public repo)
+
+- **Never commit a real vault.** `coffre_2*.html` and `*.kinlight.html` are git-ignored; keep it so.
+- Fake data only, and only in `prototypes/` and `test-vectors/` (GitGuardian excludes them).
+- Never print, log or persist passphrases or decrypted content (including in tests' output).
+
+## Commands
+
+```powershell
+cargo build --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo run -p kinlight-cli
+```
