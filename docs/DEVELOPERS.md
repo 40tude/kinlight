@@ -14,7 +14,7 @@ The engine and a command-line decoder are written and tested. There is no graphi
 |---|---|---|
 | `crates/kinlight-core` | File format, encryption, invitations | Working |
 | `crates/kinlight-cli` | Command-line decoder, read only | Working |
-| `crates/kinlight-wasm` | Bridge between the engine and the browser | Opens a vault, read only |
+| `crates/kinlight-wasm` | Bridge between the engine and the browser | Working, not used by a page yet |
 | `xtask` | Will build the single HTML file | Placeholder |
 | `web` | Browser interface | Empty |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |

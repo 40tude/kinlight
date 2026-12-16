@@ -3,12 +3,13 @@
 
 use std::fmt::{self, Display, Formatter};
 
-use wasm_bindgen::{JsError, JsValue};
+use js_sys::{Array, Reflect};
+use wasm_bindgen::JsValue;
 
 /// Why a call failed.
 ///
 /// JavaScript receives an `Error` whose `message` is [`code`](Self::code). The page turns this code
-/// into a text of its strings file.
+/// into a text of its strings file. With `orphan_fiches`, the error also has a `ficheIds` array.
 #[derive(Debug)]
 pub struct Error(kinlight_core::Error);
 
@@ -16,15 +17,34 @@ impl Error {
     /// Returns a stable code, meant for the page and not for a person.
     #[must_use]
     pub fn code(&self) -> &'static str {
-        if self.0.is_wrong_passphrase() {
-            "wrong_passphrase"
-        } else if self.0.is_unsupported_format() {
-            "unsupported_format"
-        } else if self.0.is_invalid_vault() {
-            "invalid_vault"
-        } else {
-            "unexpected"
-        }
+        let error = &self.0;
+        let codes = [
+            (error.is_wrong_passphrase(), "wrong_passphrase"),
+            (error.is_unusable_passphrase(), "unusable_passphrase"),
+            (error.is_passphrase_in_use(), "passphrase_in_use"),
+            (error.is_unsupported_format(), "unsupported_format"),
+            (error.is_invalid_vault(), "invalid_vault"),
+            (error.is_invalid_name(), "invalid_name"),
+            (error.is_duplicate_name(), "duplicate_name"),
+            (error.is_too_many_beneficiaries(), "too_many_beneficiaries"),
+            (error.is_missing_title(), "missing_title"),
+            (error.is_not_found(), "not_found"),
+            (error.is_invalid_code(), "invalid_code"),
+            (error.is_foreign_code(), "foreign_code"),
+            (error.is_damaged_fiches(), "damaged_fiches"),
+            (!error.orphan_fiches().is_empty(), "orphan_fiches"),
+        ];
+        codes
+            .into_iter()
+            .find_map(|(applies, code)| applies.then_some(code))
+            .unwrap_or("unexpected")
+    }
+
+    /// Returns the fiches that no beneficiary sees, when they are the reason a save was refused.
+    #[must_use]
+    pub fn fiche_ids(&self) -> Vec<String> {
+        let ids = self.0.orphan_fiches().iter();
+        ids.map(ToString::to_string).collect()
     }
 }
 
@@ -48,6 +68,13 @@ impl std::error::Error for Error {
 
 impl From<Error> for JsValue {
     fn from(error: Error) -> Self {
-        JsError::new(error.code()).into()
+        let thrown = js_sys::Error::new(error.code());
+        let ids = error.fiche_ids();
+        if !ids.is_empty() {
+            let ids: Array = ids.into_iter().map(Self::from).collect();
+            Reflect::set(&thrown, &"ficheIds".into(), &ids)
+                .expect("a new error object accepts properties");
+        }
+        thrown.into()
     }
 }

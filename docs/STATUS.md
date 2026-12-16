@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM opens a vault, no UI yet.
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, no UI yet.
 
 ## Done
 
@@ -23,24 +23,21 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `kinlight-cli`: `kinlight <FILE>` opens an HTML or JSON vault, asks for the passphrase without
   showing it, and prints what this person can see. Tested on `test-vectors/v1`. The hidden input
   itself has no automated test.
+- `kinlight-wasm`: everything the UI needs from the core (opening, owner edits, passphrase generator,
+  invitation, saving). Errors reach the page as codes, such as `wrong_passphrase`. Tested natively;
+  the whole life of a vault was also checked by hand in WebAssembly, under Node.js,
+  and the saved file was read by the independent decoder.
 
 ## In progress
 
-- `kinlight-wasm`: opening a vault works (`Vault`, `View`, `Fiche`, error codes), tested natively and
-  in desktop Chrome. Missing: owner edits, passphrase generator, invitation.
-- Opening time (median): 0.12 s on a PC (Chrome, Edge), 0.10 s on a Galaxy S25 (Edge, file opened
-  from Gmail), about 1 s on a PC with a processor slowed down 6 times. The S25 is a high-end phone:
-  the measurement on a real entry-level phone is still to do. A build with WebAssembly SIMD is
-  slightly slower on both devices, so it is not used.
+- Nothing.
 
 ## Next (V1)
 
-1. `kinlight-wasm`: the remaining bindings, once the opening time is accepted (step 2).
-2. Measure the opening time in the browser on an entry-level phone. Prerequisite before `web/`,
-   because Argon2id 64 MiB / 3 passes is frozen (spec S-01).
-3. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
-   step: the single file of US English texts.
-4. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
+1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. First
+   step: the single file of US English texts. An invitation runs Argon2id twice, about 2.5 s on an
+   old phone: show a waiting message and compute in a Web Worker.
+2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
 
@@ -65,7 +62,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Control words come from the same English BIP-39 list. The UI must not let people confuse the 4
   control words (not a secret, open nothing) with the 6 words of the passphrase (secret).
 - Argon2id stays at 64 MiB and 3 passes, as in V0. Final: changing it later would mean inviting
-  every beneficiary again.
+  every beneficiary again. Confirmed after measuring the opening time in the browser (spec S-01),
+  median: 0.12 s on a PC, 0.10 s on a Galaxy S25, 1.24 s on an old Galaxy with 4 GB of memory. A
+  build with WebAssembly SIMD is slower on all three, so it is not used.
 - A damaged fiche blocks nobody: the other fiches are shown, and the UI must warn clearly and
   suggest another copy (`damaged_count`). The owner cannot save until they accept the loss
   (`OwnerVault::accept_loss`). Documented in `docs/FORMAT-v1.md` section 4 and spec S-14.
@@ -88,7 +87,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
-- 2026-12-16: `kinlight-wasm` opens a vault in the browser. First opening times on a PC.
+- 2026-12-16: Argon2id 64 MiB / 3 passes confirmed after the phone measurements. `web/` can start.
+- 2026-12-16: `kinlight-wasm` written and tested. Opening time measured on a PC and two phones.
 - 2026-12-16: "Entry / Entries" chosen as the English word for *fiche*.
 - 2026-12-16: Spec synced with the language decision (F-44) and the V1 core decisions; this file and
   `CLAUDE.md` brought in line.
