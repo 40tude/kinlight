@@ -279,15 +279,15 @@ Le pire cas sert de procédure par défaut, affichée en premier au bénéficiai
 
 Le coffre reste unique, mais chaque bénéficiaire ne voit que les entrées que le titulaire lui a ouvertes. Exemple : le conjoint voit tout ; un ami ingénieur ne voit que GitHub.
 
-- V-01 (M) Un nouveau bénéficiaire ne voit que ce que le titulaire lui a coché. Un bénéficiaire sans fiche cochée ouvre un coffre vide. Fait en V0.
+- V-01 (M) Un nouveau bénéficiaire ne voit que ce que le titulaire lui a coché. Un bénéficiaire sans fiche cochée ouvre un coffre vide. Fait en V0 et en V1.
 - V-02 (M) Chaque fiche porte une liste de cases « Visible par », un bénéficiaire par ligne (« Prénom NOM »). Fait en V0 et en V1. La colonne CSV « visible\_par » est abandonnée.
-- V-03 (M) Invariant : dès qu'il existe au moins un bénéficiaire, chaque fiche est visible par au moins une personne ; sinon l'enregistrement est refusé et la fiche orpheline est signalée. Fait en V0 et en V1. Un mécanisme plus élaboré (bénéficiaire principal par défaut) est reporté.
+- V-03 (M) Invariant : dès qu'il existe au moins un bénéficiaire, chaque fiche est visible par au moins une personne ; sinon l'enregistrement est refusé et la fiche orpheline est signalée. Fait en V0 et en V1. À l'ajout d'un bénéficiaire, le formulaire liste déjà les fiches que personne ne verrait, sans empêcher l'ajout : une autre personne peut être ajoutée avant d'enregistrer (décidé le 16 décembre 2026). Un mécanisme plus élaboré (bénéficiaire principal par défaut) est reporté.
 - V-04 (M) Une procédure n'a pas de visibilité propre : elle suit sa fiche. Une procédure qui cite d'autres fiches n'est utile qu'à qui les voit toutes ; le récapitulatif V-07 le montre au titulaire.
 - V-05 (M) Un seul fichier pour tout le monde, des vues différentes : chaque fiche a sa propre clé, rangée dans le « tiroir » de chaque personne autorisée (S-03). Fait en V0. L'ancienne règle « un export par bénéficiaire » est abandonnée.
 - V-06 (M) Conséquence acceptée de V-05 : sans phrase de passe, on peut compter les personnes et les fiches et estimer leur taille. Rien d'autre (titres, noms, secrets) n'est lisible.
 - V-07 (S) Tableau récapitulatif pour le titulaire : qui voit quoi. En V0 : la carte Bénéficiaires affiche le nombre de fiches vues par chacun, et le titulaire peut afficher le coffre « comme » un bénéficiaire.
-- V-08 (M) Bénéficiaires identifiés par NOM et Prénom obligatoires, affichés « Prénom NOM », triés par nom ; homonyme refusé (casse ignorée). Ajout, modification, suppression et changement de phrase de passe. Fait en V0.
-- V-09 (M) 999 bénéficiaires au plus (une seule constante, MAX\_BENEFICIARIES, facile à ajuster) ; avertissement au-delà de 10, où le risque de confusion augmente. Fait en V0.
+- V-08 (M) Bénéficiaires identifiés par NOM et Prénom obligatoires, affichés « Prénom NOM », triés par nom ; homonyme refusé (casse ignorée). Ajout, modification, suppression et changement de phrase de passe. Fait en V0 ; en V1, seul l'ajout est fait.
+- V-09 (M) 999 bénéficiaires au plus (une seule constante, MAX\_BENEFICIARIES, facile à ajuster) ; avertissement au-delà de 10, où le risque de confusion augmente. Fait en V0 et en V1.
 - V-10 (M) Backlog : avec beaucoup de bénéficiaires (ex. 50), la liste de cases « Visible par » n'est plus utilisable. Elle devient une liste déroulante à choix multiples, avec défilement et champ de recherche par nom ou prénom ; les personnes cochées restent visibles en tête ou en résumé (« 3 bénéficiaires : … »).
 
 ### 4.10 Remise de la phrase de passe : procédure d'invitation
@@ -299,11 +299,11 @@ Principe : la page tire de la phrase de passe du bénéficiaire un code d'invita
 **La procédure, identique pour tout le monde**
 
 1. Le titulaire envoie le fichier Kinlight (e-mail, clé USB ou en mains propres). Ce fichier ne contient rien de lisible pour l'invité.
-2. L'invité ouvre le fichier. L'écran distingue deux cas : « j'ai ma phrase de passe » et « je suis invité(e) et je n'en ai pas encore ». Il clique « Je suis invité(e) », reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
-3. La page affiche un code d'invitation et un bouton « Copier le code » (en-US : « Copy the code », clé invite.copy\_code), et explique la suite : coller le code dans un message au titulaire, puis attendre son appel. L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret. La page n'ouvre pas d'e-mail elle-même, car elle ne peut pas savoir quelle messagerie la personne utilise (décidé le 16 décembre 2026). L'invité peut ensuite fermer la page : s'il rouvre le fichier et retape sa phrase de passe, il retrouve le même code et les mêmes mots de contrôle.
+2. L'invité ouvre le fichier. L'écran distingue deux cas : « j'ai ma phrase de passe » et « je suis invité(e) ». Il clique « Je suis invité(e) », puis « Tirer ma phrase de passe » (en-US : « Draw my passphrase »), reçoit sa phrase de passe (6 mots tirés au hasard, imposés), la note sur une carte, puis la retape pour vérifier sa copie.
+3. La page affiche un code d'invitation et un bouton « Copier le code » (en-US : « Copy the code », clé invite.copy\_code), et explique la suite : coller le code dans un message au titulaire, puis attendre son appel. L'invité l'envoie par e-mail ou SMS, en clair : ce n'est pas un secret. La page n'ouvre pas d'e-mail elle-même, car elle ne peut pas savoir quelle messagerie la personne utilise (décidé le 16 décembre 2026). L'invité peut ensuite fermer la page : s'il rouvre le fichier, choisit « Je suis invité(e) » puis « J'ai déjà noté ma phrase de passe » (en-US : « I already wrote down my passphrase ») et la retape, il retrouve le même code et les mêmes mots de contrôle.
 4. Au téléphone, l'invité lit les 4 mots de contrôle affichés par sa page ; le titulaire vérifie que son éditeur affiche les mêmes. Les deux voix servent de signature : personne n'a remplacé le code en route.
-5. Le titulaire colle le code dans son éditeur, coche les fiches visibles et enregistre.
-6. Le titulaire envoie le nouveau fichier (un fichier, pas un code). L'invité l'ouvre avec sa phrase de passe : c'est fini. Le premier fichier, lui, refuse toujours cette phrase de passe.
+5. Dans « Ajouter un bénéficiaire », où il a collé le code, le titulaire saisit prénom et nom, coche les fiches visibles et ajoute la personne, puis enregistre. L'ajout seul ne change pas le fichier : plusieurs ajouts et modifications tiennent dans un seul enregistrement (décidé le 16 décembre 2026).
+6. La page nomme les personnes ajoutées à qui envoyer le nouveau fichier. Le titulaire l'envoie (un fichier, pas un code). L'invité l'ouvre avec sa phrase de passe : c'est fini. Le premier fichier, lui, refuse toujours cette phrase de passe.
 
 L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le nouveau le remplace) et aucune clé privée à garder : sa phrase de passe est sa clé, recalculée à chaque ouverture.
 
@@ -317,15 +317,15 @@ L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le
 
 **Exigences**
 
-- I-01 (M) La phrase de passe du bénéficiaire est imposée : 6 mots tirés au hasard par la page. Il ne peut ni la choisir ni la modifier. Le titulaire ne la voit jamais, même en personne.
+- I-01 (M) La phrase de passe du bénéficiaire est imposée : 6 mots tirés au hasard par la page. Il ne peut ni la choisir ni la modifier. Le titulaire ne la voit jamais, même en personne. Fait en V1.
 - I-02 (M) Règle d'or : le fichier et la phrase de passe ne passent jamais par le même canal.
-- I-03 (M) Le code d'invitation peut circuler en clair ; aucun terme technique (« clé publique ») dans l'interface.
-- I-04 (M) 4 mots de contrôle dérivés du code, affichés des deux côtés, vérifiés de vive voix.
+- I-03 (M) Le code d'invitation peut circuler en clair ; aucun terme technique (« clé publique ») dans l'interface. Fait en V1.
+- I-04 (M) 4 mots de contrôle dérivés du code, affichés des deux côtés, vérifiés de vive voix. S'ils diffèrent, l'invité vérifie d'abord ses 6 mots sur son papier, sans les lire ; s'ils diffèrent encore, on arrête. Fait en V1.
 - I-05 (M) Phrase de passe perdue : le bénéficiaire refait une invitation ; le titulaire le réintègre au prochain enregistrement.
-- I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés de la liste anglaise BIP-39 (2048 mots, 66 bits). Fait dans le cœur Rust, interface à faire.
+- I-06 (M) Générateur de phrases de passe : une seule phrase de 6 mots, en majuscules, séparés par des tirets, tirés de la liste anglaise BIP-39 (2048 mots, 66 bits). Fait en V1.
 - I-07 (C) Double de secours sous enveloppe chez le notaire.
 - I-08 (M) Tests réels avant de figer : un conjoint en personne, une personne âgée guidée au téléphone ; noter les blocages et le temps passé. Mesurer en particulier la recopie et la saisie des 6 mots anglais de la phrase de passe (S-04), et vérifier que personne ne confond phrase de passe et mots de contrôle (I-09).
-- I-09 (M) L’interface ne laisse pas confondre les 4 mots de contrôle et les 6 mots de la phrase de passe, tous tirés de la même liste anglaise. Mots de contrôle : pas un secret, n’ouvrent rien, à lire à voix haute. Phrase de passe : secrète, ne jamais la lire au téléphone ni l’envoyer. Titres, consignes et présentation visuelle différents sur chaque écran.
+- I-09 (M) L’interface ne laisse pas confondre les 4 mots de contrôle et les 6 mots de la phrase de passe, tous tirés de la même liste anglaise. Mots de contrôle : pas un secret, n’ouvrent rien, à lire à voix haute. Phrase de passe : secrète, ne jamais la lire au téléphone ni l’envoyer. Titres, consignes et présentation visuelle différents sur chaque écran. Fait en V1 : phrase de passe en majuscules avec tirets dans un cadre noir ; mots de contrôle en minuscules, numérotés, chacun dans une pastille bleue.
 
 ## 5. Biométrie, téléphone, 2FA : les trous dans la raquette
 
@@ -415,7 +415,7 @@ Bibliothèques Rust : `argon2`, `aes-gcm` et `sha2` (projet RustCrypto), `x25519
 - S-10 (M) Mauvaise phrase de passe : un seul message, toujours le même quelle que soit la saisie. Il dit « Phrase de passe incorrecte. », puis conseille de vérifier qu'il n'y a pas d'espace avant ou après, car un copier-coller ou un clavier de téléphone peut en ajouter un (assouplissement décidé le 16 décembre 2026). La saisie n'est pas corrigée : un espace reste une erreur. Aucun autre indice sur la forme attendue (mots, tirets, longueur). Fait en V0, conseil sur les espaces ajouté en V1.
 - S-11 (M) Le titulaire a sa propre phrase de passe, qui ouvre tout et permet de modifier. Il peut la changer. Perdue, le coffre est perdu : aucun mécanisme de récupération. Fait en V0.
 - S-12 (S) Ce qui reste visible sans phrase de passe : prénom et nom du titulaire dans le nom du fichier (accepté le 16 décembre 2026, chacun peut renommer sa copie), date d’enregistrement, nombre de tiroirs (≈ personnes), nombre de fiches, et taille de chacun arrondie au Kio supérieur (V1).
-- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d’un faux code donnant les mêmes mots. L’interface ne doit pas les laisser confondre avec la phrase de passe (I-09). Fait dans le cœur Rust, interface à faire.
+- S-13 (M) Invitation (4.10) : le code d'invitation est une clé publique X25519 dérivée de la phrase de passe du bénéficiaire par Argon2id, accompagnée d'une empreinte du coffre et d'une somme de contrôle. Le titulaire chiffre le tiroir du bénéficiaire vers cette clé ; seule la phrase de passe permet de l'ouvrir. 4 mots de contrôle (liste anglaise BIP-39, 2048 mots, soit 44 bits) protègent contre la substitution du code. Ils sont calculés avec Argon2id, pour rendre très coûteuse la recherche d’un faux code donnant les mêmes mots. L’interface ne doit pas les laisser confondre avec la phrase de passe (I-09). Fait en V1.
 - S-14 (M) Fiche abîmée : le bénéficiaire et le titulaire lisent les autres fiches, et l’interface les avertit clairement qu’une fiche (ou plusieurs) est abîmée et qu’il faut essayer une autre copie du coffre. Côté titulaire, l’enregistrement est bloqué tant qu’il n’a pas accepté explicitement de perdre cette fiche, car elle disparaîtrait des fichiers suivants. Le titre de la fiche abîmée ne peut pas être affiché, car il est chiffré avec elle. Fait en V1.
 
 **Points ouverts**
@@ -523,8 +523,8 @@ Les cinq bloquants du prototype sont levés, sauf le stockage des notes du bén�
 - [ ] Mesurer l’ouverture sur un téléphone d’entrée de gamme, juste après kinlight-wasm et avant l’interface web (S-01).
 - [ ] Valider le mot anglais pour « fiche » (« entry » proposé) et les libellés en-US de la section 2 (issue 1 du dépôt).
 - [ ] Créer le fichier de textes en-US de l’interface web, avec une clé par texte (F-44).
-- [ ] Tester la procédure d'invitation (4.10) avec de vraies personnes, puis la prototyper (S-13).
-- [ ] Générateur de phrases de passe (I-06) : fait dans le cœur Rust, écran à faire.
+- [ ] Tester la procédure d'invitation (4.10) avec de vraies personnes (S-13) ; les écrans sont faits.
+- [x] Générateur de phrases de passe (I-06).
 - [ ] « Visible par » en liste déroulante à choix multiples avec recherche, indispensable au-delà d'une dizaine de bénéficiaires (V-10).
 - [x] Renommer « Enregistrer (télécharger) » en « Enregistrer » (F-42).
 - [x] Écran « créer mon coffre » au premier lancement (F-43).

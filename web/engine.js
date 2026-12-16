@@ -82,6 +82,35 @@ function startEngine(wasm) {
       return wasm_bindgen.generatePassphrase();
     },
 
+    /** Draws the passphrase of a guest. Fails first when the vault is damaged, before they write it down. */
+    drawForGuest(json) {
+      new wasm_bindgen.Vault(json).free();
+      return wasm_bindgen.generatePassphrase();
+    },
+
+    /** Computes what a guest sends and reads to the owner: always the same for the same passphrase. */
+    invite({ json, passphrase }) {
+      const vault = new wasm_bindgen.Vault(json);
+      try {
+        const invitation = vault.invite(passphrase);
+        try {
+          return { code: invitation.code, controlWords: invitation.controlWords };
+        } finally { invitation.free(); }
+      } finally { vault.free(); }
+    },
+
+    /** Returns the control words of a received code, to compare with the ones the guest reads. */
+    controlWords(code) {
+      return owner.controlWords(code);
+    },
+
+    /** Adds a beneficiary who sees the listed `fiches`. Returns their identifier and the new state of the vault. */
+    addBeneficiary({ firstName, lastName, code, fiches }) {
+      const id = owner.addBeneficiary(firstName, lastName, code);
+      for (const fiche of fiches) owner.setVisible(fiche, id, true);
+      return { id, view: readOwner(owner) };
+    },
+
     /** Creates an empty vault: its JSON block and the name of its owner. `version` is the UTC save time. */
     createVault({ firstName, lastName, passphrase, version }) {
       const owner = wasm_bindgen.OwnerVault.create(firstName, lastName, passphrase);

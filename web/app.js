@@ -169,20 +169,50 @@ function download({ name, html }) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-// ---------- create screen ----------
+// ---------- setup screen: the owner creates a vault, or a guest gets an invitation code ----------
 
-/** The passphrase drawn for the owner. Drawn once, forgotten when the vault is created. */
+/** Texts of the steps that both share, marked data-flow in the page. "comeBack" is a guest who closed the page. */
+const FLOWS = {
+  create: {
+    title: "vault.create", passphraseIntro: "create.passphrase_intro", warning: "create.warning",
+    checkTitle: "create.check_title", checkIntro: "create.check_intro", submit: "vault.create",
+  },
+  invite: {
+    title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
+    checkTitle: "create.check_title", checkIntro: "invite.check_intro", submit: "invite.submit",
+  },
+  comeBack: {
+    title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
+    checkTitle: "invite.return_title", checkIntro: "invite.return_intro", submit: "invite.submit",
+  },
+};
+let flow;
+
+function setFlow(name) {
+  flow = name;
+  for (const node of document.querySelectorAll("[data-flow]")) node.textContent = text(FLOWS[flow][node.dataset.flow]);
+  for (const id of ["owner-name", "change-name"]) $(id).hidden = flow !== "create";
+  // A guest who comes back typed a passphrase that this page did not draw, and cannot check.
+  $("show-again").hidden = flow === "comeBack";
+  for (const id of ["leave-check", "words-retype", "type-again"]) $(id).hidden = flow !== "comeBack";
+}
+
+/** The passphrase drawn for this person. Drawn once, forgotten when the steps are over. */
 let drawnPassphrase = "";
 let createdFile;
 
+const SETUP_STEPS = ["name-step", "invited-step", "passphrase-step", "check-step", "code-step", "done-step"];
+
 function showStep(id) {
-  for (const step of ["name-step", "passphrase-step", "check-step", "done-step"]) $(step).hidden = step !== id;
+  for (const step of SETUP_STEPS) $(step).hidden = step !== id;
   // Outside of its own step, the passphrase is not in the page.
   $("drawn-passphrase").textContent = id === "passphrase-step" ? drawnPassphrase : "";
   resetPassphrase("copy");
   setStatus("name-status", "");
   setStatus("check-status", "");
-  $("create-screen").hidden = false;
+  setStatus("invited-status", "");
+  setStatus("copy-status", "");
+  $("setup-screen").hidden = false;
   $(id).querySelector("h2, input").focus();
   window.scrollTo(0, 0);
 }
@@ -214,11 +244,16 @@ async function submitCopy(event) {
   event.preventDefault();
   // As when opening a vault: only the case of A to Z is forgiven, never a space.
   const typed = $("copy").value.replace(/[a-z]/g, (letter) => letter.toUpperCase());
-  if (typed !== drawnPassphrase) {
+  if (flow !== "comeBack" && typed !== drawnPassphrase) {
     setStatus("check-status", text("create.mismatch"), true);
     $("copy").select();
     return;
   }
+  if (flow === "create") await createVault(typed);
+  else await showInvitation(typed);
+}
+
+async function createVault(typed) {
   setStatus("check-status", text("create.wait"));
   try {
     const version = currentTime();
@@ -238,12 +273,88 @@ async function submitCopy(event) {
   download(createdFile);
 }
 
+// ---------- invitation of a guest ----------
+
+function startInvitation() {
+  $("lock-screen").hidden = true;
+  resetPassphrase("passphrase");
+  setFlow("invite");
+  showStep("invited-step");
+}
+
+async function drawForGuest() {
+  setStatus("invited-status", text("create.draw_wait"));
+  try {
+    drawnPassphrase = await askEngine($("invited-step"), "drawForGuest", vaultJson);
+  } catch ({ message }) {
+    setStatus("invited-status", guestError(message), true);
+    return;
+  }
+  showStep("passphrase-step");
+}
+
+function findCodeAgain() {
+  setFlow("comeBack");
+  showStep("check-step");
+  $("copy").focus();
+}
+
+async function showInvitation(passphrase) {
+  setStatus("check-status", text("invite.wait"));
+  let invitation;
+  try {
+    invitation = await askEngine($("check-step"), "invite", { json: vaultJson, passphrase });
+  } catch ({ message }) {
+    setStatus("check-status", guestError(message), true);
+    $("copy").select();
+    return;
+  }
+  drawnPassphrase = "";
+  $("invitation-code").textContent = invitation.code;
+  showControlWords("guest-words", invitation.controlWords);
+  showStep("code-step");
+}
+
+function guestError(code) {
+  if (code === "unusable_passphrase") return text("invite.unusable_passphrase");
+  return text(Object.hasOwn(UNLOCK_ERRORS, code) ? UNLOCK_ERRORS[code] : "vault.unexpected");
+}
+
+/** Shows the 4 control words as a numbered list, which looks nothing like a passphrase (spec I-09). */
+function showControlWords(id, words) {
+  $(id).replaceChildren(...words.map((word) => el("li", {}, word)));
+}
+
+async function copyCode() {
+  const code = $("invitation-code");
+  let copied = true;
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+  } catch {
+    // No clipboard, or a refusal. The old command may still work, and leaves the code selected.
+    getSelection().selectAllChildren(code);
+    copied = document.execCommand("copy");
+  }
+  setStatus("copy-status", text(copied ? "invite.copied" : "invite.copy_refused"), !copied);
+}
+
+/** Leaves nothing of the guest in the page. */
+function clearSetup() {
+  drawnPassphrase = "";
+  $("drawn-passphrase").textContent = "";
+  $("invitation-code").textContent = "";
+  $("guest-words").replaceChildren();
+  resetPassphrase("copy");
+}
+
 // ---------- lock screen ----------
 
 function showLockScreen() {
-  for (const id of ["vault-screen", "entry-screen"]) $(id).hidden = true;
+  for (const id of ["setup-screen", "vault-screen", "entry-screen", "person-screen"]) $(id).hidden = true;
   $("vault-screen").replaceChildren();
+  clearSetup();
   clearEntryForm();
+  clearPersonForm();
   resetPassphrase("passphrase");
   $("file-version").textContent = versionText();
   setStatus("unlock-status", "");
@@ -266,7 +377,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  session = { view, changed: false, saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session = { view, changed: false, added: [], saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -294,7 +405,8 @@ async function lock() {
 
 /**
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
- * `saveStatus` the element that tells how the last save went. Undefined when the vault is locked.
+ * `added` the names of the beneficiaries who are in no file yet, `saveStatus` the element that tells how
+ * the last save went. Undefined when the vault is locked.
  */
 let session;
 
@@ -332,7 +444,7 @@ function showVault() {
   const title = el("h1", { tabIndex: -1 }, text("vault.opened_as", { name: view.name }));
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
   if (view.damagedCount > 0) parts.push(damagedCard(view));
-  if (view.isOwner) parts.push(saveBar(), session.saveStatus);
+  if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...beneficiaryList(view.beneficiaries));
   if (view.fiches.length > 0) parts.push(el("h2", {}, text("entry.list")));
   if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), () => editEntry())));
   if (view.fiches.length === 0 && view.damagedCount === 0) {
@@ -436,6 +548,11 @@ async function saveVault() {
     el("p", { className: "value secret" }, file.name),
     opened ? text("vault.saved_replaces", { opened }) : text("vault.saved_replaces_unnamed"),
   ];
+  if (session.added.length > 0) {
+    const names = session.added.map((name) => el("li", {}, name));
+    parts.push(el("p", { className: "warning" }, text("vault.saved_send")), el("ul", {}, ...names), text("vault.saved_send_why"));
+    session.added = [];
+  }
   if (saved.clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
   showSaveStatus(false, ...parts);
   download(file);
@@ -456,7 +573,137 @@ function showRefusal({ message, ficheIds }) {
 }
 
 function hasUnsavedWork() {
-  return Boolean(session) && (session.changed || entryFormChanged());
+  return Boolean(session) && (session.changed || entryFormChanged() || personFormStarted());
+}
+
+// ---------- beneficiaries ----------
+
+/** Above this number, names are easily confused and the page warns (spec V-09). Not a limit. */
+const MANY_BENEFICIARIES = 10;
+
+function warnIfMany(count) {
+  if (count <= MANY_BENEFICIARIES) return [];
+  return [el("p", { className: "warning" }, text("person.many", { count: MANY_BENEFICIARIES }))];
+}
+
+function beneficiaryList(people) {
+  const names = people.map(({ name }) => el("li", {}, name));
+  return [
+    el("h2", {}, text("person.list")),
+    el("div", { className: "card" },
+      names.length ? el("ul", { className: "people" }, ...names) : el("p", { className: "first" }, text("person.none")),
+      ...warnIfMany(names.length),
+      button(text("person.add"), addPerson)),
+  ];
+}
+
+// ---------- new beneficiary ----------
+
+/** Text of each refusal of the engine, and the step where the owner can do something about it. */
+const PERSON_ERRORS = {
+  invalid_code: ["person.invalid_code", "received"],
+  foreign_code: ["person.foreign_code", "received"],
+  passphrase_in_use: ["person.passphrase_in_use", "received"],
+  invalid_name: ["person.missing_name", "details"],
+  duplicate_name: ["person.duplicate_name", "details"],
+  too_many_beneficiaries: ["person.too_many", "details"],
+};
+
+const personFormStarted = () => !$("person-screen").hidden && $("received-code").value.trim() !== "";
+
+function clearPersonForm() {
+  for (const id of ["received-code", "person-first-name", "person-last-name"]) $(id).value = "";
+  for (const id of ["person-top", "owner-words", "person-entries", "person-unseen"]) $(id).replaceChildren();
+}
+
+function addPerson() {
+  clearPersonForm();
+  const title = el("h1", {}, text("person.add"));
+  $("person-top").replaceChildren(title, button(text("vault.lock"), askToLock));
+  const { fiches, beneficiaries } = session.view;
+  const boxes = fiches.map(({ id, title }) => {
+    const box = el("input", { type: "checkbox", value: id });
+    box.addEventListener("change", showUnseen);
+    return el("label", { className: "check" }, box, " ", el("span", {}, title));
+  });
+  $("person-entries").replaceChildren(
+    ...warnIfMany(beneficiaries.length + 1),
+    boxes.length ? el("fieldset", {}, el("legend", {}, text("person.entries")), ...boxes) : el("p", {}, text("person.no_entries")));
+  showUnseen();
+  $("vault-screen").hidden = true;
+  $("person-screen").hidden = false;
+  showPersonStep("received-step");
+}
+
+const tickedEntries = () => [...$("person-entries").querySelectorAll("input:checked")].map((box) => box.value);
+
+/** Lists the entries that would block the next save, because no beneficiary sees them (spec V-03). */
+function showUnseen() {
+  const ticked = tickedEntries();
+  const unseen = session.view.fiches.filter(({ id, visibleTo }) => visibleTo.length === 0 && !ticked.includes(id));
+  const titles = unseen.map(({ title }) => el("li", {}, title));
+  $("person-unseen").replaceChildren(...(titles.length
+    ? [el("p", { className: "warning" }, text("person.unseen")), el("ul", {}, ...titles), el("p", {}, text("person.unseen_fix"))]
+    : []));
+}
+
+function showPersonStep(id) {
+  for (const step of ["received-step", "compare-step", "differ-step", "details-step"]) $(step).hidden = step !== id;
+  setStatus("received-status", "");
+  setStatus("details-status", "");
+  $(id).querySelector("h2").focus();
+  window.scrollTo(0, 0);
+}
+
+function showPersonError(code) {
+  const [key, step] = Object.hasOwn(PERSON_ERRORS, code) ? PERSON_ERRORS[code] : ["vault.unexpected"];
+  if (step && $(`${step}-step`).hidden) showPersonStep(`${step}-step`);
+  const shown = $("received-step").hidden ? "details" : "received";
+  setStatus(`${shown}-status`, text(key), true);
+  if (shown === "received") $("received-code").select();
+  else $("person-first-name").select();
+}
+
+async function submitReceivedCode(event) {
+  event.preventDefault();
+  setStatus("received-status", text("person.code_wait"));
+  let words;
+  try {
+    words = await askEngine($("person-screen"), "controlWords", $("received-code").value);
+  } catch ({ message }) {
+    showPersonError(message);
+    return;
+  }
+  showControlWords("owner-words", words);
+  showPersonStep("compare-step");
+}
+
+async function submitPerson(event) {
+  event.preventDefault();
+  setStatus("details-status", text("person.add_wait"));
+  let result;
+  try {
+    result = await askEngine($("person-screen"), "addBeneficiary", {
+      firstName: $("person-first-name").value, lastName: $("person-last-name").value,
+      code: $("received-code").value, fiches: tickedEntries(),
+    });
+  } catch ({ message }) {
+    showPersonError(message);
+    return;
+  }
+  session.view = result.view;
+  const { name } = result.view.beneficiaries.find(({ id }) => id === result.id);
+  session.added.push(name);
+  closePersonForm();
+  markChanged();
+  showSaveStatus(false, text("person.added", { name }));
+}
+
+function closePersonForm() {
+  $("person-screen").hidden = true;
+  clearPersonForm();
+  showVault();
+  $("vault-screen").querySelector("h1").focus();
 }
 
 // ---------- entries ----------
@@ -626,6 +873,17 @@ for (const id of ["passphrase", "copy"]) {
   $(`show-${id}`).addEventListener("change", (event) => setPassphraseVisible(id, event.target.checked));
 }
 $("name-step").addEventListener("submit", submitName);
+$("invite-start").addEventListener("click", startInvitation);
+$("draw-passphrase").addEventListener("click", drawForGuest);
+for (const id of ["have-written", "type-again"]) $(id).addEventListener("click", findCodeAgain);
+for (const id of ["leave-invited", "leave-check", "leave-code"]) $(id).addEventListener("click", showLockScreen);
+$("copy-code").addEventListener("click", copyCode);
+$("received-step").addEventListener("submit", submitReceivedCode);
+for (const id of ["words-same", "same-room"]) $(id).addEventListener("click", () => showPersonStep("details-step"));
+$("words-differ").addEventListener("click", () => showPersonStep("differ-step"));
+$("compare-again").addEventListener("click", () => showPersonStep("compare-step"));
+$("details-step").addEventListener("submit", submitPerson);
+$("person-cancel").addEventListener("click", closePersonForm);
 $("change-name").addEventListener("click", () => showStep("name-step"));
 $("written").addEventListener("click", () => showStep("check-step"));
 $("show-again").addEventListener("click", () => showStep("passphrase-step"));
@@ -638,5 +896,9 @@ $("entry-cancel").addEventListener("click", () => closeEntryForm());
 window.addEventListener("beforeunload", (event) => {
   if (hasUnsavedWork()) event.preventDefault();
 });
-if (HAS_NO_VAULT) showStep("name-step");
-else showLockScreen();
+if (HAS_NO_VAULT) {
+  setFlow("create");
+  showStep("name-step");
+} else {
+  showLockScreen();
+}

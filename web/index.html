@@ -20,18 +20,24 @@
     <h1 data-text="app.title"></h1>
     <p data-text="unlock.intro"></p>
     <form id="unlock-form" autocomplete="off">
+      <h2 data-text="unlock.have_passphrase"></h2>
       <label for="passphrase" data-text="unlock.passphrase"></label>
       <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="unlock-status">
       <label class="check"><input id="show-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
       <button id="unlock-button" type="submit" data-text="unlock.open"></button>
       <p id="unlock-status" class="status" role="status"></p>
     </form>
+    <div class="other-choice">
+      <p data-text="invite.start_hint"></p>
+      <button id="invite-start" type="button" class="secondary" data-text="invite.start"></button>
+    </div>
     <p id="file-version" class="muted"></p>
   </section>
 
-  <!-- Shown instead of the lock screen when the page holds no vault. One step at a time. -->
-  <section id="create-screen" class="card" hidden>
-    <h1 data-text="vault.create"></h1>
+  <!-- Gives a person their passphrase: the owner who creates a vault, or a guest. One step at a time.
+       The texts marked data-flow depend on the person: see FLOWS in app.js. -->
+  <section id="setup-screen" class="card" hidden>
+    <h1 data-flow="title"></h1>
 
     <form id="name-step" autocomplete="off" hidden>
       <p data-text="create.intro"></p>
@@ -43,12 +49,28 @@
       <button type="submit" data-text="create.continue"></button>
     </form>
 
+    <div id="invited-step" hidden>
+      <h2 tabindex="-1" data-text="invite.welcome_title"></h2>
+      <p data-text="invite.welcome_intro"></p>
+      <ol>
+        <li data-text="invite.welcome_passphrase"></li>
+        <li data-text="invite.welcome_code"></li>
+        <li data-text="invite.welcome_file"></li>
+      </ol>
+      <p id="invited-status" class="status" role="status"></p>
+      <div class="actions">
+        <button id="draw-passphrase" type="button" data-text="invite.draw"></button>
+        <button id="have-written" type="button" class="secondary" data-text="invite.already_written"></button>
+        <button id="leave-invited" type="button" class="secondary" data-text="invite.back"></button>
+      </div>
+    </div>
+
     <div id="passphrase-step" hidden>
       <h2 tabindex="-1" data-text="create.passphrase_title"></h2>
       <p id="owner-name" class="muted"></p>
-      <p data-text="create.passphrase_intro"></p>
+      <p data-flow="passphraseIntro"></p>
       <p id="drawn-passphrase" class="drawn secret" translate="no"></p>
-      <p class="warning" data-text="create.warning"></p>
+      <p class="warning" data-flow="warning"></p>
       <div class="actions">
         <button id="written" type="button" data-text="create.written"></button>
         <button id="change-name" type="button" class="secondary" data-text="create.change_name"></button>
@@ -56,18 +78,45 @@
     </div>
 
     <form id="check-step" autocomplete="off" hidden>
-      <h2 tabindex="-1" data-text="create.check_title"></h2>
-      <p data-text="create.check_intro"></p>
+      <h2 tabindex="-1" data-flow="checkTitle"></h2>
+      <p data-flow="checkIntro"></p>
       <label for="copy" data-text="unlock.passphrase"></label>
       <input id="copy" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="check-status">
       <label class="check"><input id="show-copy" type="checkbox"> <span data-text="unlock.show"></span></label>
-      <p class="warning" data-text="create.warning"></p>
+      <p class="warning" data-flow="warning"></p>
       <p id="check-status" class="status" role="status"></p>
       <div class="actions">
-        <button type="submit" data-text="vault.create"></button>
+        <button type="submit" data-flow="submit"></button>
         <button id="show-again" type="button" class="secondary" data-text="create.show_again"></button>
+        <button id="leave-check" type="button" class="secondary" data-text="invite.back"></button>
       </div>
     </form>
+
+    <div id="code-step" hidden>
+      <h2 tabindex="-1" data-text="invite.code_title"></h2>
+      <p data-text="invite.code_intro"></p>
+      <p id="invitation-code" class="code" translate="no"></p>
+      <button id="copy-code" type="button" data-text="invite.copy_code"></button>
+      <p id="copy-status" class="status" role="status"></p>
+      <h2 data-text="invite.next_title"></h2>
+      <ol>
+        <li data-text="invite.next_send"></li>
+        <li data-text="invite.next_call"></li>
+        <li data-text="invite.next_file"></li>
+      </ol>
+      <div class="control">
+        <h2 data-text="invite.control_words"></h2>
+        <p data-text="invite.control_guest"></p>
+        <ol id="guest-words" class="control-words" translate="no"></ol>
+        <p data-text="invite.control_not_secret"></p>
+        <p id="words-retype" data-text="invite.control_retype"></p>
+      </div>
+      <p data-text="invite.can_close"></p>
+      <div class="actions">
+        <button id="type-again" type="button" class="secondary" data-text="invite.type_again"></button>
+        <button id="leave-code" type="button" class="secondary" data-text="invite.back"></button>
+      </div>
+    </div>
 
     <div id="done-step" hidden>
       <h2 tabindex="-1" data-text="create.done_title"></h2>
@@ -107,6 +156,63 @@
         <button id="entry-cancel" type="button" class="secondary" data-text="entry.cancel"></button>
       </div>
     </form>
+  </section>
+
+  <!-- Shown instead of the vault while its owner adds a beneficiary. One step at a time. -->
+  <section id="person-screen" hidden>
+    <div id="person-top" class="card top"></div>
+    <div class="card">
+      <form id="received-step" autocomplete="off" hidden>
+        <h2 tabindex="-1" data-text="person.code_title"></h2>
+        <p data-text="person.code_intro"></p>
+        <label for="received-code" data-text="person.code"></label>
+        <textarea id="received-code" class="secret" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="received-status"></textarea>
+        <p id="received-status" class="status" role="status"></p>
+        <button type="submit" data-text="create.continue"></button>
+      </form>
+
+      <div id="compare-step" hidden>
+        <h2 tabindex="-1" data-text="person.compare_title"></h2>
+        <p data-text="person.compare_intro"></p>
+        <div class="control">
+          <h3 data-text="invite.control_words"></h3>
+          <ol id="owner-words" class="control-words" translate="no"></ol>
+          <p data-text="invite.control_not_secret"></p>
+        </div>
+        <p data-text="person.compare_same_room"></p>
+        <div class="actions">
+          <button id="words-same" type="button" data-text="person.words_same"></button>
+          <button id="same-room" type="button" class="secondary" data-text="person.same_room"></button>
+          <button id="words-differ" type="button" class="secondary" data-text="person.words_differ"></button>
+        </div>
+      </div>
+
+      <div id="differ-step" hidden>
+        <h2 tabindex="-1" data-text="person.differ_title"></h2>
+        <ol>
+          <li data-text="person.differ_check"></li>
+          <li data-text="person.differ_retype"></li>
+          <li data-text="person.differ_compare"></li>
+        </ol>
+        <p class="warning" data-text="person.differ_stop"></p>
+        <button id="compare-again" type="button" data-text="person.compare_again"></button>
+      </div>
+
+      <form id="details-step" autocomplete="off" hidden>
+        <h2 tabindex="-1" data-text="person.details_title"></h2>
+        <label for="person-first-name" data-text="person.first_name"></label>
+        <input id="person-first-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
+        <label for="person-last-name" data-text="person.last_name"></label>
+        <input id="person-last-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
+        <div id="person-entries"></div>
+        <div id="person-unseen"></div>
+        <p id="details-status" class="status" role="status"></p>
+        <p class="muted" data-text="entry.not_saved_yet"></p>
+        <button type="submit" data-text="person.add_this"></button>
+      </form>
+
+      <p class="leave"><button id="person-cancel" type="button" class="secondary" data-text="person.cancel"></button></p>
+    </div>
   </section>
 </main>
 

@@ -3,8 +3,8 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-16
-**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, and lets the owner edit and save the entries.
+**Last update:** 2026-12-17
+**Current phase:** V1 in progress: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -32,7 +32,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
-  (V-01 to V-03), save (F-42), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
+  (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
+  the addition, V-09), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
   page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
   it builds a blank page that offers to create one.
 - Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
@@ -45,12 +46,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
   the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet. No automated test of
   the page in the repository yet.
+- The invitation was checked the same way on 2026-12-17: the whole story from the creation to the guest who
+  opens the new file, a guest who closes the page and comes back, a wrong word typed back, a damaged code,
+  a code of another vault, a name already used, a code used twice, a second guest, 11 beneficiaries, a refused
+  clipboard, unsaved changes while adding a person, a browser without workers, a damaged vault. Each saved
+  file opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML, including the invitation screens. Left:
-   beneficiaries, invitation, tickable procedures. An invitation runs Argon2id twice, about 2.5 s on an old phone:
-   show a waiting message.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: renaming and removing a beneficiary, replacing
+   a lost passphrase, tickable procedures. Until removal exists, a person added by mistake can only be
+   undone before the save, by locking the vault, which also loses the other unsaved changes.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
@@ -59,12 +65,13 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Decided on 2026-12-16 (invitation screens)
 
-Not written yet. Example: Marie is the owner, Pierre is the guest.
+Written on 2026-12-17. Example: Marie is the owner, Pierre is the guest. The reasons for the last three, with
+examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
 
 - **What travels.** Pierre sends Marie a code. Marie sends Pierre a new file, never a code: the entries are
   in the file, and the first file holds nothing for him. He opens the new file with his own 6 words.
-- **Two choices on the lock screen.** "I have my passphrase" (the current field) and "I've been invited
-  and I don't have a passphrase yet". The wording may change. Reason: a guest who types the 6 words in
+- **Two choices on the lock screen.** "I have my passphrase" (the current field) and "I've been invited"
+  (see "Coming back" for the wording). Reason: a guest who types the 6 words in
   the first file gets "Wrong passphrase", because only the next file knows them.
 - **Sending the code.** One button copies the code, and the page says what to do next: paste it in a
   message to the owner, then wait for a call. Key `invite.copy_code` ("Copy the code"), which replaces
@@ -80,6 +87,16 @@ Not written yet. Example: Marie is the owner, Pierre is the guest.
 - **Side by side on one computer.** No special screen: the code is copied from one tab to the other, and
   the page of the owner says that comparing the control words is not needed when the guest is there. The
   guest still writes down the 6 words without showing them.
+- **Coming back.** "I've been invited" then asks: "Draw my passphrase", or "I already wrote down my
+  passphrase", which shows the same code again. Rejected: a third choice on the lock screen (more to read for
+  everyone, also on the day the vault is needed), and a link after "Wrong passphrase" (Pierre would first
+  go through an error, and it widens the exception to S-10).
+- **Entries that nobody sees.** When Marie ticks only some entries for Pierre, the form lists the entries that no
+  beneficiary would see and says that each needs one before the save. She can still add Pierre, then Paul.
+  Rule V-03 does not change. Rejected: refusing to add Pierre, and saying nothing before the save.
+- **Add, then save.** "Add this beneficiary" changes the opened vault only, like an entry. Save writes one file
+  with every change, then says to send it to the people added since the last file. Rejected: one button that
+  adds and saves (two guests would give two files, and pending changes would leave without being asked for).
 - **Updates, for the guide and not for the page.** The owner first lists every account, then sends a new
   file about once a year and after each important change (bank, phone, email). The beneficiary keeps the
   messages received and opens the most recent file when the day comes. No automatic reminder in V1.
@@ -175,6 +192,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
 - 2026-12-16: Invitation screens discussed step by step and decided.
 - 2026-12-16: The owner edits the entries, chooses who sees them and saves a new file. Rules for a late
   clock and for a lock after a save decided and documented.

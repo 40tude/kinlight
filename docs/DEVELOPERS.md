@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them and save a new file. It cannot add or change beneficiaries yet.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add beneficiaries and save a new file. It cannot rename or remove a beneficiary yet, nor replace a lost passphrase.
 
 | Part | Role | State |
 |---|---|---|
@@ -16,7 +16,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `crates/kinlight-cli` | Command-line decoder, read only | Working |
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
 | `xtask` | Builds the single HTML file | Working |
-| `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries |
+| `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
@@ -122,7 +122,7 @@ When the owner saves, all the fiche keys are drawn again and all the slots are r
 
 The owner must never know the passphrase of a beneficiary, yet must be able to fill their slot. Public-key encryption solves this: the passphrase gives a pair of keys, one secret and one public. The public key can only lock.
 
-Here is the whole story with two people who are far from each other. Marie is the owner, Pierre is the guest. **The screens of steps 4 to 8 are not written yet**; the engine is ready.
+Here is the whole story with two people who are far from each other. Marie is the owner, Pierre is the guest.
 
 **Prepare**
 
@@ -132,11 +132,11 @@ Here is the whole story with two people who are far from each other. Marie is th
 **Invite**
 
 3. Marie sends this file to Pierre, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
-4. Pierre opens the file and says that he has been invited. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
+4. Pierre opens the file, chooses **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
 5. The page computes an **invitation code** from his passphrase. Pierre copies it and sends it to Marie in a message. It is not a secret: it can only lock a slot for Pierre, not open it. He can then close the page.
-6. Marie opens her vault and pastes the code. Her page shows **4 control words**.
-7. They compare the control words by phone. If Pierre closed the page, he opens the file again and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
-8. Marie types the name of Pierre, ticks the entries that he can see, and saves. The new file has a slot for him.
+6. Marie opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
+7. They compare the control words by phone. If Pierre closed the page, he opens the file again, chooses **I've been invited**, then **I already wrote down my passphrase**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
+8. Marie types the name of Pierre, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
 9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more.
 
 **Later**
@@ -152,7 +152,23 @@ Three traps for a developer:
 - **The page of Pierre saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
 - **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
 
-The reasons for these choices are in [STATUS.md](STATUS.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
+All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
+
+### Choices made in the invitation screens
+
+**Where a guest finds the code again.** Pierre wrote down his 6 words, sent the code and closed the page. Marie calls to compare the control words. He opens the file again. If the lock screen offered "I have my passphrase" and "I don't have a passphrase yet", he would pick the first one, because he does have a passphrase, and read "Wrong passphrase". So the second choice only says **I've been invited**, and the next screen asks whether to draw a passphrase or to type the one on the paper. Two other solutions were rejected:
+
+- A third choice on the lock screen: everyone would have more to read, also on the day when the vault is really needed.
+- A link after "Wrong passphrase": Pierre would first go through an error, and this message must say as little as possible.
+
+**Entries that nobody sees.** The vault of Marie has three entries: bank, phone, surprise. She adds Pierre, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Pierre. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
+
+- Refusing to add Pierre: Marie would have to show him the surprise, then untick it once Paul is there.
+- Saying nothing before the save.
+
+**Adding is not saving.** Marie changed the password of the bank, then adds Pierre and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Pierre and Paul (`session.added` in `app.js`). One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Marie asking for it.
+
+**Two kinds of words.** The control words and the passphrase come from the same word list, so they must never look alike. The passphrase is in capital letters, in one line with hyphens, in a black frame, with a red warning. The control words are in small letters, numbered, each in its own blue shape, and the page says that they open nothing. Keep this difference in any new screen.
 
 ### Why a version is not always the real time
 
@@ -252,9 +268,13 @@ The page never touches the vault itself. `app.js` sends each request to `engine.
 
 ### How the owner edits
 
-The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putFiche`, `removeFiche`, `setVisible`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
+The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putFiche`, `removeFiche`, `setVisible`, `addBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
 
-In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
+In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry or of a new beneficiary. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
+
+### How one screen serves the owner and the guest
+
+Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for three cases: `create` (the owner), `invite` (a guest) and `comeBack` (a guest who closed the page). In the last case the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
 
 ### Why the page reopens the last saved vault
 

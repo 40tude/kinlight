@@ -1,6 +1,6 @@
 :root {
   --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #5f5f64;
-  --accent: #2f5d8a; --error: #b3261e; --line: #dcdad5; --field: #8a8882;
+  --accent: #2f5d8a; --error: #b3261e; --line: #dcdad5; --field: #8a8882; --tint: #e3ecf5;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -48,6 +48,19 @@ details > .actions, details > .question { margin-top: 1.25rem; }
 .save-status p { margin: 0 0 .5rem; }
 .save-status ul { margin: 0 0 .5rem; padding-left: 1.5rem; }
 .drawn { font-size: 1.3rem; font-weight: 600; line-height: 1.7; padding: .75rem; border: 2px solid var(--ink); border-radius: .5rem; overflow-wrap: anywhere; }
+.other-choice { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+/* The passphrase, the invitation code and the control words must never look alike (spec I-09). */
+.code { font: 1rem/1.6 ui-monospace, Consolas, monospace; padding: .75rem; border: 1px dashed var(--field); border-radius: .5rem; background: var(--bg); overflow-wrap: anywhere; }
+.control { background: var(--tint); border-radius: .75rem; padding: 1rem; margin: 1.25rem 0; }
+.control > :first-child { margin-top: 0; }
+.control > :last-child { margin-bottom: 0; }
+.control-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .5rem; padding: 0; list-style: none; counter-reset: word; }
+.control-words li { counter-increment: word; margin: 0; padding: .5rem .75rem; background: var(--accent); color: #fff; border-radius: 2rem; text-align: center; font-size: 1.15rem; }
+.control-words li::before { content: counter(word) ". "; opacity: .8; }
+#person-screen .card > :not(.leave) > h2 { margin-top: 0; }
+.people { margin: 0 0 1rem; padding-left: 1.5rem; }
+.first { margin-top: 0; }
+.leave { border-top: 1px solid var(--line); margin: 1.25rem 0 0; padding-top: 1.25rem; }
 .top { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
 .top h1 { margin: 0; overflow-wrap: anywhere; }
 summary { font-weight: 600; cursor: pointer; padding: .25rem 0; overflow-wrap: anywhere; }
