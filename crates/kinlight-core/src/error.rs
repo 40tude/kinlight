@@ -1,0 +1,173 @@
+// Rust guideline compliant 2026-11-30
+//! The single error type of the crate.
+
+use std::backtrace::{Backtrace, BacktraceStatus};
+use std::fmt::{self, Display, Formatter};
+
+use crate::FicheId;
+
+/// Result alias used across the crate.
+pub type Result<T> = std::result::Result<T, Error>;
+
+/// What went wrong while reading, editing or writing a vault.
+///
+/// Messages never contain a passphrase, a name or decrypted content. Use the `is_*` methods to
+/// choose the text shown to the user.
+#[derive(Debug)]
+pub struct Error {
+    kind: Kind,
+    backtrace: Backtrace,
+}
+
+#[derive(Debug)]
+pub(crate) enum Kind {
+    WrongPassphrase,
+    UnusablePassphrase,
+    PassphraseInUse,
+    UnsupportedFormat,
+    InvalidVault(&'static str),
+    InvalidVersion,
+    InvalidId,
+    InvalidName,
+    DuplicateName,
+    TooManyBeneficiaries,
+    MissingTitle,
+    UnknownFiche,
+    UnknownBeneficiary,
+    OrphanFiches(Vec<FicheId>),
+    InvalidCode,
+    ForeignCode,
+    Randomness,
+    Encryption,
+}
+
+impl Error {
+    /// The passphrase opens nothing in this vault; no further detail exists by design.
+    #[must_use]
+    pub fn is_wrong_passphrase(&self) -> bool {
+        matches!(self.kind, Kind::WrongPassphrase)
+    }
+
+    /// The chosen passphrase is empty or contains a space.
+    #[must_use]
+    pub fn is_unusable_passphrase(&self) -> bool {
+        matches!(self.kind, Kind::UnusablePassphrase)
+    }
+
+    /// Another person of this vault already uses the same passphrase.
+    #[must_use]
+    pub fn is_passphrase_in_use(&self) -> bool {
+        matches!(self.kind, Kind::PassphraseInUse)
+    }
+
+    /// The document is readable but is not a `kinlight-v1` vault.
+    #[must_use]
+    pub fn is_unsupported_format(&self) -> bool {
+        matches!(self.kind, Kind::UnsupportedFormat)
+    }
+
+    /// The vault is damaged, truncated or was tampered with.
+    #[must_use]
+    pub fn is_invalid_vault(&self) -> bool {
+        matches!(self.kind, Kind::InvalidVault(_))
+    }
+
+    /// A person is missing a first name or a last name.
+    #[must_use]
+    pub fn is_invalid_name(&self) -> bool {
+        matches!(self.kind, Kind::InvalidName)
+    }
+
+    /// A beneficiary with the same first and last name already exists.
+    #[must_use]
+    pub fn is_duplicate_name(&self) -> bool {
+        matches!(self.kind, Kind::DuplicateName)
+    }
+
+    /// The vault already holds [`MAX_BENEFICIARIES`](crate::MAX_BENEFICIARIES) beneficiaries.
+    #[must_use]
+    pub fn is_too_many_beneficiaries(&self) -> bool {
+        matches!(self.kind, Kind::TooManyBeneficiaries)
+    }
+
+    /// A fiche has no title.
+    #[must_use]
+    pub fn is_missing_title(&self) -> bool {
+        matches!(self.kind, Kind::MissingTitle)
+    }
+
+    /// The fiche or the beneficiary does not exist (any more) in this vault.
+    #[must_use]
+    pub fn is_not_found(&self) -> bool {
+        matches!(self.kind, Kind::UnknownFiche | Kind::UnknownBeneficiary)
+    }
+
+    /// The invitation code is mistyped or incomplete.
+    #[must_use]
+    pub fn is_invalid_code(&self) -> bool {
+        matches!(self.kind, Kind::InvalidCode)
+    }
+
+    /// The invitation code is well formed but was computed with another vault.
+    #[must_use]
+    pub fn is_foreign_code(&self) -> bool {
+        matches!(self.kind, Kind::ForeignCode)
+    }
+
+    /// Fiches that no beneficiary can see, when they are the reason a save was refused.
+    #[must_use]
+    pub fn orphan_fiches(&self) -> &[FicheId] {
+        match &self.kind {
+            Kind::OrphanFiches(ids) => ids,
+            _ => &[],
+        }
+    }
+}
+
+impl From<Kind> for Error {
+    fn from(kind: Kind) -> Self {
+        Self {
+            kind,
+            backtrace: Backtrace::capture(),
+        }
+    }
+}
+
+impl From<getrandom::Error> for Error {
+    fn from(_: getrandom::Error) -> Self {
+        Kind::Randomness.into()
+    }
+}
+
+impl Display for Error {
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+        match &self.kind {
+            Kind::WrongPassphrase => f.write_str("wrong passphrase"),
+            Kind::UnusablePassphrase => f.write_str("the passphrase is empty or contains a space"),
+            Kind::PassphraseInUse => f.write_str("another person already uses this passphrase"),
+            Kind::UnsupportedFormat => f.write_str("not a kinlight-v1 vault"),
+            Kind::InvalidVault(reason) => write!(f, "invalid vault: {reason}"),
+            Kind::InvalidVersion => f.write_str("the version is not a YYYYMMDD_HHMMSS timestamp"),
+            Kind::InvalidId => f.write_str("malformed identifier"),
+            Kind::InvalidName => f.write_str("first name and last name are both required"),
+            Kind::DuplicateName => f.write_str("a beneficiary with this name already exists"),
+            Kind::TooManyBeneficiaries => f.write_str("the vault has too many beneficiaries"),
+            Kind::MissingTitle => f.write_str("a fiche needs a title"),
+            Kind::UnknownFiche => f.write_str("no such fiche in this vault"),
+            Kind::UnknownBeneficiary => f.write_str("no such beneficiary in this vault"),
+            Kind::OrphanFiches(ids) => {
+                write!(f, "{} fiche(s) are visible to no beneficiary", ids.len())
+            }
+            Kind::InvalidCode => f.write_str("the invitation code is mistyped or incomplete"),
+            Kind::ForeignCode => f.write_str("the invitation code belongs to another vault"),
+            Kind::Randomness => f.write_str("the system random number generator failed"),
+            Kind::Encryption => f.write_str("encryption failed"),
+        }?;
+        if self.backtrace.status() == BacktraceStatus::Captured {
+            write!(f, "\n{}", self.backtrace)?;
+        }
+        Ok(())
+    }
+}
+
+impl std::error::Error for Error {}
