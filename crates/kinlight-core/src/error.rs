@@ -133,6 +133,13 @@ impl From<Kind> for Error {
     }
 }
 
+impl From<serde_json::Error> for Error {
+    /// Drops the upstream message, which may quote decrypted content.
+    fn from(_: serde_json::Error) -> Self {
+        Kind::InvalidVault("malformed JSON").into()
+    }
+}
+
 impl From<getrandom::Error> for Error {
     fn from(_: getrandom::Error) -> Self {
         Kind::Randomness.into()

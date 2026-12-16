@@ -21,9 +21,9 @@ pub struct Passphrase(Zeroizing<String>);
 impl Passphrase {
     /// Reads a passphrase as typed by a person.
     #[must_use]
-    pub fn new(text: &str) -> Self {
+    pub fn new(text: impl AsRef<str>) -> Self {
         // Uppercasing can break NFC (for some rare letters), hence the second normalization.
-        let composed = Zeroizing::new(text.nfc().collect::<String>());
+        let composed = Zeroizing::new(text.as_ref().nfc().collect::<String>());
         let upper = Zeroizing::new(composed.to_uppercase());
         Self(Zeroizing::new(upper.nfc().collect()))
     }

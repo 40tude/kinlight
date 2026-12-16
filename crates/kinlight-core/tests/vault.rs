@@ -1,0 +1,495 @@
+// Rust guideline compliant 2026-11-30
+//! Whole-life scenarios of a vault, through the public API only. FAKE DATA ONLY.
+
+use kinlight_core::{
+    BeneficiaryId, BeneficiaryView, Fiche, FicheId, InvitationCode, OwnerVault, Passphrase,
+    PersonName, Unlocked, Vault, Version,
+};
+use serde_json::{Value, json};
+
+const OWNER: &str = "CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON";
+const PIERRE: &str = "VELO-NUAGE-TARTINE-PHARE-GIRAFE";
+const PAUL: &str = "SABLE-HIBOU-GUITARE-NEIGE-MOULIN";
+
+fn pass(text: &str) -> Passphrase {
+    Passphrase::new(text)
+}
+
+fn name(first: &str, last: &str) -> PersonName {
+    PersonName::new(first, last).unwrap()
+}
+
+fn version(text: &str) -> Version {
+    text.parse().unwrap()
+}
+
+fn fiche(title: &str) -> Fiche {
+    let mut fiche = Fiche::new(title);
+    fiche.login = "faux.login@example".into();
+    fiche.password = "Faux-Secret-42".into();
+    fiche.procedure = "Étape une\nÉtape deux".into();
+    fiche
+}
+
+fn open_owner(vault: &Vault, text: &str) -> OwnerVault {
+    match vault.unlock(&pass(text)).unwrap() {
+        Unlocked::Owner(owner) => owner,
+        Unlocked::Beneficiary(_) => panic!("expected the owner"),
+    }
+}
+
+fn open_beneficiary(vault: &Vault, text: &str) -> BeneficiaryView {
+    match vault.unlock(&pass(text)).unwrap() {
+        Unlocked::Beneficiary(view) => view,
+        Unlocked::Owner(_) => panic!("expected a beneficiary"),
+    }
+}
+
+fn titles<'a>(fiches: impl Iterator<Item = (&'a FicheId, &'a Fiche)>) -> Vec<&'a str> {
+    fiches.map(|(_, fiche)| fiche.title.as_str()).collect()
+}
+
+struct Family {
+    owner: OwnerVault,
+    vault: Vault,
+    pierre: BeneficiaryId,
+    paul: BeneficiaryId,
+    shared: FicheId,
+    bank: FicheId,
+}
+
+/// Pierre sees "Commune" and "Banque", Paul sees "Commune" and "Wallet".
+fn family() -> Family {
+    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    let empty = owner.save(version("20261216_100000")).unwrap();
+    let mut invite = |first: &str, secret: &str| {
+        let sent = empty.invite(&pass(secret)).unwrap().code().to_string();
+        let code: InvitationCode = sent.parse().unwrap();
+        owner.add_beneficiary(name(first, "Durand"), &code).unwrap()
+    };
+    let pierre = invite("Pierre", PIERRE);
+    let paul = invite("Paul", PAUL);
+    let shared = owner.add_fiche(fiche("Commune")).unwrap();
+    let bank = owner.add_fiche(fiche("Banque")).unwrap();
+    let wallet = owner.add_fiche(fiche("Wallet")).unwrap();
+    for (fiche, person) in [
+        (&shared, &pierre),
+        (&shared, &paul),
+        (&bank, &pierre),
+        (&wallet, &paul),
+    ] {
+        owner.set_visible(fiche, person, true).unwrap();
+    }
+    let vault = owner.save(version("20261216_112543")).unwrap();
+    Family {
+        owner,
+        vault,
+        pierre,
+        paul,
+        shared,
+        bank,
+    }
+}
+
+/// Edits the JSON of a vault as an attacker or a bad disk would.
+fn tampered(vault: &Vault, edit: impl FnOnce(&mut Value)) -> kinlight_core::Result<Vault> {
+    let mut json: Value = serde_json::from_str(&vault.to_json()).unwrap();
+    edit(&mut json);
+    Vault::from_json(json.to_string())
+}
+
+#[test]
+fn one_file_gives_each_person_their_own_view() {
+    let f = family();
+    let vault = Vault::from_json(f.vault.to_json()).unwrap();
+    assert_eq!(vault, f.vault);
+
+    let owner = open_owner(&vault, OWNER);
+    assert_eq!(titles(owner.fiches()), ["Banque", "Commune", "Wallet"]);
+    let names: Vec<_> = owner
+        .beneficiaries()
+        .iter()
+        .map(|b| b.name().to_string())
+        .collect();
+    assert_eq!(names, ["Paul DURAND", "Pierre DURAND"]);
+
+    let pierre = open_beneficiary(&vault, PIERRE);
+    assert_eq!(pierre.name().to_string(), "Pierre DURAND");
+    assert_eq!(titles(pierre.fiches()), ["Banque", "Commune"]);
+    let (id, content) = pierre.fiches().next().unwrap();
+    assert_eq!(*id, f.bank);
+    assert!(*content == fiche("Banque"));
+
+    let paul = open_beneficiary(&vault, PAUL);
+    assert_eq!(titles(paul.fiches()), ["Commune", "Wallet"]);
+}
+
+#[test]
+fn preview_matches_what_the_person_sees() {
+    let f = family();
+    let owner = open_owner(&f.vault, OWNER);
+    let preview = titles(owner.view_as(&f.pierre).unwrap());
+    let view = open_beneficiary(&f.vault, PIERRE);
+    assert_eq!(preview, titles(view.fiches()));
+}
+
+#[test]
+fn passphrase_ignores_case_but_nothing_else() {
+    let f = family();
+    assert!(f.vault.unlock(&pass(&PIERRE.to_lowercase())).is_ok());
+    for wrong in [
+        "",
+        "VELO-NUAGE-TARTINE-PHARE",
+        "VELO NUAGE TARTINE PHARE GIRAFE",
+        "VELO-NUAGE-TARTINE-PHARE-GIRAFE ",
+        "V\u{c9}LO-NUAGE-TARTINE-PHARE-GIRAFE",
+    ] {
+        let err = f.vault.unlock(&pass(wrong)).unwrap_err();
+        assert!(err.is_wrong_passphrase());
+        assert_eq!(err.to_string().lines().next(), Some("wrong passphrase"));
+    }
+}
+
+#[test]
+fn nothing_readable_leaks_in_the_file() {
+    let json = family().vault.to_json();
+    for secret in [
+        "Pierre",
+        "Paul",
+        "Durand",
+        "DURAND",
+        "Titulaire",
+        "Commune",
+        "Banque",
+        "Faux",
+        "owner",
+        "beneficiary",
+        "b_",
+        "<",
+    ] {
+        assert!(!json.contains(secret), "{secret} is readable");
+    }
+}
+
+#[test]
+fn every_save_renews_all_ciphertexts_but_not_the_salt() {
+    let f = family();
+    let before: Value = serde_json::from_str(&f.vault.to_json()).unwrap();
+    let again = f.owner.save(f.vault.version().clone()).unwrap();
+    let again: Value = serde_json::from_str(&again.to_json()).unwrap();
+    assert_eq!(before["kdf"], again["kdf"]);
+    for (list, field) in [
+        ("slots", "ct"),
+        ("slots", "enc"),
+        ("fiches", "ct"),
+        ("fiches", "iv"),
+    ] {
+        for old in before[list].as_array().unwrap() {
+            let mut new = again[list].as_array().unwrap().iter();
+            assert!(new.all(|new| new[field] != old[field]));
+        }
+    }
+}
+
+#[test]
+fn short_fiches_have_the_same_size() {
+    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    owner.add_fiche(Fiche::new("A")).unwrap();
+    owner
+        .add_fiche(fiche("Un titre nettement plus long"))
+        .unwrap();
+    let json = owner.save(version("20261216_112543")).unwrap().to_json();
+    let json: Value = serde_json::from_str(&json).unwrap();
+    let size = |i: usize| json["fiches"][i]["ct"].as_str().unwrap().len();
+    assert_eq!(size(0), size(1));
+}
+
+#[test]
+fn owner_edits_survive_a_round_trip() {
+    let f = family();
+    let mut owner = open_owner(&f.vault, OWNER);
+    owner
+        .update_fiche(&f.bank, fiche("Banque (close)"))
+        .unwrap();
+    owner.remove_fiche(&f.shared).unwrap();
+    owner
+        .rename_beneficiary(&f.pierre, name("Pierrot", "Durand"))
+        .unwrap();
+    let vault = owner.save(version("20270101_000000")).unwrap();
+
+    let view = open_beneficiary(&vault, PIERRE);
+    assert_eq!(view.name().to_string(), "Pierrot DURAND");
+    assert_eq!(titles(view.fiches()), ["Banque (close)"]);
+    assert!(owner.remove_fiche(&f.shared).unwrap_err().is_not_found());
+}
+
+#[test]
+fn new_beneficiary_sees_an_empty_vault() {
+    let mut f = family();
+    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    f.owner
+        .add_beneficiary(name("Alice", "Martin"), &code)
+        .unwrap();
+    let vault = f.owner.save(version("20270101_000000")).unwrap();
+    assert_eq!(open_beneficiary(&vault, "FAKE-NEWCOMER").fiches().len(), 0);
+}
+
+#[test]
+fn removed_beneficiary_cannot_open_the_next_file() {
+    let mut f = family();
+    f.owner.remove_beneficiary(&f.paul).unwrap();
+    // "Wallet" was only for Paul: saving is refused until someone else sees it.
+    let err = f.owner.save(version("20270101_000000")).unwrap_err();
+    let [orphan] = err.orphan_fiches() else {
+        panic!("expected one orphan fiche")
+    };
+    f.owner
+        .set_visible(&orphan.clone(), &f.pierre, true)
+        .unwrap();
+
+    let vault = f.owner.save(version("20270101_000000")).unwrap();
+    assert!(vault.unlock(&pass(PAUL)).unwrap_err().is_wrong_passphrase());
+    assert_eq!(open_beneficiary(&vault, PIERRE).fiches().len(), 3);
+    // Known limit: the old copy still opens.
+    assert!(f.vault.unlock(&pass(PAUL)).is_ok());
+}
+
+#[test]
+fn lost_passphrase_is_fixed_by_a_new_invitation() {
+    let mut f = family();
+    let code = *f.vault.invite(&pass("FAKE-SECOND-CHOICE")).unwrap().code();
+    f.owner.replace_code(&f.pierre, &code).unwrap();
+    let vault = f.owner.save(version("20270101_000000")).unwrap();
+    assert!(
+        vault
+            .unlock(&pass(PIERRE))
+            .unwrap_err()
+            .is_wrong_passphrase()
+    );
+    let view = open_beneficiary(&vault, "FAKE-SECOND-CHOICE");
+    assert_eq!(titles(view.fiches()), ["Banque", "Commune"]);
+}
+
+#[test]
+fn owner_changes_their_passphrase() {
+    let f = family();
+    let mut owner = open_owner(&f.vault, OWNER);
+    owner.change_passphrase(&pass("FAKE-NEW-OWNER")).unwrap();
+    let vault = owner.save(version("20270101_000000")).unwrap();
+    assert!(
+        vault
+            .unlock(&pass(OWNER))
+            .unwrap_err()
+            .is_wrong_passphrase()
+    );
+    assert_eq!(open_owner(&vault, "FAKE-NEW-OWNER").fiches().len(), 3);
+    assert_eq!(open_beneficiary(&vault, PAUL).fiches().len(), 2);
+}
+
+#[test]
+fn two_people_cannot_share_a_passphrase() {
+    let mut f = family();
+    for taken in [OWNER, PIERRE] {
+        let code = *f.vault.invite(&pass(taken)).unwrap().code();
+        let err = f
+            .owner
+            .add_beneficiary(name("Alice", "Martin"), &code)
+            .unwrap_err();
+        assert!(err.is_passphrase_in_use());
+        let err = f.owner.replace_code(&f.paul, &code).unwrap_err();
+        assert!(err.is_passphrase_in_use());
+    }
+    let err = f.owner.change_passphrase(&pass(PIERRE)).unwrap_err();
+    assert!(err.is_passphrase_in_use());
+}
+
+#[test]
+fn homonyms_are_refused_whatever_the_case() {
+    let mut f = family();
+    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let err = f
+        .owner
+        .add_beneficiary(name("PIERRE", "durand"), &code)
+        .unwrap_err();
+    assert!(err.is_duplicate_name());
+    let err = f
+        .owner
+        .rename_beneficiary(&f.paul, name("Pierre", "Durand"))
+        .unwrap_err();
+    assert!(err.is_duplicate_name());
+    // Fixing the capitals of one's own name is not a conflict.
+    f.owner
+        .rename_beneficiary(&f.paul, name("PAUL", "Durand"))
+        .unwrap();
+}
+
+#[test]
+fn passphrase_with_a_space_cannot_be_chosen() {
+    let f = family();
+    let spaced = pass("VELO NUAGE TARTINE");
+    assert!(
+        f.vault
+            .invite(&spaced)
+            .unwrap_err()
+            .is_unusable_passphrase()
+    );
+    let err = OwnerVault::create(name("A", "B"), &spaced).unwrap_err();
+    assert!(err.is_unusable_passphrase());
+    let mut owner = f.owner;
+    assert!(
+        owner
+            .change_passphrase(&spaced)
+            .unwrap_err()
+            .is_unusable_passphrase()
+    );
+}
+
+#[test]
+fn control_words_match_on_both_sides_and_expose_a_swapped_code() {
+    let f = family();
+    let honest = f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap();
+    let swapped = f.vault.invite(&pass("FAKE-ATTACKER")).unwrap();
+    assert_eq!(
+        f.owner.control_words(honest.code()).unwrap(),
+        *honest.control_words()
+    );
+    assert_ne!(
+        f.owner.control_words(swapped.code()).unwrap(),
+        *honest.control_words()
+    );
+}
+
+#[test]
+fn code_of_another_vault_is_refused() {
+    let f = family();
+    let mut other = OwnerVault::create(name("Autre", "Exemple"), &pass("FAKE-OTHER")).unwrap();
+    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    assert!(other.control_words(&code).unwrap_err().is_foreign_code());
+    let err = other
+        .add_beneficiary(name("Alice", "Martin"), &code)
+        .unwrap_err();
+    assert!(err.is_foreign_code());
+}
+
+#[test]
+fn invitation_stays_valid_after_later_saves() {
+    let mut f = family();
+    let code = *f.vault.invite(&pass("FAKE-NEWCOMER")).unwrap().code();
+    let vault = f.owner.save(version("20270101_000000")).unwrap();
+    let mut owner = open_owner(&vault, OWNER);
+    owner
+        .add_beneficiary(name("Alice", "Martin"), &code)
+        .unwrap();
+    let vault = owner.save(version("20270102_000000")).unwrap();
+    assert!(vault.unlock(&pass("FAKE-NEWCOMER")).is_ok());
+    f.owner.remove_beneficiary(&f.pierre).unwrap();
+}
+
+#[test]
+fn fiche_without_title_is_refused() {
+    let mut f = family();
+    assert!(
+        f.owner
+            .add_fiche(Fiche::new(" "))
+            .unwrap_err()
+            .is_missing_title()
+    );
+    let err = f.owner.update_fiche(&f.bank, Fiche::new("")).unwrap_err();
+    assert!(err.is_missing_title());
+}
+
+#[test]
+fn relabeled_version_opens_nothing() {
+    let vault = tampered(&family().vault, |json| {
+        json["version"] = json!("20991231_235959")
+    });
+    let err = vault.unwrap().unlock(&pass(PIERRE)).unwrap_err();
+    assert!(err.is_wrong_passphrase());
+}
+
+#[test]
+fn fiches_cannot_be_damaged_removed_or_swapped_silently() {
+    let f = family();
+    let cut = tampered(&f.vault, |json| json["fiches"] = json!([])).unwrap();
+    assert!(cut.unlock(&pass(PIERRE)).unwrap_err().is_invalid_vault());
+    assert!(cut.unlock(&pass(OWNER)).unwrap_err().is_invalid_vault());
+
+    let swapped = tampered(&f.vault, |json| {
+        let first = json["fiches"][0]["id"].take();
+        json["fiches"][0]["id"] = json["fiches"][1]["id"].take();
+        json["fiches"][1]["id"] = first;
+    });
+    assert!(
+        swapped
+            .unwrap()
+            .unlock(&pass(OWNER))
+            .unwrap_err()
+            .is_invalid_vault()
+    );
+
+    // Same content, taken from an older copy of the same fiches.
+    let newer = f.owner.save(version("20270101_000000")).unwrap();
+    let old: Value = serde_json::from_str(&f.vault.to_json()).unwrap();
+    let mixed = tampered(&newer, |json| json["fiches"] = old["fiches"].clone());
+    assert!(
+        mixed
+            .unwrap()
+            .unlock(&pass(OWNER))
+            .unwrap_err()
+            .is_invalid_vault()
+    );
+}
+
+#[test]
+fn malformed_files_are_errors_not_panics() {
+    let f = family();
+    let text = f.vault.to_json();
+    for cut in (0..text.len()).step_by(97) {
+        assert!(Vault::from_json(&text[..cut]).is_err());
+    }
+    assert!(Vault::from_json("[]").unwrap_err().is_invalid_vault());
+    let other = tampered(&f.vault, |json| json["format"] = json!("kinlight-v0"));
+    assert!(other.unwrap_err().is_unsupported_format());
+
+    let edits: [fn(&mut Value); 12] = [
+        |j| j["version"] = json!("yesterday"),
+        |j| j["kdf"]["alg"] = json!("pbkdf2"),
+        |j| j["kdf"]["salt"] = json!("AAAA"),
+        |j| j["kdf"]["memKiB"] = json!(8),
+        |j| j["kdf"]["memKiB"] = json!(u32::MAX),
+        |j| j["kdf"]["iterations"] = json!(1),
+        |j| j["kdf"]["parallelism"] = json!(0),
+        |j| j["slots"] = json!([]),
+        |j| j["slots"] = json!(vec![j["slots"][0].clone(); 1001]),
+        |j| j["slots"][0]["enc"] = json!("not base64!"),
+        |j| j["fiches"][0]["id"] = json!("</script>"),
+        |j| j["fiches"][0] = j["fiches"][1].clone(),
+    ];
+    for (i, edit) in edits.into_iter().enumerate() {
+        let err = tampered(&f.vault, edit).unwrap_err();
+        assert!(err.is_invalid_vault(), "edit {i}: {err}");
+    }
+}
+
+#[test]
+fn unknown_fields_are_ignored() {
+    let vault = tampered(&family().vault, |json| {
+        json["comment"] = json!("later version")
+    });
+    assert_eq!(open_beneficiary(&vault.unwrap(), PIERRE).fiches().len(), 2);
+}
+
+#[test]
+fn debug_output_shows_no_content() {
+    let f = family();
+    let shown = format!(
+        "{:?} {:?} {:?} {:?}",
+        f.owner,
+        f.owner.beneficiaries(),
+        f.vault.unlock(&pass(PIERRE)),
+        f.vault.unlock(&pass("FAKE-WRONG")),
+    );
+    for secret in ["Pierre", "Durand", "Banque", "Faux", "VELO", "WRONG"] {
+        assert!(!shown.contains(secret), "{secret} is shown");
+    }
+}
