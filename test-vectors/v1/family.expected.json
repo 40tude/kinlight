@@ -1,0 +1,110 @@
+{
+  "_warning": "FAKE DATA ONLY. These passphrases are public test values, never reuse them.",
+  "people": [
+    {
+      "fiches": [
+        {
+          "login": "",
+          "notes": "Mot repère : ZEBRE-PIERRE.",
+          "password": "Faux-Nuage-Train-77",
+          "procedure": "",
+          "title": "Banque Exemple (PIERRE SEUL)",
+          "url": ""
+        },
+        {
+          "login": "titulaire.exemple@outlook.example",
+          "notes": "Fiche commune : Pierre ET Paul doivent la voir.",
+          "password": "Faux-Soleil-Biscuit-42",
+          "procedure": "Se connecter avec l'identifiant ci-dessus\nVérifier l'abonnement",
+          "title": "Compte Microsoft (EXEMPLE)",
+          "url": "https://account.example"
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Ouvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\n",
+          "title": "Wallet Ledger (PAUL SEUL)",
+          "url": ""
+        }
+      ],
+      "firstName": "Titulaire",
+      "kind": "owner",
+      "lastName": "Exemple",
+      "passphrase": "CERISE-MONTAGNE-LAMPE-ORAGE-VIOLON"
+    },
+    {
+      "fiches": [
+        {
+          "login": "",
+          "notes": "Mot repère : ZEBRE-PIERRE.",
+          "password": "Faux-Nuage-Train-77",
+          "procedure": "",
+          "title": "Banque Exemple (PIERRE SEUL)",
+          "url": ""
+        },
+        {
+          "login": "titulaire.exemple@outlook.example",
+          "notes": "Fiche commune : Pierre ET Paul doivent la voir.",
+          "password": "Faux-Soleil-Biscuit-42",
+          "procedure": "Se connecter avec l'identifiant ci-dessus\nVérifier l'abonnement",
+          "title": "Compte Microsoft (EXEMPLE)",
+          "url": "https://account.example"
+        }
+      ],
+      "firstName": "Pierre",
+      "invitation": {
+        "code": "KL1-N2HG-TBL6-4E76-BHBD-WGHE-LKIX-JL32-3AYD-3YIO-FGJA-X2VN-AFGK-XTOL-NLL6-FE4J-X3ES",
+        "controlWords": [
+          "mention",
+          "enact",
+          "tribe",
+          "half"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Durand",
+      "passphrase": "velo-nuage-tartine-phare-girafe"
+    },
+    {
+      "fiches": [
+        {
+          "login": "titulaire.exemple@outlook.example",
+          "notes": "Fiche commune : Pierre ET Paul doivent la voir.",
+          "password": "Faux-Soleil-Biscuit-42",
+          "procedure": "Se connecter avec l'identifiant ci-dessus\nVérifier l'abonnement",
+          "title": "Compte Microsoft (EXEMPLE)",
+          "url": "https://account.example"
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Ouvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\nOuvrir le tiroir du bureau (EXEMPLE)\n",
+          "title": "Wallet Ledger (PAUL SEUL)",
+          "url": ""
+        }
+      ],
+      "firstName": "Paul",
+      "invitation": {
+        "code": "KL1-N2HG-TBIM-FZZR-FM44-VAQP-EED2-OGYL-D5XV-7NYN-X37I-T3QZ-X7F4-RA6V-4RBL-HTQN-UVRS",
+        "controlWords": [
+          "drift",
+          "spirit",
+          "oyster",
+          "cover"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Durand",
+      "passphrase": "SABLE-HIBOU-GUITARE-NEIGE-FORÊT"
+    }
+  ],
+  "version": "20261216_112543",
+  "wrongPassphrases": [
+    "",
+    "VELO-NUAGE-TARTINE-PHARE-GIRAFE ",
+    "VELO NUAGE TARTINE PHARE GIRAFE",
+    "SABLE-HIBOU-GUITARE-NEIGE-FORET"
+  ]
+}
