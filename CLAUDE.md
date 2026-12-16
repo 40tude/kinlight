@@ -17,6 +17,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 ## Key references
 
 - `docs/STATUS.md` — progress, single source of truth.
+- `docs/DEVELOPERS.md` - guide for a developer new to the project; keep it true when the code moves.
 - `docs/cahier_des_charges.md` — full specification (French). Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
 - `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format

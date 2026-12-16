@@ -19,12 +19,14 @@ crates/kinlight-wasm   WebAssembly wrapper used by the browser UI
 crates/kinlight-cli    native command-line tool (independent decoder)
 xtask/                 build helper: wasm + web/ -> one self-contained HTML
 web/                   browser UI source (plain HTML/CSS/JS)
-docs/                  specification (French) and notes
+docs/                  specification (French), file format, developer guide
 test-vectors/          fixed vaults for tests (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 ```
 
 ## Build
+
+New here? Start with the [developer guide](docs/DEVELOPERS.md).
 
 ```powershell
 cargo build --workspace

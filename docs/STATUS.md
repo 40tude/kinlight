@@ -17,6 +17,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
 - `kinlight-core`: key derivation, fiche encryption, one slot per person, JSON container,
   owner edits, passphrase generator, invitation code and 4 control words. 52 tests, clippy clean.
+- `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
   with the Rust crates.
 
@@ -65,6 +66,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Log
 
+- 2026-12-16 — Developer guide started.
 - 2026-12-16 — Passphrases generated and imposed on everyone (6 words, English BIP-39). Damaged fiches block nobody; spec section 7 rewritten for V1.
 - 2026-12-16 — `kinlight-core` written and tested, format documented, test vectors cross-checked
   by an independent decoder.
