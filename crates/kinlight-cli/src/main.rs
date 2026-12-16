@@ -25,6 +25,14 @@ Usage: kinlight <FILE>
 The passphrase is asked on the terminal and is not shown while you type. When the
 input is redirected, its first line is the passphrase.";
 
+/// Warns that nothing moves on screen, which otherwise looks like a frozen program.
+///
+/// Pasting is up to the terminal: some send the pasted text to the program, others do not.
+const PROMPT: &str = "\
+Type your passphrase, then press Enter. Nothing appears and the cursor does not move.
+Pasting may not work, depending on your terminal.
+Passphrase: ";
+
 /// Exit code for a wrong command line, as most command-line tools do.
 const EXIT_USAGE: u8 = 2;
 
@@ -83,7 +91,7 @@ fn open(path: &Path) -> Result<()> {
 fn ask_passphrase() -> io::Result<Passphrase> {
     let stdin = io::stdin();
     if stdin.is_terminal() {
-        let typed = Zeroizing::new(rpassword::prompt_password("Passphrase: ")?);
+        let typed = Zeroizing::new(rpassword::prompt_password(PROMPT)?);
         return Ok(Passphrase::new(typed.as_str()));
     }
     let mut line = Zeroizing::new(String::new());

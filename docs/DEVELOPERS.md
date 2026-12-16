@@ -47,7 +47,7 @@ The sample vault contains fake data. This command asks for a passphrase and prin
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 ```
 
-The passphrase stays invisible while you type. Letter case does not matter, but hyphens do.
+Type the passphrase, then press Enter. Nothing appears while you type and the cursor does not move: this is normal. Pasting may not work, depending on your terminal. Letter case does not matter, but hyphens do.
 
 | Passphrase | Who | Fiches |
 |---|---|---|
