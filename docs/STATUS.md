@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-17
-**Current phase:** V1 alpha (`v1.0.0-alpha.1`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.2`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -243,7 +243,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
-- 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.1` still points to the commit before them.
+- 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.2` set on them; `v1.0.0-alpha.1` stays on the commit before.
 - 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
 - 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
 - 2026-12-16: Invitation screens discussed step by step and decided.
