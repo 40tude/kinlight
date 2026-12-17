@@ -555,6 +555,8 @@ async function saveVault() {
   $("open-version").textContent = versionText();
   $("loss-accepted")?.remove(); // It spoke about this save.
   markChanged(false);
+  // A question such as "Lock and lose my changes" would stay on screen, and no longer be true.
+  showVault();
   const opened = pageFileName();
   const parts = [
     text("vault.saved"),

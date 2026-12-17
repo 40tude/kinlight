@@ -251,6 +251,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-17: Bug fixed: the question "Lock and lose my changes" stayed on screen after a save. The vault screen is now drawn again after each save.
 - 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.2` set on them; `v1.0.0-alpha.1` stays on the commit before.
 - 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
 - 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
