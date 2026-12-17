@@ -549,8 +549,10 @@ async function saveVault() {
   const parts = [
     text("vault.saved"),
     el("p", { className: "value secret" }, file.name),
-    opened ? text("vault.saved_replaces", { opened }) : text("vault.saved_replaces_unnamed"),
+    opened ? text("vault.saved_replaces") : text("vault.saved_replaces_unnamed"),
   ];
+  // Both names look the same and stand alone on a line, so that the two files are easy to tell apart.
+  if (opened) parts.push(el("p", { className: "value secret" }, opened));
   if (session.added.length > 0) {
     const names = session.added.map((name) => el("li", {}, name));
     parts.push(el("p", { className: "warning" }, text("vault.saved_send")), el("ul", {}, ...names), text("vault.saved_send_why"));

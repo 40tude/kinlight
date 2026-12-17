@@ -164,7 +164,11 @@
     <div class="card">
       <form id="received-step" autocomplete="off" hidden>
         <h2 tabindex="-1" data-text="person.code_title"></h2>
-        <p data-text="person.code_intro"></p>
+        <ol>
+          <li data-text="person.step_send"></li>
+          <li data-text="person.step_invited"></li>
+          <li data-text="person.step_paste"></li>
+        </ol>
         <label for="received-code" data-text="person.code"></label>
         <textarea id="received-code" class="secret" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="received-status"></textarea>
         <p id="received-status" class="status" role="status"></p>
