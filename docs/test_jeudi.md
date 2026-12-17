@@ -9,7 +9,7 @@
 3. **Un proche à distance, au téléphone.**
 
 
-## Ce qu'il faut que tu tester jeudi 17 12 2026
+## Ce qu'il faut tester jeudi 17 12 2026
 
 **1. Seul, PC + téléphone (d'abord le vieux Galaxy)**
 1. Sur le PC, crée un coffre avec `kinlight_creator.html`, ajoute 2 ou 3 entrées, puis Save.

@@ -1,6 +1,6 @@
 # Kinlight
 
-Digital legacy vault: your passwords and the procedures your loved ones will need,
+**Digital legacy vault**: your passwords and the procedures your loved ones will need,
 in **one self-contained encrypted HTML file** that opens in any browser, offline, for decades.
 
 - One file, many views: each beneficiary opens the same file with their own passphrase

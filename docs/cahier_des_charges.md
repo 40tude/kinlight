@@ -6,7 +6,7 @@ Dec 16, 2026 · @Philippe BAUCOUR
 
 ## État au 16 décembre 2026 : un fichier, plusieurs vues
 
-Kinlight tient dans **un seul fichier HTML chiffré et autonome** : les données sont dans la page, qui s'ouvre hors ligne dans n'importe quel navigateur, téléphone compris. Chaque personne l'ouvre avec sa propre phrase de passe et ne voit que les fiches qui lui sont destinées. La maquette V0 a passé la grille go/no-go le 16 décembre 2026.
+Kinlight tient dans **un seul fichier HTML chiffré et autonome** : les données sont dans la page, qui s'ouvre hors ligne dans n'importe quel navigateur, téléphone compris. Chaque personne l'ouvre avec sa propre phrase de passe (passphrase) et ne voit que les fiches qui lui sont destinées. La maquette V0 a passé la grille go/no-go le 16 décembre 2026.
 
 **Facteur de forme retenu**
 
@@ -89,7 +89,7 @@ Ces sept termes sont validés et s'appliquent partout. Ce cahier des charges res
 | Titulaire | Owner | La personne qui remplit et tient à jour le coffre. Elle seule peut le modifier. | Un parent, un indépendant, un retraité |
 | Bénéficiaire | Beneficiary | Une personne choisie par le titulaire pour recevoir le coffre, identifiée par NOM et Prénom. Aucune compétence technique supposée. | Conjoint, enfant, tiers de confiance |
 | Coffre | Vault | Le fichier HTML chiffré et autonome qui contient toutes les fiches d'un titulaire, avec un numéro de version. Chaque copie du fichier est le coffre entier. | « kinlight\_vault\_Pierre\_DURAND\_20261216\_150350.html » |
-| Fiche | Entry (à valider, issue 1) | Un élément du coffre. En V0 : titre, URL, identifiant, mot de passe, procédure et notes, saisis à la main dans l'éditeur. Plus tard, des fiches plus riches (2FA, codes de récupération) et un import CSV. | Compte Microsoft, téléphone Samsung, contrat d'assurance vie, phrase de récupération Ledger |
+| Fiche | Entry | Un élément du coffre. En V0 : titre, URL, identifiant, mot de passe, procédure et notes, saisis à la main dans l'éditeur. Plus tard, des fiches plus riches (2FA, codes de récupération) et un import CSV. | Compte Microsoft, téléphone Samsung, contrat d'assurance vie, phrase de récupération Ledger |
 | Procédure | Procedure | Une checklist en texte, à cocher, rangée dans une fiche, qui décrit les opérations à réaliser sur cet élément. Une procédure qui concerne plusieurs éléments (ex. procédure d'urgence) vit dans une fiche dédiée qui cite les autres. | Renouveler Microsoft 365 pour garder 30 ans de photos ; reconstruire le téléphone |
 | Phrase de passe | Passphrase | La clé personnelle qui ouvre le coffre : une par personne (titulaire, chaque bénéficiaire), 6 mots tirés au hasard par la page (S-04). Elle n'est stockée nulle part. Ne jamais l'abréger en « phrase », ni l’appeler « password » en anglais. | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
 | Mot de passe | Password | Un secret rangé dans une fiche, qui ouvre un compte. Il ne sert jamais à ouvrir le coffre. | Le mot de passe du compte Microsoft |
@@ -167,8 +167,8 @@ Le cœur de l'outil, c'est
 
 - Un coffre
 - Une ou plusieurs fiche 
-- Chaque fiche comprend (ou pas) une procédure (syntaxe Markdown même si les gens utilisent que la syntaxe txt). La procédure peut être comporter des cases à cocher.
-- Le bénéficiaire peut insérer ses propres notes (syntaxe Markdown) 
+- Chaque fiche comprend (ou pas) une procédure (syntaxe Markdown même si les utilisateurs n'utilisent que la syntaxe txt. Pas d'images. Pas de formules de Math). La procédure peut comporter des cases à cocher.
+- Le bénéficiaire peut insérer ses propres notes (syntaxe Markdown sans image ni équation) 
 - Priorités : **M** = indispensable en v0, **S** = souhaitable, **C** = plus tard.
 
 ### 4.1 Types de fiches
@@ -215,7 +215,7 @@ En V0, un seul type de fiche, saisi à la main dans l'éditeur : titre, URL, ide
 
 ### 4.5 Notes privées du bénéficiaire
 
-- **F-30 (M)** Le bénéficiaire ajoute une note par fiche, invisible des autres bénéficiaires et du titulaire.
+- **F-30 (M)** Le bénéficiaire peut ajouter une note par fiche, invisible des autres bénéficiaires et du titulaire.
 - F-31 (M) ??? Stockage à décider. Le bénéficiaire ne modifie pas le fichier coffre, donc ses notes ne peuvent pas y être écrites. Piste : stockage local du navigateur + bouton « exporter mes notes » en fichier chiffré avec sa phrase de passe. Risque : notes perdues si le navigateur est vidé ou si l'on change d'appareil.
 - **F-32 (M)** Vues par bénéficiaire (source unique, vues différentes) : voir 4.9.
 
