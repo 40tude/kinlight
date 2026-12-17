@@ -137,7 +137,7 @@ Here is the whole story with two people who are far from each other. Marie is th
 6. Marie opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
 7. They compare the control words by phone. If Pierre closed the page, he opens the file again, chooses **I've been invited**, then **I already wrote down my passphrase**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
 8. Marie types the name of Pierre, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
-9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more.
+9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
 
 **Later**
 

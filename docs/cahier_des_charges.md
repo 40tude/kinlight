@@ -305,7 +305,7 @@ Principe : la page tire de la phrase de passe du bénéficiaire un code d'invita
 5. Dans « Ajouter un bénéficiaire », où il a collé le code, le titulaire saisit prénom et nom, coche les fiches visibles et ajoute la personne, puis enregistre. L'ajout seul ne change pas le fichier : plusieurs ajouts et modifications tiennent dans un seul enregistrement (décidé le 16 décembre 2026).
 6. La page nomme les personnes ajoutées à qui envoyer le nouveau fichier. Le titulaire l'envoie (un fichier, pas un code). L'invité l'ouvre avec sa phrase de passe : c'est fini. Le premier fichier, lui, refuse toujours cette phrase de passe.
 
-L'invité n'a rien à détruire (le premier fichier ne contient aucun secret, le nouveau le remplace) et aucune clé privée à garder : sa phrase de passe est sa clé, recalculée à chaque ouverture.
+Une fois le nouveau fichier ouvert, l'invité peut supprimer le premier : il ne contient rien de lisible pour lui et ne s'ouvrira jamais avec sa phrase de passe, donc le garder ne sert qu'à se tromper de fichier un jour. La page ne peut pas le supprimer à sa place (un navigateur ne peut pas effacer un fichier). Il n'a aucune clé privée à garder : sa phrase de passe est sa clé, recalculée à chaque ouverture.
 
 **Selon la personne**
 
