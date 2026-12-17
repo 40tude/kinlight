@@ -77,6 +77,10 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
   and delete the first one. The 4 words are shown at the first visit too.
 - Done 2026-12-17: the 5 screens are written in the interface, checked in headless Chrome on 360 px (first visit, return visit, wrong word, hint, no overflow, owner unlock). Left: settle the vocabulary (vault, file, page), see "Open decisions".
 
+## Decided on 2026-12-17 (text only)
+
+- **Entries hold plain text only.** Notes, procedures and every other field: no image, no link, no equation (LaTeX, MathJax), no diagram (Mermaid), no Markdown, no HTML. Example: a note with `<img src="x">` or `https://bank.example` shows exactly these characters, and the address cannot be clicked. The page already works this way (`textContent`, no rendering library, and a policy that forbids every network request). Written as spec F-47. Left: an automated test in headless Chrome that pastes such content in every field and checks that no `img`, `a`, `script` or `iframe` appears. Links stay out of V1, so the question of their security does not arise.
+
 ## Decided on 2026-12-17 (first vault of a guest)
 
 - **The guest can delete the first vault.** Example: Pierre keeps two files, the first one that Marie sent and the new one.
