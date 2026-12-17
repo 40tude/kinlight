@@ -115,6 +115,7 @@
   "entry.visible_to": "Visible to",
   "entry.title": "Title (required)",
   "entry.url": "Web address",
+  "entry.url_warning": "This does not look like a web address. You can keep it as it is.",
   "entry.login": "Login",
   "entry.password": "Password",
   "entry.show_password": "Show password",

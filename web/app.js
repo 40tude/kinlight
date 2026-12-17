@@ -799,6 +799,20 @@ function readEntryForm() {
   return { content, visibleTo: boxes.map((box) => box.value) };
 }
 
+/**
+ * Tells whether a web address is well formed: an optional http:// or https://, then a host with at
+ * least one dot, then an optional port and path. Nothing is fetched, the vault must work offline.
+ */
+const WEB_ADDRESS = /^(https?:\/\/)?[^\s/?#:.]+(\.[^\s/?#:.]+)+(:\d+)?([/?#]\S*)?$/i;
+
+/** Warns, without blocking, when the address is not empty and not well formed (spec F-48). */
+function checkAddress() {
+  const address = $("entry-url").value.trim();
+  const odd = address !== "" && !WEB_ADDRESS.test(address);
+  $("entry-url-status").textContent = odd ? text("entry.url_warning") : "";
+  $("entry-url-status").hidden = !odd;
+}
+
 const entryFormChanged = () => !$("entry-screen").hidden && JSON.stringify(readEntryForm()) !== untouchedForm;
 
 /** Leaves no decrypted content in the hidden form. */
@@ -809,6 +823,7 @@ function clearEntryForm() {
   $("entry-visible").replaceChildren();
   $("entry-top").replaceChildren();
   setStatus("entry-status", "");
+  checkAddress();
 }
 
 /** Shows the form of an entry, or an empty form. The vault screen is hidden, with its Save button. */
@@ -821,6 +836,7 @@ function editEntry(fiche) {
   $("entry-top").replaceChildren(title, button(text("vault.lock"), askToLock));
   $("entry-apply").textContent = fiche ? text("entry.apply") : text("entry.add_this");
   untouchedForm = JSON.stringify(readEntryForm());
+  checkAddress();
   $("vault-screen").hidden = true;
   $("entry-screen").hidden = false;
   window.scrollTo(0, 0);
@@ -906,6 +922,7 @@ $("check-step").addEventListener("submit", submitCopy);
 $("save-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
 $("entry-form").addEventListener("submit", submitEntry);
+$("entry-url").addEventListener("change", checkAddress);
 $("entry-cancel").addEventListener("click", () => closeEntryForm());
 // The browser shows its own message before it closes or reloads the page.
 window.addEventListener("beforeunload", (event) => {

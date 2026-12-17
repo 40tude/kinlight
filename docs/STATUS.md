@@ -81,6 +81,10 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 - **Entries hold plain text only.** Notes, procedures and every other field: no image, no link, no equation (LaTeX, MathJax), no diagram (Mermaid), no Markdown, no HTML. Example: a note with `<img src="x">` or `https://bank.example` shows exactly these characters, and the address cannot be clicked. The page already works this way (`textContent`, no rendering library, and a policy that forbids every network request). Written as spec F-47. Left: an automated test in headless Chrome that pastes such content in every field and checks that no `img`, `a`, `script` or `iframe` appears. Links stay out of V1, so the question of their security does not arise.
 
+## Decided on 2026-12-17 (web address)
+
+- **A badly formed web address warns, and does not block.** Example: Marie types "microsoft" in "Web address". A warning appears under the field and she can still add the entry. Well formed: optional `http://` or `https://`, a host with at least one dot, optional port and path, no space. Never checked online: the vault works offline. Spec F-48. Rejected: refusing the entry, and correcting the text for her.
+
 ## Decided on 2026-12-17 (first vault of a guest)
 
 - **The guest can delete the first vault.** Example: Pierre keeps two files, the first one that Marie sent and the new one.
