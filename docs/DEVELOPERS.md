@@ -132,10 +132,10 @@ Here is the whole story with two people who are far from each other. Marie is th
 **Invite**
 
 3. Marie sends this file to Pierre, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
-4. Pierre opens the file, chooses **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
+4. Pierre opens the file, presses **Start** in the block **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
 5. The page computes an **invitation code** from his passphrase. Pierre copies it and sends it to Marie in a message. It is not a secret: it can only lock a slot for Pierre, not open it. He can then close the page.
 6. Marie opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
-7. They compare the control words by phone. If Pierre closed the page, he opens the file again, chooses **I've been invited**, then **I already wrote down my passphrase**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
+7. They compare the control words by phone. If Pierre closed the page, he opens the file again, presses **Start** in the block **I've been invited**, then **I already have my passphrase on paper**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
 8. Marie types the name of Pierre, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
 9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
 
@@ -156,10 +156,12 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 ### Choices made in the invitation screens
 
-**Where a guest finds the code again.** Pierre wrote down his 6 words, sent the code and closed the page. Marie calls to compare the control words. He opens the file again. If the lock screen offered "I have my passphrase" and "I don't have a passphrase yet", he would pick the first one, because he does have a passphrase, and read "Wrong passphrase". So the second choice only says **I've been invited**, and the next screen asks whether to draw a passphrase or to type the one on the paper. Two other solutions were rejected:
+**Where a guest finds the code again.** Pierre wrote down his 6 words, sent the code and closed the page. Marie calls to compare the control words. He opens the file again. If the lock screen offered "I have my passphrase" and "I don't have a passphrase yet", he would pick the first one, because he does have a passphrase, and read "Wrong passphrase". So the second choice is its own block, titled **I've been invited** and never "I don't have my passphrase", with a **Start** button, and the next screen asks whether to draw a passphrase or to type the one on the paper. Two other solutions were rejected:
 
 - A third choice on the lock screen: everyone would have more to read, also on the day when the vault is really needed.
 - A link after "Wrong passphrase": Pierre would first go through an error, and this message must say as little as possible.
+
+**The guest's screens (decided on 2026-12-17).** Bob sends his code and closes the vault. Mary calls three weeks later. Bob reopens the vault, types his 6 words and finds the same 4 control words: no page has to stay open. So the screens announce the whole story first (screen 2: passphrase, invitation code, control words, new vault), and the code screen lists what to do in the order Bob lives it: send, close but keep the file, come back at the call, open the new vault and delete the first one. The code screen is the same at the first visit and when Bob comes back, so it has no "type my passphrase again" button. The check screen keeps its own warning (`invite.check_warning`), which repeats the shorter one of the passphrase screen (`invite.warning`). The hint in the passphrase field is a `data-placeholder` attribute, 14 px, and fits on 360 px. The vault version sits under the two blocks, outside of them. The pale blue stays for the control words only (spec I-09).
 
 **Entries that nobody sees.** The vault of Marie has three entries: bank, phone, surprise. She adds Pierre, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Pierre. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
 
@@ -338,7 +340,7 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`.
 
-**Show a text in the page.** Add it to `web/strings.en-US.json` under a key such as `unlock.open`. Then use `data-text="unlock.open"` in the HTML or `text("unlock.open")` in JavaScript. Never write a visible text anywhere else. The build fails when a key is missing or no longer used.
+**Show a text in the page.** Add it to `web/strings.en-US.json` under a key such as `unlock.open`. Then use `data-text="unlock.open"` in the HTML or `text("unlock.open")` in JavaScript. A text may mark words in bold with two asterisks on each side, such as `**secret**`: the page builds the bold element itself, never HTML. `data-placeholder="key"` fills the hint of a field. Never write a visible text anywhere else. The build fails when a key is missing or no longer used.
 
 **Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is meant for developers. `explain` in the `source.rs` file of `kinlight-cli` is an example. The page receives a code instead, such as `wrong_passphrase`, and `app.js` gives the text of each code.
 

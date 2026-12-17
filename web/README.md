@@ -21,4 +21,4 @@ To write a file, `app.js` copies the page as it was opened and only replaces the
 (`vaultFile`). The copy is taken by the first statement of `app.js`, before any change to the page.
 
 To show a text, add it to `strings.en-US.json`, then use `data-text="area.name"` in the HTML or
-`text("area.name")` in JavaScript. The build fails when a key is missing or no longer used.
+`text("area.name")` in JavaScript. `data-placeholder="area.name"` fills the hint of a field. Words between two pairs of asterisks, such as `**secret**`, are shown in bold, never as HTML. The build fails when a key is missing or no longer used.

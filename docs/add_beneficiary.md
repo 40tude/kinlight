@@ -38,15 +38,15 @@ Screens are named by their title. "Outside" means outside Kinlight: mail, messag
 | 02 | Mary | Outside | Sends her latest vault to Bob (email, USB stick, cloud) | **RISK**: she may send an older vault. It still works for the invitation, because every vault of the same owner gives the same code |
 | 03 | Bob | Outside | Receives the vault and opens it in a browser (double click, or from the mail app) | On a phone, a mail app may show a preview and not open the vault |
 | | | | **Bob draws his passphrase** | |
-| 04 | Bob | Lock screen | Reads the two choices. Presses **I've been invited** | The screen first shows "I have my passphrase" |
-| 05 | Bob | You have been invited | Reads the 3 numbered lines. Presses **Draw my passphrase** | Two other buttons: "I already wrote down my passphrase", "Back to the first screen" |
+| 04 | Bob | Lock screen | Reads the two blocks. Presses **Start** in the block **I've been invited** | **Done 2026-12-17.** The first block "I have my passphrase" has a grey hint in its field, "No passphrase yet? See below" |
+| 05 | Bob | You have been invited | Reads the 4 numbered lines. Presses **Draw my passphrase** | **Done 2026-12-17.** Two other buttons: "I already have my passphrase on paper", "Back" |
 | 06 | Bob | Your passphrase | Reads the 6 words and the red warning. Writes the 6 words on paper | The warning: secret, never read aloud, never sent, cannot be recovered |
 | 07 | Bob | Your passphrase | Presses **I have written it down** | |
 | 08 | Bob | Check your copy | Types the 6 words from his paper | A wrong word, or a space before or after, is refused. Letter case does not matter |
 | 09 | Bob | Check your copy | Presses **Show my invitation code**. Waits | About 0.3 s on a PC, about 2.5 s on an old phone, with a waiting message |
 | 10 | Bob | Your invitation code | Presses **Copy the code** | If the clipboard is refused, the code is selected and the screen says to copy it by hand |
 | 11 | Bob | Outside | Opens his mail or messaging app, writes to Mary, pastes the code, sends | The screen does not send anything. Bob must know how to paste |
-| 12 | Bob | Outside | Closes the vault. Waits for Mary's call | The screen says "You can close this page". See row 20 |
+| 12 | Bob | Outside | Closes the vault, keeps the file. Waits for Mary's call | **Done 2026-12-17.** Step 2 of the list "What to do next". See row 20 |
 | | | | **Mary prepares the call** | |
 | 13 | Mary | Outside | Receives Bob's message and copies the code | |
 | 14 | Mary | Outside | Opens her latest vault | |
@@ -56,11 +56,11 @@ Screens are named by their title. "Outside" means outside Kinlight: mail, messag
 | 18 | Mary | Paste the invitation code | Presses **Continue**. Waits | Her 4 control words are computed here, so the call comes after this row. Refusals: damaged code, code of another vault, code already used |
 | | | | **The call** | |
 | 19 | Mary | Phone call | Calls Bob. Her control words are on her screen | |
-| 20 | Bob | Outside | Reopens his vault | **RISK / NEW**. He closed it at row 12 and the 4 words were only on that screen. On a phone, the browser may also drop the screen when Bob switches to his messages |
+| 20 | Bob | Outside | Reopens his vault | **RISK / NEW**, now announced by step 3 of the list. He closed it at row 12 and the 4 words were only on that screen. On a phone, the browser may also drop the screen when Bob switches to his messages |
 | 21 | Bob | Lock screen | Presses **I've been invited** | |
-| 22 | Bob | You have been invited | Presses **I already wrote down my passphrase** | |
+| 22 | Bob | You have been invited | Presses **I already have my passphrase on paper** | **Done 2026-12-17** |
 | 23 | Bob | Find your invitation code again | Types his 6 words. Presses **Show my invitation code**. Waits | If one word is wrong but exists in the word list, he gets another code and other words, without any error |
-| 24 | Bob | Your invitation code | Reads his 4 control words aloud | He never reads his 6 words |
+| 24 | Bob | Your invitation code | Reads his 4 control words aloud | He never reads his 6 words. The screen is the same as at row 10: no "type my passphrase again" button any more |
 | 25 | Mary | Compare the control words | Compares with her 4 words. Presses **The words are the same** | If they differ, Mary presses **The words are different** and asks Bob to check his paper, then compares again. If they still differ, they stop. In the same room, Mary presses **We are in the same room** and rows 11 to 12 and 19 to 24 are skipped |
 | 26 | Bob | Your invitation code | Closes the vault | |
 | | | | **Mary adds Bob and saves** | |
@@ -78,7 +78,7 @@ Screens are named by their title. "Outside" means outside Kinlight: mail, messag
 | 37 | Bob | Lock screen | Types his 6 words in the field "I have my passphrase" | |
 | 38 | Bob | Lock screen | Presses **Open**. Waits | "Wrong passphrase" if he typed a wrong word or opened the first vault |
 | 39 | Bob | Opened for Bob | Sees his entries, read only | If Mary ticked nothing for him: "There is no entry for you in this vault" |
-| 40 | Bob | Outside | Deletes the first vault | **NEW**. The first vault never opens with his passphrase. The screen cannot say it: the new vault does not know the name of the first one, and a browser cannot delete a file |
+| 40 | Bob | Outside | Deletes the first vault | **NEW**, told at step 4 of the list "What to do next". The first vault never opens with his passphrase. The screen cannot say it: the new vault does not know the name of the first one, and a browser cannot delete a file |
 
 Later, no new invitation is needed. Mary sends a new vault about once a year and after each important change. Bob keeps his passphrase and opens the most recent vault he received.
 
@@ -121,6 +121,8 @@ Button: **I have written it down**. The sentence "It will open the new file that
 The list goes in the order in which Bob lives it. The advice to delete comes at the end, because Bob needs the first vault for the call. The reminder "It is not a secret and it does not open anything" next to the code is kept from today's screen, to be confirmed when the text is written.
 
 **Texts to fix while writing them** (franglais in the slides): "want" to "wants", "Sent the code" to "Send the code", "You sent it" to "You send it", "owner call you" to "owner calls you", "Write it down paper" to "on paper", "his vault" to "the vault".
+
+**Written in the interface on 2026-12-17.** Differences from the brief, to confirm: step 3 of the list says 'In the block "I've been invited", press "Start"' because "I've been invited" is now a title; the screen of the code has no "Type my passphrase again" button nor the sentence about other words, to be the same at each visit; the check screen keeps its earlier warning. Other texts still say 'choose "I've been invited"' (`person.step_invited`, `person.foreign_code`, `person.passphrase_in_use`, `person.differ_retype`).
 
 ## Rows per person
 

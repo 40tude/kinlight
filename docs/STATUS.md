@@ -1,18 +1,12 @@
 # Kinlight — Status
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-17
 **Current phase:** V1 alpha (`v1.0.0-alpha.1`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Done
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - Spec (French): `docs/cahier_des_charges.md`.
 - V(-1): StatiCrypt single-file test passed (email, phone, USB). Tag `proto-v-1`.
@@ -34,11 +28,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   the whole life of a vault was also checked by hand in WebAssembly, under Node.js,
   and the saved file was read by the independent decoder.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## In progress
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
@@ -62,11 +52,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   clipboard, unsaved changes while adding a person, a browser without workers, a damaged vault. Each saved
   file opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Next (V1)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: renaming and removing a beneficiary, replacing
    a lost passphrase, tickable procedures. Until removal exists, a person added by mistake can only be
@@ -89,7 +75,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
   vault that the owner sends. The return button is "I already have my passphrase on paper", not "saved".
 - The code screen is one chronological list: send, close but keep the file, come back at the call, open the new vault
   and delete the first one. The 4 words are shown at the first visit too.
-- To do: write these texts in the interface and settle the vocabulary.
+- Done 2026-12-17: the 5 screens are written in the interface, checked in headless Chrome on 360 px (first visit, return visit, wrong word, hint, no overflow, owner unlock). Left: settle the vocabulary (vault, file, page), see "Open decisions".
 
 ## Decided on 2026-12-17 (first vault of a guest)
 
@@ -102,11 +88,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - `docs/add_beneficiary.md` lists every step of an addition, for each person, to agree on the steps before simplifying
   them. It also proposes one vocabulary (a vault is the file; never "page" for it), not yet adopted.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Decided on 2026-12-17 (alpha)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - **Alpha starts with `v1.0.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
   What is left to check needs real devices and real people.
@@ -130,11 +112,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
   the owner only (same risk, two behaviors to explain). The invitation code keeps its "Copy the code" button: it is
   not a secret.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Decided on 2026-12-16 (invitation screens)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 Written on 2026-12-17. Example: Marie is the owner, Pierre is the guest. The reasons for the last three, with
 examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
@@ -172,11 +150,7 @@ examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
   file about once a year and after each important change (bank, phone, email). The beneficiary keeps the
   messages received and opens the most recent file when the day comes. No automatic reminder in V1.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Decided on 2026-12-16 (save)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not always the real time" and
 "Why the page reopens the last saved vault".
@@ -192,11 +166,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - Known limits: a page that is reloaded shows the vault of its own file again; the same old file opened
   twice on a device with a late clock can give two files with the same version.
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Decided on 2026-12-16 (wrong passphrase)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - After "Wrong passphrase.", the page advises to check that there is no space before or after the
   passphrase, which copy and paste or a phone keyboard can add. The text is always the same, whatever
@@ -236,11 +206,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - The saved file is named `kinlight_YYYYMMDD_HHMMSS.html` (git-ignored). Replaced on the same day, see
   "creation screen".
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Decided on 2026-12-16 (V1 core)
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - Slots use HPKE (RFC 9180), crate `hpke`: standard construction over X25519 and AES-256-GCM.
 - Everyone, owner included, has an X25519 key pair derived from the passphrase. The owner slot
@@ -262,11 +228,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
   it because no name is readable in the file.
 - Spec updated for V1: section 7 (algorithms, quantum limits) and section 4.10 (invitation).
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
 ## Backlog
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
 
 - Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
   which file to keep.
@@ -276,14 +238,12 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 ## Open decisions
 
 - Vocabulary for the file, the screens and the invitation: proposal in `docs/add_beneficiary.md`, to validate before the interface changes.
-- Wording of `invite.start`: "I've been invited" is used for now and may change later.
-
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
+- Wording of `invite.start`: "I've been invited" is now the title of the second block of the lock screen, its button is `invite.start_button` ("Start"). May change later.
+- Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 
 ## Log
 
-- 2026-12-17: Steps of an addition listed for each person, guest screens decided (slides), texts to write next.
-
+- 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.1` still points to the commit before them.
 - 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
 - 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
 - 2026-12-16: Invitation screens discussed step by step and decided.

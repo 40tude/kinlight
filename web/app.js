@@ -17,7 +17,14 @@ function text(key, values = {}) {
   return STRINGS[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
 }
 
-for (const node of document.querySelectorAll("[data-text]")) node.textContent = text(node.dataset.text);
+/** Shows a text. Words between two pairs of asterisks, such as **secret**, are shown in bold. Never HTML. */
+function setText(node, key) {
+  const parts = text(key).split("**");
+  node.replaceChildren(...parts.map((part, index) => (index % 2 ? el("strong", {}, part) : part)));
+}
+
+for (const node of document.querySelectorAll("[data-text]")) setText(node, node.dataset.text);
+for (const node of document.querySelectorAll("[data-placeholder]")) node.placeholder = text(node.dataset.placeholder);
 
 /** Text shown for each error code of the engine. Any other failure is unexpected. */
 const UNLOCK_ERRORS = {
@@ -171,19 +178,22 @@ function download({ name, html }) {
 
 // ---------- setup screen: the owner creates a vault, or a guest gets an invitation code ----------
 
-/** Texts of the steps that both share, marked data-flow in the page. "comeBack" is a guest who closed the page. */
+/**
+ * Texts of the steps that both share, marked data-flow in the page. "comeBack" is a guest who closed the
+ * page. The warning of the check step is the one that the person read when the passphrase was drawn.
+ */
 const FLOWS = {
   create: {
     title: "vault.create", passphraseIntro: "create.passphrase_intro", warning: "create.warning",
-    checkTitle: "create.check_title", checkIntro: "create.check_intro", submit: "vault.create",
+    checkWarning: "create.warning", checkTitle: "create.check_title", checkIntro: "create.check_intro", submit: "vault.create",
   },
   invite: {
     title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
-    checkTitle: "create.check_title", checkIntro: "invite.check_intro", submit: "invite.submit",
+    checkWarning: "invite.check_warning", checkTitle: "create.check_title", checkIntro: "invite.check_intro", submit: "invite.submit",
   },
   comeBack: {
     title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
-    checkTitle: "invite.return_title", checkIntro: "invite.return_intro", submit: "invite.submit",
+    checkWarning: "invite.check_warning", checkTitle: "invite.return_title", checkIntro: "invite.return_intro", submit: "invite.submit",
   },
 };
 let flow;
@@ -194,7 +204,7 @@ function setFlow(name) {
   for (const id of ["owner-name", "change-name"]) $(id).hidden = flow !== "create";
   // A guest who comes back typed a passphrase that this page did not draw, and cannot check.
   $("show-again").hidden = flow === "comeBack";
-  for (const id of ["leave-check", "words-retype", "type-again"]) $(id).hidden = flow !== "comeBack";
+  $("leave-check").hidden = flow !== "comeBack";
 }
 
 /** The passphrase drawn for this person. Drawn once, forgotten when the steps are over. */
@@ -880,7 +890,7 @@ for (const id of ["passphrase", "copy"]) {
 $("name-step").addEventListener("submit", submitName);
 $("invite-start").addEventListener("click", startInvitation);
 $("draw-passphrase").addEventListener("click", drawForGuest);
-for (const id of ["have-written", "type-again"]) $(id).addEventListener("click", findCodeAgain);
+$("have-written").addEventListener("click", findCodeAgain);
 for (const id of ["leave-invited", "leave-check", "leave-code"]) $(id).addEventListener("click", showLockScreen);
 $("copy-code").addEventListener("click", copyCode);
 $("received-step").addEventListener("submit", submitReceivedCode);

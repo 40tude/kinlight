@@ -41,7 +41,11 @@ impl Strings {
 
     /// Checks that the page finds every text it asks for, and that no text is left over.
     fn check(&self, template: &str, app: &str) -> Result<()> {
-        for (source, start) in [(template, "data-text=\""), (app, "text(\"")] {
+        for (source, start) in [
+            (template, "data-text=\""),
+            (template, "data-placeholder=\""),
+            (app, "text(\""),
+        ] {
             for (at, _) in source.match_indices(start) {
                 let rest = &source[at + start.len()..];
                 self.get(rest.split('"').next().unwrap_or_default())?;
@@ -165,6 +169,7 @@ mod tests {
     fn missing_and_unused_texts_stop_the_build() {
         assert!(failure("", r#"text("a.b"); text("a.c")"#).contains("a.c"));
         assert!(failure(r#"<p data-text="x.y">"#, "").contains("x.y"));
+        assert!(failure(r#"<input data-placeholder="x.z">"#, "").contains("x.z"));
         assert!(failure("", "").contains("a.b"));
     }
 
