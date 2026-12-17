@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-17
-**Current phase:** V1 alpha (`v1.0.0-alpha.2`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.3`), still far from the beta (criteria below, first real-user tests in `docs/test_jeudi.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -251,6 +251,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-17: Tag `v1.0.0-alpha.3` on `d17e46f`: simpler guest screens, text-only entries, web address warning, fixes.
 - 2026-12-17: Bug fixed: the question "Lock and lose my changes" stayed on screen after a save. The vault screen is now drawn again after each save.
 - 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.2` set on them; `v1.0.0-alpha.1` stays on the commit before.
 - 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
