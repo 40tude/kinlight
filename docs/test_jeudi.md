@@ -12,21 +12,34 @@
 ## Ce qu'il faut tester jeudi 17 12 2026
 
 **1. Seul, PC + téléphone (d'abord le vieux Galaxy)**
-1. Sur le PC, crée un coffre avec `kinlight_creator.html`, ajoute 2 ou 3 entrées, puis Save.
-2. Envoie-toi le fichier par mail et ouvre-le sur le téléphone, depuis la messagerie puis depuis Téléchargements.
-3. Choisis « I've been invited », note les 6 mots et retape-les. Le message d'attente s'affiche-t-il ? Combien de temps dure-t-il ?
-4. **Touche « Copy the code » et colle-le dans un vrai message.** C'est le point le moins sûr : le presse-papiers était simulé dans mes tests.
-5. Ferme la page, rouvre le fichier et choisis « I already wrote down my passphrase » : tu dois retrouver le même code et les mêmes mots.
-6. Sur le PC, colle le code reçu, compare les mots, ajoute la personne, puis Save.
-7. Ouvre le nouveau fichier sur le téléphone avec les 6 mots.
+
+### PC
+- [x] Sur le PC, crée un coffre avec `kinlight_creator.html`, ajoute 2 ou 3 entrées, puis Save.
+- [x] Envoie-toi le fichier par mail et ouvre-le sur PC, depuis la messagerie puis depuis Téléchargements.
+- [x] Choisis « I've been invited », note les 6 mots et retape-les. Le message d'attente s'affiche-t-il ? Combien de temps dure-t-il ?
+- [x]  **Touche « Copy the code » et colle-le dans un vrai message.** C'est le point le moins sûr : le presse-papiers était simulé dans mes tests.
+- [x]  Ferme la page, rouvre le fichier et choisis « I already wrote down my passphrase » : tu dois retrouver le même code et les mêmes mots.
+- [x]  Sur le PC, colle le code reçu, compare les mots, ajoute la personne, puis Save.
+- [x]  Ouvre le nouveau fichier sur le téléphone avec les 6 mots.
+
+### Mobile
+- [x] Sur le PC, crée un coffre avec `kinlight_creator.html`, ajoute 2 ou 3 entrées, puis Save.
+- [x] Envoie-toi le fichier par mail et ouvre-le sur le téléphone, depuis la messagerie puis depuis Téléchargements.
+- [x] Choisis « I've been invited », note les 6 mots et retape-les. Le message d'attente s'affiche-t-il ? Combien de temps dure-t-il ?
+- [x]  **Touche « Copy the code » et colle-le dans un vrai message.** C'est le point le moins sûr : le presse-papiers était simulé dans mes tests.
+- [x]  Ferme la page, rouvre le fichier et choisis « I already wrote down my passphrase » : tu dois retrouver le même code et les mêmes mots.
+- [x]  Sur le PC, colle le code reçu, compare les mots, ajoute la personne, puis Save.
+- [x]  Ouvre le nouveau fichier sur le téléphone avec les 6 mots.
+
+
 
 **2. Titulaire sur téléphone** : ajoute une personne et enregistre. Retrouves-tu facilement le nouveau fichier ?
 
 **3. Avec de vraies personnes**, le plus important : ton conjoint ou un proche à côté de toi, puis quelqu'un à distance au téléphone. N'aide pas, et note :
-- le temps passé et les erreurs en recopiant les 6 mots ;
-- si la personne te lit les 6 mots au lieu des 4 ;
-- si elle essaie d'ouvrir le premier fichier avec sa phrase de passe ;
-- si toi, après Save, tu envoies bien le **nouveau** fichier.
+- [ ] le temps passé et les erreurs en recopiant les 6 mots ;
+- [ ] si la personne te lit les 6 mots au lieu des 4 ;
+- [ ] si elle essaie d'ouvrir le premier fichier avec sa phrase de passe ;
+- [ ] si toi, après Save, tu envoies bien le **nouveau** fichier.
 
 **4. Plus tard** : Firefox, et Safari sur iPhone.
 
@@ -34,11 +47,11 @@
 
 ## Quand passer en bêta
 Je propose ces critères, à toi de trancher :
-- les trois étapes ci-dessus réussissent sans ton aide ;
-- les fonctions manquantes sont faites ;
-- Firefox et Safari sur iPhone sont testés ;
-- le guide utilisateur (#3) existe ;
-- le format est prêt à être figé.
+- [ ] les trois étapes ci-dessus réussissent sans ton aide ;
+- [ ] les fonctions manquantes sont faites ;
+- [ ] Firefox et Safari sur iPhone sont testés ;
+- [ ] le guide utilisateur (#3) existe ;
+- [ ] le format est prêt à être figé.
 
 La bêta irait à des gens que tu n'accompagnes pas. Les vraies données attendraient `v1.0.0`.
 Si tu es d'accord, je note la phase alpha et ces critères dans `docs/STATUS.md`, je commite avec les deux notes corrigées (sans `test_jeudi.md`, encore vide), je pose le tag `v1.0.0-alpha.1` et je pousse le tout. Tu valides ?

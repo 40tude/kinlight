@@ -39,18 +39,21 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
   pasting the 6 words, locking, then opening as another person all work.
 - Creation was checked in headless Chrome with a phone-sized screen, from the blank page to the
-  downloaded file, which opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real
-  phone yet.
+  downloaded file, which opens in the page, in `kinlight-cli` and in `decode.mjs`. Then tried by the author
+  on a Galaxy S25 (see below).
 - Editing and saving were checked the same way on 2026-12-16: add, edit, delete, several saves in a row,
   "Visible to" and a refused entry, the view of each beneficiary, a damaged entry, unsaved changes, a
   device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
-  the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet. No automated test of
-  the page in the repository yet.
+  the page, in `kinlight-cli` and in `decode.mjs`. No automated test of the page in the repository yet.
 - The invitation was checked the same way on 2026-12-17: the whole story from the creation to the guest who
   opens the new file, a guest who closes the page and comes back, a wrong word typed back, a damaged code,
   a code of another vault, a name already used, a code used twice, a second guest, 11 beneficiaries, a refused
   clipboard, unsaved changes while adding a person, a browser without workers, a damaged vault. Each saved
-  file opens in the page, in `kinlight-cli` and in `decode.mjs`. Not tried on a real phone yet.
+  file opens in the page, in `kinlight-cli` and in `decode.mjs`.
+- Tried by hand on a Galaxy S25 on 2026-12-17 (night): the link in a mail opens in Chrome and in Edge, a saved
+  attachment opens, a guest opens the new vault, and all of it worked. The two weak points are not about the page:
+  the saved attachment is hard to find again, and a page cannot be installed as an app (see "Decided on 2026-12-17,
+  phone"). Not tried yet: the old Galaxy with the latest screens, a relative, a remote person.
 
 ## Next (V1)
 
@@ -84,6 +87,18 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 ## Decided on 2026-12-17 (web address)
 
 - **A badly formed web address warns, and does not block.** Example: Marie types "microsoft" in "Web address". A warning appears under the field and she can still add the entry. Well formed: optional `http://` or `https://`, a host with at least one dot, optional port and path, no space. Never checked online: the vault works offline. Spec F-48. Rejected: refusing the entry, and correcting the text for her.
+
+## Decided on 2026-12-17 (phone)
+
+- **No installable page, no icon made by the page.** "Add to phone" is greyed out in Edge on the S25: a page can only be
+  installed when a website serves it, and a vault is a file opened from a mail or from Downloads. A hosted page would
+  break the form factor (no server). Example: Bob puts an icon on the first vault in January, Mary sends a new vault in
+  March, and the icon keeps opening January's vault without a word. So the page does nothing about it.
+- **What works on Android today, for the guide** (author, Galaxy S25): "My Files", then Downloads, long press on the
+  file, "More" (three dots), "Add to Home screen". The icon is named after the long file name, which the author could not
+  change. "Add to favorites" in the same menu: its use is not known yet. The same warning applies to the icon: it
+  opens that file, never the newest one.
+- Idea kept for later: https://github.com/40tude/kinlight/issues/5
 
 ## Decided on 2026-12-17 (first vault of a guest)
 
