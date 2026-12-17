@@ -33,7 +33,7 @@ button:disabled { opacity: .55; cursor: wait; }
 h1:focus, h2:focus, p:focus, div:focus { outline: none; }
 .status { min-height: 1.5em; margin: .75rem 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-#file-name { font-size: .95rem; }
+#file-name, #delete-file .secret { font-size: .95rem; }
 .warning { border-left: .3rem solid var(--error); padding: .25rem 0 .25rem .75rem; font-weight: 600; }
 textarea { display: block; resize: vertical; }
 input.secret { font-family: ui-monospace, Consolas, monospace; }

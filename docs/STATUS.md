@@ -76,6 +76,17 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   iPhone are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
   be frozen.
 
+## Decided on 2026-12-17 (no copy button for the passphrase)
+
+- **No "Copy" button next to a drawn passphrase.** Example: Marie clicks Copy, then "I have written it down" without
+  writing anything, and pastes the words into the check field. The check passes, she closes the page, and her
+  passphrase only lives in a clipboard that will be overwritten tomorrow: her vault is lost. The clipboard
+  history (Windows Win+V, phone keyboards, cloud sync) can also keep the 6 words in clear. The check step exists to
+  prove that the words were copied by hand. Rejected: a button with pasting blocked in the check field (the words
+  still go through the clipboard, and people who retype from a password manager are in the way), and a button for
+  the owner only (same risk, two behaviors to explain). The invitation code keeps its "Copy the code" button: it is
+  not a secret.
+
 ## Decided on 2026-12-16 (invitation screens)
 
 Written on 2026-12-17. Example: Marie is the owner, Pierre is the guest. The reasons for the last three, with

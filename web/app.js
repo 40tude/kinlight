@@ -267,8 +267,11 @@ async function createVault(typed) {
   drawnPassphrase = "";
   const creator = pageFileName();
   $("file-name").textContent = createdFile.name;
-  $("keep-file").textContent = text("create.done_keep", { vault: createdFile.name });
-  $("delete-file").textContent = creator ? text("create.done_delete", { creator }) : text("create.done_delete_unnamed");
+  // The name of the file looks like the name of the vault above, so that the two are easy to tell from the text.
+  const [before, after] = text("create.done_delete", { creator: "\u0001" }).split("\u0001");
+  $("delete-file").replaceChildren(...(creator
+    ? [before, el("span", { className: "secret" }, creator), after]
+    : [text("create.done_delete_unnamed")]));
   showStep("done-step");
   download(createdFile);
 }
