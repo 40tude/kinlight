@@ -155,4 +155,41 @@ mod tests {
         let name = PersonName::new(" Pierre ", "Durand").unwrap();
         assert_eq!(name.to_string(), "Pierre DURAND");
     }
+
+    #[test]
+    fn both_names_empty_are_refused() {
+        for (first, last) in [("", ""), ("  ", "\t"), ("", " ")] {
+            assert!(PersonName::new(first, last).unwrap_err().is_invalid_name());
+        }
+    }
+
+    #[test]
+    fn polish_and_russian_names_are_kept_and_shown() {
+        let polish = PersonName::new("Łukasz", "Wiśniewski").unwrap();
+        assert_eq!(polish.to_string(), "Łukasz WIŚNIEWSKI");
+        let russian = PersonName::new("Иван", "Петров").unwrap();
+        assert_eq!(russian.first(), "Иван");
+        assert_eq!(russian.last(), "Петров");
+        assert_eq!(russian.to_string(), "Иван ПЕТРОВ");
+    }
+
+    #[test]
+    fn homonyms_are_spotted_whatever_the_alphabet_or_the_case() {
+        let typed = PersonName::new("иван", "ПЕТРОВ").unwrap();
+        let other = PersonName::new("Иван", "Петров").unwrap();
+        assert_eq!(typed.sort_key(), other.sort_key());
+        let polish = PersonName::new("ŁUKASZ", "wiśniewski").unwrap();
+        let again = PersonName::new("Łukasz", "Wiśniewski").unwrap();
+        assert_eq!(polish.sort_key(), again.sort_key());
+        assert_ne!(typed.sort_key(), polish.sort_key());
+    }
+
+    #[test]
+    fn a_letter_and_its_accent_typed_apart_are_the_same_name() {
+        // "ś" as one character, then as "s" followed by a combining accent (some keyboards).
+        let whole = PersonName::new("Łukasz", "Wi\u{15b}niewski").unwrap();
+        let apart = PersonName::new("Łukasz", "Wis\u{301}niewski").unwrap();
+        assert!(whole == apart);
+        assert_eq!(apart.last(), "Wi\u{15b}niewski");
+    }
 }

@@ -88,6 +88,52 @@ fn edits_are_kept_by_a_save() {
 }
 
 #[test]
+fn a_blank_name_is_refused_and_keeps_the_code_usable() {
+    for (first, last) in [("", "Durand"), ("Pierre", ""), ("", ""), (" ", "\t")] {
+        let passphrase = generate_passphrase().unwrap();
+        let refused = OwnerVault::create(first, last, passphrase).err();
+        assert_eq!(refused.unwrap().code(), "invalid_name");
+    }
+
+    let (mut owner, _) = owner();
+    let vault = owner.save("20261216_112543").unwrap();
+    let code = vault.invite(generate_passphrase().unwrap()).unwrap().code();
+    for (first, last) in [("", "Durand"), ("Pierre", ""), ("", ""), (" ", "\t")] {
+        let refused = owner.add_beneficiary(first, last, &code);
+        assert_eq!(refused.unwrap_err().code(), "invalid_name");
+    }
+    // Nothing was added, so the same code still works with a real name.
+    assert!(owner.beneficiaries().is_empty());
+    owner.add_beneficiary("Pierre", "Durand", &code).unwrap();
+    assert_eq!(owner.beneficiaries().len(), 1);
+}
+
+#[test]
+fn polish_and_russian_names_survive_a_save() {
+    let passphrase = generate_passphrase().unwrap();
+    let mut owner = OwnerVault::create("Иван", "Петров", passphrase.clone()).unwrap();
+    assert_eq!(owner.name(), "Иван ПЕТРОВ");
+    let vault = owner.save("20261216_112543").unwrap();
+
+    let lukasz_passphrase = generate_passphrase().unwrap();
+    let code = vault.invite(lukasz_passphrase.clone()).unwrap().code();
+    owner
+        .add_beneficiary("Łukasz", "Wiśniewski", &code)
+        .unwrap();
+    let twin_code = vault.invite(generate_passphrase().unwrap()).unwrap().code();
+    let twin = owner.add_beneficiary("łukasz", "WIŚNIEWSKI", &twin_code);
+    assert_eq!(twin.unwrap_err().code(), "duplicate_name");
+
+    let json = owner.save("20261216_112544").unwrap().to_json();
+    let saved = Vault::new(&json).unwrap();
+    assert_eq!(
+        saved.unlock(lukasz_passphrase).unwrap().name(),
+        "Łukasz WIŚNIEWSKI"
+    );
+    assert_eq!(saved.unlock(passphrase).unwrap().name(), "Иван ПЕТРОВ");
+}
+
+#[test]
 fn each_refusal_has_its_code() {
     let (mut owner, owner_passphrase) = owner();
     let vault = owner.save("20261216_112543").unwrap();
