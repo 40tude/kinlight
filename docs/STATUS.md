@@ -33,7 +33,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
   (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
-  the addition, V-09), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
+  the addition, V-09), renaming and removing a beneficiary (V-08, S-08), dropdown of people (V-10), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
   page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
   it builds a blank page that offers to create one.
 - Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
@@ -54,17 +54,61 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   attachment opens, a guest opens the new vault, and all of it worked. The two weak points are not about the page:
   the saved attachment is hard to find again, and a page cannot be installed as an app (see "Decided on 2026-12-17,
   phone"). Not tried yet: the old Galaxy with the latest screens, a relative, a remote person.
+- Renaming, removing and the dropdown were checked in headless Chrome on 360 px on 2026-12-18: duplicate name,
+  cancel, removal with and without an heir, a saved and an unsaved person, the refused save, 7 and 13
+  beneficiaries, search, and the saved file opened by a removed and a remaining person. Not tried by hand yet.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: renaming and removing a beneficiary, replacing
-   a lost passphrase, tickable procedures. Until removal exists, a person added by mistake can only be
-   undone before the save, by locking the vault, which also loses the other unsaved changes.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: replacing a lost passphrase and tickable
+   procedures.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-18 (remove and rename a beneficiary)
+
+Example: Mary removes Bob, who is the only one to see 30 of the 40 entries. Paul and Anna stay.
+
+- **Old files.** Bob still opens the file he has. The confirmation says so, lists the entries he can see and advises to
+  change the passwords that matter. Nothing is forced (S-08). Rejected: saying nothing (Mary would believe that the
+  access is gone).
+- **Entries that nobody would see.** The confirmation lists them and offers to give them all to other beneficiaries,
+  here Paul and Anna. Mary can tick nobody: the save stays refused until each entry has a reader (V-03). Rejected: a
+  screen that lists each orphan entry with its own checkboxes (one more screen, long on a phone; to reconsider if real
+  tests show that owners often split the entries), a table of entries and people (unreadable on a phone), and a default
+  heir (a person would receive secrets that Mary did not decide to give at that moment).
+- **When it takes effect.** Like an addition: the removal changes the opened vault, then Save writes the file.
+- **Renaming.** Mary typed "Bbo": she corrects it, Bob keeps his 6 words and needs no new invitation.
+- **Many beneficiaries.** From 5, the checkboxes of people become a dropdown where several can be ticked, with the
+  ticked names in sight; from 11, it also has a search field (V-10). The open list shows 5 names, a scroll bar and
+  the total, and is only built when opened. The warning above 10 does not change (V-09).
+  Rejected: the native multiple list of the browser (hard on a phone, needs Ctrl+click on a PC).
+
+## Decided on 2026-12-18 (whom to send the new file to)
+
+Example: Mary removes Bob and gives the bank to Anna, then saves. Anna's file does not show the bank.
+
+- After a save, the page names everyone whose view changed since the last file (an entry given, taken away, edited or
+  deleted), apart from the people added since then. For them the message says that the file they have still opens,
+  but shows the old content. A renaming alone does not count. Spec F-42.
+- Known limit: the page compares with the file it opened or last saved. If Mary saves, sends nothing and locks the
+  vault, the next save does not name these people again.
+- Rejected: naming everybody after each save (the owner would stop reading the list), and naming only the people
+  added (Anna would keep an old file without anybody knowing).
+
+## Decided on 2026-12-18 (order and display of names)
+
+Example: the list showed "Paul DURAND, Eve LAMBERT, Anna MARTIN", sorted by last name, and the order was not seen.
+
+- Lists of people show "DURAND, Paul", as US directories do. Sentences, titles and the summary of a closed
+  dropdown keep "Paul DURAND" (in the summary, two kinds of commas would mix). The last name stays in capitals.
+- Sorted by last name then first name, with accents in their place: Évrard before Zola, which the order of the
+  core did not do. The page sorts (`web/engine.js`). Spec V-08.
+- Rejected: sorting by first name (splits families), and "Paul DURAND" with the last name in bold (too weak on a
+  phone).
 
 ## Decided on 2026-12-17 (the guest's screens)
 
@@ -252,9 +296,10 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Backlog
 
+- For the user guide (author, 2026-12-18): insist that, given what the tool is, about 5 beneficiaries is the number to
+  aim for.
 - Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
   which file to keep.
-- "Visible par": dropdown multi-select with search (scales to ~50 beneficiaries).
 - Test on Firefox (desktop + mobile) and Safari (iPhone).
 
 ## Open decisions
@@ -265,6 +310,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-18: The owner renames and removes beneficiaries; dropdown of people from 5; lists show "LAST, First"; after a save, the page names everyone whose view changed. Checked in headless Chrome, not tried by hand yet. Automated page tests: https://github.com/40tude/kinlight/issues/6
 - 2026-12-18: Alpha test 2 passed (owner on a Galaxy S25 Ultra, guest on a PC): add a person, save, send the new file, open it as the guest. It works, but handling files on the phone is painful. Next: test 3, with real people.
 - 2026-12-18: Five encryption diagrams in `docs/assets/encryption_flow.drawio` (source of truth: who does what, key chain, vault anatomy, invitation, save and the two vaults). `docs/assets/export_diagrams.ps1` rebuilds the `flow_NN_*.webp` images, which are shown in `docs/DEVELOPERS.md` and `docs/open/add_beneficiary.md`.
 - 2026-12-18: Renamed in the code and the sample vault: Pierre is now Bob RAZOWSKI (examples and tests), and `fiche` is now `entry` everywhere, file format included (`"entries"`, ids `e_...`, `kinlight-v1/entry/` in the authenticated data). Vaults saved before this date no longer open, which is allowed until `v1.0.0` (fake data only). Sample vault regenerated, passphrases unchanged.

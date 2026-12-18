@@ -60,7 +60,18 @@ details > .actions, details > .question { margin-top: 1.25rem; }
 .control-words li { counter-increment: word; margin: 0; padding: .5rem .75rem; background: var(--accent); color: #fff; border-radius: 2rem; text-align: center; font-size: 1.15rem; }
 .control-words li::before { content: counter(word) ". "; opacity: .8; }
 #person-screen .card > :not(.leave) > h2 { margin-top: 0; }
-.people { margin: 0 0 1rem; padding-left: 1.5rem; }
+.people { margin: 0 0 1rem; padding: 0; list-style: none; }
+.person { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.person span { flex: 1 1 100%; font-weight: 600; }
+.picker summary { font-weight: 400; min-height: 2.75rem; padding: .5rem 0; }
+/* 5 rows of 3rem. The scroll bar stays drawn: phones hide their own, and people miss the names below. */
+.picker .options { max-height: 15.25rem; overflow-y: auto; border: 1px solid var(--line); border-radius: .5rem; padding: 0 .75rem; }
+.picker .options::-webkit-scrollbar { width: .75rem; }
+.picker .options::-webkit-scrollbar-track { background: var(--line); }
+.picker .options::-webkit-scrollbar-thumb { background: var(--field); border-radius: .5rem; }
+@supports not selector(::-webkit-scrollbar) {
+  .picker .options { scrollbar-color: var(--field) var(--line); }
+}
 .first, h2.first { margin-top: 0; }
 .leave { border-top: 1px solid var(--line); margin: 1.25rem 0 0; padding-top: 1.25rem; }
 .top { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }

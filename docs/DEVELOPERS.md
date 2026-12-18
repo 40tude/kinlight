@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add beneficiaries and save a new file. It cannot rename or remove a beneficiary yet, nor replace a lost passphrase.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, rename and remove beneficiaries, and save a new file. It cannot replace a lost passphrase yet.
 
 | Part | Role | State |
 |---|---|---|
@@ -186,7 +186,11 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 - Refusing to add Bob: Mary would have to show him the surprise, then untick it once Paul is there.
 - Saying nothing before the save.
 
-**Adding is not saving.** Mary changed the password of the bank, then adds Bob and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Bob and Paul (`session.added` in `app.js`). One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Mary asking for it.
+**Adding is not saving.** Mary changed the password of the bank, then adds Bob and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Bob and Paul. It also names the people who already had a file and whose view changed, such as Anna when Mary gives her one more entry: `session.sent` in `app.js` keeps what each person sees in the last file, and the save compares. One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Mary asking for it.
+
+**Removing a person.** Mary removes Bob, the only one who sees the entry of the bank. The page says that the file Bob already has still opens, lists what he can see, and offers to give the bank to Paul in the same step (`askRemoval` in `app.js`). Nothing prevents Mary from removing Bob and choosing nobody: the save is then refused until the bank has a reader.
+
+**Many people.** From 5 beneficiaries, the checkboxes of people go in a dropdown, and from 11 it has a search field (`peopleChoice` in `app.js`). The list of the browser with multiple choice was rejected: it is hard to use on a phone, and needs Ctrl+click on a PC.
 
 **Two kinds of words.** The control words and the passphrase come from the same word list, so they must never look alike. The passphrase is in capital letters, in one line with hyphens, in a black frame, with a red warning. The control words are in small letters, numbered, each in its own blue shape, and the page says that they open nothing. Keep this difference in any new screen.
 
@@ -288,7 +292,7 @@ The page never touches the vault itself. `app.js` sends each request to `engine.
 
 ### How the owner edits
 
-The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
+The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `renameBeneficiary`, `removeBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
 
 In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry or of a new beneficiary. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
 

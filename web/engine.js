@@ -60,6 +60,19 @@ function startEngine(wasm) {
       owner.setVisible(entry, beneficiary, visible);
     },
 
+    /** Changes the name of a beneficiary. Returns the new state of the vault. */
+    renameBeneficiary({ id, firstName, lastName }) {
+      owner.renameBeneficiary(id, firstName, lastName);
+      return readOwner(owner);
+    },
+
+    /** Removes a beneficiary, then opens the `entries` to the `heirs`. Returns the new state of the vault. */
+    removeBeneficiary({ id, entries, heirs }) {
+      owner.removeBeneficiary(id);
+      for (const entry of entries) for (const heir of heirs) owner.setVisible(entry, heir, true);
+      return readOwner(owner);
+    },
+
     /** Gives up the damaged entries, only after the owner agreed. */
     acceptLoss() {
       owner.acceptLoss();
@@ -138,12 +151,18 @@ function readOwner(owner) {
   return { name: owner.name, isOwner: true, damagedCount: owner.damagedCount, entries, beneficiaries };
 }
 
+/**
+ * Returns the beneficiaries in the order of every list: last name, then first name (spec V-08). The
+ * order of the core compares code points, which puts "Évrard" after "Zola".
+ */
 function readBeneficiaries(owner) {
-  return owner.beneficiaries().map((person) => {
-    const { id, name } = person;
+  const { compare } = new Intl.Collator("en-US");
+  const people = owner.beneficiaries().map((person) => {
+    const { id, name, firstName, lastName } = person;
     person.free();
-    return { id, name };
+    return { id, name, firstName, lastName };
   });
+  return people.sort((a, b) => compare(a.lastName, b.lastName) || compare(a.firstName, b.firstName));
 }
 
 /** Copies an entry into a plain object, then wipes the original. */

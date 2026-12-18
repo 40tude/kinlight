@@ -390,7 +390,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  session = { view, changed: false, added: [], saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session = { view, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -418,7 +418,7 @@ async function lock() {
 
 /**
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
- * `added` the names of the beneficiaries who are in no file yet, `saveStatus` the element that tells how
+ * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
  * the last save went. Undefined when the vault is locked.
  */
 let session;
@@ -453,7 +453,7 @@ function askBefore(asked, { question, confirm, keep, action }) {
 /** Draws the opened vault again. Entries that were open stay open. */
 function showVault() {
   const { view } = session;
-  const open = new Set([...$("vault-screen").querySelectorAll("details[open]")].map((card) => card.dataset.id));
+  const open = new Set([...$("vault-screen").querySelectorAll("details[data-id][open]")].map((card) => card.dataset.id));
   const title = el("h1", { tabIndex: -1 }, text("vault.opened_as", { name: view.name }));
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
   if (view.damagedCount > 0) parts.push(damagedCard(view));
@@ -473,7 +473,7 @@ function showVault() {
   $("vault-screen").hidden = false;
 }
 
-const cardOf = (id) => [...$("vault-screen").querySelectorAll("details")].find((card) => card.dataset.id === id);
+const cardOf = (id) => [...$("vault-screen").querySelectorAll("details[data-id]")].find((card) => card.dataset.id === id);
 
 /** Opens the card of an entry and puts the focus on it. */
 function showEntry(id) {
@@ -541,6 +541,17 @@ function showSaveStatus(isError, ...parts) {
   saveStatus.scrollIntoView({ block: "center" });
 }
 
+/** Returns what each beneficiary sees, as one text per person, to tell later whether it changed. */
+function fingerprints({ isOwner, entries, beneficiaries }) {
+  if (!isOwner) return new Map();
+  const byId = [...entries].sort((a, b) => a.id.localeCompare(b.id));
+  return new Map(beneficiaries.map((person) => {
+    const seen = byId.filter(({ visibleTo }) => visibleTo.includes(person.id));
+    // Without `visibleTo`: giving an entry to Paul changes nothing for Anna.
+    return [person.id, JSON.stringify(seen.map((entry) => [entry.id, ...ENTRY_FIELDS.map((field) => entry[field])]))];
+  }));
+}
+
 /** Writes the opened vault in a new file. The vault stays open. */
 async function saveVault() {
   let saved;
@@ -565,11 +576,17 @@ async function saveVault() {
   ];
   // Both names look the same and stand alone on a line, so that the two files are easy to tell apart.
   if (opened) parts.push(el("p", { className: "value secret" }, opened));
-  if (session.added.length > 0) {
-    const names = session.added.map((name) => el("li", {}, name));
-    parts.push(el("p", { className: "warning" }, text("vault.saved_send")), el("ul", {}, ...names), text("vault.saved_send_why"));
-    session.added = [];
-  }
+  const { beneficiaries } = session.view;
+  const before = session.sent;
+  session.sent = fingerprints(session.view);
+  const tellToSend = (people, question, why) => {
+    if (people.length === 0) return;
+    const names = people.map((person) => el("li", {}, listName(person)));
+    parts.push(el("p", { className: "warning" }, question), el("ul", {}, ...names), why);
+  };
+  tellToSend(beneficiaries.filter(({ id }) => !before.has(id)), text("vault.saved_send"), text("vault.saved_send_why"));
+  tellToSend(beneficiaries.filter(({ id }) => before.has(id) && before.get(id) !== session.sent.get(id)),
+    text("vault.saved_send_changed"), text("vault.saved_send_changed_why"));
   if (saved.clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
   showSaveStatus(false, ...parts);
   download(file);
@@ -604,7 +621,7 @@ function warnIfMany(count) {
 }
 
 function beneficiaryList(people) {
-  const names = people.map(({ name }) => el("li", {}, name));
+  const names = people.map(beneficiaryRow);
   return [
     el("h2", {}, text("person.list")),
     el("div", { className: "card" },
@@ -612,6 +629,202 @@ function beneficiaryList(people) {
       ...warnIfMany(names.length),
       button(text("person.add"), addPerson)),
   ];
+}
+
+/** The name of a person in a list, "LAST, First". A sentence uses `name`, "First LAST" (spec V-08). */
+const listName = ({ firstName, lastName }) => `${lastName.toUpperCase()}, ${firstName}`;
+
+/** One beneficiary, with the buttons that change or remove them. */
+function beneficiaryRow(person) {
+  const row = el("li", {});
+  const rename = button(text("person.rename"), () => askName(row, person));
+  const remove = button(text("person.remove"), () => askRemoval(row, person));
+  row.append(el("div", { className: "person" }, el("span", {}, listName(person)), rename, remove));
+  return row;
+}
+
+/** Replaces a row by a form or a question. Cancelling brings the row back. */
+function replaceRow(row, ...content) {
+  const panel = el("li", {}, ...content);
+  row.replaceWith(panel);
+  return () => {
+    panel.replaceWith(row);
+    row.querySelector("button").focus();
+  };
+}
+
+function askName(row, person) {
+  const field = (id, key, value) => {
+    const input = el("input", { id, type: "text", value, autocomplete: "off", spellcheck: false });
+    input.setAttribute("autocapitalize", "words");
+    return [el("label", { htmlFor: id }, text(key)), input];
+  };
+  const [firstLabel, first] = field("rename-first-name", "person.first_name", person.firstName);
+  const [lastLabel, last] = field("rename-last-name", "person.last_name", person.lastName);
+  const status = el("p", { className: "status error" });
+  status.setAttribute("role", "status");
+  const cancel = el("button", { type: "button", className: "secondary" }, text("entry.cancel"));
+  const form = el("form", { className: "question", autocomplete: "off" }, firstLabel, first, lastLabel, last, status,
+    el("div", { className: "actions" }, el("button", { type: "submit" }, text("entry.apply")), cancel));
+  $("rename-first-name")?.closest("form").querySelector("button.secondary").click();
+  const restore = replaceRow(row, form);
+  cancel.addEventListener("click", restore);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    renamePerson(form, status, person, first.value, last.value, restore);
+  });
+  first.focus();
+}
+
+async function renamePerson(form, status, { id, firstName, lastName }, newFirst, newLast, restore) {
+  if (newFirst.trim() === firstName && newLast.trim() === lastName) return restore();
+  try {
+    session.view = await askEngine(form, "renameBeneficiary", { id, firstName: newFirst, lastName: newLast });
+  } catch ({ message }) {
+    const known = message === "duplicate_name" || message === "invalid_name";
+    status.textContent = text(known ? PERSON_ERRORS[message][0] : "vault.unexpected");
+    return;
+  }
+  const { name } = session.view.beneficiaries.find((person) => person.id === id);
+  showChange(text("person.renamed", { name }));
+}
+
+/**
+ * Says what a removal does and does not do (spec S-08), and offers to give to others the entries that
+ * nobody else would see (spec V-03).
+ */
+function askRemoval(row, person) {
+  const { entries, beneficiaries } = session.view;
+  const { name } = person;
+  const seen = entries.filter(({ visibleTo }) => visibleTo.includes(person.id));
+  const others = beneficiaries.filter(({ id }) => id !== person.id);
+  // With nobody left, no entry needs a reader.
+  const orphans = others.length ? seen.filter(({ visibleTo }) => visibleTo.length === 1) : [];
+  const titles = (list) => el("p", {}, list.map(({ title }) => title).join(", "));
+  const unsaved = !session.sent.has(person.id);
+  const parts = [el("p", { className: "warning" }, text(unsaved ? "person.remove_unsaved" : "person.remove_question", { name }))];
+  // A person who is in no file yet has seen nothing.
+  if (!unsaved && seen.length) parts.push(el("p", {}, text("person.remove_seen")), titles(seen), el("p", {}, text("person.remove_advice")));
+  let heirs;
+  if (orphans.length) {
+    heirs = peopleChoice(text("person.heirs"), others, []);
+    parts.push(el("p", { className: "warning" }, text("person.remove_orphans")), titles(orphans), heirs,
+      el("p", {}, text("person.remove_orphans_fix")));
+  }
+  const keep = el("button", { type: "button", className: "secondary" }, text("person.keep"));
+  const confirm = el("button", { type: "button", className: "danger" }, text("person.remove"));
+  parts.push(el("div", { className: "actions" }, keep, confirm));
+  const panel = el("div", { className: "question" }, ...parts);
+  panel.setAttribute("role", "group");
+  const restore = replaceRow(row, panel);
+  keep.addEventListener("click", restore);
+  confirm.addEventListener("click", () => removePerson(person, {
+    entries: orphans.map(({ id }) => id),
+    heirs: heirs?.ticked() ?? [],
+  }));
+  keep.focus();
+}
+
+async function removePerson({ id, name }, gift) {
+  try {
+    session.view = await askEngine($("vault-screen"), "removeBeneficiary", { id, ...gift });
+  } catch {
+    showSaveStatus(true, text("vault.unexpected"));
+    return;
+  }
+  showChange(text("person.removed", { name }));
+}
+
+/** Draws the vault again after a change to the people, and says that the file does not have it yet. */
+function showChange(message) {
+  showVault();
+  markChanged();
+  showSaveStatus(false, message);
+}
+
+// ---------- choice of people ----------
+
+/** From this number of beneficiaries, the checkboxes go in a dropdown (spec V-10). */
+const DROPDOWN_FROM = 5;
+/** Above this number, the dropdown has a search field. */
+const SEARCH_ABOVE = 10;
+/** Rows that the open dropdown shows before it scrolls: see .picker .options in style.css. */
+const ROWS_IN_SIGHT = 5;
+/** Names shown in the closed dropdown, before "...". */
+const NAMES_SHOWN = 3;
+
+/** Lower case without accents, to search a name. */
+const searchable = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/**
+ * Returns a fieldset with one checkbox per person, all in sight or in a dropdown. Its `ticked()`
+ * gives the identifiers of the people ticked. `onChange` may return a promise, and may undo the tick.
+ */
+function peopleChoice(legend, people, ids, onChange = () => {}) {
+  const ticked = new Set(ids);
+  const fieldset = el("fieldset", {}, el("legend", {}, legend));
+  fieldset.ticked = () => people.filter(({ id }) => ticked.has(id)).map(({ id }) => id);
+  const summary = el("summary", {});
+  const summarize = () => {
+    const chosen = people.filter(({ id }) => ticked.has(id)).map(({ name }) => name);
+    const names = chosen.slice(0, NAMES_SHOWN).join(", ") + (chosen.length > NAMES_SHOWN ? ", ..." : "");
+    if (chosen.length === 0) summary.textContent = text("people.nobody");
+    else if (chosen.length === 1) summary.textContent = text("people.one", { names });
+    else summary.textContent = text("people.several", { count: chosen.length, names });
+  };
+  const checkbox = (person) => {
+    const box = el("input", { type: "checkbox", value: person.id, checked: ticked.has(person.id) });
+    const note = () => {
+      if (box.checked) ticked.add(person.id);
+      else ticked.delete(person.id);
+      summarize();
+    };
+    box.addEventListener("change", async () => {
+      note();
+      await onChange(person.id, box);
+      note();
+    });
+    return el("label", { className: "check" }, box, " ", el("span", {}, listName(person)));
+  };
+  const count = session.view.beneficiaries.length;
+  if (count < DROPDOWN_FROM) {
+    fieldset.append(...people.map(checkbox));
+    return fieldset;
+  }
+  summarize();
+  const list = el("div", { className: "options" });
+  const dropdown = el("details", { className: "picker" }, summary);
+  let labels;
+  // Built at the first opening only: with many people, one list per entry would freeze the page.
+  dropdown.addEventListener("toggle", () => {
+    if (labels || !dropdown.open) return;
+    // Found by "paul durand" as well as by "durand, paul".
+    labels = people.map((person) => ({ name: searchable(`${person.name}\n${listName(person)}`), label: checkbox(person) }));
+    list.append(...labels.map(({ label }) => label));
+    const more = people.length > ROWS_IN_SIGHT
+      ? el("p", { className: "muted" }, text("people.scroll", { count: people.length }))
+      : "";
+    if (count > SEARCH_ABOVE) dropdown.append(searchField(labels, more));
+    dropdown.append(list, more);
+  });
+  fieldset.append(dropdown);
+  return fieldset;
+}
+
+/** Returns the field that filters the names of a dropdown. `more` speaks of the whole list. */
+function searchField(labels, more) {
+  const search = el("input", { type: "text", placeholder: text("people.search"), autocomplete: "off", spellcheck: false });
+  search.setAttribute("aria-label", text("people.search"));
+  search.addEventListener("input", () => {
+    const wanted = searchable(search.value.trim());
+    for (const { name, label } of labels) label.hidden = !name.includes(wanted);
+    if (more) more.hidden = wanted !== "";
+  });
+  // In the form of an entry, Enter would save the entry.
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.preventDefault();
+  });
+  return search;
 }
 
 // ---------- new beneficiary ----------
@@ -710,7 +923,6 @@ async function submitPerson(event) {
   }
   session.view = result.view;
   const { name } = result.view.beneficiaries.find(({ id }) => id === result.id);
-  session.added.push(name);
   closePersonForm();
   markChanged();
   showSaveStatus(false, text("person.added", { name }));
@@ -752,12 +964,7 @@ function entryCard(entry) {
 function visibleTo(ids, onChange = () => {}) {
   const { beneficiaries } = session.view;
   if (beneficiaries.length === 0) return [];
-  const boxes = beneficiaries.map((person) => {
-    const box = el("input", { type: "checkbox", value: person.id, checked: ids.includes(person.id) });
-    box.addEventListener("change", () => onChange(person.id, box));
-    return el("label", { className: "check" }, box, " ", el("span", {}, person.name));
-  });
-  return [el("fieldset", {}, el("legend", {}, text("entry.visible_to")), ...boxes)];
+  return [peopleChoice(text("entry.visible_to"), beneficiaries, ids, onChange)];
 }
 
 async function changeVisibility(entry, beneficiary, box) {
@@ -797,8 +1004,7 @@ let untouchedForm;
 
 function readEntryForm() {
   const content = Object.fromEntries(ENTRY_FIELDS.map((field) => [field, $(`entry-${field}`).value]));
-  const boxes = [...$("entry-visible").querySelectorAll("input:checked")];
-  return { content, visibleTo: boxes.map((box) => box.value) };
+  return { content, visibleTo: $("entry-visible").firstElementChild?.ticked() ?? [] };
 }
 
 /**
