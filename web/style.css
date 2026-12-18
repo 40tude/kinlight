@@ -28,6 +28,10 @@ button {
 button.secondary { color: var(--accent); background: transparent; }
 button.danger { background: var(--error); border-color: var(--error); }
 button:disabled { opacity: .55; cursor: wait; }
+/* Smaller with a mouse. A finger keeps the larger size. */
+@media (pointer: fine) {
+  button { font-size: 1rem; min-height: 2.5rem; padding: .25rem 1rem; }
+}
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* Titles only take the focus so that screen readers announce a new screen. */
 h1:focus, h2:focus, p:focus, div:focus { outline: none; }

@@ -23,7 +23,7 @@ Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.
 | Step | Items | Work | Done |
 |---|---|---|---|
 | 0 | all | Decisions in `STATUS.md`, specification updated | yes |
-| 1 | F9, F2, F6 | Removal wording, form messages and focus, smaller buttons on a computer | |
+| 1 | F9, F2, F6 | Removal wording, form messages and focus, smaller buttons on a computer | yes |
 | 2 | F1, F4 | Invitation code field (small Rust addition with tests) | |
 | 3 | F7, F8 | Entry list with search and "Tick all"; search on "Entries" | |
 | 4 | F3, F5 | Folded beneficiary list; "Edit" with entries (reuses step 3) | |
@@ -83,7 +83,7 @@ Defaults chosen: search looks at entry titles only; on "Entries" the search fiel
 ### F6 - Buttons are too big (ergonomics)
 
 - Asked: smaller buttons.
-- Today: at least 2.9rem high (about 52 px) on every device.
+- Today: at least 2.9rem high (about 46 px) on every device, text 18 px.
 - Decided (2026-12-18): all buttons smaller on a computer (about 40 px, text 16 px); no change on a phone, where a finger needs the room.
 - Tested on a computer only so far.
 

@@ -104,6 +104,18 @@ function setStatus(id, message, isError = false) {
   $(id).classList.toggle("muted", !isError);
 }
 
+/** Removes the message that asks for required fields as soon as they all hold something. */
+function clearOnceNamed(status, message, ...fields) {
+  for (const field of fields) {
+    field.addEventListener("input", () => {
+      if (status.textContent === message && fields.every(({ value }) => value.trim())) status.textContent = "";
+    });
+  }
+}
+
+/** A mouse or a touchpad: focusing a field does not open a keyboard over the page. */
+const onComputer = () => matchMedia("(pointer: fine)").matches;
+
 /** Shows or hides what is typed in a passphrase field, which has a "show-" checkbox. */
 function setPassphraseVisible(id, visible) {
   $(`show-${id}`).checked = visible;
@@ -669,6 +681,7 @@ function askName(row, person) {
   $("rename-first-name")?.closest("form").querySelector("button.secondary").click();
   const restore = replaceRow(row, form);
   cancel.addEventListener("click", restore);
+  clearOnceNamed(status, text("person.missing_name"), first, last);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     renamePerson(form, status, person, first.value, last.value, restore);
@@ -704,7 +717,7 @@ function askRemoval(row, person) {
   const unsaved = !session.sent.has(person.id);
   const parts = [el("p", { className: "warning" }, text(unsaved ? "person.remove_unsaved" : "person.remove_question", { name }))];
   // A person who is in no file yet has seen nothing.
-  if (!unsaved && seen.length) parts.push(el("p", {}, text("person.remove_seen")), titles(seen), el("p", {}, text("person.remove_advice")));
+  if (!unsaved && seen.length) parts.push(el("p", {}, text("person.remove_seen", { name })), titles(seen), el("p", {}, text("person.remove_advice")));
   let heirs;
   if (orphans.length) {
     heirs = peopleChoice(text("person.heirs"), others, []);
@@ -881,7 +894,8 @@ function showPersonStep(id) {
   for (const step of ["received-step", "compare-step", "differ-step", "details-step"]) $(step).hidden = step !== id;
   setStatus("received-status", "");
   setStatus("details-status", "");
-  $(id).querySelector("h2").focus();
+  if (id === "details-step" && onComputer()) $("person-first-name").focus();
+  else $(id).querySelector("h2").focus();
   window.scrollTo(0, 0);
 }
 
@@ -1112,6 +1126,8 @@ for (const id of ["passphrase", "copy"]) {
   $(`show-${id}`).addEventListener("change", (event) => setPassphraseVisible(id, event.target.checked));
 }
 $("name-step").addEventListener("submit", submitName);
+clearOnceNamed($("name-status"), text("create.missing_name"), $("first-name"), $("last-name"));
+clearOnceNamed($("details-status"), text("person.missing_name"), $("person-first-name"), $("person-last-name"));
 $("invite-start").addEventListener("click", startInvitation);
 $("draw-passphrase").addEventListener("click", drawForGuest);
 $("have-written").addEventListener("click", findCodeAgain);
@@ -1131,6 +1147,7 @@ $("save-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
 $("entry-form").addEventListener("submit", submitEntry);
 $("entry-url").addEventListener("change", checkAddress);
+clearOnceNamed($("entry-status"), text("entry.missing_title"), $("entry-title"));
 $("entry-cancel").addEventListener("click", () => closeEntryForm());
 // The browser shows its own message before it closes or reloads the page.
 window.addEventListener("beforeunload", (event) => {
