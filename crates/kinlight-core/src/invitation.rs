@@ -119,6 +119,15 @@ impl FromStr for InvitationCode {
     }
 }
 
+/// Person of a vault whose passphrase is behind an invitation code.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CodeHolder {
+    /// The owner of the vault.
+    Owner,
+    /// A beneficiary of the vault.
+    Beneficiary(BeneficiaryId),
+}
+
 /// Four words that both sides compare by voice, such as `ocean-ladder-crisp-tiger`.
 ///
 /// They are not a secret and open nothing.
@@ -207,6 +216,18 @@ impl OwnerVault {
     pub fn control_words(&self, code: &InvitationCode) -> Result<ControlWords> {
         let key = self.accept(code)?;
         Ok(ControlWords::new(self.kdf(), key))
+    }
+
+    /// Tells who of the vault already uses the passphrase of a code, if anybody.
+    ///
+    /// Fast, to check a code as soon as it is pasted. Only the same code is recognized: a person who
+    /// draws a new passphrase gets a new code.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the code was computed with another vault.
+    pub fn code_holder(&self, code: &InvitationCode) -> Result<Option<CodeHolder>> {
+        Ok(self.holder_of(self.accept(code)?))
     }
 
     /// Adds a beneficiary, who sees nothing until [`set_visible`](Self::set_visible) is called.

@@ -145,6 +145,20 @@ fn each_refusal_has_its_code() {
     let nameless = owner.rename_beneficiary(&bob, "Bob", " ");
     assert_eq!(nameless.unwrap_err().code(), "invalid_name");
 
+    let taken = owner.check_code(&code.replace('-', " ")).unwrap();
+    assert_eq!(taken.code(), code);
+    assert_eq!(taken.holder(), Some(bob.clone()));
+    assert_eq!(owner.check_code(&other_code).unwrap().holder(), None);
+    let own_code = vault.invite(owner_passphrase.clone()).unwrap().code();
+    assert_eq!(
+        owner.check_code(&own_code).unwrap().holder().as_deref(),
+        Some("owner")
+    );
+    assert_eq!(
+        owner.check_code(&code[..20]).unwrap_err().code(),
+        "invalid_code"
+    );
+
     let typo = owner.control_words(&code[..20]);
     assert_eq!(typo.unwrap_err().code(), "invalid_code");
     let (stranger, _) = self::owner();

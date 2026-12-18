@@ -23,7 +23,7 @@ pub use error::{Error, Result};
 #[doc(inline)]
 pub use id::{BeneficiaryId, EntryId, Version};
 #[doc(inline)]
-pub use invitation::{ControlWords, Invitation, InvitationCode};
+pub use invitation::{CodeHolder, ControlWords, Invitation, InvitationCode};
 #[doc(inline)]
 pub use owner::{Beneficiary, OwnerVault};
 #[doc(inline)]

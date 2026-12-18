@@ -10,7 +10,8 @@ use crate::crypto::{Identity, Kdf, PublicKey, SealedBody, pad, random};
 use crate::error::{Kind, Result};
 use crate::slot::{BeneficiaryRecord, KeyRing, SlotBody, decode_array, encode, encode_key};
 use crate::{
-    BeneficiaryId, Entry, EntryId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault, Version,
+    BeneficiaryId, CodeHolder, Entry, EntryId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault,
+    Version,
 };
 
 /// How many seconds a clock may be behind before the owner is told.
@@ -475,6 +476,15 @@ impl OwnerVault {
     }
 
     /// Two people with the same passphrase would open the same slot and see the wrong view.
+    /// Returns the person who opens the vault with the passphrase behind `key`.
+    pub(crate) fn holder_of(&self, key: PublicKey) -> Option<CodeHolder> {
+        if self.key == key {
+            return Some(CodeHolder::Owner);
+        }
+        let person = self.beneficiaries.iter().find(|b| b.key == key)?;
+        Some(CodeHolder::Beneficiary(person.id.clone()))
+    }
+
     fn check_key_free(&self, key: PublicKey, except: Option<&BeneficiaryId>) -> Result<()> {
         if self.key == key || self.others(except).any(|b| b.key == key) {
             return Err(Kind::PassphraseInUse.into());

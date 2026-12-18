@@ -3,12 +3,40 @@
 
 use std::fmt::{self, Debug, Formatter};
 
-use kinlight_core::{InvitationCode, PersonName};
+use kinlight_core::{CodeHolder, InvitationCode, PersonName};
 use wasm_bindgen::prelude::wasm_bindgen;
 
 use crate::entry::copy_all;
 use crate::invitation::{read_passphrase, to_list};
 use crate::{Entry, Error, Vault};
+
+/// Value of `holder` for the code of the owner. Not an identifier: the page compares with it.
+const OWNER_HOLDER: &str = "owner";
+
+/// What the page needs to know about a received code before using it.
+#[wasm_bindgen]
+#[derive(Debug)]
+pub struct CodeCheck {
+    code: String,
+    holder: Option<String>,
+}
+
+#[wasm_bindgen]
+impl CodeCheck {
+    /// Returns the code in its normal form, `KL1-XXXX-XXXX-...`.
+    #[wasm_bindgen(getter)]
+    #[must_use]
+    pub fn code(&self) -> String {
+        self.code.clone()
+    }
+
+    /// Returns `owner`, the identifier of a beneficiary, or nothing when nobody has this code.
+    #[wasm_bindgen(getter)]
+    #[must_use]
+    pub fn holder(&self) -> Option<String> {
+        self.holder.clone()
+    }
+}
 
 /// A vault opened by its owner, who can read and change everything.
 ///
@@ -94,6 +122,24 @@ impl OwnerVault {
     pub fn beneficiaries(&self) -> Vec<Beneficiary> {
         let people = self.0.beneficiaries().iter();
         people.cloned().map(Beneficiary).collect()
+    }
+
+    /// Reads a received code and tells whether somebody of the vault already has it. Fast.
+    ///
+    /// # Errors
+    ///
+    /// Fails with `invalid_code` or `foreign_code`.
+    #[wasm_bindgen(js_name = checkCode)]
+    pub fn check_code(&self, code: &str) -> Result<CodeCheck, Error> {
+        let code: InvitationCode = code.parse()?;
+        let holder = self.0.code_holder(&code)?.map(|holder| match holder {
+            CodeHolder::Owner => OWNER_HOLDER.to_owned(),
+            CodeHolder::Beneficiary(id) => id.to_string(),
+        });
+        Ok(CodeCheck {
+            code: code.to_string(),
+            holder,
+        })
     }
 
     /// Computes the control words of a received code, in order. Slow on purpose.

@@ -112,6 +112,14 @@ function startEngine(wasm) {
       } finally { vault.free(); }
     },
 
+    /** Returns a received code in its normal form, and who of the vault has it already. Fast. */
+    checkCode(code) {
+      const checked = owner.checkCode(code);
+      try {
+        return { code: checked.code, holder: checked.holder };
+      } finally { checked.free(); }
+    },
+
     /** Returns the control words of a received code, to compare with the ones the guest reads. */
     controlWords(code) {
       return owner.controlWords(code);

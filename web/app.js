@@ -855,6 +855,7 @@ const PERSON_ERRORS = {
 const personFormStarted = () => !$("person-screen").hidden && $("received-code").value.trim() !== "";
 
 function clearPersonForm() {
+  clearTimeout(codeTimer);
   for (const id of ["received-code", "person-first-name", "person-last-name"]) $(id).value = "";
   for (const id of ["person-top", "owner-words", "person-entries", "person-unseen"]) $(id).replaceChildren();
 }
@@ -908,8 +909,81 @@ function showPersonError(code) {
   else $("person-first-name").select();
 }
 
+// What a mail program may add to a code or change in it: blanks, hyphens and dashes of all kinds,
+// and characters that cannot be seen. Everything else is refused (spec I-10).
+const CODE_SEPARATORS = /[\s\-\u00ad\u200b-\u200d\u2010-\u2015\u2060\u2212\ufeff]/g;
+/** Letters and digits of a code: "KL1" and 64 characters, see docs/FORMAT-v1.md. */
+const CODE_LENGTH = 67;
+/** Time without typing before the field is checked. A paste is checked at once. */
+const TYPING_PAUSE_MS = 1000;
+let codeTimer;
+
+/** Returns the key of the text that says why this cannot be a code, without asking the engine. */
+function codeShapeError(compact) {
+  if (compact.split("KL1").length > 2) return "person.two_codes";
+  if (!/^[A-Z0-9]*$/.test(compact)) return "person.code_other";
+  if (!compact.startsWith("KL1")) return compact.includes("KL1") ? "person.code_other" : "person.not_code";
+  if (compact.length > CODE_LENGTH) return "person.code_other";
+  return compact.length < CODE_LENGTH ? "person.invalid_code" : undefined;
+}
+
+/** Says that somebody of the vault has this code already, and what to do. */
+function codeTaken(holder) {
+  if (holder === "owner") return text("person.code_mine");
+  const { name } = session.view.beneficiaries.find(({ id }) => id === holder);
+  // A person added since the last file is not in it yet.
+  return text(session.sent.has(holder) ? "person.code_taken" : "person.code_taken_unsaved", { name });
+}
+
+/**
+ * Checks the field as it is now, says what is wrong, and rewrites a good code in its normal form.
+ * Returns whether the code can be used.
+ */
+async function checkReceivedCode() {
+  clearTimeout(codeTimer);
+  const field = $("received-code");
+  const typed = field.value;
+  // Only A to Z is turned into capitals: other letters must stay refused.
+  const compact = typed.replace(CODE_SEPARATORS, "").replace(/[a-z]/g, (letter) => letter.toUpperCase());
+  if (!compact) {
+    setStatus("received-status", "");
+    return false;
+  }
+  const refuse = (message) => {
+    setStatus("received-status", message, true);
+    return false;
+  };
+  const shape = codeShapeError(compact);
+  if (shape) return refuse(text(shape));
+  let checked;
+  try {
+    checked = await (await engine)("checkCode", compact);
+  } catch ({ message }) {
+    if (field.value !== typed) return false;
+    return refuse(text(Object.hasOwn(PERSON_ERRORS, message) ? PERSON_ERRORS[message][0] : "vault.unexpected"));
+  }
+  // Changed while the engine was answering, or the vault was locked: the answer is about something else.
+  if (field.value !== typed || !session) return false;
+  if (checked.holder) return refuse(codeTaken(checked.holder));
+  field.value = checked.code;
+  setStatus("received-status", text("person.code_complete"));
+  return true;
+}
+
+function codeChanged({ inputType }) {
+  clearTimeout(codeTimer);
+  setStatus("received-status", "");
+  const pasted = inputType === "insertFromPaste" || inputType === "insertFromDrop";
+  codeTimer = setTimeout(checkReceivedCode, pasted ? 0 : TYPING_PAUSE_MS);
+}
+
 async function submitReceivedCode(event) {
   event.preventDefault();
+  if (!(await checkReceivedCode())) {
+    if (!$("received-status").textContent) setStatus("received-status", text("person.not_code"), true);
+    $("received-code").focus();
+    return;
+  }
   setStatus("received-status", text("person.code_wait"));
   let words;
   try {
@@ -1134,6 +1208,7 @@ $("have-written").addEventListener("click", findCodeAgain);
 for (const id of ["leave-invited", "leave-check", "leave-code"]) $(id).addEventListener("click", showLockScreen);
 $("copy-code").addEventListener("click", copyCode);
 $("received-step").addEventListener("submit", submitReceivedCode);
+$("received-code").addEventListener("input", codeChanged);
 for (const id of ["words-same", "same-room"]) $(id).addEventListener("click", () => showPersonStep("details-step"));
 $("words-differ").addEventListener("click", () => showPersonStep("differ-step"));
 $("compare-again").addEventListener("click", () => showPersonStep("compare-step"));

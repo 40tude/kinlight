@@ -24,7 +24,7 @@ Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.
 |---|---|---|---|
 | 0 | all | Decisions in `STATUS.md`, specification updated | yes |
 | 1 | F9, F2, F6 | Removal wording, form messages and focus, smaller buttons on a computer | yes |
-| 2 | F1, F4 | Invitation code field (small Rust addition with tests) | |
+| 2 | F1, F4 | Invitation code field (small Rust addition with tests) | yes |
 | 3 | F7, F8 | Entry list with search and "Tick all"; search on "Entries" | |
 | 4 | F3, F5 | Folded beneficiary list; "Edit" with entries (reuses step 3) | |
 

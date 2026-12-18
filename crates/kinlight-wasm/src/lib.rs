@@ -47,7 +47,7 @@ pub use error::Error;
 #[doc(inline)]
 pub use invitation::{Invitation, generate_passphrase};
 #[doc(inline)]
-pub use owner::{Beneficiary, OwnerVault};
+pub use owner::{Beneficiary, CodeCheck, OwnerVault};
 #[doc(inline)]
 pub use vault::{Vault, View};
 
