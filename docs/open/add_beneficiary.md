@@ -91,7 +91,7 @@ Later, no new invitation is needed. Mary sends a new vault about once a year and
 
 ## The same story as diagrams
 
-Source: `docs/assets/encryption_flow.drawio` (5 pages). Run `docs/assets/export_diagrams.ps1` to rebuild the images. They show the cryptography of each step, which the table above does not.
+Source: `docs/assets/encryption_flow.drawio` (pages 1 to 5). Run `docs/assets/export_diagrams.ps1` to rebuild the images. They show the cryptography of each step, which the table above does not.
 
 **Who does what, when** (rows 01 to 40, grouped):
 

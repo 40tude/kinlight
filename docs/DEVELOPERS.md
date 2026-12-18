@@ -106,6 +106,12 @@ Everything is in US English: interfaces, messages, code, comments and developer 
 
 ## How a vault works
 
+The diagrams of this guide are the pages of `docs/assets/encryption_flow.drawio`. After a change, run `docs/assets/export_diagrams.ps1`.
+
+Start here: the life of a vault, over the years.
+
+<img src="assets/flow_08_life_of_a_vault.webp" alt="Life of a vault: create, fill, invite, save and send, keep up to date, open, remove a person" width="100%">
+
 Picture a wall of small safes and a row of key boxes.
 
 1. Each entry is locked in its own safe, with its own random key.
@@ -130,33 +136,31 @@ How a passphrase becomes a readable entry, for the owner and for every guest ali
 
 The owner must never know the passphrase of a beneficiary, yet must be able to fill their slot. Public-key encryption solves this: the passphrase gives a pair of keys, one secret and one public. The public key can only lock.
 
-Here is the whole story with two people who are far from each other. Mary is the owner, Bob is the guest. The diagram shows who does what and which cryptography runs at each step; the numbers below are the same steps in more detail.
+Here is the whole story with two people who are far from each other. Mary is the owner, Bob is the guest. The diagram shows who does what and which cryptography runs at each step; the list below gives the same steps in more detail.
 
 <img src="assets/flow_01_who_does_what.webp" alt="Who does what when a beneficiary is added, with the cryptography of each step" width="70%">
 
-**Prepare**
+**Before.** Mary opens `kinlight_creator.html`, only once. The page draws her 6 words, she writes them down and types them back. Her vault is saved as a new file. She adds her entries and saves. Each save writes a new file, and only the last one counts. She is still the only person who can open it.
 
-1. Mary opens `kinlight_creator.html`, only once. The page draws her 6 words, she writes them down and types them back. Her vault is saved as a new file.
-2. Mary adds her entries and saves. Each save writes a new file, and only the last one counts. She is still the only person who can open it.
+The numbers are those of the diagram above.
 
-**Invite**
-
-3. Mary sends this file to Bob, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
-4. Bob opens the file, presses **Start** in the block **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Mary never knows them.
-5. The page computes an **invitation code** from his passphrase. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
-6. Mary opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
-7. They compare the control words by phone. If Bob closed the page, he opens the file again, presses **Start** in the block **I've been invited**, then **I already have my passphrase on paper**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
+1. Mary sends this file to Bob, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
+2. Bob opens the file, presses **Start** in the block **I've been invited**, then **Draw my passphrase**.
+3. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Mary never knows them.
+4. The page turns his passphrase into a pair of keys, one secret and one public.
+5. The page shows an **invitation code**, which carries the public key. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
+6. Mary opens her vault, chooses **Add a beneficiary** and pastes the code.
+7. Her page shows **4 control words**, and they compare them by phone. If Bob closed the page, he opens the file again, presses **Start** in the block **I've been invited**, then **I already have my passphrase on paper**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
 8. Mary types the name of Bob, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
-9. Mary sends this **new file** to Bob. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
+9. Mary sends this **new file** to Bob.
+10. Bob opens it with his 6 words.
+11. He sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
 
-**Later**
-
-10. Mary changes her vault, saves and sends the new file, about once a year and after each important change. Bob keeps the same passphrase. No new invitation is needed.
-11. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
+**Later.** Mary changes her vault, saves and sends the new file, about once a year and after each important change. Bob keeps the same passphrase. No new invitation is needed. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
 
 When both people share one computer, the code is copied from one tab to the other and step 7 is not needed.
 
-Steps 4 to 7 in detail: what Bob computes, what travels in clear, what Mary checks, and why replacing the code is caught by the control words.
+Steps 3 to 8 in detail: what Bob computes, what travels in clear, what Mary checks, and why replacing the code is caught by the control words.
 
 <img src="assets/flow_04_invitation.webp" alt="The invitation: invitation code and control words, on Bob's device, in the open and on Mary's device" width="100%">
 
@@ -222,6 +226,12 @@ Two other solutions were rejected:
 
 One limit remains. A page knows only the file that it opened. If the owner opens the same old file twice on a device that is behind, the two new files can have the same version. The message about the clock is there to avoid this.
 
+## One file, nothing else
+
+The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. There is no npm and no third-party JavaScript. The engine has few direct dependencies, listed in the diagram.
+
+<img src="assets/flow_07_source_to_file.webp" alt="From the source code to one HTML file: compile, assemble, dependencies and decoders" width="100%">
+
 ## Use the engine from Rust
 
 This is the whole life of a vault. `kinlight-core` reads no file and no clock: the caller provides the text of the vault and the save time.
@@ -262,6 +272,10 @@ cargo doc --no-deps -p kinlight-core --open
 
 ## Where to read the code
 
+Which layer does what, for each action of a person:
+
+<img src="assets/flow_06_who_runs_what.webp" alt="Which code runs what: app.js, engine.js, kinlight-wasm, kinlight-core and the Rust libraries, for each action" width="100%">
+
 All the source files below are in `crates/kinlight-core/src`. This order goes from the simplest to the most technical.
 
 | File | What you find there |
@@ -273,7 +287,7 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 | `vault.rs` | Reading and writing the JSON, and `unlock` |
 | `invitation.rs` | Invitation code and control words |
 | `slot.rs` | The content of a slot once decrypted |
-| `crypto.rs` | The only file that calls the cryptography libraries |
+| `crypto.rs` | The only file that calls the encryption and key derivation libraries (`invitation.rs` also hashes with SHA-256) |
 | `error.rs`, `id.rs`, `words.rs` | Errors, identifiers and save time, word list |
 
 The command-line decoder is in `crates/kinlight-cli/src`:

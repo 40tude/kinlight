@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-18 : Added the "Done" section, first idea: diagrams for new developers.
 * 2026-12-18 : Initial document
 
 ## How to use
@@ -11,6 +12,7 @@ Status: open
 * Raw ideas, not decisions. Nothing here is planned.
 * Add freely, one item per idea. Sort later.
 * When sorted: GitHub issue (to do), spec or `STATUS.md` (decided), or "Rejected" below (with reason).
+* When carried out: move it to "Done" below, with the date and where to find the result.
 
 ## Guides
 
@@ -38,11 +40,15 @@ Status: open
 
 ## Technical
 
-* Developer onboarding: a `.drawio` about technologies and languages used (Rust, JS, CSS, HTML...), exported as `.webp` images. Who does what, where, how, why?
-    * Look first at what exists in `docs/assets/`, and how images are used in `docs/DEVELOPERS.md` and `docs/open/add_beneficiary.md`.
 * Max size of notes and procedures. What about a buffer overflow?
     * To check: classic overflow unlikely (Rust, JS). Real question: does a huge text freeze or crash the page? See "Maximum file size" in the spec.
 
 ## Rejected
 
 Nothing yet.
+
+## Done
+
+* Developer onboarding: a `.drawio` about technologies and languages used (Rust, JS, CSS, HTML...), exported as `.webp` images. Who does what, where, how, why?
+    * Look first at what exists in `docs/assets/`, and how images are used in `docs/DEVELOPERS.md` and `docs/open/add_beneficiary.md`.
+    * Done on 2026-12-18: three pages added to `docs/assets/encryption_flow.drawio` (8 pages in all): which code runs what, from source to one file, life of a vault. Shown in `docs/DEVELOPERS.md`.
