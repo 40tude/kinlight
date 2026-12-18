@@ -33,7 +33,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
   (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
-  the addition, V-09), renaming and removing a beneficiary (V-08, S-08), dropdown of people (V-10), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
+  the addition, V-09), editing and removing a beneficiary (V-08, S-08), dropdown and folded list of people (V-10), lists and search for many
+  entries (V-11, F-46 titles only), check of the invitation code (I-10), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
   page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
   it builds a blank page that offers to create one.
 - Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
@@ -57,6 +58,10 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Renaming, removing and the dropdown were checked in headless Chrome on 360 px on 2026-12-18: duplicate name,
   cancel, removal with and without an heir, a saved and an unsaved person, the refused save, 7 and 13
   beneficiaries, search, and the saved file opened by a removed and a remaining person. Not tried by hand yet.
+
+- Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
+  360 px screen, on 2026-12-18. Not tried by hand yet; no tag yet. Hand tests to do are listed in
+  `docs/tests/20261218_test_alpha_v4.md`.
 
 ## Next (V1)
 
@@ -325,6 +330,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
 - 2026-12-18: Tag `v1.0.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.
 - 2026-12-18: The owner renames and removes beneficiaries; dropdown of people from 5; lists show "LAST, First"; after a save, the page names everyone whose view changed. Checked in headless Chrome, not tried by hand yet. Automated page tests: https://github.com/40tude/kinlight/issues/6
 - 2026-12-18: Alpha test 2 passed (owner on a Galaxy S25 Ultra, guest on a PC): add a person, save, send the new file, open it as the guest. It works, but handling files on the phone is painful. Next: test 3, with real people.

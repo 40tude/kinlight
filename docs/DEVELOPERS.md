@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, rename and remove beneficiaries, and save a new file. It cannot replace a lost passphrase yet.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, edit and remove beneficiaries, search the entries, and save a new file. It cannot replace a lost passphrase yet.
 
 | Part | Role | State |
 |---|---|---|
@@ -190,7 +190,11 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 **Removing a person.** Mary removes Bob, the only one who sees the entry of the bank. The page says that the file Bob already has still opens, lists what he can see, and offers to give the bank to Paul in the same step (`askRemoval` in `app.js`). Nothing prevents Mary from removing Bob and choosing nobody: the save is then refused until the bank has a reader.
 
-**Many people.** From 5 beneficiaries, the checkboxes of people go in a dropdown, and from 11 it has a search field (`peopleChoice` in `app.js`). The list of the browser with multiple choice was rejected: it is hard to use on a phone, and needs Ctrl+click on a PC.
+**Many people.** From 5 beneficiaries, the checkboxes of people go in a dropdown, and from 11 it has a search field (`peopleChoice` in `app.js`). The list of the browser with multiple choice was rejected: it is hard to use on a phone, and needs Ctrl+click on a PC. The "Beneficiaries" section is folded in the same way (`foldedPeople`): **Edit** and **Remove** appear on the chosen row only, and the form or the question is below the list. **Edit** changes the name and the entries (`askEdit`). While its form holds changes, **Save** and the other actions that draw the screen again are refused (`refusedForOpenForm`).
+
+**Many entries.** Mary has 200 entries and gives Riri all those of the bank: she types "bank", then **Tick all**. From 5 entries, the entries of a person are in a list with a search on the titles, **Tick all** and **Untick all** on the rows shown, and **Show ticked only** (`entryChoice`). The vault screen has the same search (`entryFilter`). Categories were rejected for now: titles with a common start do the job.
+
+**A pasted code.** Mary selects the code in a mail and takes a line break with it. The field drops what cannot be seen (blanks, dashes changed by mail programs) and shows the code in its normal form. Anything else is refused with the reason (`checkReceivedCode`), and so is a code that somebody of the vault already has (`code_holder` in the core). This is stricter than the reader of `docs/FORMAT-v1.md`, which keeps only letters and digits: the page is where a person can still fix the mistake.
 
 **Two kinds of words.** The control words and the passphrase come from the same word list, so they must never look alike. The passphrase is in capital letters, in one line with hyphens, in a black frame, with a red warning. The control words are in small letters, numbered, each in its own blue shape, and the page says that they open nothing. Keep this difference in any new screen.
 
@@ -292,9 +296,9 @@ The page never touches the vault itself. `app.js` sends each request to `engine.
 
 ### How the owner edits
 
-The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `renameBeneficiary`, `removeBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
+The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `editBeneficiary`, `removeBeneficiary`, `acceptLoss`; `checkCode` changes nothing). **Lock** frees the vault in the engine and removes every entry from the page.
 
-In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry or of a new beneficiary. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
+In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry, of a new beneficiary or of an edited one (`session.editing`). Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
 
 ### How one screen serves the owner and the guest
 

@@ -30,6 +30,19 @@ Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.
 
 Defaults chosen: search looks at entry titles only; on "Entries" the search field shows from 5 entries. After each step, check in a headless browser, phone width included. At the end: `DEVELOPERS.md`, `dist`, list of hand tests.
 
+## Hand tests for alpha.5
+
+On a computer, then on the S25, with a new file from `cargo run -p xtask -- dist`:
+
+- [ ] Paste a code with two ENTER after it: the field cleans it. Paste two codes, then a code already used: each is refused with its reason.
+- [ ] Add a person with more than 5 entries: search, "Tick all", "Show ticked only", "Untick all".
+- [ ] Search on the "Entries" screen.
+- [ ] With 5 beneficiaries or more: unfold the list, choose a row, "Edit" name and entries, "Keep these changes", then "Save" and check who is named.
+- [ ] With an "Edit" form changed and still open, press "Save": it must be refused.
+- [ ] "Remove" a person and read the question.
+- [ ] "Add this beneficiary" with empty names, then type them: the message goes away.
+- [ ] S25: the keyboard does not open by itself on "Who is it", and the buttons keep their size.
+
 ## Feedback
 
 ### F1 - Invitation code field accepts anything (ergonomics)
