@@ -64,4 +64,3 @@ Je propose ces critères, à toi de trancher :
 - [ ] le format est prêt à être figé.
 
 La bêta irait à des gens que tu n'accompagnes pas. Les vraies données attendraient `v1.0.0`.
-Si tu es d'accord, je note la phase alpha et ces critères dans `docs/STATUS.md`, je commite avec les deux notes corrigées (sans `test_jeudi.md`, encore vide), je pose le tag `v1.0.0-alpha.1` et je pousse le tout. Tu valides ?

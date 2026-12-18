@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-18
-**Current phase:** V1 alpha (`v1.0.0-alpha.3`), still far from the beta (criteria below, first real-user tests in `docs/tests/test_jeudi.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.3`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -116,7 +116,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - **Alpha starts with `v1.0.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
   What is left to check needs real devices and real people.
 - **Who and how.** The author alone first (PC and old Galaxy), then a relative in the same room, then a relative
-  on the phone. The steps of the first day are in `docs/tests/test_jeudi.md` (in French).
+  on the phone. The steps of the first day are in `docs/tests/20261217_test_alpha_v3.md` (in French).
 - **Fake data only.** The format is not frozen before `v1.0.0`. Example: a vault filled today with real passwords
   might not open with a later version. Real data waits for `v1.0.0`.
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
