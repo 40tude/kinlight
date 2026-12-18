@@ -9,7 +9,7 @@ use wasm_bindgen::JsValue;
 /// Why a call failed.
 ///
 /// JavaScript receives an `Error` whose `message` is [`code`](Self::code). The page turns this code
-/// into a text of its strings file. With `orphan_fiches`, the error also has a `ficheIds` array.
+/// into a text of its strings file. With `orphan_entries`, the error also has a `entryIds` array.
 #[derive(Debug)]
 pub struct Error(kinlight_core::Error);
 
@@ -31,8 +31,8 @@ impl Error {
             (error.is_not_found(), "not_found"),
             (error.is_invalid_code(), "invalid_code"),
             (error.is_foreign_code(), "foreign_code"),
-            (error.is_damaged_fiches(), "damaged_fiches"),
-            (!error.orphan_fiches().is_empty(), "orphan_fiches"),
+            (error.is_damaged_entries(), "damaged_entries"),
+            (!error.orphan_entries().is_empty(), "orphan_entries"),
         ];
         codes
             .into_iter()
@@ -40,10 +40,10 @@ impl Error {
             .unwrap_or("unexpected")
     }
 
-    /// Returns the fiches that no beneficiary sees, when they are the reason a save was refused.
+    /// Returns the entries that no beneficiary sees, when they are the reason a save was refused.
     #[must_use]
-    pub fn fiche_ids(&self) -> Vec<String> {
-        let ids = self.0.orphan_fiches().iter();
+    pub fn entry_ids(&self) -> Vec<String> {
+        let ids = self.0.orphan_entries().iter();
         ids.map(ToString::to_string).collect()
     }
 }
@@ -69,10 +69,10 @@ impl std::error::Error for Error {
 impl From<Error> for JsValue {
     fn from(error: Error) -> Self {
         let thrown = js_sys::Error::new(error.code());
-        let ids = error.fiche_ids();
+        let ids = error.entry_ids();
         if !ids.is_empty() {
             let ids: Array = ids.into_iter().map(Self::from).collect();
-            Reflect::set(&thrown, &"ficheIds".into(), &ids)
+            Reflect::set(&thrown, &"entryIds".into(), &ids)
                 .expect("a new error object accepts properties");
         }
         thrown.into()

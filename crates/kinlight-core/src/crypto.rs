@@ -185,7 +185,7 @@ impl SealedSlot {
     }
 }
 
-/// A fiche encrypted with its own random key.
+/// An entry encrypted with its own random key.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct SealedBody {
     pub(crate) iv: [u8; IV_LEN],
@@ -195,14 +195,14 @@ pub(crate) struct SealedBody {
 impl SealedBody {
     /// Encrypts `plaintext` with a fresh key, which is returned next to the ciphertext.
     ///
-    /// The vault `version` and the fiche `id` are authenticated with it, so a fiche can be neither
+    /// The vault `version` and the entry `id` are authenticated with it, so an entry can be neither
     /// swapped with another one nor taken from an older copy.
     pub(crate) fn seal(version: &str, id: &str, plaintext: &[u8]) -> Result<(SymKey, Self)> {
         let key: SymKey = Zeroizing::new(random()?);
         let iv = random()?;
         let payload = Payload {
             msg: plaintext,
-            aad: &fiche_aad(version, id),
+            aad: &entry_aad(version, id),
         };
         match cipher(&key).encrypt(&Nonce::from(iv), payload) {
             Ok(ct) => Ok((key, Self { iv, ct })),
@@ -210,11 +210,11 @@ impl SealedBody {
         }
     }
 
-    /// Decrypts the fiche, or returns `None` when key, id, version or content do not match.
+    /// Decrypts the entry, or returns `None` when key, id, version or content do not match.
     pub(crate) fn open(&self, key: &SymKey, version: &str, id: &str) -> Option<Zeroizing<Vec<u8>>> {
         let payload = Payload {
             msg: &self.ct,
-            aad: &fiche_aad(version, id),
+            aad: &entry_aad(version, id),
         };
         cipher(key)
             .decrypt(&Nonce::from(self.iv), payload)
@@ -227,8 +227,8 @@ fn cipher(key: &SymKey) -> Aes256Gcm {
     Aes256Gcm::new(&Key::<Aes256Gcm>::from(**key))
 }
 
-fn fiche_aad(version: &str, id: &str) -> Vec<u8> {
-    format!("kinlight-v1/fiche/{version}/{id}").into_bytes()
+fn entry_aad(version: &str, id: &str) -> Vec<u8> {
+    format!("kinlight-v1/entry/{version}/{id}").into_bytes()
 }
 
 /// Pads JSON text with trailing spaces, which every JSON parser ignores.
@@ -318,35 +318,35 @@ mod tests {
     }
 
     #[test]
-    fn fiche_opens_only_with_matching_key_version_id_and_content() {
-        let (key, body) = SealedBody::seal(VERSION, "f_1", b"fake").unwrap();
-        assert_eq!(body.open(&key, VERSION, "f_1").unwrap().as_slice(), b"fake");
+    fn entry_opens_only_with_matching_key_version_id_and_content() {
+        let (key, body) = SealedBody::seal(VERSION, "e_1", b"fake").unwrap();
+        assert_eq!(body.open(&key, VERSION, "e_1").unwrap().as_slice(), b"fake");
 
-        assert!(body.open(&SymKey::default(), VERSION, "f_1").is_none());
-        assert!(body.open(&key, "20991231_235959", "f_1").is_none());
-        assert!(body.open(&key, VERSION, "f_2").is_none());
+        assert!(body.open(&SymKey::default(), VERSION, "e_1").is_none());
+        assert!(body.open(&key, "20991231_235959", "e_1").is_none());
+        assert!(body.open(&key, VERSION, "e_2").is_none());
         for i in 0..body.ct.len() {
             let mut damaged = body.clone();
             damaged.ct[i] ^= 1;
-            assert!(damaged.open(&key, VERSION, "f_1").is_none());
+            assert!(damaged.open(&key, VERSION, "e_1").is_none());
         }
     }
 
     #[test]
-    fn each_fiche_gets_a_fresh_key_and_iv() {
-        let (key_a, a) = SealedBody::seal(VERSION, "f_1", b"fake").unwrap();
-        let (key_b, b) = SealedBody::seal(VERSION, "f_1", b"fake").unwrap();
+    fn each_entry_gets_a_fresh_key_and_iv() {
+        let (key_a, a) = SealedBody::seal(VERSION, "e_1", b"fake").unwrap();
+        let (key_b, b) = SealedBody::seal(VERSION, "e_1", b"fake").unwrap();
         assert_ne!(key_a, key_b);
         assert_ne!(a.iv, b.iv);
     }
 
     #[test]
     fn slot_opens_only_for_its_owner_and_version() {
-        let (pierre, paul) = (identity(1), identity(2));
-        let slot = SealedSlot::seal(pierre.public(), VERSION, b"fake").unwrap();
-        assert_eq!(slot.open(&pierre, VERSION).unwrap().as_slice(), b"fake");
+        let (bob, paul) = (identity(1), identity(2));
+        let slot = SealedSlot::seal(bob.public(), VERSION, b"fake").unwrap();
+        assert_eq!(slot.open(&bob, VERSION).unwrap().as_slice(), b"fake");
         assert!(slot.open(&paul, VERSION).is_none());
-        assert!(slot.open(&pierre, "20991231_235959").is_none());
+        assert!(slot.open(&bob, "20991231_235959").is_none());
     }
 
     #[test]

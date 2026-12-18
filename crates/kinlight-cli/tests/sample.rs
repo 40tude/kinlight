@@ -52,12 +52,12 @@ fn text(value: &Value) -> &str {
     value.as_str().unwrap()
 }
 
-/// Checks that each person sees all of their fiches, and nothing of the others.
+/// Checks that each person sees all of their entries, and nothing of the others.
 fn check_everyone(file: &Path, line_ending: &str) {
     let expected = expected();
     let people = expected["people"].as_array().unwrap();
-    // The owner comes first in the file and sees every fiche.
-    let all = people[0]["fiches"].as_array().unwrap();
+    // The owner comes first in the file and sees every entry.
+    let all = people[0]["entries"].as_array().unwrap();
     for (index, person) in people.iter().enumerate() {
         let output = run(
             file,
@@ -69,16 +69,16 @@ fn check_everyone(file: &Path, line_ending: &str) {
         assert!(shown.contains(text(&person["firstName"])));
         assert!(shown.contains(&format!("({})", text(&person["kind"]))));
 
-        let mine = person["fiches"].as_array().unwrap();
+        let mine = person["entries"].as_array().unwrap();
         assert!(shown.contains(&format!("Entries: {}\n", mine.len())));
-        for (number, fiche) in all.iter().enumerate() {
-            let visible = mine.contains(fiche);
-            for (field, value) in fiche.as_object().unwrap() {
+        for (number, entry) in all.iter().enumerate() {
+            let visible = mine.contains(entry);
+            for (field, value) in entry.as_object().unwrap() {
                 for line in text(value).lines() {
                     assert_eq!(
                         shown.contains(line),
                         visible,
-                        "person {index}, fiche {number}, field {field}"
+                        "person {index}, entry {number}, field {field}"
                     );
                 }
             }
@@ -87,12 +87,12 @@ fn check_everyone(file: &Path, line_ending: &str) {
 }
 
 #[test]
-fn everyone_sees_their_own_fiches_in_the_json_file() {
+fn everyone_sees_their_own_entries_in_the_json_file() {
     check_everyone(&TempFile::new("plain.json", VAULT).0, "\n");
 }
 
 #[test]
-fn everyone_sees_their_own_fiches_in_the_html_file() {
+fn everyone_sees_their_own_entries_in_the_html_file() {
     // The scripts of the real page will quote the tag of the vault, before and after it.
     let decoy = r#"<script>save('<script id="kinlight-vault" type="application/json">' + json + '<\/script>');</script>"#;
     let mut page = format!(
@@ -114,7 +114,7 @@ fn byte_order_mark_is_ignored() {
 }
 
 #[test]
-fn owner_sees_who_reads_each_fiche() {
+fn owner_sees_who_reads_each_entry() {
     let file = TempFile::new("owner.json", VAULT);
     let output = run(&file.0, text(&expected()["people"][0]["passphrase"]));
     let shown = String::from_utf8(output.stdout).unwrap();
@@ -122,8 +122,8 @@ fn owner_sees_who_reads_each_fiche() {
         .lines()
         .filter_map(|line| line.strip_prefix("Visible to: "))
         .collect();
-    // Same order as the fiches: bank, shared, wallet.
-    assert!(visible == ["Pierre DURAND", "Paul DURAND, Pierre DURAND", "Paul DURAND"]);
+    // Same order as the entries: bank, shared, wallet.
+    assert!(visible == ["Bob RAZOWSKI", "Paul DURAND, Bob RAZOWSKI", "Paul DURAND"]);
 }
 
 #[test]
@@ -143,9 +143,9 @@ fn wrong_passphrases_all_get_the_same_answer() {
 }
 
 #[test]
-fn damaged_fiche_gives_a_warning_and_the_other_ones() {
+fn damaged_entry_gives_a_warning_and_the_other_ones() {
     let mut vault: Value = serde_json::from_str(VAULT).unwrap();
-    vault["fiches"][0]["ct"] = "AAAA".into();
+    vault["entries"][0]["ct"] = "AAAA".into();
     let file = TempFile::new("damaged.json", vault.to_string());
     let output = run(&file.0, text(&expected()["people"][0]["passphrase"]));
     assert!(output.status.success());

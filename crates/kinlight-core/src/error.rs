@@ -4,7 +4,7 @@
 use std::backtrace::{Backtrace, BacktraceStatus};
 use std::fmt::{self, Display, Formatter};
 
-use crate::FicheId;
+use crate::EntryId;
 
 /// Result alias used across the crate.
 pub type Result<T> = std::result::Result<T, Error>;
@@ -32,10 +32,10 @@ pub(crate) enum Kind {
     DuplicateName,
     TooManyBeneficiaries,
     MissingTitle,
-    UnknownFiche,
+    UnknownEntry,
     UnknownBeneficiary,
-    OrphanFiches(Vec<FicheId>),
-    DamagedFiches,
+    OrphanEntries(Vec<EntryId>),
+    DamagedEntries,
     InvalidCode,
     ForeignCode,
     Randomness,
@@ -91,16 +91,16 @@ impl Error {
         matches!(self.kind, Kind::TooManyBeneficiaries)
     }
 
-    /// A fiche has no title.
+    /// An entry has no title.
     #[must_use]
     pub fn is_missing_title(&self) -> bool {
         matches!(self.kind, Kind::MissingTitle)
     }
 
-    /// The fiche or the beneficiary does not exist (any more) in this vault.
+    /// The entry or the beneficiary does not exist (any more) in this vault.
     #[must_use]
     pub fn is_not_found(&self) -> bool {
-        matches!(self.kind, Kind::UnknownFiche | Kind::UnknownBeneficiary)
+        matches!(self.kind, Kind::UnknownEntry | Kind::UnknownBeneficiary)
     }
 
     /// The invitation code is mistyped or incomplete.
@@ -115,17 +115,17 @@ impl Error {
         matches!(self.kind, Kind::ForeignCode)
     }
 
-    /// Saving would erase damaged fiches, and the owner has not accepted this loss.
+    /// Saving would erase damaged entries, and the owner has not accepted this loss.
     #[must_use]
-    pub fn is_damaged_fiches(&self) -> bool {
-        matches!(self.kind, Kind::DamagedFiches)
+    pub fn is_damaged_entries(&self) -> bool {
+        matches!(self.kind, Kind::DamagedEntries)
     }
 
-    /// Fiches that no beneficiary can see, when they are the reason a save was refused.
+    /// Entries that no beneficiary can see, when they are the reason a save was refused.
     #[must_use]
-    pub fn orphan_fiches(&self) -> &[FicheId] {
+    pub fn orphan_entries(&self) -> &[EntryId] {
         match &self.kind {
-            Kind::OrphanFiches(ids) => ids,
+            Kind::OrphanEntries(ids) => ids,
             _ => &[],
         }
     }
@@ -166,13 +166,13 @@ impl Display for Error {
             Kind::InvalidName => f.write_str("first name and last name are both required"),
             Kind::DuplicateName => f.write_str("a beneficiary with this name already exists"),
             Kind::TooManyBeneficiaries => f.write_str("the vault has too many beneficiaries"),
-            Kind::MissingTitle => f.write_str("a fiche needs a title"),
-            Kind::UnknownFiche => f.write_str("no such fiche in this vault"),
+            Kind::MissingTitle => f.write_str("an entry needs a title"),
+            Kind::UnknownEntry => f.write_str("no such entry in this vault"),
             Kind::UnknownBeneficiary => f.write_str("no such beneficiary in this vault"),
-            Kind::OrphanFiches(ids) => {
-                write!(f, "{} fiche(s) are visible to no beneficiary", ids.len())
+            Kind::OrphanEntries(ids) => {
+                write!(f, "{} entries are visible to no beneficiary", ids.len())
             }
-            Kind::DamagedFiches => f.write_str("saving would erase damaged fiches"),
+            Kind::DamagedEntries => f.write_str("saving would erase damaged entries"),
             Kind::InvalidCode => f.write_str("the invitation code is mistyped or incomplete"),
             Kind::ForeignCode => f.write_str("the invitation code belongs to another vault"),
             Kind::Randomness => f.write_str("the system random number generator failed"),

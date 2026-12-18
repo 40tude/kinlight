@@ -10,7 +10,7 @@ use crate::crypto::{Identity, Kdf, SealedBody, SealedSlot};
 use crate::error::{Kind, Result};
 use crate::slot::{KeyRing, SlotBody, decode, decode_array, decode_key, encode};
 use crate::{
-    FORMAT_ID, Fiche, FicheId, MAX_BENEFICIARIES, OwnerVault, Passphrase, PersonName, Version,
+    Entry, EntryId, FORMAT_ID, MAX_BENEFICIARIES, OwnerVault, Passphrase, PersonName, Version,
 };
 
 /// Name of the key derivation function, as written in the file.
@@ -19,15 +19,15 @@ const KDF_ALG: &str = "argon2id";
 /// An encrypted vault, as stored in the HTML file.
 ///
 /// Nothing in it is readable without a passphrase, except the version, the number of people, the
-/// number of fiches and their approximate size.
+/// number of entries and their approximate size.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Vault {
     pub(crate) version: Version,
     pub(crate) kdf: Kdf,
     pub(crate) slots: Vec<SealedSlot>,
-    pub(crate) fiches: BTreeMap<FicheId, SealedBody>,
-    /// Order of the fiches in the file. Shuffled at each save.
-    pub(crate) order: Vec<FicheId>,
+    pub(crate) entries: BTreeMap<EntryId, SealedBody>,
+    /// Order of the entries in the file. Shuffled at each save.
+    pub(crate) order: Vec<EntryId>,
 }
 
 /// What a passphrase opened.
@@ -35,7 +35,7 @@ pub struct Vault {
 pub enum Unlocked {
     /// The owner, who sees and edits everything.
     Owner(OwnerVault),
-    /// A beneficiary, who reads the fiches opened to them.
+    /// A beneficiary, who reads the entries opened to them.
     Beneficiary(BeneficiaryView),
 }
 
@@ -83,7 +83,7 @@ impl Vault {
     /// # Errors
     ///
     /// Fails when the passphrase opens nothing, see
-    /// [`Error::is_wrong_passphrase`](crate::Error::is_wrong_passphrase). A damaged fiche is not an
+    /// [`Error::is_wrong_passphrase`](crate::Error::is_wrong_passphrase). A damaged entry is not an
     /// error: the others stay readable, see [`BeneficiaryView::damaged_count`] and
     /// [`OwnerVault::damaged_count`].
     pub fn unlock(&self, passphrase: &Passphrase) -> Result<Unlocked> {
@@ -101,15 +101,15 @@ impl Vault {
                 beneficiaries,
                 visibility,
             } => {
-                let fiches = self.open_fiches(&keys);
-                let damaged = keys.len() - fiches.len();
+                let entries = self.open_entries(&keys);
+                let damaged = keys.len() - entries.len();
                 let name = PersonName::new(&first_name, &last_name)?;
                 OwnerVault::restore(
                     self.version.clone(),
                     self.kdf,
                     person.public(),
                     name,
-                    fiches,
+                    entries,
                 )
                 .with_damaged(damaged)
                 .with_people(beneficiaries, visibility)
@@ -120,38 +120,38 @@ impl Vault {
                 last_name,
                 keys,
             } => {
-                let fiches = self.open_fiches(&keys);
+                let entries = self.open_entries(&keys);
                 Ok(Unlocked::Beneficiary(BeneficiaryView {
                     name: PersonName::new(&first_name, &last_name)?,
-                    damaged: keys.len() - fiches.len(),
-                    fiches,
+                    damaged: keys.len() - entries.len(),
+                    entries,
                 }))
             }
         }
     }
 
-    /// Decrypts the fiches of a key ring, sorted by title. Skips the missing and damaged ones.
-    fn open_fiches(&self, keys: &KeyRing) -> Vec<(FicheId, Fiche)> {
-        let mut fiches: Vec<_> = keys
+    /// Decrypts the entries of a key ring, sorted by title. Skips the missing and damaged ones.
+    fn open_entries(&self, keys: &KeyRing) -> Vec<(EntryId, Entry)> {
+        let mut entries: Vec<_> = keys
             .iter()
-            .filter_map(|(id, key)| Some((id.clone(), self.open_fiche(id, key)?)))
+            .filter_map(|(id, key)| Some((id.clone(), self.open_entry(id, key)?)))
             .collect();
-        fiches.sort_by_cached_key(|(_, fiche)| fiche.sort_key());
-        fiches
+        entries.sort_by_cached_key(|(_, entry)| entry.sort_key());
+        entries
     }
 
-    fn open_fiche(&self, id: &FicheId, key: &str) -> Option<Fiche> {
+    fn open_entry(&self, id: &EntryId, key: &str) -> Option<Entry> {
         let key = decode_key(key).ok()?;
-        let body = self.fiches.get(id)?;
+        let body = self.entries.get(id)?;
         let plaintext = body.open(&key, self.version.as_str(), id.as_str())?;
         serde_json::from_slice(&plaintext).ok()
     }
 }
 
-/// The fiches one beneficiary may read.
+/// The entries one beneficiary may read.
 pub struct BeneficiaryView {
     name: PersonName,
-    fiches: Vec<(FicheId, Fiche)>,
+    entries: Vec<(EntryId, Entry)>,
     damaged: usize,
 }
 
@@ -162,25 +162,25 @@ impl BeneficiaryView {
         &self.name
     }
 
-    /// Returns how many fiches opened to this person are missing from the file or damaged.
+    /// Returns how many entries opened to this person are missing from the file or damaged.
     ///
     /// When it is not zero, the person must be warned and told to try another copy of the vault.
-    /// The titles are encrypted with the fiches, so nothing can tell which ones are affected.
+    /// The titles are encrypted with the entries, so nothing can tell which ones are affected.
     #[must_use]
     pub fn damaged_count(&self) -> usize {
         self.damaged
     }
 
-    /// Returns the readable fiches opened to this person, sorted by title. May be empty.
-    pub fn fiches(&self) -> impl ExactSizeIterator<Item = (&FicheId, &Fiche)> {
-        self.fiches.iter().map(|(id, fiche)| (id, fiche))
+    /// Returns the readable entries opened to this person, sorted by title. May be empty.
+    pub fn entries(&self) -> impl ExactSizeIterator<Item = (&EntryId, &Entry)> {
+        self.entries.iter().map(|(id, entry)| (id, entry))
     }
 }
 
 impl Debug for BeneficiaryView {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         f.debug_struct("BeneficiaryView")
-            .field("fiches", &self.fiches.len())
+            .field("entries", &self.entries.len())
             .field("damaged", &self.damaged)
             .finish_non_exhaustive()
     }
@@ -193,7 +193,7 @@ struct VaultJson {
     version: Version,
     kdf: KdfJson,
     slots: Vec<SlotJson>,
-    fiches: Vec<FicheJson>,
+    entries: Vec<EntryJson>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -215,7 +215,7 @@ struct SlotJson {
 }
 
 #[derive(Serialize, Deserialize)]
-struct FicheJson {
+struct EntryJson {
     id: String,
     iv: String,
     ct: String,
@@ -223,9 +223,9 @@ struct FicheJson {
 
 impl From<&Vault> for VaultJson {
     fn from(vault: &Vault) -> Self {
-        let fiche = |id: &FicheId| {
-            let body = &vault.fiches[id];
-            FicheJson {
+        let entry = |id: &EntryId| {
+            let body = &vault.entries[id];
+            EntryJson {
                 id: id.to_string(),
                 iv: encode(&body.iv),
                 ct: encode(&body.ct),
@@ -246,7 +246,7 @@ impl From<&Vault> for VaultJson {
                 parallelism: vault.kdf.parallelism,
             },
             slots: vault.slots.iter().map(slot).collect(),
-            fiches: vault.order.iter().map(fiche).collect(),
+            entries: vault.order.iter().map(entry).collect(),
         }
     }
 }
@@ -270,7 +270,7 @@ impl TryFrom<VaultJson> for Vault {
             return Err(Kind::InvalidVault("unexpected number of slots").into());
         }
         // Damage stays local: an unreadable block becomes an empty one, which no key opens, so that
-        // everyone else still reads their fiches.
+        // everyone else still reads their entries.
         let slots = json
             .slots
             .iter()
@@ -279,26 +279,26 @@ impl TryFrom<VaultJson> for Vault {
                 ct: decode(&slot.ct).unwrap_or_default(),
             })
             .collect();
-        let mut fiches = BTreeMap::new();
-        let mut order = Vec::with_capacity(json.fiches.len());
-        for fiche in json.fiches {
-            let Ok(id) = fiche.id.parse::<FicheId>() else {
+        let mut entries = BTreeMap::new();
+        let mut order = Vec::with_capacity(json.entries.len());
+        for entry in json.entries {
+            let Ok(id) = entry.id.parse::<EntryId>() else {
                 continue;
             };
             let body = SealedBody {
-                iv: decode_array(&fiche.iv).unwrap_or_default(),
-                ct: decode(&fiche.ct).unwrap_or_default(),
+                iv: decode_array(&entry.iv).unwrap_or_default(),
+                ct: decode(&entry.ct).unwrap_or_default(),
             };
             order.push(id.clone());
-            if fiches.insert(id, body).is_some() {
-                return Err(Kind::InvalidVault("two fiches share an identifier").into());
+            if entries.insert(id, body).is_some() {
+                return Err(Kind::InvalidVault("two entries share an identifier").into());
             }
         }
         Ok(Self {
             version: json.version,
             kdf,
             slots,
-            fiches,
+            entries,
             order,
         })
     }

@@ -1,48 +1,48 @@
 // Rust guideline compliant 2026-11-30
-//! The content of one fiche, on its way to or from the page.
+//! The content of one entry, on its way to or from the page.
 
-use kinlight_core::FicheId;
+use kinlight_core::EntryId;
 use wasm_bindgen::prelude::wasm_bindgen;
 use zeroize::Zeroize;
 
-/// A copy of one decrypted fiche. `Debug` shows no content.
+/// A copy of one decrypted entry. `Debug` shows no content.
 ///
-/// Changing it does not change the vault: give it to `OwnerVault.addFiche` or
-/// `OwnerVault.updateFiche`.
+/// Changing it does not change the vault: give it to `OwnerVault.addEntry` or
+/// `OwnerVault.updateEntry`.
 #[wasm_bindgen]
 #[derive(Debug)]
-pub struct Fiche {
-    id: Option<FicheId>,
-    pub(crate) content: kinlight_core::Fiche,
+pub struct Entry {
+    id: Option<EntryId>,
+    pub(crate) content: kinlight_core::Entry,
 }
 
 #[wasm_bindgen]
-impl Fiche {
-    /// Creates a fiche with a title and empty fields. It has no identifier yet.
+impl Entry {
+    /// Creates an entry with a title and empty fields. It has no identifier yet.
     #[wasm_bindgen(constructor)]
     #[must_use]
     pub fn new(title: String) -> Self {
         Self {
             id: None,
-            content: kinlight_core::Fiche::new(title),
+            content: kinlight_core::Entry::new(title),
         }
     }
 
-    /// Returns the identifier, stable across saves, or `undefined` for a new fiche.
+    /// Returns the identifier, stable across saves, or `undefined` for a new entry.
     #[wasm_bindgen(getter)]
     #[must_use]
     pub fn id(&self) -> Option<String> {
         self.id.as_ref().map(ToString::to_string)
     }
 
-    /// Returns the name shown in the list of fiches.
+    /// Returns the name shown in the list of entries.
     #[wasm_bindgen(getter)]
     #[must_use]
     pub fn title(&self) -> String {
         self.content.title.clone()
     }
 
-    /// Changes the name shown in the list of fiches.
+    /// Changes the name shown in the list of entries.
     #[wasm_bindgen(setter)]
     pub fn set_title(&mut self, text: String) {
         replace(&mut self.content.title, text);
@@ -114,12 +114,12 @@ impl Fiche {
     }
 }
 
-/// Copies the fiches of the core, in the same order.
+/// Copies the entries of the core, in the same order.
 pub(crate) fn copy_all<'a>(
-    fiches: impl Iterator<Item = (&'a FicheId, &'a kinlight_core::Fiche)>,
-) -> Vec<Fiche> {
-    fiches
-        .map(|(id, content)| Fiche {
+    entries: impl Iterator<Item = (&'a EntryId, &'a kinlight_core::Entry)>,
+) -> Vec<Entry> {
+    entries
+        .map(|(id, content)| Entry {
             id: Some(id.clone()),
             content: content.clone(),
         })

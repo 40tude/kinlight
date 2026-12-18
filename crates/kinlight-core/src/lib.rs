@@ -6,8 +6,8 @@
 //! (via kinlight-cli).
 
 mod crypto;
+mod entry;
 mod error;
-mod fiche;
 mod id;
 mod invitation;
 mod owner;
@@ -17,11 +17,11 @@ mod vault;
 mod words;
 
 #[doc(inline)]
+pub use entry::{Entry, PersonName};
+#[doc(inline)]
 pub use error::{Error, Result};
 #[doc(inline)]
-pub use fiche::{Fiche, PersonName};
-#[doc(inline)]
-pub use id::{BeneficiaryId, FicheId, Version};
+pub use id::{BeneficiaryId, EntryId, Version};
 #[doc(inline)]
 pub use invitation::{ControlWords, Invitation, InvitationCode};
 #[doc(inline)]

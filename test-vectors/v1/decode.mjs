@@ -105,12 +105,12 @@ function openVault(vault, passphrase) {
       continue; // slot of someone else
     }
     const body = JSON.parse(plain.toString("utf8"));
-    const fiches = Object.entries(body.keys).map(([id, key]) => {
-      const fiche = vault.fiches.find((f) => f.id === id);
-      const aad = utf8(`kinlight-v1/fiche/${vault.version}/${id}`);
-      return JSON.parse(aesGcmOpen(b64(key), b64(fiche.iv), aad, b64(fiche.ct)).toString("utf8"));
+    const entries = Object.entries(body.keys).map(([id, key]) => {
+      const entry = vault.entries.find((f) => f.id === id);
+      const aad = utf8(`kinlight-v1/entry/${vault.version}/${id}`);
+      return JSON.parse(aesGcmOpen(b64(key), b64(entry.iv), aad, b64(entry.ct)).toString("utf8"));
     });
-    return { kind: body.kind, firstName: body.firstName, lastName: body.lastName, fiches };
+    return { kind: body.kind, firstName: body.firstName, lastName: body.lastName, entries };
   }
   return null;
 }
@@ -146,11 +146,11 @@ function checkSample() {
   for (const { passphrase, invitation: invited, ...view } of expected.people) {
     const opened = openVault(vault, passphrase);
     assert.ok(opened, `no slot opens for ${view.kind} ${view.firstName}`);
-    opened.fiches.sort(byTitle);
-    view.fiches.sort(byTitle);
+    opened.entries.sort(byTitle);
+    view.entries.sort(byTitle);
     assert.deepEqual(opened, view);
     if (invited) assert.deepEqual(invitation(vault, passphrase, list), invited);
-    console.log(`ok: ${view.kind}, ${view.fiches.length} fiche(s)${invited ? ", invitation" : ""}`);
+    console.log(`ok: ${view.kind}, ${view.entries.length} entries${invited ? ", invitation" : ""}`);
   }
   for (const wrong of expected.wrongPassphrases) assert.equal(openVault(vault, wrong), null);
   console.log(`ok: ${expected.wrongPassphrases.length} wrong passphrases refused`);

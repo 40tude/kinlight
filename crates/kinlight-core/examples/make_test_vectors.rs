@@ -12,12 +12,12 @@ use std::error::Error;
 use std::path::PathBuf;
 use std::{env, fs};
 
-use kinlight_core::{Fiche, OwnerVault, Passphrase, PersonName};
+use kinlight_core::{Entry, OwnerVault, Passphrase, PersonName};
 use serde_json::{Value, json};
 
 const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
 /// Lowercase, as a person may type it.
-const PIERRE: &str = "bicycle-cloud-toast-castle-giraffe-river";
+const BOB: &str = "bicycle-cloud-toast-castle-giraffe-river";
 const PAUL: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -32,40 +32,40 @@ fn main() -> Result<(), Box<dyn Error>> {
     )?;
     let empty = owner.save("20261216_100000".parse()?)?;
 
-    let mut invite = |first: &str, passphrase: &str| -> kinlight_core::Result<_> {
+    let mut invite = |first: &str, last: &str, passphrase: &str| -> kinlight_core::Result<_> {
         let invitation = empty.invite(&Passphrase::new(passphrase))?;
-        let id = owner.add_beneficiary(PersonName::new(first, "Durand")?, invitation.code())?;
+        let id = owner.add_beneficiary(PersonName::new(first, last)?, invitation.code())?;
         let shown = json!({
             "code": invitation.code().to_string(),
             "controlWords": invitation.control_words().as_slice(),
         });
         Ok((id, shown))
     };
-    let (pierre, pierre_invitation) = invite("Pierre", PIERRE)?;
-    let (paul, paul_invitation) = invite("Paul", PAUL)?;
+    let (bob, bob_invitation) = invite("Bob", "Razowski", BOB)?;
+    let (paul, paul_invitation) = invite("Paul", "Durand", PAUL)?;
 
-    let shared = Fiche {
+    let shared = Entry {
         title: "Compte Microsoft (EXEMPLE)".into(),
         url: "https://account.example".into(),
         login: "titulaire.exemple@outlook.example".into(),
         password: "Faux-Soleil-Biscuit-42".into(),
         procedure: "Se connecter avec l'identifiant ci-dessus\nV\u{e9}rifier l'abonnement".into(),
-        notes: "Fiche commune : Pierre ET Paul doivent la voir.".into(),
+        notes: "Fiche commune : Bob ET Paul doivent la voir.".into(),
     };
-    let mut bank = Fiche::new("Banque Exemple (PIERRE SEUL)");
+    let mut bank = Entry::new("Banque Exemple (BOB SEUL)");
     bank.password = "Faux-Nuage-Train-77".into();
-    bank.notes = "Mot rep\u{e8}re : ZEBRE-PIERRE.".into();
-    let mut wallet = Fiche::new("Wallet Ledger (PAUL SEUL)");
+    bank.notes = "Mot rep\u{e8}re : ZEBRE-BOB.".into();
+    let mut wallet = Entry::new("Wallet Ledger (PAUL SEUL)");
     // Longer than one padding block.
     wallet.procedure = "Ouvrir le tiroir du bureau (EXEMPLE)\n".repeat(60);
 
-    let contents = [&shared, &bank, &wallet].map(|fiche| json!(fiche));
-    for (fiche, people) in [
-        (shared, vec![&pierre, &paul]),
-        (bank, vec![&pierre]),
+    let contents = [&shared, &bank, &wallet].map(|entry| json!(entry));
+    for (entry, people) in [
+        (shared, vec![&bob, &paul]),
+        (bank, vec![&bob]),
         (wallet, vec![&paul]),
     ] {
-        let id = owner.add_fiche(fiche)?;
+        let id = owner.add_entry(entry)?;
         for person in people {
             owner.set_visible(&id, person, true)?;
         }
@@ -80,18 +80,18 @@ fn main() -> Result<(), Box<dyn Error>> {
             {
                 "passphrase": OWNER, "kind": "owner",
                 "firstName": "Titulaire", "lastName": "Exemple",
-                "fiches": [bank, shared, wallet],
+                "entries": [bank, shared, wallet],
             },
             {
-                "passphrase": PIERRE, "kind": "beneficiary",
-                "firstName": "Pierre", "lastName": "Durand",
-                "fiches": [bank, shared],
-                "invitation": pierre_invitation,
+                "passphrase": BOB, "kind": "beneficiary",
+                "firstName": "Bob", "lastName": "Razowski",
+                "entries": [bank, shared],
+                "invitation": bob_invitation,
             },
             {
                 "passphrase": PAUL, "kind": "beneficiary",
                 "firstName": "Paul", "lastName": "Durand",
-                "fiches": [shared, wallet],
+                "entries": [shared, wallet],
                 "invitation": paul_invitation,
             },
         ],

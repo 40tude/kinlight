@@ -5,7 +5,7 @@ of kinlight-core, kinlight-cli and kinlight-wasm. FAKE DATA ONLY.
 
 | File | Content |
 |---|---|
-| `v1/family.vault.json` | JSON block of a `kinlight-v1` vault: one owner, two beneficiaries, three fiches |
+| `v1/family.vault.json` | JSON block of a `kinlight-v1` vault: one owner, two beneficiaries, three entries |
 | `v1/family.expected.json` | Passphrases, what each person must see, invitation codes and control words |
 | `v1/decode.mjs` | Independent decoder, written from `docs/FORMAT-v1.md` only (Node.js 24.7 or later) |
 

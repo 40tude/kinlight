@@ -1,5 +1,5 @@
 // Rust guideline compliant 2026-11-30
-//! Decrypted content: fiches and the names of people.
+//! Decrypted content: entries and the names of people.
 
 use std::fmt::{self, Debug, Display, Formatter};
 
@@ -13,8 +13,8 @@ use crate::error::{Kind, Result};
 ///
 /// Only the title is required. `Debug` shows no content, and memory is wiped on drop.
 #[derive(Clone, PartialEq, Eq, Default, Serialize, Deserialize, Zeroize, ZeroizeOnDrop)]
-pub struct Fiche {
-    /// Name shown in the list of fiches.
+pub struct Entry {
+    /// Name shown in the list of entries.
     pub title: String,
     /// Web address of the service.
     #[serde(default)]
@@ -33,16 +33,16 @@ pub struct Fiche {
     pub notes: String,
 }
 
-impl Fiche {
-    /// Creates a fiche with a title and empty fields.
+impl Entry {
+    /// Creates an entry with a title and empty fields.
     ///
     /// # Examples
     ///
     /// ```
-    /// use kinlight_core::Fiche;
+    /// use kinlight_core::Entry;
     ///
-    /// let mut fiche = Fiche::new("Banque (EXEMPLE)");
-    /// fiche.procedure = "Appeler la banque\nDemander le service successions".into();
+    /// let mut entry = Entry::new("Banque (EXEMPLE)");
+    /// entry.procedure = "Appeler la banque\nDemander le service successions".into();
     /// ```
     #[must_use]
     pub fn new(title: impl Into<String>) -> Self {
@@ -63,21 +63,21 @@ impl Fiche {
         Ok(())
     }
 
-    /// Key giving fiches a stable order, because the file stores them shuffled.
+    /// Key giving entries a stable order, because the file stores them shuffled.
     pub(crate) fn sort_key(&self) -> String {
         self.title.to_lowercase()
     }
 }
 
-impl Debug for Fiche {
+impl Debug for Entry {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Fiche").finish_non_exhaustive()
+        f.debug_struct("Entry").finish_non_exhaustive()
     }
 }
 
 /// First and last name of a person, both required.
 ///
-/// Displayed as `Pierre DURAND`. `Debug` does not show the name.
+/// Displayed as `Bob RAZOWSKI`. `Debug` does not show the name.
 #[derive(Clone, PartialEq, Eq)]
 pub struct PersonName {
     first: String,
@@ -135,25 +135,21 @@ mod tests {
 
     #[test]
     fn debug_hides_the_content() {
-        let mut fiche = Fiche::new("Faux titre");
-        fiche.password = "Faux-Secret".into();
-        let shown = format!("{fiche:?} {:?}", PersonName::new("Pierre", "Durand"));
-        assert!(shown.contains("Fiche"));
-        for hidden in ["Faux", "Pierre", "Durand"] {
+        let mut entry = Entry::new("Faux titre");
+        entry.password = "Faux-Secret".into();
+        let shown = format!("{entry:?} {:?}", PersonName::new("Bob", "Razowski"));
+        assert!(shown.contains("Entry"));
+        for hidden in ["Faux", "Bob", "Razowski"] {
             assert!(!shown.contains(hidden));
         }
     }
 
     #[test]
     fn both_names_are_required() {
-        assert!(
-            PersonName::new("Pierre", " ")
-                .unwrap_err()
-                .is_invalid_name()
-        );
+        assert!(PersonName::new("Bob", " ").unwrap_err().is_invalid_name());
         assert!(PersonName::new("", "Durand").unwrap_err().is_invalid_name());
-        let name = PersonName::new(" Pierre ", "Durand").unwrap();
-        assert_eq!(name.to_string(), "Pierre DURAND");
+        let name = PersonName::new(" Bob ", "Razowski").unwrap();
+        assert_eq!(name.to_string(), "Bob RAZOWSKI");
     }
 
     #[test]

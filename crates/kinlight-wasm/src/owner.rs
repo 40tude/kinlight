@@ -6,9 +6,9 @@ use std::fmt::{self, Debug, Formatter};
 use kinlight_core::{InvitationCode, PersonName};
 use wasm_bindgen::prelude::wasm_bindgen;
 
-use crate::fiche::copy_all;
+use crate::entry::copy_all;
 use crate::invitation::{read_passphrase, to_list};
-use crate::{Error, Fiche, Vault};
+use crate::{Entry, Error, Vault};
 
 /// A vault opened by its owner, who can read and change everything.
 ///
@@ -31,14 +31,14 @@ impl OwnerVault {
         Ok(Self(kinlight_core::OwnerVault::create(name, &passphrase)?))
     }
 
-    /// Returns the name of the owner, such as `Pierre DURAND`.
+    /// Returns the name of the owner, such as `Bob RAZOWSKI`.
     #[wasm_bindgen(getter)]
     #[must_use]
     pub fn name(&self) -> String {
         self.0.name().to_string()
     }
 
-    /// Returns how many fiches of the opened file are missing or damaged.
+    /// Returns how many entries of the opened file are missing or damaged.
     ///
     /// When it is not zero, the page must warn the owner and suggest another copy of the vault.
     #[wasm_bindgen(getter, js_name = damagedCount)]
@@ -47,46 +47,46 @@ impl OwnerVault {
         self.0.damaged_count()
     }
 
-    /// Gives up the damaged fiches, only after the owner explicitly agreed.
+    /// Gives up the damaged entries, only after the owner explicitly agreed.
     #[wasm_bindgen(js_name = acceptLoss)]
     pub fn accept_loss(&mut self) {
         self.0.accept_loss();
     }
 
-    /// Returns copies of every readable fiche.
+    /// Returns copies of every readable entry.
     #[must_use]
-    pub fn fiches(&self) -> Vec<Fiche> {
-        copy_all(self.0.fiches())
+    pub fn entries(&self) -> Vec<Entry> {
+        copy_all(self.0.entries())
     }
 
-    /// Adds a fiche that no beneficiary can see yet, and returns its identifier.
+    /// Adds an entry that no beneficiary can see yet, and returns its identifier.
     ///
     /// # Errors
     ///
     /// Fails with `missing_title`.
-    #[wasm_bindgen(js_name = addFiche)]
-    pub fn add_fiche(&mut self, fiche: &Fiche) -> Result<String, Error> {
-        Ok(self.0.add_fiche(fiche.content.clone())?.to_string())
+    #[wasm_bindgen(js_name = addEntry)]
+    pub fn add_entry(&mut self, entry: &Entry) -> Result<String, Error> {
+        Ok(self.0.add_entry(entry.content.clone())?.to_string())
     }
 
-    /// Replaces the content of a fiche. The people who see it do not change.
+    /// Replaces the content of an entry. The people who see it do not change.
     ///
     /// # Errors
     ///
     /// Fails with `missing_title` or `not_found`.
-    #[wasm_bindgen(js_name = updateFiche)]
-    pub fn update_fiche(&mut self, id: &str, fiche: &Fiche) -> Result<(), Error> {
-        Ok(self.0.update_fiche(&id.parse()?, fiche.content.clone())?)
+    #[wasm_bindgen(js_name = updateEntry)]
+    pub fn update_entry(&mut self, id: &str, entry: &Entry) -> Result<(), Error> {
+        Ok(self.0.update_entry(&id.parse()?, entry.content.clone())?)
     }
 
-    /// Deletes a fiche.
+    /// Deletes an entry.
     ///
     /// # Errors
     ///
     /// Fails with `not_found`.
-    #[wasm_bindgen(js_name = removeFiche)]
-    pub fn remove_fiche(&mut self, id: &str) -> Result<(), Error> {
-        Ok(self.0.remove_fiche(&id.parse()?)?)
+    #[wasm_bindgen(js_name = removeEntry)]
+    pub fn remove_entry(&mut self, id: &str) -> Result<(), Error> {
+        Ok(self.0.remove_entry(&id.parse()?)?)
     }
 
     /// Returns the beneficiaries, sorted by last name then first name.
@@ -162,7 +162,7 @@ impl OwnerVault {
         Ok(self.0.remove_beneficiary(&id.parse()?)?)
     }
 
-    /// Opens or closes a fiche to a beneficiary.
+    /// Opens or closes an entry to a beneficiary.
     ///
     /// # Errors
     ///
@@ -170,21 +170,21 @@ impl OwnerVault {
     #[wasm_bindgen(js_name = setVisible)]
     pub fn set_visible(
         &mut self,
-        fiche: &str,
+        entry: &str,
         beneficiary: &str,
         visible: bool,
     ) -> Result<(), Error> {
-        let (fiche, beneficiary) = (fiche.parse()?, beneficiary.parse()?);
-        Ok(self.0.set_visible(&fiche, &beneficiary, visible)?)
+        let (entry, beneficiary) = (entry.parse()?, beneficiary.parse()?);
+        Ok(self.0.set_visible(&entry, &beneficiary, visible)?)
     }
 
-    /// Returns copies of the fiches a beneficiary sees.
+    /// Returns copies of the entries a beneficiary sees.
     ///
     /// # Errors
     ///
     /// Fails with `not_found`.
     #[wasm_bindgen(js_name = viewAs)]
-    pub fn view_as(&self, beneficiary: &str) -> Result<Vec<Fiche>, Error> {
+    pub fn view_as(&self, beneficiary: &str) -> Result<Vec<Entry>, Error> {
         Ok(copy_all(self.0.view_as(&beneficiary.parse()?)?))
     }
 
@@ -205,9 +205,9 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails with `damaged_fiches` until `acceptLoss` is called. Fails with `orphan_fiches` when
-    /// there are beneficiaries and none of them sees a fiche: the `ficheIds` property of the error
-    /// lists these fiches.
+    /// Fails with `damaged_entries` until `acceptLoss` is called. Fails with `orphan_entries` when
+    /// there are beneficiaries and none of them sees an entry: the `entryIds` property of the error
+    /// lists these entries.
     pub fn save(&mut self, now: &str) -> Result<Vault, Error> {
         Ok(Vault(self.0.save(now.parse()?)?))
     }
@@ -245,7 +245,7 @@ impl Beneficiary {
         self.0.id().to_string()
     }
 
-    /// Returns the full name, such as `Pierre DURAND`.
+    /// Returns the full name, such as `Bob RAZOWSKI`.
     #[wasm_bindgen(getter)]
     #[must_use]
     pub fn name(&self) -> String {

@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use std::fmt::{self, Display, Formatter, Write as _};
 use std::io::{self, Write};
 
-use kinlight_core::{Fiche, FicheId, OwnerVault, PersonName, Unlocked, Version};
+use kinlight_core::{Entry, EntryId, OwnerVault, PersonName, Unlocked, Version};
 
 /// Prints everything that the person who opened the vault may read.
 pub fn print(out: &mut impl Write, version: &Version, unlocked: &Unlocked) -> io::Result<()> {
@@ -19,26 +19,26 @@ pub fn print(out: &mut impl Write, version: &Version, unlocked: &Unlocked) -> io
                 "Beneficiaries: {}",
                 names(owner.beneficiaries().iter().map(|b| b.name()))
             )?;
-            print_count(out, owner.fiches().len())?;
-            for (index, (id, fiche)) in owner.fiches().enumerate() {
-                print_fiche(out, index + 1, fiche)?;
+            print_count(out, owner.entries().len())?;
+            for (index, (id, entry)) in owner.entries().enumerate() {
+                print_entry(out, index + 1, entry)?;
                 let people = readers.get(id).into_iter().flatten().copied();
                 writeln!(out, "Visible to: {}", names(people))?;
             }
         }
         Unlocked::Beneficiary(view) => {
             print_person(out, view.name(), "beneficiary")?;
-            print_count(out, view.fiches().len())?;
-            for (index, (_, fiche)) in view.fiches().enumerate() {
-                print_fiche(out, index + 1, fiche)?;
+            print_count(out, view.entries().len())?;
+            for (index, (_, entry)) in view.entries().enumerate() {
+                print_entry(out, index + 1, entry)?;
             }
         }
     }
     out.flush()
 }
 
-/// Lists the beneficiaries who see each fiche.
-fn readers(owner: &OwnerVault) -> BTreeMap<&FicheId, Vec<&PersonName>> {
+/// Lists the beneficiaries who see each entry.
+fn readers(owner: &OwnerVault) -> BTreeMap<&EntryId, Vec<&PersonName>> {
     let mut readers: BTreeMap<_, Vec<_>> = BTreeMap::new();
     for person in owner.beneficiaries() {
         for (id, _) in owner.view_as(person.id()).into_iter().flatten() {
@@ -67,18 +67,18 @@ fn print_count(out: &mut impl Write, count: usize) -> io::Result<()> {
     writeln!(out, "Entries: {count}")
 }
 
-fn print_fiche(out: &mut impl Write, number: usize, fiche: &Fiche) -> io::Result<()> {
-    writeln!(out, "\n--- {number}. {} ---", Safe(&fiche.title))?;
+fn print_entry(out: &mut impl Write, number: usize, entry: &Entry) -> io::Result<()> {
+    writeln!(out, "\n--- {number}. {} ---", Safe(&entry.title))?;
     for (label, value) in [
-        ("URL", &fiche.url),
-        ("Login", &fiche.login),
-        ("Password", &fiche.password),
+        ("URL", &entry.url),
+        ("Login", &entry.login),
+        ("Password", &entry.password),
     ] {
         if !value.is_empty() {
             writeln!(out, "{label}: {}", Safe(value))?;
         }
     }
-    let steps = fiche
+    let steps = entry
         .procedure
         .lines()
         .filter(|step| !step.trim().is_empty());
@@ -88,9 +88,9 @@ fn print_fiche(out: &mut impl Write, number: usize, fiche: &Fiche) -> io::Result
         }
         writeln!(out, "  {}. {}", index + 1, Safe(step))?;
     }
-    if !fiche.notes.is_empty() {
+    if !entry.notes.is_empty() {
         writeln!(out, "Notes:")?;
-        for line in fiche.notes.lines() {
+        for line in entry.notes.lines() {
             writeln!(out, "  {}", Safe(line))?;
         }
     }
@@ -123,13 +123,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_fiche_cannot_send_commands_to_the_terminal() {
-        let mut fiche = Fiche::new("Fake\u{1b}[2J\rtitle\u{202e}");
-        fiche.password = "Fake\n--- 9. Forged ---".into();
-        fiche.procedure = "One\u{7}\n\n  \nTwo".into();
-        fiche.notes = "Caf\u{e9}\tnoir\u{9b}2J".into();
+    fn a_entry_cannot_send_commands_to_the_terminal() {
+        let mut entry = Entry::new("Fake\u{1b}[2J\rtitle\u{202e}");
+        entry.password = "Fake\n--- 9. Forged ---".into();
+        entry.procedure = "One\u{7}\n\n  \nTwo".into();
+        entry.notes = "Caf\u{e9}\tnoir\u{9b}2J".into();
         let mut out = Vec::new();
-        print_fiche(&mut out, 1, &fiche).unwrap();
+        print_entry(&mut out, 1, &entry).unwrap();
         let text = String::from_utf8(out).unwrap();
         assert_eq!(
             text,

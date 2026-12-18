@@ -9,10 +9,10 @@ use zeroize::Zeroizing;
 
 use crate::crypto::{PublicKey, SealedSlot, SymKey, pad};
 use crate::error::{Kind, Result};
-use crate::{BeneficiaryId, FicheId, PersonName, Version};
+use crate::{BeneficiaryId, EntryId, PersonName, Version};
 
-/// Fiche keys held by a slot, in Base64.
-pub(crate) type KeyRing = BTreeMap<FicheId, Zeroizing<String>>;
+/// Entry keys held by a slot, in Base64.
+pub(crate) type KeyRing = BTreeMap<EntryId, Zeroizing<String>>;
 
 /// JSON content of a slot.
 #[derive(Serialize, Deserialize)]
@@ -27,7 +27,7 @@ pub(crate) enum SlotBody {
         last_name: String,
         keys: KeyRing,
         beneficiaries: Vec<BeneficiaryRecord>,
-        visibility: BTreeMap<FicheId, Vec<BeneficiaryId>>,
+        visibility: BTreeMap<EntryId, Vec<BeneficiaryId>>,
     },
     Beneficiary {
         first_name: String,

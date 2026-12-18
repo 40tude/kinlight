@@ -15,20 +15,20 @@ fn committed_vault_still_opens_for_everyone() {
 
     for person in expected["people"].as_array().unwrap() {
         let passphrase = Passphrase::new(person["passphrase"].as_str().unwrap());
-        let (kind, name, fiches) = match vault.unlock(&passphrase).unwrap() {
+        let (kind, name, entries) = match vault.unlock(&passphrase).unwrap() {
             Unlocked::Owner(owner) => {
-                let fiches: Vec<_> = owner.fiches().map(|(_, fiche)| json!(fiche)).collect();
-                ("owner", owner.name().clone(), fiches)
+                let entries: Vec<_> = owner.entries().map(|(_, entry)| json!(entry)).collect();
+                ("owner", owner.name().clone(), entries)
             }
             Unlocked::Beneficiary(view) => {
-                let fiches: Vec<_> = view.fiches().map(|(_, fiche)| json!(fiche)).collect();
-                ("beneficiary", view.name().clone(), fiches)
+                let entries: Vec<_> = view.entries().map(|(_, entry)| json!(entry)).collect();
+                ("beneficiary", view.name().clone(), entries)
             }
         };
         assert_eq!(person["kind"], kind);
         assert_eq!(person["firstName"], name.first());
         assert_eq!(person["lastName"], name.last());
-        assert_eq!(person["fiches"], json!(fiches));
+        assert_eq!(person["entries"], json!(entries));
     }
     for wrong in expected["wrongPassphrases"].as_array().unwrap() {
         let passphrase = Passphrase::new(wrong.as_str().unwrap());

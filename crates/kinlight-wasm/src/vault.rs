@@ -6,9 +6,9 @@ use std::fmt::{self, Debug, Formatter};
 use kinlight_core::Unlocked;
 use wasm_bindgen::prelude::wasm_bindgen;
 
-use crate::fiche::copy_all;
+use crate::entry::copy_all;
 use crate::invitation::read_passphrase;
-use crate::{Error, Fiche, Invitation, OwnerVault};
+use crate::{Entry, Error, Invitation, OwnerVault};
 
 /// An encrypted vault, as stored in the JSON block of the page.
 #[wasm_bindgen]
@@ -69,14 +69,14 @@ pub struct View(Unlocked);
 
 #[wasm_bindgen]
 impl View {
-    /// Tells whether this person is the owner, who sees every fiche.
+    /// Tells whether this person is the owner, who sees every entry.
     #[wasm_bindgen(getter, js_name = isOwner)]
     #[must_use]
     pub fn is_owner(&self) -> bool {
         matches!(self.0, Unlocked::Owner(_))
     }
 
-    /// Returns the name of this person, such as `Pierre DURAND`.
+    /// Returns the name of this person, such as `Bob RAZOWSKI`.
     #[wasm_bindgen(getter)]
     #[must_use]
     pub fn name(&self) -> String {
@@ -86,7 +86,7 @@ impl View {
         }
     }
 
-    /// Returns how many fiches of this person are missing or damaged.
+    /// Returns how many entries of this person are missing or damaged.
     ///
     /// When it is not zero, the page must warn the person and suggest another copy of the vault.
     #[wasm_bindgen(getter, js_name = damagedCount)]
@@ -98,12 +98,12 @@ impl View {
         }
     }
 
-    /// Returns copies of the readable fiches, sorted by title.
+    /// Returns copies of the readable entries, sorted by title.
     #[must_use]
-    pub fn fiches(&self) -> Vec<Fiche> {
+    pub fn entries(&self) -> Vec<Entry> {
         match &self.0 {
-            Unlocked::Owner(owner) => copy_all(owner.fiches()),
-            Unlocked::Beneficiary(view) => copy_all(view.fiches()),
+            Unlocked::Owner(owner) => copy_all(owner.entries()),
+            Unlocked::Beneficiary(view) => copy_all(view.entries()),
         }
     }
 

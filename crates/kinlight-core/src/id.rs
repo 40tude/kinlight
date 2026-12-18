@@ -29,13 +29,13 @@ fn parse(prefix: &str, text: &str) -> Result<String> {
     }
 }
 
-/// Identifies a fiche. Random, meaningless and stable across saves.
+/// Identifies an entry. Random, meaningless and stable across saves.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
-pub struct FicheId(String);
+pub struct EntryId(String);
 
-impl FicheId {
-    const PREFIX: &str = "f_";
+impl EntryId {
+    const PREFIX: &str = "e_";
 
     pub(crate) fn generate() -> Result<Self> {
         generate(Self::PREFIX).map(Self)
@@ -48,7 +48,7 @@ impl FicheId {
     }
 }
 
-impl FromStr for FicheId {
+impl FromStr for EntryId {
     type Err = Error;
 
     fn from_str(text: &str) -> Result<Self> {
@@ -56,7 +56,7 @@ impl FromStr for FicheId {
     }
 }
 
-impl TryFrom<String> for FicheId {
+impl TryFrom<String> for EntryId {
     type Error = Error;
 
     fn try_from(text: String) -> Result<Self> {
@@ -64,13 +64,13 @@ impl TryFrom<String> for FicheId {
     }
 }
 
-impl From<FicheId> for String {
-    fn from(id: FicheId) -> Self {
+impl From<EntryId> for String {
+    fn from(id: EntryId) -> Self {
         id.0
     }
 }
 
-impl Display for FicheId {
+impl Display for EntryId {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
     }
@@ -233,9 +233,9 @@ mod tests {
 
     #[test]
     fn generated_ids_parse_back_and_differ() {
-        let id = FicheId::generate().unwrap();
-        assert_eq!(id.as_str().parse::<FicheId>().unwrap(), id);
-        assert_ne!(id, FicheId::generate().unwrap());
+        let id = EntryId::generate().unwrap();
+        assert_eq!(id.as_str().parse::<EntryId>().unwrap(), id);
+        assert_ne!(id, EntryId::generate().unwrap());
         assert!(id.as_str().parse::<BeneficiaryId>().is_err());
     }
 
@@ -243,11 +243,11 @@ mod tests {
     fn ids_that_could_break_out_of_the_page_are_rejected() {
         for bad in [
             "",
-            "f_",
-            "f_</script>",
-            "f_0123456789ABCDEF0123456789ABCDEF",
+            "e_",
+            "e_</script>",
+            "e_0123456789ABCDEF0123456789ABCDEF",
         ] {
-            assert!(bad.parse::<FicheId>().is_err(), "{bad}");
+            assert!(bad.parse::<EntryId>().is_err(), "{bad}");
         }
     }
 

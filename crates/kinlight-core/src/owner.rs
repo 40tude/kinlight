@@ -10,7 +10,7 @@ use crate::crypto::{Identity, Kdf, PublicKey, SealedBody, pad, random};
 use crate::error::{Kind, Result};
 use crate::slot::{BeneficiaryRecord, KeyRing, SlotBody, decode_array, encode, encode_key};
 use crate::{
-    BeneficiaryId, Fiche, FicheId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault, Version,
+    BeneficiaryId, Entry, EntryId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault, Version,
 };
 
 /// How many seconds a clock may be behind before the owner is told.
@@ -26,18 +26,18 @@ const CLOCK_TOLERANCE: u32 = 60;
 /// # Examples
 ///
 /// ```
-/// use kinlight_core::{Fiche, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
+/// use kinlight_core::{Entry, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
 ///
 /// # fn main() -> kinlight_core::Result<()> {
 /// let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
 /// let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &passphrase)?;
-/// owner.add_fiche(Fiche::new("Banque (EXEMPLE)"))?;
+/// owner.add_entry(Entry::new("Banque (EXEMPLE)"))?;
 /// let json = owner.save("20261216_112543".parse()?)?.to_json();
 ///
 /// let Unlocked::Owner(reopened) = Vault::from_json(&json)?.unlock(&passphrase)? else {
 ///     panic!("this is the passphrase of the owner");
 /// };
-/// assert_eq!(reopened.fiches().len(), 1);
+/// assert_eq!(reopened.entries().len(), 1);
 /// # Ok(())
 /// # }
 /// ```
@@ -47,15 +47,15 @@ pub struct OwnerVault {
     kdf: Kdf,
     key: PublicKey,
     name: PersonName,
-    fiches: Vec<Entry>,
+    entries: Vec<Record>,
     beneficiaries: Vec<Beneficiary>,
-    /// Fiches of the opened file that could not be read and that a save would erase.
+    /// Entries of the opened file that could not be read and that a save would erase.
     damaged: usize,
 }
 
-struct Entry {
-    id: FicheId,
-    fiche: Fiche,
+struct Record {
+    id: EntryId,
+    entry: Entry,
     visible_to: BTreeSet<BeneficiaryId>,
 }
 
@@ -95,7 +95,7 @@ impl OwnerVault {
             kdf,
             key: derive_public(&kdf, passphrase),
             name,
-            fiches: Vec::new(),
+            entries: Vec::new(),
             beneficiaries: Vec::new(),
             damaged: 0,
         })
@@ -107,11 +107,11 @@ impl OwnerVault {
         kdf: Kdf,
         key: PublicKey,
         name: PersonName,
-        fiches: Vec<(FicheId, Fiche)>,
+        entries: Vec<(EntryId, Entry)>,
     ) -> Self {
-        let entry = |(id, fiche)| Entry {
+        let record = |(id, entry)| Record {
             id,
-            fiche,
+            entry,
             visible_to: BTreeSet::new(),
         };
         Self {
@@ -119,13 +119,13 @@ impl OwnerVault {
             kdf,
             key,
             name,
-            fiches: fiches.into_iter().map(entry).collect(),
+            entries: entries.into_iter().map(record).collect(),
             beneficiaries: Vec::new(),
             damaged: 0,
         }
     }
 
-    /// Completes [`restore`](Self::restore) with the number of fiches that could not be read.
+    /// Completes [`restore`](Self::restore) with the number of entries that could not be read.
     pub(crate) fn with_damaged(mut self, count: usize) -> Self {
         self.damaged = count;
         self
@@ -135,7 +135,7 @@ impl OwnerVault {
     pub(crate) fn with_people(
         mut self,
         records: Vec<BeneficiaryRecord>,
-        mut visibility: BTreeMap<FicheId, Vec<BeneficiaryId>>,
+        mut visibility: BTreeMap<EntryId, Vec<BeneficiaryId>>,
     ) -> Result<Self> {
         for record in records {
             self.beneficiaries.push(Beneficiary {
@@ -147,10 +147,14 @@ impl OwnerVault {
         sort_by_name(&mut self.beneficiaries);
 
         let known: BTreeSet<_> = self.beneficiaries.iter().map(|b| b.id.clone()).collect();
-        for entry in &mut self.fiches {
-            entry.visible_to = visibility.remove(&entry.id).into_iter().flatten().collect();
-            if !entry.visible_to.is_subset(&known) {
-                return Err(Kind::InvalidVault("a fiche is shared with nobody known").into());
+        for record in &mut self.entries {
+            record.visible_to = visibility
+                .remove(&record.id)
+                .into_iter()
+                .flatten()
+                .collect();
+            if !record.visible_to.is_subset(&known) {
+                return Err(Kind::InvalidVault("an entry is shared with nobody known").into());
             }
         }
         Ok(self)
@@ -166,63 +170,65 @@ impl OwnerVault {
         &self.name
     }
 
-    /// Returns how many fiches of the opened file are missing or damaged.
+    /// Returns how many entries of the opened file are missing or damaged.
     ///
     /// When it is not zero, the owner must be warned and told to try another copy of the vault:
     /// [`save`](Self::save) fails until [`accept_loss`](Self::accept_loss) is called. The titles
-    /// are encrypted with the fiches, so nothing can tell which ones are affected.
+    /// are encrypted with the entries, so nothing can tell which ones are affected.
     #[must_use]
     pub fn damaged_count(&self) -> usize {
         self.damaged
     }
 
-    /// Gives up the damaged fiches, which the next saved files will not contain.
+    /// Gives up the damaged entries, which the next saved files will not contain.
     ///
     /// Call it only after the owner explicitly agreed: there is no way back from this file.
     pub fn accept_loss(&mut self) {
         self.damaged = 0;
     }
 
-    /// Returns every readable fiche. Sorted by title when the vault is opened, new ones last.
-    pub fn fiches(&self) -> impl ExactSizeIterator<Item = (&FicheId, &Fiche)> {
-        self.fiches.iter().map(|entry| (&entry.id, &entry.fiche))
+    /// Returns every readable entry. Sorted by title when the vault is opened, new ones last.
+    pub fn entries(&self) -> impl ExactSizeIterator<Item = (&EntryId, &Entry)> {
+        self.entries
+            .iter()
+            .map(|record| (&record.id, &record.entry))
     }
 
-    /// Adds a fiche that no beneficiary can see yet.
+    /// Adds an entry that no beneficiary can see yet.
     ///
     /// # Errors
     ///
     /// Fails when the title is blank.
-    pub fn add_fiche(&mut self, fiche: Fiche) -> Result<FicheId> {
-        fiche.check()?;
-        let id = FicheId::generate()?;
-        self.fiches.push(Entry {
+    pub fn add_entry(&mut self, entry: Entry) -> Result<EntryId> {
+        entry.check()?;
+        let id = EntryId::generate()?;
+        self.entries.push(Record {
             id: id.clone(),
-            fiche,
+            entry,
             visible_to: BTreeSet::new(),
         });
         Ok(id)
     }
 
-    /// Replaces the content of a fiche. The people who see it do not change.
+    /// Replaces the content of an entry. The people who see it do not change.
     ///
     /// # Errors
     ///
-    /// Fails when the title is blank or the fiche does not exist.
-    pub fn update_fiche(&mut self, id: &FicheId, fiche: Fiche) -> Result<()> {
-        fiche.check()?;
-        self.entry_mut(id)?.fiche = fiche;
+    /// Fails when the title is blank or the entry does not exist.
+    pub fn update_entry(&mut self, id: &EntryId, entry: Entry) -> Result<()> {
+        entry.check()?;
+        self.record_mut(id)?.entry = entry;
         Ok(())
     }
 
-    /// Deletes a fiche.
+    /// Deletes an entry.
     ///
     /// # Errors
     ///
-    /// Fails when the fiche does not exist.
-    pub fn remove_fiche(&mut self, id: &FicheId) -> Result<()> {
-        let at = self.fiches.iter().position(|entry| entry.id == *id);
-        self.fiches.remove(at.ok_or(Kind::UnknownFiche)?);
+    /// Fails when the entry does not exist.
+    pub fn remove_entry(&mut self, id: &EntryId) -> Result<()> {
+        let at = self.entries.iter().position(|record| record.id == *id);
+        self.entries.remove(at.ok_or(Kind::UnknownEntry)?);
         Ok(())
     }
 
@@ -279,34 +285,34 @@ impl OwnerVault {
         let at = self.beneficiaries.iter().position(|b| b.id == *id);
         self.beneficiaries
             .remove(at.ok_or(Kind::UnknownBeneficiary)?);
-        for entry in &mut self.fiches {
-            entry.visible_to.remove(id);
+        for record in &mut self.entries {
+            record.visible_to.remove(id);
         }
         Ok(())
     }
 
-    /// Opens or closes a fiche to a beneficiary.
+    /// Opens or closes an entry to a beneficiary.
     ///
     /// # Errors
     ///
-    /// Fails when the fiche or the person does not exist.
+    /// Fails when the entry or the person does not exist.
     pub fn set_visible(
         &mut self,
-        fiche: &FicheId,
+        entry: &EntryId,
         beneficiary: &BeneficiaryId,
         visible: bool,
     ) -> Result<()> {
         self.beneficiary_mut(beneficiary)?;
-        let entry = self.entry_mut(fiche)?;
+        let record = self.record_mut(entry)?;
         if visible {
-            entry.visible_to.insert(beneficiary.clone());
+            record.visible_to.insert(beneficiary.clone());
         } else {
-            entry.visible_to.remove(beneficiary);
+            record.visible_to.remove(beneficiary);
         }
         Ok(())
     }
 
-    /// Returns the fiches a beneficiary sees, to preview the vault as this person.
+    /// Returns the entries a beneficiary sees, to preview the vault as this person.
     ///
     /// # Errors
     ///
@@ -314,15 +320,15 @@ impl OwnerVault {
     pub fn view_as<'a>(
         &'a self,
         id: &'a BeneficiaryId,
-    ) -> Result<impl Iterator<Item = (&'a FicheId, &'a Fiche)>> {
+    ) -> Result<impl Iterator<Item = (&'a EntryId, &'a Entry)>> {
         if !self.beneficiaries.iter().any(|b| b.id == *id) {
             return Err(Kind::UnknownBeneficiary.into());
         }
         Ok(self
-            .fiches
+            .entries
             .iter()
-            .filter(move |entry| entry.visible_to.contains(id))
-            .map(|entry| (&entry.id, &entry.fiche)))
+            .filter(move |record| record.visible_to.contains(id))
+            .map(|record| (&record.id, &record.entry)))
     }
 
     /// Changes the passphrase of the owner, effective in the next saved file.
@@ -343,7 +349,7 @@ impl OwnerVault {
         Ok(())
     }
 
-    /// Encrypts everything into a new vault, with new fiche keys and a new order.
+    /// Encrypts everything into a new vault, with new entry keys and a new order.
     ///
     /// `now` is the current UTC time. It becomes the version of the new vault, unless the opened or
     /// last saved file already has this version or a higher one. The new version is then one second
@@ -356,12 +362,12 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the vault has beneficiaries and a fiche is visible to none of them, see
-    /// [`Error::orphan_fiches`](crate::Error::orphan_fiches). Also fails when saving would erase
-    /// damaged fiches and the owner has not called [`accept_loss`](Self::accept_loss).
+    /// Fails when the vault has beneficiaries and an entry is visible to none of them, see
+    /// [`Error::orphan_entries`](crate::Error::orphan_entries). Also fails when saving would erase
+    /// damaged entries and the owner has not called [`accept_loss`](Self::accept_loss).
     pub fn save(&mut self, now: Version) -> Result<Vault> {
         if self.damaged > 0 {
-            return Err(Kind::DamagedFiches.into());
+            return Err(Kind::DamagedEntries.into());
         }
         self.check_no_orphan()?;
         let version = match &self.latest {
@@ -370,22 +376,22 @@ impl OwnerVault {
         };
 
         let mut keys = KeyRing::new();
-        let mut fiches = BTreeMap::new();
-        for entry in &self.fiches {
-            let mut json = Zeroizing::new(serde_json::to_vec(&entry.fiche)?);
+        let mut entries = BTreeMap::new();
+        for record in &self.entries {
+            let mut json = Zeroizing::new(serde_json::to_vec(&record.entry)?);
             pad(&mut json);
-            let (key, body) = SealedBody::seal(version.as_str(), entry.id.as_str(), &json)?;
-            keys.insert(entry.id.clone(), encode_key(&key));
-            fiches.insert(entry.id.clone(), body);
+            let (key, body) = SealedBody::seal(version.as_str(), record.id.as_str(), &json)?;
+            keys.insert(record.id.clone(), encode_key(&key));
+            entries.insert(record.id.clone(), body);
         }
 
         let mut slots = Vec::with_capacity(self.beneficiaries.len() + 1);
         for person in &self.beneficiaries {
             let visible = self
-                .fiches
+                .entries
                 .iter()
-                .filter(|entry| entry.visible_to.contains(&person.id))
-                .map(|entry| (entry.id.clone(), keys[&entry.id].clone()))
+                .filter(|record| record.visible_to.contains(&person.id))
+                .map(|record| (record.id.clone(), keys[&record.id].clone()))
                 .collect();
             slots.push(SlotBody::beneficiary(&person.name, visible).seal(person.key, &version)?);
         }
@@ -395,8 +401,8 @@ impl OwnerVault {
             version,
             kdf: self.kdf,
             slots: shuffle(slots)?,
-            order: shuffle(fiches.keys().cloned().collect())?,
-            fiches,
+            order: shuffle(entries.keys().cloned().collect())?,
+            entries,
         };
         self.latest = Some(vault.version.clone());
         Ok(vault)
@@ -431,31 +437,31 @@ impl OwnerVault {
                 })
                 .collect(),
             visibility: self
-                .fiches
+                .entries
                 .iter()
-                .map(|entry| {
-                    let people = entry.visible_to.iter().cloned().collect();
-                    (entry.id.clone(), people)
+                .map(|record| {
+                    let people = record.visible_to.iter().cloned().collect();
+                    (record.id.clone(), people)
                 })
                 .collect(),
         }
     }
 
-    /// As soon as there is a beneficiary, a fiche that nobody sees would be lost with the owner.
+    /// As soon as there is a beneficiary, an entry that nobody sees would be lost with the owner.
     fn check_no_orphan(&self) -> Result<()> {
         if self.beneficiaries.is_empty() {
             return Ok(());
         }
         let orphans: Vec<_> = self
-            .fiches
+            .entries
             .iter()
-            .filter(|entry| entry.visible_to.is_empty())
-            .map(|entry| entry.id.clone())
+            .filter(|record| record.visible_to.is_empty())
+            .map(|record| record.id.clone())
             .collect();
         if orphans.is_empty() {
             Ok(())
         } else {
-            Err(Kind::OrphanFiches(orphans).into())
+            Err(Kind::OrphanEntries(orphans).into())
         }
     }
 
@@ -485,9 +491,9 @@ impl OwnerVault {
             .filter(move |b| Some(&b.id) != except)
     }
 
-    fn entry_mut(&mut self, id: &FicheId) -> Result<&mut Entry> {
-        let entry = self.fiches.iter_mut().find(|entry| entry.id == *id);
-        Ok(entry.ok_or(Kind::UnknownFiche)?)
+    fn record_mut(&mut self, id: &EntryId) -> Result<&mut Record> {
+        let record = self.entries.iter_mut().find(|record| record.id == *id);
+        Ok(record.ok_or(Kind::UnknownEntry)?)
     }
 
     fn beneficiary_mut(&mut self, id: &BeneficiaryId) -> Result<&mut Beneficiary> {
@@ -499,7 +505,7 @@ impl OwnerVault {
 impl Debug for OwnerVault {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         f.debug_struct("OwnerVault")
-            .field("fiches", &self.fiches.len())
+            .field("entries", &self.entries.len())
             .field("beneficiaries", &self.beneficiaries.len())
             .field("damaged", &self.damaged)
             .finish_non_exhaustive()

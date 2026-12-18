@@ -75,7 +75,7 @@ function startWorker(code, wasm) {
       const { done, fail } = pending.get(data.id);
       pending.delete(data.id);
       if (data.error === undefined) done(data.result);
-      else fail(Object.assign(new Error(data.error), { ficheIds: data.ficheIds }));
+      else fail(Object.assign(new Error(data.error), { entryIds: data.entryIds }));
     };
     worker.postMessage({ wasm });
   });
@@ -135,7 +135,7 @@ function currentTime() {
 }
 
 /**
- * Returns the name of a vault file, such as kinlight_vault_Pierre_DURAND_20261216_112543.html.
+ * Returns the name of a vault file, such as kinlight_vault_Bob_RAZOWSKI_20261216_112543.html.
  * `owner` is the full name given by the engine. Git ignores kinlight_vault_*, to keep real vaults
  * out of the public repository: change both together.
  */
@@ -458,14 +458,14 @@ function showVault() {
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
   if (view.damagedCount > 0) parts.push(damagedCard(view));
   if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...beneficiaryList(view.beneficiaries));
-  if (view.fiches.length > 0) parts.push(el("h2", {}, text("entry.list")));
+  if (view.entries.length > 0) parts.push(el("h2", {}, text("entry.list")));
   if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), () => editEntry())));
-  if (view.fiches.length === 0 && view.damagedCount === 0) {
+  if (view.entries.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
-  for (const fiche of view.fiches) {
-    const card = ficheCard(fiche);
-    card.open = open.has(fiche.id);
+  for (const entry of view.entries) {
+    const card = entryCard(entry);
+    card.open = open.has(entry.id);
     parts.push(card);
   }
   parts.push(el("p", { id: "open-version", className: "muted" }, versionText()));
@@ -576,13 +576,13 @@ async function saveVault() {
 }
 
 /** Explains why the engine refused to save, and what to do. */
-function showRefusal({ message, ficheIds }) {
-  if (message === "damaged_fiches") {
+function showRefusal({ message, entryIds }) {
+  if (message === "damaged_entries") {
     showSaveStatus(true, text("vault.save_damaged"));
     $("damaged").scrollIntoView({ block: "center" });
-  } else if (message === "orphan_fiches") {
-    const titles = session.view.fiches.filter(({ id }) => ficheIds.includes(id)).map(({ title }) => el("li", {}, title));
-    for (const id of ficheIds) cardOf(id).open = true;
+  } else if (message === "orphan_entries") {
+    const titles = session.view.entries.filter(({ id }) => entryIds.includes(id)).map(({ title }) => el("li", {}, title));
+    for (const id of entryIds) cardOf(id).open = true;
     showSaveStatus(true, text("vault.save_orphans"), el("ul", {}, ...titles), text("vault.save_orphans_fix"));
   } else {
     showSaveStatus(true, text("vault.unexpected"));
@@ -637,8 +637,8 @@ function addPerson() {
   clearPersonForm();
   const title = el("h1", {}, text("person.add"));
   $("person-top").replaceChildren(title, button(text("vault.lock"), askToLock));
-  const { fiches, beneficiaries } = session.view;
-  const boxes = fiches.map(({ id, title }) => {
+  const { entries, beneficiaries } = session.view;
+  const boxes = entries.map(({ id, title }) => {
     const box = el("input", { type: "checkbox", value: id });
     box.addEventListener("change", showUnseen);
     return el("label", { className: "check" }, box, " ", el("span", {}, title));
@@ -657,7 +657,7 @@ const tickedEntries = () => [...$("person-entries").querySelectorAll("input:chec
 /** Lists the entries that would block the next save, because no beneficiary sees them (spec V-03). */
 function showUnseen() {
   const ticked = tickedEntries();
-  const unseen = session.view.fiches.filter(({ id, visibleTo }) => visibleTo.length === 0 && !ticked.includes(id));
+  const unseen = session.view.entries.filter(({ id, visibleTo }) => visibleTo.length === 0 && !ticked.includes(id));
   const titles = unseen.map(({ title }) => el("li", {}, title));
   $("person-unseen").replaceChildren(...(titles.length
     ? [el("p", { className: "warning" }, text("person.unseen")), el("ul", {}, ...titles), el("p", {}, text("person.unseen_fix"))]
@@ -702,7 +702,7 @@ async function submitPerson(event) {
   try {
     result = await askEngine($("person-screen"), "addBeneficiary", {
       firstName: $("person-first-name").value, lastName: $("person-last-name").value,
-      code: $("received-code").value, fiches: tickedEntries(),
+      code: $("received-code").value, entries: tickedEntries(),
     });
   } catch ({ message }) {
     showPersonError(message);
@@ -725,26 +725,26 @@ function closePersonForm() {
 
 // ---------- entries ----------
 
-function ficheCard(fiche) {
-  const card = el("details", { className: "card" }, el("summary", {}, fiche.title));
-  card.dataset.id = fiche.id;
+function entryCard(entry) {
+  const card = el("details", { className: "card" }, el("summary", {}, entry.title));
+  card.dataset.id = entry.id;
   const add = (key, value, content) => {
     if (value.trim()) card.append(el("h3", {}, text(key)), content(value));
   };
   const plain = (value) => el("p", { className: "value" }, value);
-  add("entry.url", fiche.url, plain);
-  add("entry.login", fiche.login, plain);
-  add("entry.password", fiche.password, passwordField);
-  add("entry.procedure", fiche.procedure, stepList);
-  add("entry.notes", fiche.notes, plain);
+  add("entry.url", entry.url, plain);
+  add("entry.login", entry.login, plain);
+  add("entry.password", entry.password, passwordField);
+  add("entry.procedure", entry.procedure, stepList);
+  add("entry.notes", entry.notes, plain);
   if (!session.view.isOwner) return card;
 
-  card.append(...visibleTo(fiche.visibleTo, (person, box) => changeVisibility(fiche, person, box)));
+  card.append(...visibleTo(entry.visibleTo, (person, box) => changeVisibility(entry, person, box)));
   const remove = button(text("entry.delete"), (asked) => askBefore(asked, {
-    question: text("entry.delete_question", { title: fiche.title }),
-    confirm: text("entry.delete"), keep: text("entry.keep"), action: () => deleteEntry(fiche),
+    question: text("entry.delete_question", { title: entry.title }),
+    confirm: text("entry.delete"), keep: text("entry.keep"), action: () => deleteEntry(entry),
   }));
-  card.append(el("div", { className: "actions" }, button(text("entry.edit"), () => editEntry(fiche)), remove));
+  card.append(el("div", { className: "actions" }, button(text("entry.edit"), () => editEntry(entry)), remove));
   return card;
 }
 
@@ -760,14 +760,14 @@ function visibleTo(ids, onChange = () => {}) {
   return [el("fieldset", {}, el("legend", {}, text("entry.visible_to")), ...boxes)];
 }
 
-async function changeVisibility(fiche, beneficiary, box) {
+async function changeVisibility(entry, beneficiary, box) {
   const visible = box.checked;
   markChanged();
   try {
     // Nothing is disabled here, to keep the focus on the box. The engine answers in order, so a
     // save asked just after includes this change.
-    await (await engine)("setVisible", { fiche: fiche.id, beneficiary, visible });
-    fiche.visibleTo = fiche.visibleTo.filter((id) => id !== beneficiary).concat(visible ? beneficiary : []);
+    await (await engine)("setVisible", { entry: entry.id, beneficiary, visible });
+    entry.visibleTo = entry.visibleTo.filter((id) => id !== beneficiary).concat(visible ? beneficiary : []);
   } catch {
     box.checked = !visible;
     if (session) showSaveStatus(true, text("vault.unexpected"));
@@ -776,7 +776,7 @@ async function changeVisibility(fiche, beneficiary, box) {
 
 async function deleteEntry({ id }) {
   try {
-    session.view = await askEngine($("vault-screen"), "removeFiche", id);
+    session.view = await askEngine($("vault-screen"), "removeEntry", id);
   } catch {
     showSaveStatus(true, text("vault.unexpected"));
     return;
@@ -829,20 +829,20 @@ function clearEntryForm() {
 }
 
 /** Shows the form of an entry, or an empty form. The vault screen is hidden, with its Save button. */
-function editEntry(fiche) {
+function editEntry(entry) {
   clearEntryForm();
-  editedId = fiche?.id;
-  for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = fiche?.[field] ?? "";
-  $("entry-visible").replaceChildren(...visibleTo(fiche?.visibleTo ?? []));
-  const title = el("h1", { tabIndex: -1 }, fiche ? text("entry.edit_title") : text("entry.add_title"));
+  editedId = entry?.id;
+  for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = entry?.[field] ?? "";
+  $("entry-visible").replaceChildren(...visibleTo(entry?.visibleTo ?? []));
+  const title = el("h1", { tabIndex: -1 }, entry ? text("entry.edit_title") : text("entry.add_title"));
   $("entry-top").replaceChildren(title, button(text("vault.lock"), askToLock));
-  $("entry-apply").textContent = fiche ? text("entry.apply") : text("entry.add_this");
+  $("entry-apply").textContent = entry ? text("entry.apply") : text("entry.add_this");
   untouchedForm = JSON.stringify(readEntryForm());
   checkAddress();
   $("vault-screen").hidden = true;
   $("entry-screen").hidden = false;
   window.scrollTo(0, 0);
-  if (fiche) title.focus();
+  if (entry) title.focus();
   else $("entry-title").focus();
 }
 
@@ -860,7 +860,7 @@ async function submitEntry(event) {
   if (!entryFormChanged() && editedId) return closeEntryForm();
   let result;
   try {
-    result = await askEngine($("entry-screen"), "putFiche", { id: editedId, ...readEntryForm() });
+    result = await askEngine($("entry-screen"), "putEntry", { id: editedId, ...readEntryForm() });
   } catch ({ message }) {
     const untitled = message === "missing_title";
     setStatus("entry-status", untitled ? text("entry.missing_title") : text("vault.unexpected"), true);

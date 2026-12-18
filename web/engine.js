@@ -27,7 +27,7 @@ function startEngine(wasm) {
         }
         try {
           const { name, damagedCount } = view;
-          return { name, isOwner: false, damagedCount, fiches: view.fiches().map(readFiche) };
+          return { name, isOwner: false, damagedCount, entries: view.entries().map(readEntry) };
         } finally { view.free(); }
       } finally { vault.free(); }
     },
@@ -36,31 +36,31 @@ function startEngine(wasm) {
     lock,
 
     /**
-     * Adds a fiche, or replaces the one that has this `id`. `visibleTo` lists the beneficiaries who
+     * Adds an entry, or replaces the one that has this `id`. `visibleTo` lists the beneficiaries who
      * see it. Returns the identifier and the new state of the vault.
      */
-    putFiche({ id, content, visibleTo }) {
-      const fiche = new wasm_bindgen.Fiche(content.title);
+    putEntry({ id, content, visibleTo }) {
+      const entry = new wasm_bindgen.Entry(content.title);
       try {
-        for (const field of ["url", "login", "password", "procedure", "notes"]) fiche[field] = content[field];
-        if (id) owner.updateFiche(id, fiche);
-        else id = owner.addFiche(fiche);
-      } finally { fiche.free(); }
+        for (const field of ["url", "login", "password", "procedure", "notes"]) entry[field] = content[field];
+        if (id) owner.updateEntry(id, entry);
+        else id = owner.addEntry(entry);
+      } finally { entry.free(); }
       for (const person of readBeneficiaries(owner)) owner.setVisible(id, person.id, visibleTo.includes(person.id));
       return { id, view: readOwner(owner) };
     },
 
-    /** Deletes a fiche and returns the new state of the vault. */
-    removeFiche(id) {
-      owner.removeFiche(id);
+    /** Deletes an entry and returns the new state of the vault. */
+    removeEntry(id) {
+      owner.removeEntry(id);
       return readOwner(owner);
     },
 
-    setVisible({ fiche, beneficiary, visible }) {
-      owner.setVisible(fiche, beneficiary, visible);
+    setVisible({ entry, beneficiary, visible }) {
+      owner.setVisible(entry, beneficiary, visible);
     },
 
-    /** Gives up the damaged fiches, only after the owner agreed. */
+    /** Gives up the damaged entries, only after the owner agreed. */
     acceptLoss() {
       owner.acceptLoss();
     },
@@ -104,10 +104,10 @@ function startEngine(wasm) {
       return owner.controlWords(code);
     },
 
-    /** Adds a beneficiary who sees the listed `fiches`. Returns their identifier and the new state of the vault. */
-    addBeneficiary({ firstName, lastName, code, fiches }) {
+    /** Adds a beneficiary who sees the listed `entries`. Returns their identifier and the new state of the vault. */
+    addBeneficiary({ firstName, lastName, code, entries }) {
       const id = owner.addBeneficiary(firstName, lastName, code);
-      for (const fiche of fiches) owner.setVisible(fiche, id, true);
+      for (const entry of entries) owner.setVisible(entry, id, true);
       return { id, view: readOwner(owner) };
     },
 
@@ -124,18 +124,18 @@ function startEngine(wasm) {
   };
 }
 
-/** Copies everything the owner sees, with the identifiers of the people who see each fiche. */
+/** Copies everything the owner sees, with the identifiers of the people who see each entry. */
 function readOwner(owner) {
   const beneficiaries = readBeneficiaries(owner);
-  const fiches = owner.fiches().map((fiche) => ({ ...readFiche(fiche), visibleTo: [] }));
-  const byId = new Map(fiches.map((fiche) => [fiche.id, fiche]));
+  const entries = owner.entries().map((entry) => ({ ...readEntry(entry), visibleTo: [] }));
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
   for (const person of beneficiaries) {
     for (const seen of owner.viewAs(person.id)) {
       byId.get(seen.id).visibleTo.push(person.id);
       seen.free();
     }
   }
-  return { name: owner.name, isOwner: true, damagedCount: owner.damagedCount, fiches, beneficiaries };
+  return { name: owner.name, isOwner: true, damagedCount: owner.damagedCount, entries, beneficiaries };
 }
 
 function readBeneficiaries(owner) {
@@ -146,10 +146,10 @@ function readBeneficiaries(owner) {
   });
 }
 
-/** Copies a fiche into a plain object, then wipes the original. */
-function readFiche(fiche) {
-  const { id, title, url, login, password, procedure, notes } = fiche;
-  fiche.free();
+/** Copies an entry into a plain object, then wipes the original. */
+function readEntry(entry) {
+  const { id, title, url, login, password, procedure, notes } = entry;
+  entry.free();
   return { id, title, url, login, password, procedure, notes };
 }
 
@@ -165,8 +165,8 @@ if (typeof document === "undefined") {
         self.postMessage({ id: data.id, result: engine[data.operation](data.argument) });
       }
     } catch (error) {
-      // An error object would lose ficheIds on its way to the page.
-      self.postMessage({ id: data.id, error: error.message, ficheIds: error.ficheIds });
+      // An error object would lose entryIds on its way to the page.
+      self.postMessage({ id: data.id, error: error.message, entryIds: error.entryIds });
     }
   };
 }

@@ -178,7 +178,7 @@ impl Vault {
     /// // On the device of the owner.
     /// let code: InvitationCode = sent.parse()?;
     /// assert_eq!(owner.control_words(&code)?, *invitation.control_words());
-    /// owner.add_beneficiary(PersonName::new("Pierre", "Durand")?, &code)?;
+    /// owner.add_beneficiary(PersonName::new("Bob", "Razowski")?, &code)?;
     /// # Ok(())
     /// # }
     /// ```

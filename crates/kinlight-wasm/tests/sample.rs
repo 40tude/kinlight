@@ -3,27 +3,27 @@
 //!
 //! Failure messages never include decrypted content.
 
-use kinlight_wasm::{Fiche, Vault};
+use kinlight_wasm::{Entry, Vault};
 use serde_json::Value;
 
 const VAULT: &str = include_str!("../../../test-vectors/v1/family.vault.json");
 const EXPECTED: &str = include_str!("../../../test-vectors/v1/family.expected.json");
 
-fn matches(fiche: &Fiche, expected: &Value) -> bool {
+fn matches(entry: &Entry, expected: &Value) -> bool {
     [
-        ("title", fiche.title()),
-        ("url", fiche.url()),
-        ("login", fiche.login()),
-        ("password", fiche.password()),
-        ("procedure", fiche.procedure()),
-        ("notes", fiche.notes()),
+        ("title", entry.title()),
+        ("url", entry.url()),
+        ("login", entry.login()),
+        ("password", entry.password()),
+        ("procedure", entry.procedure()),
+        ("notes", entry.notes()),
     ]
     .iter()
     .all(|(field, value)| expected[field] == value.as_str())
 }
 
 #[test]
-fn each_person_sees_their_fiches() {
+fn each_person_sees_their_entries() {
     let vault = Vault::new(VAULT).unwrap();
     let expected: Value = serde_json::from_str(EXPECTED).unwrap();
     let people = expected["people"].as_array().unwrap();
@@ -35,11 +35,14 @@ fn each_person_sees_their_fiches() {
         owners += usize::from(view.is_owner());
         assert_eq!(view.damaged_count(), 0);
 
-        let wanted = person["fiches"].as_array().unwrap();
-        let fiches = view.fiches();
-        assert_eq!(fiches.len(), wanted.len());
-        for fiche in wanted {
-            assert!(fiches.iter().any(|f| matches(f, fiche)), "a fiche differs");
+        let wanted = person["entries"].as_array().unwrap();
+        let entries = view.entries();
+        assert_eq!(entries.len(), wanted.len());
+        for entry in wanted {
+            assert!(
+                entries.iter().any(|f| matches(f, entry)),
+                "an entry differs"
+            );
         }
     }
     assert_eq!(owners, 1);
