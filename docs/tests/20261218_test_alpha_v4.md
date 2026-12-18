@@ -26,7 +26,7 @@ Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.
 | 1 | F9, F2, F6 | Removal wording, form messages and focus, smaller buttons on a computer | yes |
 | 2 | F1, F4 | Invitation code field (small Rust addition with tests) | yes |
 | 3 | F7, F8 | Entry list with search and "Tick all"; search on "Entries" | yes |
-| 4 | F3, F5 | Folded beneficiary list; "Edit" with entries (reuses step 3) | |
+| 4 | F3, F5 | Folded beneficiary list; "Edit" with entries (reuses step 3) | yes |
 
 Defaults chosen: search looks at entry titles only; on "Entries" the search field shows from 5 entries. After each step, check in a headless browser, phone width included. At the end: `DEVELOPERS.md`, `dist`, list of hand tests.
 

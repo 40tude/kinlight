@@ -402,7 +402,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  session = { view, search: "", changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session = { view, search: "", peopleOpen: false, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -431,7 +431,9 @@ async function lock() {
 /**
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
  * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
- * the last save went, `search` what is typed to filter the entries. Undefined when the vault is locked.
+ * the last save went, `search` what is typed to filter the entries, `peopleOpen` whether the long list of
+ * beneficiaries is unfolded, `editing` tells whether the open form of a person holds changes. Undefined
+ * when the vault is locked.
  */
 let session;
 
@@ -465,6 +467,7 @@ function askBefore(asked, { question, confirm, keep, action }) {
 /** Draws the opened vault again. Entries that were open stay open. */
 function showVault() {
   const { view } = session;
+  session.editing = undefined; // The form of a person does not survive a new drawing.
   const open = new Set([...$("vault-screen").querySelectorAll("details[data-id][open]")].map((card) => card.dataset.id));
   const title = el("h1", { tabIndex: -1 }, text("vault.opened_as", { name: view.name }));
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
@@ -594,8 +597,19 @@ function fingerprints({ isOwner, entries, beneficiaries }) {
   }));
 }
 
+/**
+ * Refuses an action that would draw the vault again and lose what was changed in the form of a person.
+ * Returns whether it refused.
+ */
+function refusedForOpenForm() {
+  if (!session.editing?.()) return false;
+  showSaveStatus(true, text("person.edit_open"));
+  return true;
+}
+
 /** Writes the opened vault in a new file. The vault stays open. */
 async function saveVault() {
+  if (refusedForOpenForm()) return;
   let saved;
   try {
     saved = await askEngine($("vault-screen"), "save", currentTime());
@@ -650,7 +664,7 @@ function showRefusal({ message, entryIds }) {
 }
 
 function hasUnsavedWork() {
-  return Boolean(session) && (session.changed || entryFormChanged() || personFormStarted());
+  return Boolean(session) && (session.changed || entryFormChanged() || personFormStarted() || Boolean(session.editing?.()));
 }
 
 // ---------- beneficiaries ----------
@@ -664,80 +678,146 @@ function warnIfMany(count) {
 }
 
 function beneficiaryList(people) {
-  const names = people.map(beneficiaryRow);
+  let content;
+  if (people.length >= DROPDOWN_FROM) content = foldedPeople(people);
+  else if (people.length) content = [el("ul", { className: "people" }, ...people.map(beneficiaryRow))];
+  else content = [el("p", { className: "first" }, text("person.none"))];
   return [
     el("h2", {}, text("person.list")),
-    el("div", { className: "card" },
-      names.length ? el("ul", { className: "people" }, ...names) : el("p", { className: "first" }, text("person.none")),
-      ...warnIfMany(names.length),
-      button(text("person.add"), addPerson)),
+    el("div", { className: "card" }, ...content, ...warnIfMany(people.length), button(text("person.add"), addPerson)),
   ];
 }
 
 /** The name of a person in a list, "LAST, First". A sentence uses `name`, "First LAST" (spec V-08). */
 const listName = ({ firstName, lastName }) => `${lastName.toUpperCase()}, ${firstName}`;
 
-/** One beneficiary, with the buttons that change or remove them. */
+/** Returns the buttons that change or remove a person. `show` puts a form or a question in sight. */
+function personActions(person, show) {
+  return [
+    button(text("person.edit"), () => askEdit(person, show)),
+    button(text("person.remove"), () => askRemoval(person, show)),
+  ];
+}
+
+/** One beneficiary of a short list: the form or the question takes the place of their row. */
 function beneficiaryRow(person) {
   const row = el("li", {});
-  const rename = button(text("person.rename"), () => askName(row, person));
-  const remove = button(text("person.remove"), () => askRemoval(row, person));
-  row.append(el("div", { className: "person" }, el("span", {}, listName(person)), rename, remove));
+  const show = (content) => {
+    const panel = el("li", {}, content);
+    row.replaceWith(panel);
+    return () => {
+      panel.replaceWith(row);
+      row.querySelector("button").focus();
+    };
+  };
+  row.append(el("div", { className: "person" }, el("span", {}, listName(person)), ...personActions(person, show)));
   return row;
 }
 
-/** Replaces a row by a form or a question. Cancelling brings the row back. */
-function replaceRow(row, ...content) {
-  const panel = el("li", {}, ...content);
-  row.replaceWith(panel);
-  return () => {
-    panel.replaceWith(row);
-    row.querySelector("button").focus();
-  };
+/**
+ * A long list of beneficiaries, folded (spec V-10). The buttons are on the chosen row only, and the
+ * form or the question is below the list, where it has room.
+ */
+function foldedPeople(people) {
+  const names = people.map(({ name }) => name);
+  const summary = names.slice(0, NAMES_SHOWN).join(", ") + (names.length > NAMES_SHOWN ? ", ..." : "");
+  const dropdown = el("details", { className: "picker", open: session.peopleOpen },
+    el("summary", {}, text("people.several", { count: people.length, names: summary })));
+  dropdown.addEventListener("toggle", () => { session.peopleOpen = dropdown.open; });
+  const below = el("div", {});
+  let actions;
+  const rows = people.map((person) => {
+    const row = el("li", { className: "person" });
+    const show = (content) => {
+      below.replaceChildren(content);
+      return () => {
+        below.replaceChildren();
+        chosen.focus();
+      };
+    };
+    const chosen = button(listName(person), () => {
+      const same = actions?.parentNode === row;
+      actions?.previousSibling.setAttribute("aria-expanded", "false");
+      actions?.remove();
+      actions = undefined;
+      if (same) return;
+      actions = el("div", { className: "actions" }, ...personActions(person, show));
+      chosen.setAttribute("aria-expanded", "true");
+      row.append(actions);
+    }, "name");
+    chosen.setAttribute("aria-expanded", "false");
+    row.append(chosen);
+    return { name: searchable(`${person.name}\n${listName(person)}`), label: row };
+  });
+  const more = people.length > ROWS_IN_SIGHT
+    ? el("p", { className: "muted" }, text("people.scroll", { count: people.length }))
+    : "";
+  if (people.length > SEARCH_ABOVE) dropdown.append(searchField(rows, more));
+  dropdown.append(el("ul", { className: "options" }, ...rows.map(({ label }) => label)), more);
+  return [dropdown, below];
 }
 
-function askName(row, person) {
+/** Closes the form of a person, if one is open, and gives up what was changed in it. */
+const closePersonEdit = () => $("edit-person")?.querySelector("button.cancel").click();
+
+/** Changes the name of a person and the entries they see. */
+function askEdit(person, show) {
   const field = (id, key, value) => {
     const input = el("input", { id, type: "text", value, autocomplete: "off", spellcheck: false });
     input.setAttribute("autocapitalize", "words");
     return [el("label", { htmlFor: id }, text(key)), input];
   };
-  const [firstLabel, first] = field("rename-first-name", "person.first_name", person.firstName);
-  const [lastLabel, last] = field("rename-last-name", "person.last_name", person.lastName);
+  // One form at a time, so that the identifiers of its fields stay unique.
+  closePersonEdit();
+  const [firstLabel, first] = field("edit-first-name", "person.first_name", person.firstName);
+  const [lastLabel, last] = field("edit-last-name", "person.last_name", person.lastName);
+  const { entries } = session.view;
+  const before = entries.filter(({ visibleTo }) => visibleTo.includes(person.id)).map(({ id }) => id);
+  const unseen = el("div", {});
+  const warn = () => unseen.replaceChildren(...unseenWarning(choice.ticked(), person.id, "person.edit_unseen_fix"));
+  const choice = entries.length ? entryChoice(text("person.entries"), entries, before, () => choice && warn()) : undefined;
+  const ticked = () => choice?.ticked() ?? [];
+  const changed = () => first.value.trim() !== person.firstName || last.value.trim() !== person.lastName
+    || ticked().join() !== before.join();
   const status = el("p", { className: "status error" });
   status.setAttribute("role", "status");
-  const cancel = el("button", { type: "button", className: "secondary" }, text("entry.cancel"));
-  const form = el("form", { className: "question", autocomplete: "off" }, firstLabel, first, lastLabel, last, status,
+  const cancel = el("button", { type: "button", className: "secondary cancel" }, text("entry.cancel"));
+  const form = el("form", { id: "edit-person", className: "question", autocomplete: "off", tabIndex: -1 },
+    firstLabel, first, lastLabel, last, choice ?? "", unseen, status,
     el("div", { className: "actions" }, el("button", { type: "submit" }, text("entry.apply")), cancel));
-  $("rename-first-name")?.closest("form").querySelector("button.secondary").click();
-  const restore = replaceRow(row, form);
-  cancel.addEventListener("click", restore);
+  if (choice) warn();
+  const restore = show(form);
+  const close = () => {
+    session.editing = undefined;
+    restore();
+  };
+  session.editing = changed;
+  cancel.addEventListener("click", close);
   clearOnceNamed(status, text("person.missing_name"), first, last);
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    renamePerson(form, status, person, first.value, last.value, restore);
+    if (!changed()) return close();
+    const argument = { id: person.id, firstName: first.value, lastName: last.value, entries: ticked() };
+    try {
+      session.view = await askEngine(form, "editBeneficiary", argument);
+    } catch ({ message }) {
+      const known = message === "duplicate_name" || message === "invalid_name";
+      status.textContent = text(known ? PERSON_ERRORS[message][0] : "vault.unexpected");
+      return;
+    }
+    const { name } = session.view.beneficiaries.find(({ id }) => id === person.id);
+    showChange(text("person.edited", { name }));
   });
-  first.focus();
-}
-
-async function renamePerson(form, status, { id, firstName, lastName }, newFirst, newLast, restore) {
-  if (newFirst.trim() === firstName && newLast.trim() === lastName) return restore();
-  try {
-    session.view = await askEngine(form, "renameBeneficiary", { id, firstName: newFirst, lastName: newLast });
-  } catch ({ message }) {
-    const known = message === "duplicate_name" || message === "invalid_name";
-    status.textContent = text(known ? PERSON_ERRORS[message][0] : "vault.unexpected");
-    return;
-  }
-  const { name } = session.view.beneficiaries.find((person) => person.id === id);
-  showChange(text("person.renamed", { name }));
+  if (onComputer()) first.focus();
+  else form.focus();
 }
 
 /**
  * Says what a removal does and does not do (spec S-08), and offers to give to others the entries that
  * nobody else would see (spec V-03).
  */
-function askRemoval(row, person) {
+function askRemoval(person, show) {
+  closePersonEdit();
   const { entries, beneficiaries } = session.view;
   const { name } = person;
   const seen = entries.filter(({ visibleTo }) => visibleTo.includes(person.id));
@@ -760,7 +840,7 @@ function askRemoval(row, person) {
   parts.push(el("div", { className: "actions" }, keep, confirm));
   const panel = el("div", { className: "question" }, ...parts);
   panel.setAttribute("role", "group");
-  const restore = replaceRow(row, panel);
+  const restore = show(panel);
   keep.addEventListener("click", restore);
   confirm.addEventListener("click", () => removePerson(person, {
     entries: orphans.map(({ id }) => id),
@@ -770,6 +850,7 @@ function askRemoval(row, person) {
 }
 
 async function removePerson({ id, name }, gift) {
+  if (refusedForOpenForm()) return;
   try {
     session.view = await askEngine($("vault-screen"), "removeBeneficiary", { id, ...gift });
   } catch {
@@ -972,6 +1053,7 @@ function clearPersonForm() {
 }
 
 function addPerson() {
+  if (refusedForOpenForm()) return;
   clearPersonForm();
   const title = el("h1", {}, text("person.add"));
   $("person-top").replaceChildren(title, button(text("vault.lock"), askToLock));
@@ -989,16 +1071,22 @@ function addPerson() {
 
 const tickedEntries = () => $("person-entries").querySelector("fieldset")?.ticked() ?? [];
 
-/** Lists the entries that would block the next save, because no beneficiary sees them (spec V-03). */
-function showUnseen() {
-  const ticked = tickedEntries();
-  const unseen = session.view.entries.filter(({ id, visibleTo }) => visibleTo.length === 0 && !ticked.includes(id));
+/**
+ * Returns a warning about the entries that would block the next save, because no beneficiary would
+ * see them (spec V-03), when the person `id` sees the `ticked` ones. Nothing when all are seen.
+ */
+function unseenWarning(ticked, id, fix) {
+  const unseen = session.view.entries.filter((entry) =>
+    entry.visibleTo.every((person) => person === id) && !ticked.includes(entry.id));
+  if (unseen.length === 0) return [];
   // Before anything is ticked, this can be every entry of the vault.
   const titles = unseen.slice(0, TITLES_NAMED).map(({ title }) => el("li", {}, title));
   if (unseen.length > TITLES_NAMED) titles.push(el("li", {}, text("person.unseen_more", { count: unseen.length - TITLES_NAMED })));
-  $("person-unseen").replaceChildren(...(titles.length
-    ? [el("p", { className: "warning" }, text("person.unseen")), el("ul", {}, ...titles), el("p", {}, text("person.unseen_fix"))]
-    : []));
+  return [el("p", { className: "warning" }, text("person.unseen")), el("ul", {}, ...titles), el("p", {}, text(fix))];
+}
+
+function showUnseen() {
+  $("person-unseen").replaceChildren(...unseenWarning(tickedEntries(), undefined, "person.unseen_fix"));
 }
 
 function showPersonStep(id) {
@@ -1180,6 +1268,7 @@ async function changeVisibility(entry, beneficiary, box) {
 }
 
 async function deleteEntry({ id }) {
+  if (refusedForOpenForm()) return;
   try {
     session.view = await askEngine($("vault-screen"), "removeEntry", id);
   } catch {
@@ -1234,6 +1323,7 @@ function clearEntryForm() {
 
 /** Shows the form of an entry, or an empty form. The vault screen is hidden, with its Save button. */
 function editEntry(entry) {
+  if (refusedForOpenForm()) return;
   clearEntryForm();
   editedId = entry?.id;
   for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = entry?.[field] ?? "";

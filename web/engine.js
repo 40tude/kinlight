@@ -60,9 +60,13 @@ function startEngine(wasm) {
       owner.setVisible(entry, beneficiary, visible);
     },
 
-    /** Changes the name of a beneficiary. Returns the new state of the vault. */
-    renameBeneficiary({ id, firstName, lastName }) {
-      owner.renameBeneficiary(id, firstName, lastName);
+    /**
+     * Changes the name of a beneficiary and the entries they see, which are the listed `entries`.
+     * Returns the new state of the vault.
+     */
+    editBeneficiary({ id, firstName, lastName, entries }) {
+      owner.renameBeneficiary(id, firstName, lastName); // Refuses a bad name before anything changes.
+      for (const entry of readOwner(owner).entries) owner.setVisible(entry.id, id, entries.includes(entry.id));
       return readOwner(owner);
     },
 
