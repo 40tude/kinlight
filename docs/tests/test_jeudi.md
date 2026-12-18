@@ -1,3 +1,13 @@
+# Testing for alpha V3
+
+Status: open
+
+## History
+* 2026-12-xx : 
+* 2026-12-17 : Test PC & Mobile
+* 2026-12-16 : Initial document
+
+
 ## Ce que « alpha » veut dire ici
 - **Qui** : toi d'abord, puis 2 ou 3 proches que tu accompagnes.
 - **Données fausses uniquement** : le format n'est pas figé avant `v1.0.0`. Un coffre créé aujourd'hui pourrait ne plus s'ouvrir avec une version suivante, et il n'y a pas eu d'audit.
@@ -45,7 +55,7 @@
 
 
 
-## Quand passer en bêta
+## Quand passer en bêta?
 Je propose ces critères, à toi de trancher :
 - [ ] les trois étapes ci-dessus réussissent sans ton aide ;
 - [ ] les fonctions manquantes sont faites ;

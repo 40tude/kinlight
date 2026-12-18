@@ -1,9 +1,16 @@
-*Réflexions suite à une bonne nuit de sommeil*
-
 # À propos du nom KinLight
 
-**TODO** : 
-* Vérifier et décider comment on l'écrit :  Kinligh, kinlight, KinLight, KINLIGHT
+Status: open
+
+
+## History
+* 2026-12-18 : Aligned with docs/README.md (Status line, history order, template). Body still in French, to translate.
+* 2026-12-18 : Poll added to LinkedIn (15 days) - ChaGPT vote for Sillage.
+* 2026-12-17 : Initial document
+
+
+## TODO
+* Vérifier et décider comment on l'écrit :  Kinlight, kinlight, KinLight, KINLIGHT
 
 ## Ce qui fonctionne bien avec KinLight
 
@@ -29,4 +36,6 @@
 On peut garder KinLight mais j'aime bien 
 * Sillage : assez chic aux US
 * KinVault : très explicite
+
+
 

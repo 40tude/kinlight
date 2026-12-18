@@ -1,4 +1,13 @@
-**The pitch: "why you can trust Kinlight"**
+# The pitch: why you can trust Kinlight
+
+Status: open
+
+## History
+* 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
+* 2026-12-17 : Initial document
+
+
+## Pitch
 
 - **No home-made crypto.** Kinlight only uses public, standardized algorithms that experts have reviewed for years, the same ones that protect banking and messaging apps:
   - **Argon2id** (RFC 9106, winner of the Password Hashing Competition) turns your passphrase into a key. Each guess costs 64 MiB of memory, which makes mass guessing with GPUs very expensive.
@@ -9,7 +18,12 @@
 - **Open and verifiable.** The code is open source and the format is documented, and an independent decoder proves the format can be read without our code. If Kinlight disappears, your heirs can still open the file.
 - **Built for decades.** Kinlight is written in Rust, with well-known RustCrypto libraries. The file needs no server, no account and no installed program: a web browser is enough, even offline.
 
-**Stay honest; it builds trust.** Don't say "military grade" or "unbreakable". Do say the real limits:
+
+## Stay honest 
+
+Don't say "military grade" or "unbreakable". 
+
+Do say the real limits:
 - the code hasn't been independently audited yet;
 - AES-256 is expected to resist future quantum computers, but X25519, which gives each person their access, is not. Someone who has both the file and the invitation code of a beneficiary could one day open what that person sees;
 - the weak points are where the passphrase is kept and the device it's typed on.

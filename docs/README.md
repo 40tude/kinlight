@@ -1,0 +1,32 @@
+# Documentation map
+
+## Reference: at the root of `docs/`
+
+True today, kept up to date. Code and other files link to them, so they never move.
+
+| Document | Read it to |
+|---|---|
+| [STATUS.md](STATUS.md) | Know what is done, decided and next. Single source of truth |
+| [DEVELOPERS.md](DEVELOPERS.md) | Get started as a developer |
+| [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the vault file |
+| [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
+
+## Everything else: one folder per role
+
+| Folder | Holds | Example |
+|---|---|---|
+| `open/` | Anything being worked on: questions, proposals, drafts, texts for outsiders | `product_naming.md`, `why_you_can_use_kinlight.md`, `TEMPLATE.md` |
+| `tests/` | Test plans and their results | `test_jeudi.md` |
+| `archive/` | Settled or abandoned topics, kept for history | |
+| `assets/` | Images, slides, any non-text file | `invitations.pptx` |
+
+## Rules
+
+1. A new document starts in `open/` (copy [open/TEMPLATE.md](open/TEMPLATE.md)) or, for a test plan or its results, in `tests/`. Never at the root.
+2. Every document outside the reference ones starts with its title, then a `Status:` line (`open`, `decided` or `abandoned`), then a `## History` list with the newest date first.
+3. When a topic is settled, the decision goes into `STATUS.md` (section "Decided on <date>"), the document gets `Status: decided`, and it moves to `archive/` with `git mv`. Example: once the product name is chosen, `open/product_naming.md` goes to `archive/`.
+4. A document that becomes permanent truth (for example a stable guide) is promoted to the root, and this table is updated.
+5. Binary files go in `assets/` and are linked from the text. Never put them next to a document.
+6. Links between documents use the full path from the repository root, such as `docs/open/add_beneficiary.md`.
+7. File names: lowercase with underscores, English, no date in the name (the history carries dates). The four reference files keep their current names.
+8. Write in US English. New documents are never written in French. `product_naming.md` and `test_jeudi.md` still have French parts, to translate.

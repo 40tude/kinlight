@@ -1,8 +1,14 @@
 # Adding a beneficiary: every step, for each person
 
+Status: open
+
+## History
+* 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
+* 2026-12-17 : Initial document 
+
 Working document, written on 2026-12-17 to agree on the steps before simplifying them. It describes what the page does today (`v1.0.0-alpha.1` plus the unpublished screen changes), not what it should do. Mary is the owner, Bob is the guest. The reasons for each choice are in `docs/STATUS.md` ("invitation screens") and `docs/DEVELOPERS.md`.
 
-The table below describes today. What was decided on 2026-12-17 about the guest's screens is in "Decisions", after the table. The slides with the ideas and the current screens, side by side, are in `docs/invitations.pptx`. The questions at the end say which ones are answered.
+The table below describes today. What was decided on 2026-12-17 about the guest's screens is in "Decisions", after the table. The slides with the ideas and the current screens, side by side, are in `docs/assets/invitations.pptx`. The questions at the end say which ones are answered.
 
 ## Who is afraid of what
 
