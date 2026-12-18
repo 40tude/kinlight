@@ -17,9 +17,11 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 ## Key references
 
+- `docs/README.md` - map of `docs/` and filing rules: reference docs at the root; new working docs go in `docs/open/` (copy `docs/open/TEMPLATE.md`) or `docs/tests/`, settled ones in `docs/archive/`, binaries in `docs/assets/`.
+- Filing rule: reference docs (STATUS, DEVELOPERS, FORMAT-v1, spec) stay at the root of `docs/`. Every new document starts in `docs/open/` with a `Status:` line (`open`, `decided`, `abandoned`); when settled, record the decision in `STATUS.md` and `git mv` it to `docs/archive/`. Write new docs in US English.
 - `docs/STATUS.md` — progress, single source of truth.
 - `docs/DEVELOPERS.md` - guide for a developer new to the project; keep it true when the code moves.
-- `docs/cahier_des_charges.md` — full specification (French), the only version: edit it here. Sections 4.9 (views) and
+- `docs/SPECIFICATION.md` - full specification (US English, translated on 2026-12-18), the only version: edit it here. Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
 - `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format
   `kinlight-v1` is documented the same way in `docs/FORMAT-v1.md`.
@@ -34,7 +36,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 **Crypto**
 - Argon2id (KDF) + AES-256-GCM. Standard, audited libraries only. No homemade crypto.
-- Envelope encryption: one random key per fiche; one **slot** per person (owner + each
+- Envelope encryption: one random key per entry; one **slot** per person (owner + each
   beneficiary) wraps the keys that person may read. Same file, different views.
 - Wrong passphrase gives **no hints** (no "close", no per-slot info). Only exception, decided on
   2026-12-16: the page always adds the same advice, to check that there is no space before or after
@@ -79,17 +81,17 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 | Titulaire | owner | Owner | person who builds the vault |
 | Bénéficiaire | beneficiary | Beneficiary | person who may read part of it |
 | Coffre | vault | Vault | the HTML file |
-| Fiche | fiche / entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
-| Procédure | procedure | Procedure | checklist inside a fiche |
+| Fiche | entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
+| Procédure | procedure | Procedure | checklist inside a entry |
 | phrase de passe | passphrase | Passphrase | secret that **opens the vault** |
-| mot de passe | password | Password | secret **stored inside a fiche** |
+| mot de passe | password | Password | secret **stored inside a entry** |
 | code d'invitation | invitation code | Invitation code | code a future beneficiary sends to the owner; not a secret |
 | mots de contrôle | control words | Control words | 4 words read aloud to check the invitation code; not a secret |
 | Vue | view | View | what one person sees when opening the vault |
 | Copie | copy | Copy | one copy of the vault file, given to a beneficiary or a third party |
-| Modèle | template | Template | fiche model for a given service (later) |
+| Modèle | template | Template | entry model for a given service (later) |
 
-Never mix "passphrase" and "password" in UI text. The CLI shows a fiche as an "entry".
+Never mix "passphrase" and "password" in UI text.
 
 ## Conventions
 

@@ -7,8 +7,8 @@ The format is not frozen until the `v1.0.0` tag.
 ## Terms
 
 - **Passphrase** (FR *phrase de passe*): the personal secret that opens the vault. One per person.
-- **Password** (FR *mot de passe*): a secret stored inside a fiche. It never opens the vault.
-- **Fiche**: one element of the vault (account, device, contract) with an optional procedure.
+- **Password** (FR *mot de passe*): a secret stored inside an entry. It never opens the vault.
+- **Entry** (FR *fiche*): one element of the vault (account, device, contract) with an optional procedure.
 - **Slot**: the encrypted block that holds what one person may read.
 - **Owner**: the person who edits the vault. **Beneficiary**: a person who reads part of it.
 
@@ -32,7 +32,7 @@ Everything else in the file is a convenience. This JSON block, this page and a p
   "version": "20261216_112543",
   "kdf": { "alg": "argon2id", "salt": "<16 bytes>", "memKiB": 65536, "iterations": 3, "parallelism": 1 },
   "slots":  [ { "enc": "<32 bytes>", "ct": "<bytes>" } ],
-  "fiches": [ { "id": "f_0123456789abcdef0123456789abcdef", "iv": "<12 bytes>", "ct": "<bytes>" } ]
+  "entries": [ { "id": "e_0123456789abcdef0123456789abcdef", "iv": "<12 bytes>", "ct": "<bytes>" } ]
 }
 ```
 
@@ -41,8 +41,8 @@ Everything else in the file is a convenience. This JSON block, this page and a p
   of the device is behind the opened file, the writer uses the version of that file plus one second, so
   the value is not always the real time. `docs/DEVELOPERS.md` explains why, with an example.
 - `slots` holds one entry per person, owner included, so 1 to 1000 entries. Nothing tells which entry belongs to whom.
-- `slots` and `fiches` are shuffled at each save.
-- A fiche `id` is `f_` followed by 32 lowercase hexadecimal digits. It is random and does not change from one save to the next.
+- `slots` and `entries` are shuffled at each save.
+- An entry `id` is `e_` followed by 32 lowercase hexadecimal digits. It is random and does not change from one save to the next.
 - Readers ignore unknown fields.
 
 Readers must refuse key derivation parameters outside of these bounds: `memKiB` from 65536 to 1048576, `iterations` from 3 to 16, `parallelism` equal to 1. Without the lower bounds, a forged file could make a future beneficiary compute a weak invitation code.
@@ -54,7 +54,7 @@ Readers must refuse key derivation parameters outside of these bounds: `memKiB` 
 | Passphrase to seed | Argon2id, version 0x13 (RFC 9106), 32-byte output |
 | Seed to key pair | HPKE `DeriveKeyPair` for X25519 (RFC 9180, section 7.1.3) |
 | Slot encryption | HPKE base mode (RFC 9180): DHKEM(X25519, HKDF-SHA256) `0x0020`, HKDF-SHA256 `0x0001`, AES-256-GCM `0x0002` |
-| Fiche encryption | AES-256-GCM (NIST SP 800-38D), 12-byte random IV, 16-byte tag at the end of `ct` |
+| Entry encryption | AES-256-GCM (NIST SP 800-38D), 12-byte random IV, 16-byte tag at the end of `ct` |
 
 ## 4. Opening a vault
 
@@ -62,11 +62,11 @@ Readers must refuse key derivation parameters outside of these bounds: `memKiB` 
 2. **Derive the seed**: `seed = Argon2id(password = passphrase, salt = kdf.salt, m = kdf.memKiB, t = kdf.iterations, p = kdf.parallelism)`.
 3. **Derive the key pair**: `(sk, pk) = DeriveKeyPair(seed)`.
 4. **Find the slot**: for each slot, try HPKE `OpenBase(enc, sk, info = "kinlight-v1/slot", aad = version, ct)`. The one that succeeds is the slot of this person. If none does, the passphrase is wrong.
-5. **Decrypt the fiches**: for each entry of `keys` in the slot, take the fiche with this `id` and decrypt it with AES-256-GCM, using this key and `aad = "kinlight-v1/fiche/" + version + "/" + id`.
+5. **Decrypt the entries**: for each entry of `keys` in the slot, take the entry with this `id` and decrypt it with AES-256-GCM, using this key and `aad = "kinlight-v1/entry/" + version + "/" + id`.
 
-If a fiche listed in `keys` is missing or fails to decrypt, a reader still shows the other fiches, to a beneficiary as well as to the owner. It must warn that one is damaged and suggest another copy of the vault. Nothing can tell which one, because its title is encrypted with it. Saving would erase this fiche for good, so an editor must refuse to save until the owner has explicitly accepted the loss.
+If an entry listed in `keys` is missing or fails to decrypt, a reader still shows the other entries, to a beneficiary as well as to the owner. It must warn that one is damaged and suggest another copy of the vault. Nothing can tell which one, because its title is encrypted with it. Saving would erase this entry for good, so an editor must refuse to save until the owner has explicitly accepted the loss.
 
-Each slot and each fiche contains UTF-8 JSON followed by spaces, up to a multiple of 1024 bytes. A JSON parser ignores these spaces. They hide the exact length of the content.
+Each slot and each entry contains UTF-8 JSON followed by spaces, up to a multiple of 1024 bytes. A JSON parser ignores these spaces. They hide the exact length of the content.
 
 ### Passphrases
 
@@ -106,7 +106,7 @@ OpenBase(enc, sk, info, aad, ct):
 
 ## 5. Decrypted content
 
-### Fiche
+### Entry
 
 ```json
 { "title": "...", "url": "...", "login": "...", "password": "...", "procedure": "one step per line", "notes": "..." }
@@ -117,7 +117,7 @@ Only `title` is always filled in. A missing field is an empty one.
 ### Slot of a beneficiary
 
 ```json
-{ "kind": "beneficiary", "firstName": "Pierre", "lastName": "Durand", "keys": { "f_...": "<32 bytes>" } }
+{ "kind": "beneficiary", "firstName": "Bob", "lastName": "Razowski", "keys": { "e_...": "<32 bytes>" } }
 ```
 
 ### Slot of the owner
@@ -125,19 +125,19 @@ Only `title` is always filled in. A missing field is an empty one.
 ```json
 {
   "kind": "owner", "firstName": "...", "lastName": "...",
-  "keys": { "f_...": "<32 bytes>" },
-  "beneficiaries": [ { "id": "b_...", "firstName": "Pierre", "lastName": "Durand", "publicKey": "<32 bytes>" } ],
-  "visibility": { "f_...": [ "b_..." ] }
+  "keys": { "e_...": "<32 bytes>" },
+  "beneficiaries": [ { "id": "b_...", "firstName": "Bob", "lastName": "Razowski", "publicKey": "<32 bytes>" } ],
+  "visibility": { "e_...": [ "b_..." ] }
 }
 ```
 
-`keys` covers every fiche of the file. The owner keeps only the public key of each beneficiary, which is enough to encrypt their slot at each save. The owner never holds a secret of a beneficiary.
+`keys` covers every entry of the file. The owner keeps only the public key of each beneficiary, which is enough to encrypt their slot at each save. The owner never holds a secret of a beneficiary.
 
 ## 6. Save rules
 
-- Each save draws a new key and a new IV for every fiche, and encrypts every slot again. Keys taken from an older copy do not open a newer file.
+- Each save draws a new key and a new IV for every entry, and encrypts every slot again. Keys taken from an older copy do not open a newer file.
 - The salt and the Argon2id parameters never change during the life of a vault. Changing them would mean inviting every beneficiary again.
-- As soon as there is a beneficiary, each fiche must be visible to at least one of them.
+- As soon as there is a beneficiary, each entry must be visible to at least one of them.
 - A vault has at most 999 beneficiaries. First name and last name are both required, and two beneficiaries cannot have the same names (ignoring case).
 - Two people of the same vault cannot have the same passphrase.
 
@@ -169,15 +169,15 @@ Both sides compute the words on their own and compare them by voice. This detect
 
 ## 8. What the file reveals without a passphrase
 
-- The number of people and the number of fiches.
-- The size of each fiche and of each slot, rounded up to 1 KiB. The slot of the owner is usually the largest.
-- Between two files of the same vault, which fiche identifiers were added or removed.
+- The number of people and the number of entries.
+- The size of each entry and of each slot, rounded up to 1 KiB. The slot of the owner is usually the largest.
+- Between two files of the same vault, which entry identifiers were added or removed.
 - The save time.
 
 ## 9. Known limits
 
 - **No revocation.** A person who keeps an old copy keeps what it showed them.
 - **Offline guessing.** Anyone who holds the file can try passphrases. Argon2id slows this down, and 66 random bits put the search out of reach. This is why nobody can pick a passphrase.
-- **No proof of origin.** Someone who knows an invitation code can build a fake vault that opens with the passphrase of that beneficiary. A beneficiary can also alter a fiche that they are able to read. More generally, whoever can replace the HTML file can replace the page itself.
-- **Quantum computers.** A large quantum computer could open the slot of a beneficiary if it has both the file and the invitation code of that person. The fiches of the owner alone and the slots whose invitation code was never intercepted do not have this weakness.
+- **No proof of origin.** Someone who knows an invitation code can build a fake vault that opens with the passphrase of that beneficiary. A beneficiary can also alter an entry that they are able to read. More generally, whoever can replace the HTML file can replace the page itself.
+- **Quantum computers.** A large quantum computer could open the slot of a beneficiary if it has both the file and the invitation code of that person. The entries of the owner alone and the slots whose invitation code was never intercepted do not have this weakness.
 - **Memory.** Secrets are wiped from memory when possible. Copies made by the browser or by the JSON parser are out of reach.

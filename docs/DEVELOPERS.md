@@ -49,10 +49,10 @@ cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 
 Type the passphrase, then press Enter. Nothing appears while you type and the cursor does not move: this is normal. Pasting may not work, depending on your terminal. Letter case does not matter, but hyphens do.
 
-| Passphrase | Who | Fiches |
+| Passphrase | Who | Entries |
 |---|---|---|
 | `CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER` | The owner | All 3 |
-| `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER` | Pierre | 2 |
+| `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER` | Bob | 2 |
 | `SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW` | Paul | 2 |
 
 Same file, three different views: this is the heart of the project.
@@ -93,82 +93,82 @@ It prints passwords in clear on the screen: with a real vault, do not redirect t
 | Word | Meaning |
 |---|---|
 | Vault | The encrypted file |
-| Fiche | One element of the vault: an account, a device, a contract |
+| Entry (FR *fiche*) | One element of the vault: an account, a device, a contract |
 | Owner | The person who edits the vault |
 | Beneficiary | A person who reads part of the vault |
 | Passphrase | The 6 words that open the vault. Never called "password" |
-| Password | A secret stored inside a fiche. It never opens the vault |
+| Password | A secret stored inside an entry. It never opens the vault |
 | Slot | The encrypted block that holds the keys of one person |
 | Invitation code | What a future beneficiary sends to the owner. Not a secret |
 | Control words | 4 words read by phone to check that the code was not replaced. Not a secret |
 
-Everything is in US English: interfaces, messages, code, comments and developer documentation. Two things are still in French: the specification and the sample data. [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. In every interface, a fiche is called an "Entry"; only the code says `fiche`.
+Everything is in US English: interfaces, messages, code, comments and developer documentation. One thing is still in French: the sample data (the specification was translated on 2026-12-18). [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. A fiche (French) is called an "Entry" everywhere: interfaces, code and file format. Only the specification mentions `fiche`, as the French term.
 
 ## How a vault works
 
 Picture a wall of small safes and a row of key boxes.
 
-1. Each fiche is locked in its own safe, with its own random key.
-2. Each person has one key box, the slot. It holds the keys of the fiches that this person may read.
+1. Each entry is locked in its own safe, with its own random key.
+2. Each person has one key box, the slot. It holds the keys of the entries that this person may read.
 3. A passphrase opens one key box only.
 
 ```text
-passphrase --> key pair --> opens one slot --> fiche keys --> opens some fiches
+passphrase --> key pair --> opens one slot --> entry keys --> opens some entries
 ```
 
-When the owner saves, all the fiche keys are drawn again and all the slots are rebuilt.
+When the owner saves, all the entry keys are drawn again and all the slots are rebuilt.
 
 ### How a beneficiary is added
 
 The owner must never know the passphrase of a beneficiary, yet must be able to fill their slot. Public-key encryption solves this: the passphrase gives a pair of keys, one secret and one public. The public key can only lock.
 
-Here is the whole story with two people who are far from each other. Marie is the owner, Pierre is the guest.
+Here is the whole story with two people who are far from each other. Mary is the owner, Bob is the guest.
 
 **Prepare**
 
-1. Marie opens `kinlight_creator.html`, only once. The page draws her 6 words, she writes them down and types them back. Her vault is saved as a new file.
-2. Marie adds her entries and saves. Each save writes a new file, and only the last one counts. She is still the only person who can open it.
+1. Mary opens `kinlight_creator.html`, only once. The page draws her 6 words, she writes them down and types them back. Her vault is saved as a new file.
+2. Mary adds her entries and saves. Each save writes a new file, and only the last one counts. She is still the only person who can open it.
 
 **Invite**
 
-3. Marie sends this file to Pierre, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
-4. Pierre opens the file, presses **Start** in the block **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Marie never knows them.
-5. The page computes an **invitation code** from his passphrase. Pierre copies it and sends it to Marie in a message. It is not a secret: it can only lock a slot for Pierre, not open it. He can then close the page.
-6. Marie opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
-7. They compare the control words by phone. If Pierre closed the page, he opens the file again, presses **Start** in the block **I've been invited**, then **I already have my passphrase on paper**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Pierre first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Pierre never reads his 6 words aloud.
-8. Marie types the name of Pierre, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
-9. Marie sends this **new file** to Pierre. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
+3. Mary sends this file to Bob, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
+4. Bob opens the file, presses **Start** in the block **I've been invited**, then **Draw my passphrase**. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Mary never knows them.
+5. The page computes an **invitation code** from his passphrase. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
+6. Mary opens her vault, chooses **Add a beneficiary** and pastes the code. Her page shows **4 control words**.
+7. They compare the control words by phone. If Bob closed the page, he opens the file again, presses **Start** in the block **I've been invited**, then **I already have my passphrase on paper**, and types his 6 words: he finds the same code and the same control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives another code. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
+8. Mary types the name of Bob, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
+9. Mary sends this **new file** to Bob. He opens it with his 6 words and sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
 
 **Later**
 
-10. Marie changes her vault, saves and sends the new file, about once a year and after each important change. Pierre keeps the same passphrase. No new invitation is needed.
-11. When something serious happens to Marie, Pierre opens the last file that he received, with his paper.
+10. Mary changes her vault, saves and sends the new file, about once a year and after each important change. Bob keeps the same passphrase. No new invitation is needed.
+11. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
 
 When both people share one computer, the code is copied from one tab to the other and step 7 is not needed.
 
 Three traps for a developer:
 
-- **Pierre is in no file before step 8.** If he types his 6 words in the first file to open it, he gets "Wrong passphrase".
-- **The page of Pierre saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
+- **Bob is in no file before step 8.** If he types his 6 words in the first file to open it, he gets "Wrong passphrase".
+- **The page of Bob saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
 - **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
 
 All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ### Choices made in the invitation screens
 
-**Where a guest finds the code again.** Pierre wrote down his 6 words, sent the code and closed the page. Marie calls to compare the control words. He opens the file again. If the lock screen offered "I have my passphrase" and "I don't have a passphrase yet", he would pick the first one, because he does have a passphrase, and read "Wrong passphrase". So the second choice is its own block, titled **I've been invited** and never "I don't have my passphrase", with a **Start** button, and the next screen asks whether to draw a passphrase or to type the one on the paper. Two other solutions were rejected:
+**Where a guest finds the code again.** Bob wrote down his 6 words, sent the code and closed the page. Mary calls to compare the control words. He opens the file again. If the lock screen offered "I have my passphrase" and "I don't have a passphrase yet", he would pick the first one, because he does have a passphrase, and read "Wrong passphrase". So the second choice is its own block, titled **I've been invited** and never "I don't have my passphrase", with a **Start** button, and the next screen asks whether to draw a passphrase or to type the one on the paper. Two other solutions were rejected:
 
 - A third choice on the lock screen: everyone would have more to read, also on the day when the vault is really needed.
-- A link after "Wrong passphrase": Pierre would first go through an error, and this message must say as little as possible.
+- A link after "Wrong passphrase": Bob would first go through an error, and this message must say as little as possible.
 
 **The guest's screens (decided on 2026-12-17).** Bob sends his code and closes the vault. Mary calls three weeks later. Bob reopens the vault, types his 6 words and finds the same 4 control words: no page has to stay open. So the screens announce the whole story first (screen 2: passphrase, invitation code, control words, new vault), and the code screen lists what to do in the order Bob lives it: send, close but keep the file, come back at the call, open the new vault and delete the first one. The code screen is the same at the first visit and when Bob comes back, so it has no "type my passphrase again" button. The check screen keeps its own warning (`invite.check_warning`), which repeats the shorter one of the passphrase screen (`invite.warning`). The hint in the passphrase field is a `data-placeholder` attribute, 14 px, and fits on 360 px. The vault version sits under the two blocks, outside of them. The pale blue stays for the control words only (spec I-09).
 
-**Entries that nobody sees.** The vault of Marie has three entries: bank, phone, surprise. She adds Pierre, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Pierre. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
+**Entries that nobody sees.** The vault of Mary has three entries: bank, phone, surprise. She adds Bob, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Bob. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
 
-- Refusing to add Pierre: Marie would have to show him the surprise, then untick it once Paul is there.
+- Refusing to add Bob: Mary would have to show him the surprise, then untick it once Paul is there.
 - Saying nothing before the save.
 
-**Adding is not saving.** Marie changed the password of the bank, then adds Pierre and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Pierre and Paul (`session.added` in `app.js`). One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Marie asking for it.
+**Adding is not saving.** Mary changed the password of the bank, then adds Bob and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Bob and Paul (`session.added` in `app.js`). One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Mary asking for it.
 
 **Two kinds of words.** The control words and the passphrase come from the same word list, so they must never look alike. The passphrase is in capital letters, in one line with hyphens, in a black frame, with a red warning. The control words are in small letters, numbered, each in its own blue shape, and the page says that they open nothing. Keep this difference in any new screen.
 
@@ -201,7 +201,7 @@ One limit remains. A page knows only the file that it opened. If the owner opens
 This is the whole life of a vault. `kinlight-core` reads no file and no clock: the caller provides the text of the vault and the save time.
 
 ```rust
-use kinlight_core::{Fiche, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
+use kinlight_core::{Entry, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
 
 fn main() -> kinlight_core::Result<()> {
     // The owner creates a vault and saves it once, still empty.
@@ -209,19 +209,19 @@ fn main() -> kinlight_core::Result<()> {
     let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &owner_pass)?;
     let first_file = owner.save("20261216_100000".parse()?)?;
 
-    // Pierre opens this file and gets a passphrase and an invitation code.
-    let pierre_pass = Passphrase::generate()?;
-    let invitation = first_file.invite(&pierre_pass)?;
+    // Bob opens this file and gets a passphrase and an invitation code.
+    let bob_pass = Passphrase::generate()?;
+    let invitation = first_file.invite(&bob_pass)?;
 
-    // The owner adds Pierre, shares a fiche with him, and saves again.
-    let pierre = owner.add_beneficiary(PersonName::new("Pierre", "Durand")?, invitation.code())?;
-    let bank = owner.add_fiche(Fiche::new("Banque (EXEMPLE)"))?;
-    owner.set_visible(&bank, &pierre, true)?;
+    // The owner adds Bob, shares an entry with him, and saves again.
+    let bob = owner.add_beneficiary(PersonName::new("Bob", "Razowski")?, invitation.code())?;
+    let bank = owner.add_entry(Entry::new("Banque (EXEMPLE)"))?;
+    owner.set_visible(&bank, &bob, true)?;
     let json = owner.save("20261216_112543".parse()?)?.to_json();
 
-    // Pierre opens the new file.
-    match Vault::from_json(&json)?.unlock(&pierre_pass)? {
-        Unlocked::Beneficiary(view) => println!("{} fiche(s)", view.fiches().len()),
+    // Bob opens the new file.
+    match Vault::from_json(&json)?.unlock(&bob_pass)? {
+        Unlocked::Beneficiary(view) => println!("{} entries", view.entries().len()),
         Unlocked::Owner(_) => println!("this is the owner"),
     }
     Ok(())
@@ -241,7 +241,7 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 | File | What you find there |
 |---|---|
 | `lib.rs` | The list of public types |
-| `fiche.rs` | A fiche and the name of a person |
+| `entry.rs` | An entry and the name of a person |
 | `passphrase.rs` | Drawing and reading a passphrase |
 | `owner.rs` | Everything the owner can do, and `save` |
 | `vault.rs` | Reading and writing the JSON, and `unlock` |
@@ -270,7 +270,7 @@ The page never touches the vault itself. `app.js` sends each request to `engine.
 
 ### How the owner edits
 
-The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putFiche`, `removeFiche`, `setVisible`, `addBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
+The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `acceptLoss`). **Lock** frees the vault in the engine and removes every entry from the page.
 
 In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry or of a new beneficiary. Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
 
@@ -336,7 +336,7 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 
 ## Common tasks
 
-**Add a field to a fiche.** Edit the `Fiche` struct in `fiche.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
+**Add a field to an entry.** Edit the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`.
 
@@ -360,5 +360,6 @@ After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
 |---|---|
 | [STATUS.md](STATUS.md) | Know what is done, decided and next |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the file, or write a decoder |
-| [cahier_des_charges.md](cahier_des_charges.md) | Know what the product must do (in French) |
+| [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
+| [README.md](README.md) | Find a document and know where to file a new one |
 | [CLAUDE.md](../CLAUDE.md) | See the project decisions and conventions in short form |

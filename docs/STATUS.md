@@ -3,19 +3,19 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-17
-**Current phase:** V1 alpha (`v1.0.0-alpha.3`), still far from the beta (criteria below, first real-user tests in `docs/test_jeudi.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Last update:** 2026-12-18
+**Current phase:** V1 alpha (`v1.0.0-alpha.3`), still far from the beta (criteria below, first real-user tests in `docs/tests/test_jeudi.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
-- Spec (French): `docs/cahier_des_charges.md`.
+- Spec (US English): `docs/SPECIFICATION.md`.
 - V(-1): StatiCrypt single-file test passed (email, phone, USB). Tag `proto-v-1`.
 - V0: JS multi-view mockup (one file, per-person views, Argon2id + AES-GCM) passed the
   go/no-go (email, Chrome mobile < 1 s, USB Linux, OneDrive, independent decoder). Tag `proto-v0`.
 - Public repo https://github.com/40tude/kinlight with Cargo workspace skeleton.
 - `CLAUDE.md` + this file.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
-- `kinlight-core`: key derivation, fiche encryption, one slot per person, JSON container,
+- `kinlight-core`: key derivation, entry encryption, one slot per person, JSON container,
   owner edits, passphrase generator, invitation code and 4 control words. 55 tests, clippy clean.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
@@ -68,7 +68,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Decided on 2026-12-17 (the guest's screens)
 
-Written in `docs/add_beneficiary.md` ("Decisions"), with the slides `docs/invitations.pptx`. Example: Bob sends his
+Written in `docs/open/add_beneficiary.md` ("Decisions"), with the slides `docs/assets/invitations.pptx`. Example: Bob sends his
 code and closes the vault. Mary calls three weeks later. Bob reopens the vault, types his passphrase and finds the
 same 4 control words, so no page needs to stay open. The aim of every change: less text, more guidance.
 
@@ -86,7 +86,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 ## Decided on 2026-12-17 (web address)
 
-- **A badly formed web address warns, and does not block.** Example: Marie types "microsoft" in "Web address". A warning appears under the field and she can still add the entry. Well formed: optional `http://` or `https://`, a host with at least one dot, optional port and path, no space. Never checked online: the vault works offline. Spec F-48. Rejected: refusing the entry, and correcting the text for her.
+- **A badly formed web address warns, and does not block.** Example: Mary types "microsoft" in "Web address". A warning appears under the field and she can still add the entry. Well formed: optional `http://` or `https://`, a host with at least one dot, optional port and path, no space. Never checked online: the vault works offline. Spec F-48. Rejected: refusing the entry, and correcting the text for her.
 
 ## Decided on 2026-12-17 (phone)
 
@@ -102,13 +102,13 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 ## Decided on 2026-12-17 (first vault of a guest)
 
-- **The guest can delete the first vault.** Example: Pierre keeps two files, the first one that Marie sent and the new one.
+- **The guest can delete the first vault.** Example: Bob keeps two files, the first one that Mary sent and the new one.
   A month later he opens the first one by mistake, types his 6 words and reads "Wrong passphrase", with no way to know
   why. Once the new vault opens, he can delete the first one: it holds nothing readable for him. This corrects the
   spec, which said that the guest has nothing to delete. The page cannot do it for him (a browser cannot delete a
   file) and the new vault does not know the name of the first one. Whether the page should say it is a question in
-  `docs/add_beneficiary.md`.
-- `docs/add_beneficiary.md` lists every step of an addition, for each person, to agree on the steps before simplifying
+  `docs/open/add_beneficiary.md`.
+- `docs/open/add_beneficiary.md` lists every step of an addition, for each person, to agree on the steps before simplifying
   them. It also proposes one vocabulary (a vault is the file; never "page" for it), not yet adopted.
 
 ## Decided on 2026-12-17 (alpha)
@@ -116,7 +116,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - **Alpha starts with `v1.0.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
   What is left to check needs real devices and real people.
 - **Who and how.** The author alone first (PC and old Galaxy), then a relative in the same room, then a relative
-  on the phone. The steps of the first day are in `docs/test_jeudi.md` (in French).
+  on the phone. The steps of the first day are in `docs/tests/test_jeudi.md` (in French).
 - **Fake data only.** The format is not frozen before `v1.0.0`. Example: a vault filled today with real passwords
   might not open with a later version. Real data waits for `v1.0.0`.
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
@@ -126,7 +126,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 ## Decided on 2026-12-17 (no copy button for the passphrase)
 
-- **No "Copy" button next to a drawn passphrase.** Example: Marie clicks Copy, then "I have written it down" without
+- **No "Copy" button next to a drawn passphrase.** Example: Mary clicks Copy, then "I have written it down" without
   writing anything, and pastes the words into the check field. The check passes, she closes the page, and her
   passphrase only lives in a clipboard that will be overwritten tomorrow: her vault is lost. The clipboard
   history (Windows Win+V, phone keyboards, cloud sync) can also keep the 6 words in clear. The check step exists to
@@ -137,10 +137,10 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 ## Decided on 2026-12-16 (invitation screens)
 
-Written on 2026-12-17. Example: Marie is the owner, Pierre is the guest. The reasons for the last three, with
+Written on 2026-12-17. Example: Mary is the owner, Bob is the guest. The reasons for the last three, with
 examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
 
-- **What travels.** Pierre sends Marie a code. Marie sends Pierre a new file, never a code: the entries are
+- **What travels.** Bob sends Mary a code. Mary sends Bob a new file, never a code: the entries are
   in the file, and the first file holds nothing for him. He opens the new file with his own 6 words.
 - **Two choices on the lock screen.** "I have my passphrase" (the current field) and "I've been invited"
   (see "Coming back" for the wording). Reason: a guest who types the 6 words in
@@ -149,7 +149,7 @@ examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
   message to the owner, then wait for a call. Key `invite.copy_code` ("Copy the code"), which replaces
   `invite.send_to_owner`. Rejected: a button that opens an email. The page cannot know which mail the
   person uses: someone on Gmail in the browser would see Outlook open.
-- **Closing the page too early.** Pierre copies the code and closes the page, then Marie calls to compare
+- **Closing the page too early.** Bob copies the code and closes the page, then Mary calls to compare
   the control words, which were on that page. He opens the file again, types his 6 words, and finds the
   same code and the same control words: they are always computed the same way. Rejected: writing the
   control words down, because they could be confused with the 6 words, and sending them with the code,
@@ -161,11 +161,11 @@ examples, are in `docs/DEVELOPERS.md`, "Choices made in the invitation screens".
   guest still writes down the 6 words without showing them.
 - **Coming back.** "I've been invited" then asks: "Draw my passphrase", or "I already wrote down my
   passphrase", which shows the same code again. Rejected: a third choice on the lock screen (more to read for
-  everyone, also on the day the vault is needed), and a link after "Wrong passphrase" (Pierre would first
+  everyone, also on the day the vault is needed), and a link after "Wrong passphrase" (Bob would first
   go through an error, and it widens the exception to S-10).
-- **Entries that nobody sees.** When Marie ticks only some entries for Pierre, the form lists the entries that no
-  beneficiary would see and says that each needs one before the save. She can still add Pierre, then Paul.
-  Rule V-03 does not change. Rejected: refusing to add Pierre, and saying nothing before the save.
+- **Entries that nobody sees.** When Mary ticks only some entries for Bob, the form lists the entries that no
+  beneficiary would see and says that each needs one before the save. She can still add Bob, then Paul.
+  Rule V-03 does not change. Rejected: refusing to add Bob, and saying nothing before the save.
 - **Add, then save.** "Add this beneficiary" changes the opened vault only, like an entry. Save writes one file
   with every change, then says to send it to the people added since the last file. Rejected: one button that
   adds and saves (two guests would give two files, and pending changes would leave without being asked for).
@@ -213,7 +213,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
   to create another vault.
 - The last screen names the file to keep and the file that can be deleted.
 - Spec updated (S-10, F-42, F-43, A-04, S-07, S-12, labels).
-- `docs/cahier_des_charges.md` is the only version of the spec from now on. The claude.ai project reads
+- `docs/SPECIFICATION.md` is the only version of the spec from now on. The claude.ai project reads
   it too; there is no other copy to keep in sync.
 
 ## Decided on 2026-12-16 (language)
@@ -222,8 +222,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
   written before is tracked in https://github.com/40tude/kinlight/issues/1.
 - The `web/` UI is ready for other languages from the start: all its texts are in one file, none is
   written directly in the pages. Only US English is provided for now. The CLI stays in US English.
-- The English word for *fiche* in every interface is "Entry", plural "Entries". The code keeps
-  `fiche`.
+- The English word for *fiche* in every interface is "Entry", plural "Entries". Since 2026-12-18 the code and the file format say `entry` too.
 - The en-US labels and string keys of spec section 2, table "Libellés d'interface cités dans ce
   document", are validated.
 - The saved file is named `kinlight_YYYYMMDD_HHMMSS.html` (git-ignored). Replaced on the same day, see
@@ -237,14 +236,14 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - Passphrases are imposed on everyone, owner included, as on a Ledger: 6 words drawn at random from
   the English BIP-39 list (66 bits), uppercase, separated by hyphens. The core refuses any other
   form when giving access. When opening, only letter case is forgiven, never a space.
-- Fiche and slot sizes are rounded up to 1 KiB.
+- Entry and slot sizes are rounded up to 1 KiB.
 - Control words come from the same English BIP-39 list. The UI must not let people confuse the 4
   control words (not a secret, open nothing) with the 6 words of the passphrase (secret).
 - Argon2id stays at 64 MiB and 3 passes, as in V0. Final: changing it later would mean inviting
   every beneficiary again. Confirmed after measuring the opening time in the browser (spec S-01),
   median: 0.12 s on a PC, 0.10 s on a Galaxy S25, 1.24 s on an old Galaxy with 4 GB of memory. A
   build with WebAssembly SIMD is slower on all three, so it is not used.
-- A damaged fiche blocks nobody: the other fiches are shown, and the UI must warn clearly and
+- A damaged entry blocks nobody: the other entries are shown, and the UI must warn clearly and
   suggest another copy (`damaged_count`). The owner cannot save until they accept the loss
   (`OwnerVault::accept_loss`). Documented in `docs/FORMAT-v1.md` section 4 and spec S-14.
 - Replaced, see "invitation screens". The invitation button is a string key, `invite.send_to_owner` ("Send to owner"), with no name in
@@ -260,11 +259,14 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Open decisions
 
-- Vocabulary for the file, the screens and the invitation: proposal in `docs/add_beneficiary.md`, to validate before the interface changes.
+- Vocabulary for the file, the screens and the invitation: proposal in `docs/open/add_beneficiary.md`, to validate before the interface changes.
 - Wording of `invite.start`: "I've been invited" is now the title of the second block of the lock screen, its button is `invite.start_button` ("Start"). May change later.
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 
 ## Log
+
+- 2026-12-18: Renamed in the code and the sample vault: Pierre is now Bob RAZOWSKI (examples and tests), and `fiche` is now `entry` everywhere, file format included (`"entries"`, ids `e_...`, `kinlight-v1/entry/` in the authenticated data). Vaults saved before this date no longer open, which is allowed until `v1.0.0` (fake data only). Sample vault regenerated, passphrases unchanged.
+- 2026-12-18: `docs/` reorganized (see `docs/README.md`). The specification was translated to US English and renamed `docs/SPECIFICATION.md`; requirement ids and text keys are unchanged.
 
 - 2026-12-17: Tag `v1.0.0-alpha.3` on `d17e46f`: simpler guest screens, text-only entries, web address warning, fixes.
 - 2026-12-17: Bug fixed: the question "Lock and lose my changes" stayed on screen after a save. The vault screen is now drawn again after each save.
