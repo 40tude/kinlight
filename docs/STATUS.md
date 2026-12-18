@@ -68,6 +68,21 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-18 (feedback from the hand tests of alpha.4)
+
+Details and reasons for each item (F1 to F9): `docs/tests/20261218_test_alpha_v4.md`. Planned for `v1.0.0-alpha.5`.
+
+- **Invitation code.** Example: Mary selects the code in a mail and takes a line break with it. The field drops what
+  cannot be seen and shows the clean code; a word, a second code or a changed character is refused with the reason.
+  A code that somebody already has is refused at once, with the name. Spec I-10. Rejected: an input mask, and refusing
+  invisible characters.
+- **Many entries.** Example: Mary has 200 entries and gives Riri all the bank ones: she types "bank", then "Tick all".
+  Spec V-11 and F-46. Rejected for now: categories.
+- **Beneficiaries.** From 5, the section is a folded list; "Rename" becomes "Edit", with the entries. Spec V-08, V-10.
+- **Small items.** A "names are required" message goes away once the names are typed; on a computer the first name
+  has the focus, and buttons are smaller. No change on a phone. The removal question no longer says "they" twice.
+- **No new rule to send the file again after a removal.** The other people see the same entries.
+
 ## Decided on 2026-12-18 (remove and rename a beneficiary)
 
 Example: Mary removes Bob, who is the only one to see 30 of the 40 entries. Paul and Anna stay.
