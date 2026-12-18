@@ -29,6 +29,6 @@ Status: open
 
 <!-- Images live in docs/assets/. Markdown has no size syntax, so use an HTML img tag: width in pixels or percent, alt text always. The path is relative to this file (docs/open/), hence ../assets/. Delete this section if unused. -->
 
-<img src="../assets/_article_template_img00.webp" alt="Short description of the image" width="50%">
+<img src="../assets/_template_img00.webp" alt="Short description of the image" width="50%">
 
 Plain Markdown, full size, for comparison: `![Short description](../assets/_article_template_img00.webp)`
