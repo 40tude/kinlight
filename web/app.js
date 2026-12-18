@@ -402,7 +402,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  session = { view, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session = { view, search: "", changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -431,7 +431,7 @@ async function lock() {
 /**
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
  * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
- * the last save went. Undefined when the vault is locked.
+ * the last save went, `search` what is typed to filter the entries. Undefined when the vault is locked.
  */
 let session;
 
@@ -475,14 +475,43 @@ function showVault() {
   if (view.entries.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
-  for (const entry of view.entries) {
+  const cards = view.entries.map((entry) => {
     const card = entryCard(entry);
     card.open = open.has(entry.id);
-    parts.push(card);
-  }
+    return { card, name: searchable(entry.title) };
+  });
+  if (cards.length >= ENTRY_SEARCH_FROM) parts.push(...entryFilter(cards));
+  else session.search = "";
+  parts.push(...cards.map(({ card }) => card));
   parts.push(el("p", { id: "open-version", className: "muted" }, versionText()));
   $("vault-screen").replaceChildren(...parts);
   $("vault-screen").hidden = false;
+}
+
+/** Returns the search field of the entries, and the line that counts what it found. */
+function entryFilter(cards) {
+  const found = el("p", { className: "muted" });
+  found.setAttribute("role", "status");
+  const filter = (wanted) => {
+    for (const { card, name } of cards) card.hidden = !name.includes(wanted);
+    const shown = cards.filter(({ card }) => !card.hidden).length;
+    found.textContent = wanted ? text("entry.found", { shown, count: cards.length }) : "";
+  };
+  const search = titleSearch(session.search, (wanted) => {
+    session.search = search.value;
+    filter(wanted);
+  });
+  search.id = "entry-search";
+  filter(searchable(session.search.trim()));
+  return [search, found];
+}
+
+/** Shows every entry again, before the page points at some of them. */
+function clearEntrySearch() {
+  const search = $("entry-search");
+  if (!search) return;
+  search.value = "";
+  search.dispatchEvent(new Event("input"));
 }
 
 const cardOf = (id) => [...$("vault-screen").querySelectorAll("details[data-id]")].find((card) => card.dataset.id === id);
@@ -490,6 +519,7 @@ const cardOf = (id) => [...$("vault-screen").querySelectorAll("details[data-id]"
 /** Opens the card of an entry and puts the focus on it. */
 function showEntry(id) {
   const card = cardOf(id);
+  if (card.hidden) clearEntrySearch();
   card.open = true;
   card.querySelector("summary").focus();
   card.scrollIntoView({ block: "center" });
@@ -611,6 +641,7 @@ function showRefusal({ message, entryIds }) {
     $("damaged").scrollIntoView({ block: "center" });
   } else if (message === "orphan_entries") {
     const titles = session.view.entries.filter(({ id }) => entryIds.includes(id)).map(({ title }) => el("li", {}, title));
+    clearEntrySearch();
     for (const id of entryIds) cardOf(id).open = true;
     showSaveStatus(true, text("vault.save_orphans"), el("ul", {}, ...titles), text("vault.save_orphans_fix"));
   } else {
@@ -761,7 +792,7 @@ function showChange(message) {
 const DROPDOWN_FROM = 5;
 /** Above this number, the dropdown has a search field. */
 const SEARCH_ABOVE = 10;
-/** Rows that the open dropdown shows before it scrolls: see .picker .options in style.css. */
+/** Rows that the open dropdown shows before it scrolls: see .options in style.css. */
 const ROWS_IN_SIGHT = 5;
 /** Names shown in the closed dropdown, before "...". */
 const NAMES_SHOWN = 3;
@@ -840,6 +871,86 @@ function searchField(labels, more) {
   return search;
 }
 
+// ---------- choice of entries ----------
+
+/** From this number of entries, they are in a list with a search field (spec V-11, F-46). */
+const ENTRY_SEARCH_FROM = 5;
+/** Titles that a warning names before it only counts the others. */
+const TITLES_NAMED = 5;
+
+/** Returns a search field for entry titles. `onSearch` gets what is typed, ready to compare. */
+function titleSearch(value, onSearch) {
+  const search = el("input", { type: "text", value, placeholder: text("entries.search"), autocomplete: "off", spellcheck: false });
+  search.setAttribute("aria-label", text("entries.search"));
+  search.addEventListener("input", () => onSearch(searchable(search.value.trim())));
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.preventDefault();
+  });
+  return search;
+}
+
+/**
+ * Returns a fieldset with one checkbox per entry. With many entries, they are in a list that can be
+ * searched and ticked as a whole. Its `ticked()` gives the identifiers of the entries ticked.
+ */
+function entryChoice(legend, entries, ids, onChange = () => {}) {
+  const rows = entries.map(({ id, title }) => {
+    const box = el("input", { type: "checkbox", value: id, checked: ids.includes(id) });
+    return { box, name: searchable(title), label: el("label", { className: "check" }, box, " ", el("span", {}, title)) };
+  });
+  const fieldset = el("fieldset", {}, el("legend", {}, legend));
+  fieldset.ticked = () => rows.filter(({ box }) => box.checked).map(({ box }) => box.value);
+  const labels = rows.map(({ label }) => label);
+  if (entries.length < ENTRY_SEARCH_FROM) {
+    for (const { box } of rows) box.addEventListener("change", onChange);
+    fieldset.append(...labels);
+    return fieldset;
+  }
+
+  const count = el("p", { className: "muted" });
+  count.setAttribute("role", "status");
+  const changed = () => {
+    count.textContent = text("entries.ticked", { ticked: fieldset.ticked().length, count: entries.length });
+    onChange();
+  };
+  for (const { box } of rows) box.addEventListener("change", changed);
+
+  let wanted = "";
+  const only = el("input", { type: "checkbox" });
+  const shown = () => rows.filter(({ label }) => !label.hidden);
+  // "All" means the rows shown: after a search, the entries found.
+  const setShown = (checked) => {
+    for (const { box } of shown()) box.checked = checked;
+    changed();
+  };
+  const tick = button("", () => setShown(true));
+  const untick = button("", () => setShown(false));
+  const none = el("p", { className: "muted" }, text("entries.none_found"));
+  const filter = () => {
+    for (const { box, name, label } of rows) label.hidden = !name.includes(wanted) || (only.checked && !box.checked);
+    const found = shown().length;
+    tick.textContent = text("entries.tick_shown", { count: found });
+    untick.textContent = text("entries.untick_shown", { count: found });
+    none.hidden = found > 0;
+  };
+  const search = titleSearch("", (value) => {
+    wanted = value;
+    filter();
+  });
+  // Lists everything ticked, so the search does not hide a part of it.
+  only.addEventListener("change", () => {
+    search.value = wanted = "";
+    filter();
+  });
+  fieldset.append(count, search,
+    el("label", { className: "check" }, only, " ", el("span", {}, text("entries.ticked_only"))),
+    el("div", { className: "actions" }, tick, untick),
+    el("div", { className: "options" }, ...labels), none);
+  filter();
+  changed();
+  return fieldset;
+}
+
 // ---------- new beneficiary ----------
 
 /** Text of each refusal of the engine, and the step where the owner can do something about it. */
@@ -865,27 +976,26 @@ function addPerson() {
   const title = el("h1", {}, text("person.add"));
   $("person-top").replaceChildren(title, button(text("vault.lock"), askToLock));
   const { entries, beneficiaries } = session.view;
-  const boxes = entries.map(({ id, title }) => {
-    const box = el("input", { type: "checkbox", value: id });
-    box.addEventListener("change", showUnseen);
-    return el("label", { className: "check" }, box, " ", el("span", {}, title));
-  });
   $("person-entries").replaceChildren(
     ...warnIfMany(beneficiaries.length + 1),
-    boxes.length ? el("fieldset", {}, el("legend", {}, text("person.entries")), ...boxes) : el("p", {}, text("person.no_entries")));
+    entries.length
+      ? entryChoice(text("person.entries"), entries, [], showUnseen)
+      : el("p", {}, text("person.no_entries")));
   showUnseen();
   $("vault-screen").hidden = true;
   $("person-screen").hidden = false;
   showPersonStep("received-step");
 }
 
-const tickedEntries = () => [...$("person-entries").querySelectorAll("input:checked")].map((box) => box.value);
+const tickedEntries = () => $("person-entries").querySelector("fieldset")?.ticked() ?? [];
 
 /** Lists the entries that would block the next save, because no beneficiary sees them (spec V-03). */
 function showUnseen() {
   const ticked = tickedEntries();
   const unseen = session.view.entries.filter(({ id, visibleTo }) => visibleTo.length === 0 && !ticked.includes(id));
-  const titles = unseen.map(({ title }) => el("li", {}, title));
+  // Before anything is ticked, this can be every entry of the vault.
+  const titles = unseen.slice(0, TITLES_NAMED).map(({ title }) => el("li", {}, title));
+  if (unseen.length > TITLES_NAMED) titles.push(el("li", {}, text("person.unseen_more", { count: unseen.length - TITLES_NAMED })));
   $("person-unseen").replaceChildren(...(titles.length
     ? [el("p", { className: "warning" }, text("person.unseen")), el("ul", {}, ...titles), el("p", {}, text("person.unseen_fix"))]
     : []));
