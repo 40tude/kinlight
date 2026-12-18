@@ -44,6 +44,15 @@ Status: open
 
 
 **2. Titulaire sur téléphone** : ajoute une personne et enregistre. Retrouves-tu facilement le nouveau fichier ?
+- [x] C'est un peu la misère sur mobile mais bon ça fonctionne bien (S25 Ultra)
+- [x] PC - Je créé un premier vault "vide" je l'envoie par mail
+- [x] Mobile - J'ouvre le coffre en tant que owner
+- [x] Mobile - Je crée une entrée
+- [x] PC - J'envoie un code d'invitation
+- [x] Mobile - J'ajoute la personne après avoir vérifié les 4 mots. Je lui donne le droit de voir l'unique fiche
+- [x] Mobile - J'envoie la dernière version du coffre
+- [x] PC - J'ouvre le coffre en tant que bénéficiaire et je vois l'entrée
+
 
 **3. Avec de vraies personnes**, le plus important : ton conjoint ou un proche à côté de toi, puis quelqu'un à distance au téléphone. N'aide pas, et note :
 - [ ] le temps passé et les erreurs en recopiant les 6 mots ;
