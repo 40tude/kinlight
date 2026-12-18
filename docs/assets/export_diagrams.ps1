@@ -1,0 +1,40 @@
+# Export every page of encryption_flow.drawio to docs/assets/flow_NN_<name>.webp
+# Usage (from anywhere): pwsh -File docs/assets/export_diagrams.ps1
+# The .drawio file is the source of truth: edit it in draw.io, then run this script.
+# Page numbers start at 1 (draw.io 27.0.2 and later; older versions start at 0).
+# Pages (order in the draw.io tab bar):
+#   1 who does what, when   2 key chain   3 anatomy of the vault   4 invitation   5 save and two vaults
+
+$ErrorActionPreference = "Stop"
+$drawio = "$env:LOCALAPPDATA\Programs\draw.io\draw.io.exe"
+$src = Join-Path $PSScriptRoot "encryption_flow.drawio"
+$tmp = Join-Path $env:TEMP "kinlight_diagrams"
+New-Item -ItemType Directory -Force $tmp | Out-Null
+
+# Page number, then file name. A plain array: an ordered hashtable with integer keys is indexed by position.
+$pages = @(
+    @(1, "flow_01_who_does_what"),
+    @(2, "flow_02_key_chain"),
+    @(3, "flow_03_vault_anatomy"),
+    @(4, "flow_04_invitation"),
+    @(5, "flow_05_save_two_vaults")
+)
+
+foreach ($page in $pages) {
+    $n, $name = $page
+    $png = Join-Path $tmp ($name + ".png")
+    & $drawio -x -f png -s 2 -b 20 --theme light -p $n -o $png $src 2>$null | Out-Null
+    Write-Host "$name <- page $n"
+}
+
+uv run --no-project --with pillow python -c @"
+import pathlib, sys
+from PIL import Image
+src, dst = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+for p in sorted(src.glob('flow_*.png')):
+    out = dst / (p.stem + '.webp')
+    Image.open(p).save(out, 'WEBP', quality=90, method=6)
+    print(out.name, out.stat().st_size // 1024, 'KB')
+"@ $tmp $PSScriptRoot
+
+Remove-Item -Recurse -Force $tmp

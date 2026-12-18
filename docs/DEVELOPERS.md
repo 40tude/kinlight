@@ -118,11 +118,21 @@ passphrase --> key pair --> opens one slot --> entry keys --> opens some entries
 
 When the owner saves, all the entry keys are drawn again and all the slots are rebuilt.
 
+What the vault file holds. Only the header is readable without a passphrase:
+
+<img src="assets/flow_03_vault_anatomy.webp" alt="Anatomy of the vault file: page, engine, header, slots and entries" width="100%">
+
+How a passphrase becomes a readable entry, for the owner and for every guest alike:
+
+<img src="assets/flow_02_key_chain.webp" alt="Key chain: passphrase, Argon2id, X25519 key pair, HPKE opens the slot, AES-256-GCM opens the entries" width="100%">
+
 ### How a beneficiary is added
 
 The owner must never know the passphrase of a beneficiary, yet must be able to fill their slot. Public-key encryption solves this: the passphrase gives a pair of keys, one secret and one public. The public key can only lock.
 
-Here is the whole story with two people who are far from each other. Mary is the owner, Bob is the guest.
+Here is the whole story with two people who are far from each other. Mary is the owner, Bob is the guest. The diagram shows who does what and which cryptography runs at each step; the numbers below are the same steps in more detail.
+
+<img src="assets/flow_01_who_does_what.webp" alt="Who does what when a beneficiary is added, with the cryptography of each step" width="70%">
 
 **Prepare**
 
@@ -145,6 +155,14 @@ Here is the whole story with two people who are far from each other. Mary is the
 11. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
 
 When both people share one computer, the code is copied from one tab to the other and step 7 is not needed.
+
+Steps 4 to 7 in detail: what Bob computes, what travels in clear, what Mary checks, and why replacing the code is caught by the control words.
+
+<img src="assets/flow_04_invitation.webp" alt="The invitation: invitation code and control words, on Bob's device, in the open and on Mary's device" width="100%">
+
+Step 8: what Save does, and why the first file never opens with Bob's passphrase.
+
+<img src="assets/flow_05_save_two_vaults.webp" alt="What Save does, and the difference between the first vault and the new one for Bob" width="100%">
 
 Three traps for a developer:
 

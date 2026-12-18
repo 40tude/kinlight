@@ -3,6 +3,7 @@
 Status: open
 
 ## History
+* 2026-12-18 : Added the five diagrams (section "The same story as diagrams").
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
 * 2026-12-17 : Initial document 
 
@@ -87,6 +88,30 @@ Screens are named by their title. "Outside" means outside Kinlight: mail, messag
 | 40 | Bob | Outside | Deletes the first vault | **NEW**, told at step 4 of the list "What to do next". The first vault never opens with his passphrase. The screen cannot say it: the new vault does not know the name of the first one, and a browser cannot delete a file |
 
 Later, no new invitation is needed. Mary sends a new vault about once a year and after each important change. Bob keeps his passphrase and opens the most recent vault he received.
+
+## The same story as diagrams
+
+Source: `docs/assets/encryption_flow.drawio` (5 pages). Run `docs/assets/export_diagrams.ps1` to rebuild the images. They show the cryptography of each step, which the table above does not.
+
+**Who does what, when** (rows 01 to 40, grouped):
+
+<img src="../assets/flow_01_who_does_what.webp" alt="Who does what when a beneficiary is added, with the cryptography of each step" width="70%">
+
+**The key chain** (from 6 words to a readable entry):
+
+<img src="../assets/flow_02_key_chain.webp" alt="Key chain: passphrase, Argon2id, X25519 key pair, HPKE opens the slot, AES-256-GCM opens the entries" width="100%">
+
+**Anatomy of the vault** (rows 02, 34, 36):
+
+<img src="../assets/flow_03_vault_anatomy.webp" alt="Anatomy of the vault file: page, engine, header, slots and entries" width="100%">
+
+**The invitation** (rows 04 to 25):
+
+<img src="../assets/flow_04_invitation.webp" alt="The invitation: invitation code and control words, on Bob's device, in the open and on Mary's device" width="100%">
+
+**Save and the two vaults** (rows 29 to 40):
+
+<img src="../assets/flow_05_save_two_vaults.webp" alt="What Save does, and the difference between the first vault and the new one for Bob" width="100%">
 
 ## Decisions of 2026-12-17: the guest's screens
 
