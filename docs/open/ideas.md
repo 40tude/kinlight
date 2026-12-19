@@ -24,8 +24,15 @@ Status: open
 * Link to the user guide on the first screen of the vault?
     * Check: the vault works offline and lives for decades. Will the link still be alive?
 
+
+## Tests
+* Markdown in note and process
+* Mathjax, mermaid
+
 ## Interface
 
+* Edit/View button over Note
+* Note or My note? 
 * Favicon.
 * Don't make me think principles? 
 * Nudge: congratulate, encourage the user after the 6 words are copied correctly.
