@@ -3,8 +3,8 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-18
-**Current phase:** V1 alpha (`v1.0.0-alpha.4`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Last update:** 2026-12-19
+**Current phase:** V1 alpha (`v1.0.0-alpha.5`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -60,7 +60,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   beneficiaries, search, and the saved file opened by a removed and a remaining person. Not tried by hand yet.
 
 - Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
-  360 px screen, on 2026-12-18. Not tried by hand yet; no tag yet. Hand tests to do are listed in
+  360 px screen, on 2026-12-18. Tagged `v1.0.0-alpha.5`. Hand tests to do are listed in
   `docs/tests/20261218_test_alpha_v4.md`.
 
 ## Next (V1)
@@ -330,6 +330,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
 - 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
 - 2026-12-18: Tag `v1.0.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.
 - 2026-12-18: Three diagrams added to `encryption_flow.drawio` (which code runs what, from source to one file, life of a vault), shown in `docs/DEVELOPERS.md`, whose numbered list now follows the numbers of the first diagram.
