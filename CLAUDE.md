@@ -38,9 +38,11 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Argon2id (KDF) + AES-256-GCM. Standard, audited libraries only. No homemade crypto.
 - Envelope encryption: one random key per entry; one **slot** per person (owner + each
   beneficiary) wraps the keys that person may read. Same file, different views.
-- Wrong passphrase gives **no hints** (no "close", no per-slot info). Only exception, decided on
-  2026-12-16: the page always adds the same advice, to check that there is no space before or after
-  the passphrase. The input is never trimmed. Reveal nothing else about the expected form.
+- Wrong passphrase gives **no hints** (no "close", no per-slot info). The page always adds the same
+  two pieces of advice, whatever was typed: check that there is no space before or after the
+  passphrase (decided on 2026-12-16), and, if the owner has not sent the new vault yet, use "Prove
+  my identity" (decided on 2026-12-20). The input is never trimmed. Reveal nothing else about the
+  expected form.
 - Passphrases are imposed on everyone, owner included: 6 random words from the English BIP-39
   list, uppercase, separated by hyphens. Never chosen by the person.
 - Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
@@ -53,11 +55,12 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 **Invitation (V1)**
 - The page draws the beneficiary's passphrase on their own device; the owner never knows it.
-- Remote flow: beneficiary opens the file, clicks `invite.start` ("I've been invited"), gets a
-  generated passphrase, gets an **invitation code** = X25519 public key derived from that
+- Remote flow: beneficiary opens the file, clicks `invite.send_code` ("Send my invitation code"),
+  gets a generated passphrase, gets an **invitation code** = X25519 public key derived from that
   passphrase via Argon2id. The page copies the code (`invite.copy_code`, "Copy the code") and
   the beneficiary sends it in clear, with the tool of their choice;
-  both sides confirm **4 control words** (`invite.control_words`, "Control words") by phone.
+  both sides confirm **4 control words** (`invite.control_words`, "Control words") by phone: the
+  beneficiary gets them with `invite.prove` ("Prove my identity").
   The owner adds the person and sends a new file. File and passphrase never travel on the
   same channel. Hide all crypto words in the UI: say "Invitation code" and "Control words".
 - The UI must never let people confuse the 4 control words (not secret, read aloud, open nothing)

@@ -3,6 +3,7 @@
 Status: open
 
 ## History
+* 2026-12-20 : Real tests: new lock screen and "Prove my identity" (see "Decisions of 2026-12-20"; the table and the diagrams above it are older).
 * 2026-12-18 : Added the five diagrams (section "The same story as diagrams").
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
 * 2026-12-17 : Initial document 
@@ -154,6 +155,15 @@ The list goes in the order in which Bob lives it. The advice to delete comes at 
 **Texts to fix while writing them** (franglais in the slides): "want" to "wants", "Sent the code" to "Send the code", "You sent it" to "You send it", "owner call you" to "owner calls you", "Write it down paper" to "on paper", "his vault" to "the vault".
 
 **Written in the interface on 2026-12-17.** Differences from the brief, to confirm: step 3 of the list says 'In the block "I've been invited", press "Start"' because "I've been invited" is now a title; the screen of the code has no "Type my passphrase again" button nor the sentence about other words, to be the same at each visit; the check screen keeps its earlier warning. Other texts still say 'choose "I've been invited"' (`person.step_invited`, `person.foreign_code`, `person.passphrase_in_use`, `person.differ_retype`).
+
+## Decisions of 2026-12-20: coming back for the call
+
+Real testers could not get past rows 20 to 23: they pasted their passphrase in the first field. Rows 04 and 21 to 23 change.
+
+- Lock screen: "Open the vault", "or", then "Confirm your identity with the owner": step 1 "Send my invitation code" (row 04), step 2 "Prove my identity" (rows 21 to 23 in one button).
+- "Prove my identity": the 6 words, then a screen with the 4 control words only.
+- The code screen (rows 09 to 11) shows no control words any more.
+- "Wrong passphrase" also points to "Prove my identity".
 
 ## Rows per person
 

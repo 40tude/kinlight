@@ -73,6 +73,20 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-20 (the guest who comes back for the call)
+
+Example: Bob sent his code. Mary calls. Bob opens the file, pastes his passphrase in the first field and reads "Wrong
+passphrase": the testers did not find that they had to press **Start** further down.
+
+- Lock screen: **Open the vault** first (opened many times), then **Confirm your identity with the owner** (used once):
+  **Send my invitation code** (step 1) and **Prove my identity** (step 2).
+- **Prove my identity** asks for the 6 words and shows only the 4 control words. The code screen no longer shows them,
+  and keeps only the code and what to do next.
+- "Wrong passphrase" also says to use **Prove my identity** if the new vault has not arrived. Second and last exception to
+  "no hints", the same for everybody (changes the rule of 2026-12-16).
+- Rejected: two buttons both called **Start**, an extra screen or button after the failure, the guest block first, and a
+  first question "are you invited?". Replaces the lock screen and the code screen decided on 2026-12-17.
+
 ## Decided on 2026-12-18 (feedback from the hand tests of alpha.4)
 
 Details and reasons for each item (F1 to F9): `docs/tests/20261218_test_alpha_v4.md`. Planned for `v1.0.0-alpha.5`.
