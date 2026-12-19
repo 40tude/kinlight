@@ -1,4 +1,4 @@
-# Testing for alpha V3
+# Testing for alpha.4
 
 Status: open
 
@@ -19,7 +19,7 @@ Status: open
 3. **Un proche à distance, au téléphone.**
 
 
-## Ce qu'il faut tester jeudi 17 12 2026
+## Ce qu'il faut tester 
 
 **1. Seul, PC + téléphone (d'abord le vieux Galaxy)**
 
