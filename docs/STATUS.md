@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-19
+**Last update:** 2026-12-20
 **Current phase:** V1 alpha (`v1.0.0-alpha.5`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -344,6 +344,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.
 - 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
 - 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
 - 2026-12-18: Tag `v1.0.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.

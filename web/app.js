@@ -192,20 +192,25 @@ function download({ name, html }) {
 
 /**
  * Texts of the steps that both share, marked data-flow in the page. "comeBack" is a guest who closed the
- * page. The warning of the check step is the one that the person read when the passphrase was drawn.
+ * page to send their code again, "prove" a guest whom the owner calls and who needs the control words.
  */
 const FLOWS = {
   create: {
     title: "vault.create", passphraseIntro: "create.passphrase_intro", warning: "create.warning",
-    checkWarning: "create.warning", checkTitle: "create.check_title", checkIntro: "create.check_intro", submit: "vault.create",
+    checkWarning: "create.warning", checkTitle: "create.check_title", checkIntro: "create.check_intro", submit: "vault.create", leave: "invite.back",
   },
   invite: {
     title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
-    checkWarning: "invite.check_warning", checkTitle: "create.check_title", checkIntro: "invite.check_intro", submit: "invite.submit",
+    checkWarning: "invite.check_warning", checkTitle: "create.check_title", checkIntro: "invite.check_intro", submit: "invite.submit", leave: "invite.back",
   },
   comeBack: {
     title: "invite.title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
-    checkWarning: "invite.check_warning", checkTitle: "invite.return_title", checkIntro: "invite.return_intro", submit: "invite.submit",
+    checkWarning: "invite.check_warning", checkTitle: "invite.return_title", checkIntro: "invite.return_intro", submit: "invite.submit", leave: "invite.back",
+  },
+  prove: {
+    title: "invite.prove_title", passphraseIntro: "invite.passphrase_intro", warning: "invite.warning",
+    checkWarning: "invite.prove_warning", checkTitle: "invite.prove_title", checkIntro: "invite.prove_intro",
+    submit: "invite.prove_submit", leave: "invite.back_short",
   },
 };
 let flow;
@@ -215,15 +220,23 @@ function setFlow(name) {
   for (const node of document.querySelectorAll("[data-flow]")) node.textContent = text(FLOWS[flow][node.dataset.flow]);
   for (const id of ["owner-name", "change-name"]) $(id).hidden = flow !== "create";
   // A guest who comes back typed a passphrase that this page did not draw, and cannot check.
-  $("show-again").hidden = flow === "comeBack";
-  $("leave-check").hidden = flow !== "comeBack";
+  $("show-again").hidden = isReturning();
+  $("leave-check").hidden = !isReturning();
+  // For "prove", the title of the screen says it all.
+  $("check-title").hidden = flow === "prove";
 }
+
+/** A guest who types the passphrase they wrote down on an earlier visit. */
+const isReturning = () => flow === "comeBack" || flow === "prove";
+
+/** Steps whose title is the one of the screen, whatever the flow. */
+const STEP_TITLES = { "code-step": "invite.code_title", "words-step": "invite.words_title" };
 
 /** The passphrase drawn for this person. Drawn once, forgotten when the steps are over. */
 let drawnPassphrase = "";
 let createdFile;
 
-const SETUP_STEPS = ["name-step", "invited-step", "passphrase-step", "check-step", "code-step", "done-step"];
+const SETUP_STEPS = ["name-step", "invited-step", "passphrase-step", "check-step", "code-step", "words-step", "done-step"];
 
 function showStep(id) {
   for (const step of SETUP_STEPS) $(step).hidden = step !== id;
@@ -235,7 +248,10 @@ function showStep(id) {
   setStatus("invited-status", "");
   setStatus("copy-status", "");
   $("setup-screen").hidden = false;
-  $(id).querySelector("h2, input").focus();
+  $("setup-title").textContent = text(STEP_TITLES[id] ?? FLOWS[flow].title);
+  if (STEP_TITLES[id]) $("setup-title").focus();
+  else if (id === "check-step" && flow === "prove") $("copy").focus();
+  else $(id).querySelector("h2, input").focus();
   window.scrollTo(0, 0);
 }
 
@@ -266,7 +282,7 @@ async function submitCopy(event) {
   event.preventDefault();
   // As when opening a vault: only the case of A to Z is forgiven, never a space.
   const typed = $("copy").value.replace(/[a-z]/g, (letter) => letter.toUpperCase());
-  if (flow !== "comeBack" && typed !== drawnPassphrase) {
+  if (!isReturning() && typed !== drawnPassphrase) {
     setStatus("check-status", text("create.mismatch"), true);
     $("copy").select();
     return;
@@ -318,14 +334,17 @@ async function drawForGuest() {
   showStep("passphrase-step");
 }
 
-function findCodeAgain() {
-  setFlow("comeBack");
+/** Asks for the passphrase written down earlier, to show the code again or the control words. */
+function typeAgain(name) {
+  $("lock-screen").hidden = true;
+  resetPassphrase("passphrase");
+  setFlow(name);
   showStep("check-step");
   $("copy").focus();
 }
 
 async function showInvitation(passphrase) {
-  setStatus("check-status", text("invite.wait"));
+  setStatus("check-status", text(flow === "prove" ? "invite.prove_wait" : "invite.wait"));
   let invitation;
   try {
     invitation = await askEngine($("check-step"), "invite", { json: vaultJson, passphrase });
@@ -337,7 +356,7 @@ async function showInvitation(passphrase) {
   drawnPassphrase = "";
   $("invitation-code").textContent = invitation.code;
   showControlWords("guest-words", invitation.controlWords);
-  showStep("code-step");
+  showStep(flow === "prove" ? "words-step" : "code-step");
 }
 
 function guestError(code) {
@@ -1404,8 +1423,9 @@ clearOnceNamed($("name-status"), text("create.missing_name"), $("first-name"), $
 clearOnceNamed($("details-status"), text("person.missing_name"), $("person-first-name"), $("person-last-name"));
 $("invite-start").addEventListener("click", startInvitation);
 $("draw-passphrase").addEventListener("click", drawForGuest);
-$("have-written").addEventListener("click", findCodeAgain);
-for (const id of ["leave-invited", "leave-check", "leave-code"]) $(id).addEventListener("click", showLockScreen);
+$("have-written").addEventListener("click", () => typeAgain("comeBack"));
+$("prove-start").addEventListener("click", () => typeAgain("prove"));
+for (const id of ["leave-invited", "leave-check", "leave-code", "leave-words"]) $(id).addEventListener("click", showLockScreen);
 $("copy-code").addEventListener("click", copyCode);
 $("received-step").addEventListener("submit", submitReceivedCode);
 $("received-code").addEventListener("input", codeChanged);

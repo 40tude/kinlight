@@ -82,6 +82,7 @@ button.name[aria-expanded=true] { background: var(--tint); }
   .options { scrollbar-color: var(--field) var(--line); }
 }
 fieldset > .options { margin: .75rem 0; }
+#code-step > .actions { margin-top: 1.25rem; }
 .first, h2.first { margin-top: 0; }
 .leave { border-top: 1px solid var(--line); margin: 1.25rem 0 0; padding-top: 1.25rem; }
 .top { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }

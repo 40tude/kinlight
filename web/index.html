@@ -16,13 +16,12 @@
 <main>
   <noscript><p class="card">{{text:app.no_script}}</p></noscript>
 
-  <!-- Two separate blocks: a person with a passphrase, then a guest. The version is outside of both. -->
+  <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. The version is outside of both. -->
   <section id="lock-screen" hidden>
     <div class="card">
       <h1 data-text="app.title"></h1>
-      <p data-text="unlock.intro"></p>
       <form id="unlock-form" autocomplete="off">
-        <h2 data-text="unlock.have_passphrase"></h2>
+        <h2 data-text="unlock.title"></h2>
         <label for="passphrase" data-text="unlock.passphrase"></label>
         <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="unlock-status" data-placeholder="unlock.hint">
         <label class="check"><input id="show-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
@@ -32,9 +31,11 @@
     </div>
     <p class="or" data-text="unlock.or"></p>
     <div class="card">
-      <h2 class="first" data-text="invite.start"></h2>
-      <p data-text="invite.start_hint"></p>
-      <button id="invite-start" type="button" class="secondary" data-text="invite.start_button"></button>
+      <h2 class="first" data-text="invite.identity_title"></h2>
+      <h3 data-text="invite.step_code"></h3>
+      <button id="invite-start" type="button" class="secondary" data-text="invite.send_code"></button>
+      <h3 data-text="invite.step_prove"></h3>
+      <button id="prove-start" type="button" class="secondary" data-text="invite.prove"></button>
     </div>
     <p id="file-version" class="muted"></p>
   </section>
@@ -42,7 +43,7 @@
   <!-- Gives a person their passphrase: the owner who creates a vault, or a guest. One step at a time.
        The texts marked data-flow depend on the person: see FLOWS in app.js. -->
   <section id="setup-screen" class="card" hidden>
-    <h1 data-flow="title"></h1>
+    <h1 id="setup-title" tabindex="-1" data-flow="title"></h1>
 
     <form id="name-step" autocomplete="off" hidden>
       <p data-text="create.intro"></p>
@@ -84,7 +85,7 @@
     </div>
 
     <form id="check-step" autocomplete="off" hidden>
-      <h2 tabindex="-1" data-flow="checkTitle"></h2>
+      <h2 id="check-title" tabindex="-1" data-flow="checkTitle"></h2>
       <p data-flow="checkIntro"></p>
       <label for="copy" data-text="unlock.passphrase"></label>
       <input id="copy" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="check-status">
@@ -94,13 +95,11 @@
       <div class="actions">
         <button type="submit" data-flow="submit"></button>
         <button id="show-again" type="button" class="secondary" data-text="create.show_again"></button>
-        <button id="leave-check" type="button" class="secondary" data-text="invite.back"></button>
+        <button id="leave-check" type="button" class="secondary" data-flow="leave"></button>
       </div>
     </form>
 
     <div id="code-step" hidden>
-      <h2 tabindex="-1" data-text="invite.code_title"></h2>
-      <p data-text="invite.code_intro"></p>
       <p id="invitation-code" class="code" translate="no"></p>
       <button id="copy-code" type="button" data-text="invite.copy_code"></button>
       <p id="copy-status" class="status" role="status"></p>
@@ -111,15 +110,18 @@
         <li data-text="invite.next_again"></li>
         <li data-text="invite.next_new"></li>
       </ol>
-      <div class="control">
-        <h2 data-text="invite.control_words"></h2>
-        <p data-text="invite.control_guest"></p>
-        <ol id="guest-words" class="control-words" translate="no"></ol>
-        <p data-text="invite.control_not_secret"></p>
-      </div>
       <div class="actions">
         <button id="leave-code" type="button" class="secondary" data-text="invite.back"></button>
       </div>
+    </div>
+
+    <!-- The answer to "Prove my identity": the control words and nothing else. -->
+    <div id="words-step" hidden>
+      <div class="control">
+        <ol id="guest-words" class="control-words" translate="no"></ol>
+      </div>
+      <p data-text="invite.words_next"></p>
+      <button id="leave-words" type="button" data-text="invite.done"></button>
     </div>
 
     <div id="done-step" hidden>
