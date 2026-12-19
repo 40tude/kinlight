@@ -17,13 +17,17 @@ Status: open
 ## Guides
 
 * Start the Q&A.
-* Start the user guide (issue #3). Insist: about 5 beneficiaries is the number to aim for.
+* Start the user guide (issue #3).
+  * Insist: about 5 beneficiaries is the number to aim for.
+  * Bank - My Bank
+  * Bank - Swiss Bank
 * Link to the user guide on the first screen of the vault?
     * Check: the vault works offline and lives for decades. Will the link still be alive?
 
 ## Interface
 
 * Favicon.
+* Don't make me think principles? 
 * Nudge: congratulate, encourage the user after the 6 words are copied correctly.
 
 ## Product
