@@ -14,7 +14,9 @@
 </head>
 <body>
 <main>
-  <noscript><p class="card">{{text:app.no_script}}</p></noscript>
+  <!-- Seen only where scripts do not run, such as the file preview of an iPhone, which also ignores
+       noscript. app.js removes it. -->
+  <p id="no-script" class="card">{{text:app.no_script}}</p>
 
   <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. The version is outside of both. -->
   <section id="lock-screen" hidden>

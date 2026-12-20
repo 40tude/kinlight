@@ -455,7 +455,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 - **C-01 (M)** Free for the owner and the beneficiaries.
 - **C-02 (M)** No native app to install.
-- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari (iOS included). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox and Safari not tested. ??? Minimum version to set.
+- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `STATUS.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox and Safari not tested. ??? Minimum version to set.
 - **C-04 (S)** Open source. ??? License to choose (MIT, Apache-2.0, GPL).
 
 ## 9. Comparison of existing tools
@@ -536,7 +536,7 @@ The five prototype blockers are lifted, except the storage of beneficiary notes.
 - [x] "Create my vault" screen at first launch (F-43).
 - [ ] Criticality field Red / Orange / Green in the entry (K-01).
 - [ ] Save the beneficiary's ticked steps and notes (F-21, F-31).
-- [ ] Test Firefox and Safari / iOS (C-03).
+- [ ] Test Firefox, and Safari on macOS (C-03).
 - [ ] Later: CSV import (F-45), embedded Git and online page (abandoned for now).
 
 ## 11. Product name (???)

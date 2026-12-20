@@ -8,6 +8,9 @@ const PRISTINE_PAGE = document.documentElement.cloneNode(true);
 
 const $ = (id) => document.getElementById(id);
 
+// Scripts run: the message for the opposite case goes away. Saved files keep it, see PRISTINE_PAGE.
+$("no-script").remove();
+
 // ---------- texts ----------
 
 const STRINGS = JSON.parse($("kinlight-strings").textContent);

@@ -1,6 +1,6 @@
 {
   "app.title": "Kinlight vault",
-  "app.no_script": "This file needs JavaScript. Open it in a web browser such as Chrome, Edge, Firefox or Safari.",
+  "app.no_script": "This file cannot run here. Open it in a web browser on a computer (PC or Mac) or on an Android phone. iPhone and iPad are not supported.",
   "unlock.title": "Open the vault",
   "unlock.hint": "No passphrase yet? See below",
   "unlock.or": "or",

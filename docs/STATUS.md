@@ -77,6 +77,27 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## iPhone: findings of 2026-12-20
+
+- **The problem.** A vault received by mail on an iPhone shows a blank page: the iOS file preview (Quick Look) applies
+  the styles but runs no JavaScript, and "Open with" offers no application. Every screen of the page starts `hidden`,
+  and the `<noscript>` message is not shown.
+- **Workaround, tried with a fake vault: it works.** A shortcut of the Apple **Shortcuts** app opens the file in
+  Safari. Idea from https://romaevt.com/blog/open-html-files-with-javascript-on-iphone-and-ipad/ . Saving a vault as
+  its owner from an iPhone is not confirmed.
+  1. Save the attachment: tap it, **Share**, **Save to Files**.
+  2. Once, in **Shortcuts**, create a shortcut with these actions (names may vary with the iOS version):
+     1. **Select File**.
+     2. **Base64 Encode**, with **Line Breaks** set to **None**.
+     3. **Text**: `data:text/html;base64,` followed by the variable **Base64 Encoded**, with no space.
+     4. **Open URLs**, on that text.
+  3. Run the shortcut and choose the vault file. Safari opens it.
+- **Not for users (author).** Asking iPhone users to build this shortcut is a deal breaker. It stays a tool for the
+  author.
+- **Decided (author).** iPhone and iPad are not supported in V1: use a computer or an Android phone. Instead of a
+  blank page, the file says so. Rejected for now: a hosted page (no server) and a native app. Spec C-03.
+  Left: try the message in the iPhone preview.
+
 ## Decided on 2026-12-20 (the list of entries)
 
 Example: the owner has 200 passwords and no beneficiary yet. From 5 entries, the vault screen is a list, one line each,
@@ -211,7 +232,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
   might not open with a later version. Real data waits for `v1.0.0`.
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
   removing a beneficiary, replacing a lost passphrase and tickable procedures are done; Firefox and Safari on
-  iPhone are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
+  macOS are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
   be frozen.
 
 ## Decided on 2026-12-17 (no copy button for the passphrase)
@@ -346,15 +367,17 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
   aim for.
 - Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
   which file to keep.
-- Test on Firefox (desktop + mobile) and Safari (iPhone).
+- Test on Firefox (desktop + mobile) and Safari (macOS).
 
 ## Open decisions
 
 - Vocabulary for the file, the screens and the invitation: proposal in `docs/open/add_beneficiary.md`, to validate before the interface changes.
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 
+
 ## Log
 
+- 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
 - 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.
 - 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.
 - 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
