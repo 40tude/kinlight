@@ -178,7 +178,7 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 ### Choices made in the invitation screens
 
-**Where a guest proves who they are (decided on 2026-12-20).** Bob wrote down his 6 words, sent the code and closed the page. Mary calls to compare the control words. In real tests, people opened the file again, pasted their passphrase in the first field and read "Wrong passphrase": the way through was a button "Start" that they did not connect with the call. So the lock screen now has **Open the vault**, then **Confirm your identity with the owner** with its two steps: **Send my invitation code** and **Prove my identity**. The second one asks for the 6 words and shows the 4 control words, nothing else; the code screen shows no control words. A wrong passphrase also points to **Prove my identity**, with the same text for everybody. Other solutions were rejected:
+**Where a guest proves who they are (decided on 2026-12-20).** Bob wrote down his 6 words, sent the code and closed the page. Mary calls to compare the control words. In real tests, people opened the file again, pasted their passphrase in the first field and read "Wrong passphrase": the way through was a button "Start" that they did not connect with the call. So the lock screen now has **Open the vault**, then **Confirm your identity with the owner** with its two steps: **Send my invitation code** and **Prove my identity**. The second one asks for the 6 words and shows the 4 control words, then what happens next: open the new vault, and only then delete this file. The code screen shows no control words. A wrong passphrase also points to **Prove my identity**, with the same text for everybody. Other solutions were rejected:
 
 - Two buttons both called **Start**: Mary cannot say on the phone which one to press.
 - A button or a screen that appears after the failure: one sentence in the message is enough, with Mary on the phone.
@@ -198,7 +198,7 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 **Many people.** From 5 beneficiaries, the checkboxes of people go in a dropdown, and from 11 it has a search field (`peopleChoice` in `app.js`). The list of the browser with multiple choice was rejected: it is hard to use on a phone, and needs Ctrl+click on a PC. The "Beneficiaries" section is folded in the same way (`foldedPeople`): **Edit** and **Remove** appear on the chosen row only, and the form or the question is below the list. **Edit** changes the name and the entries (`askEdit`). While its form holds changes, **Save** and the other actions that draw the screen again are refused (`refusedForOpenForm`).
 
-**Many entries.** Mary has 200 entries and gives Riri all those of the bank: she types "bank", then **Tick all**. From 5 entries, the entries of a person are in a list with a search on the titles, **Tick all** and **Untick all** on the rows shown, and **Show ticked only** (`entryChoice`). The vault screen has the same search (`entryFilter`). Categories were rejected for now: titles with a common start do the job.
+**Many entries.** Mary has 200 entries and gives Riri all those of the bank: she types "bank", then **Tick all**. From 5 entries, the entries of a person are in a list with a search on the titles, **Tick all** and **Untick all** on the rows shown, and **Show ticked only** (`entryChoice`). The vault screen has the same search, over a list of one line per entry with the chosen one below (`entryList`, 5 rows in sight: `ENTRY_ROWS_IN_SIGHT`). Categories were rejected for now: titles with a common start do the job.
 
 **A pasted code.** Mary selects the code in a mail and takes a line break with it. The field drops what cannot be seen (blanks, dashes changed by mail programs) and shows the code in its normal form. Anything else is refused with the reason (`checkReceivedCode`), and so is a code that somebody of the vault already has (`code_holder` in the core). This is stricter than the reader of `docs/FORMAT-v1.md`, which keeps only letters and digits: the page is where a person can still fix the mistake.
 
@@ -318,7 +318,7 @@ In `app.js`, `session` describes the opened vault. `session.changed` says that s
 
 ### How one screen serves the owner and the guest
 
-Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for three cases: `create` (the owner), `invite` (a guest) and `comeBack` (a guest who closed the page). In the last case the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
+Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for four cases: `create` (the owner), `invite` (a guest), `comeBack` (a guest who sends the code again) and `prove` (a guest on the phone with the owner, who gets the control words). In the last two cases the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
 
 ### Why the page reopens the last saved vault
 

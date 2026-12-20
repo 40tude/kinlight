@@ -62,6 +62,10 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
   360 px screen, on 2026-12-18. Tagged `v1.0.0-alpha.5`. Hand tests to do are listed in
   `docs/tests/20261218_test_alpha_v4.md`.
+- On 2026-12-20, after alpha.5: new lock screen with "Prove my identity", and the entries shown as a list from 5.
+  Checked in headless Chrome (computer and 360 px). The list was tried by hand on a PC and adjusted (5 rows, a new
+  entry arrives closed, search); the last fix of the search and the new guest screens are still to try by hand.
+  No tag.
 
 ## Next (V1)
 
@@ -72,6 +76,12 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-20 (the list of entries)
+
+Example: the owner has 200 passwords and no beneficiary yet. From 5 entries, the vault screen is a list, one line each,
+5 rows in sight (`ENTRY_ROWS_IN_SIGHT`; 10 was tried first and filled the whole screen), with the chosen entry below. Same list for a
+beneficiary. A new entry arrives closed, an edited one comes back open. Sorted by title. No automatic groups: the user guide will advise titles such as "CLASS - INSTANCE". Spec V-12.
 
 ## Decided on 2026-12-20 (the guest who comes back for the call)
 
@@ -157,6 +167,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
   vault that the owner sends. The return button is "I already have my passphrase on paper", not "saved".
 - The code screen is one chronological list: send, close but keep the file, come back at the call, open the new vault
   and delete the first one. The 4 words are shown at the first visit too.
+- The lock screen, the return button and the place of the control words changed on 2026-12-20, see above.
 - Done 2026-12-17: the 5 screens are written in the interface, checked in headless Chrome on 360 px (first visit, return visit, wrong word, hint, no overflow, owner unlock). Left: settle the vocabulary (vault, file, page), see "Open decisions".
 
 ## Decided on 2026-12-17 (text only)
@@ -340,11 +351,11 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 ## Open decisions
 
 - Vocabulary for the file, the screens and the invitation: proposal in `docs/open/add_beneficiary.md`, to validate before the interface changes.
-- Wording of `invite.start`: "I've been invited" is now the title of the second block of the lock screen, its button is `invite.start_button` ("Start"). May change later.
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 
 ## Log
 
+- 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.
 - 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.
 - 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
 - 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
