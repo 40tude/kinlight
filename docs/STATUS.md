@@ -64,8 +64,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   `docs/tests/20261218_test_alpha_v4.md`.
 - On 2026-12-20, after alpha.5: new lock screen with "Prove my identity", and the entries shown as a list from 5.
   Checked in headless Chrome (computer and 360 px). The list was tried by hand on a PC and adjusted (5 rows, a new
-  entry arrives closed, search); the last fix of the search and the new guest screens are still to try by hand.
-  No tag.
+  entry arrives closed, search). The new guest screens were tried by hand and accepted. The last screen of the
+  creation is shorter ("Your vault is saved"). Still to try by hand: the last fix of the search and the iPhone
+  message. No tag.
 
 ## Next (V1)
 
