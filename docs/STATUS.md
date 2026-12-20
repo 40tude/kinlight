@@ -80,7 +80,8 @@ passphrase": the testers did not find that they had to press **Start** further d
 
 - Lock screen: **Open the vault** first (opened many times), then **Confirm your identity with the owner** (used once):
   **Send my invitation code** (step 1) and **Prove my identity** (step 2).
-- **Prove my identity** asks for the 6 words and shows only the 4 control words. The code screen no longer shows them,
+- **Prove my identity** asks for the 6 words and shows the 4 control words, then what happens next: open the new vault,
+  then delete this file (in this order, so that the file is still there if the words differ). The code screen no longer shows the control words,
   and keeps only the code and what to do next.
 - "Wrong passphrase" also says to use **Prove my identity** if the new vault has not arrived. Second and last exception to
   "no hints", the same for everybody (changes the rule of 2026-12-16).
