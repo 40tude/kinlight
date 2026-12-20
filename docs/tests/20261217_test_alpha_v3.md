@@ -55,19 +55,20 @@ Status: open
 
 
 **3. Avec de vraies personnes**, le plus important : ton conjoint ou un proche à côté de toi, puis quelqu'un à distance au téléphone. N'aide pas, et note :
-- [ ] le temps passé et les erreurs en recopiant les 6 mots ;
-- [ ] si la personne te lit les 6 mots au lieu des 4 ;
-- [ ] si elle essaie d'ouvrir le premier fichier avec sa phrase de passe ;
-- [ ] si toi, après Save, tu envoies bien le **nouveau** fichier.
+- [x] le temps passé et les erreurs en recopiant les 6 mots ;
+- [x] si la personne te lit les 6 mots au lieu des 4 ;
+- [x] si elle essaie d'ouvrir le premier fichier avec sa phrase de passe ;
+- [x] si toi, après Save, tu envoies bien le **nouveau** fichier.
 
 **4. Plus tard** : Firefox, et Safari sur iPhone.
-
+ - [x] Voir modification car impossible d'ouvir simplement une PJ .html
+ - [ ] Firefox 
 
 
 ## Quand passer en bêta?
 Je propose ces critères, à toi de trancher :
-- [ ] les trois étapes ci-dessus réussissent sans ton aide ;
-- [ ] les fonctions manquantes sont faites ;
+- [x] les trois étapes ci-dessus réussissent sans ton aide ;
+- [x] les fonctions manquantes sont faites ;
 - [ ] Firefox et Safari sur iPhone sont testés ;
 - [ ] le guide utilisateur (#3) existe ;
 - [ ] le format est prêt à être figé.
