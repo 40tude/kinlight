@@ -145,7 +145,7 @@ Here is the whole story with two people who are far from each other. Mary is the
 The numbers are those of the diagram above.
 
 1. Mary sends this file to Bob, by email for example. He cannot read anything in it. It only gives him the page and the identity of the vault.
-2. Bob opens the file, presses **Send my invitation code**, then **Draw my passphrase**.
+2. Bob opens the file, presses **Send my invitation code**.
 3. The page draws **his passphrase, 6 secret words**. He writes them down and types them back. Mary never knows them.
 4. The page turns his passphrase into a pair of keys, one secret and one public.
 5. The page shows an **invitation code**, which carries the public key. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
@@ -178,14 +178,21 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 ### Choices made in the invitation screens
 
-**Where a guest proves who they are (decided on 2026-12-20).** Bob wrote down his 6 words, sent the code and closed the page. Mary calls to compare the control words. In real tests, people opened the file again, pasted their passphrase in the first field and read "Wrong passphrase": the way through was a button "Start" that they did not connect with the call. So the lock screen now has **Open the vault**, then **Confirm your identity with the owner** with its two steps: **Send my invitation code** and **Prove my identity**. The second one asks for the 6 words and shows the 4 control words, then what happens next: open the new vault, and only then delete this file. The code screen shows no control words. A wrong passphrase also points to **Prove my identity**, with the same text for everybody. Other solutions were rejected:
+**Where a guest proves who they are (decided on 2026-12-20).** Bob wrote down his 6 words, sent the code and closed the page. Mary calls to compare the control words. In real tests, people opened the file again, pasted their passphrase in the first field and read "Wrong passphrase": the way through was a button "Start" that they did not connect with the call. So the lock screen now has **Open the vault**, then **Confirm your identity with the owner** with its two steps: **Send my invitation code** and **Prove my identity**. The second one asks for the 6 words and shows the 4 control words, then what happens next: open the new vault, and only then delete this file. Under them, **Show my invitation code** is the way back to the code. The code screen shows no control words. A wrong passphrase also points to **Prove my identity**, with the same text for everybody. Other solutions were rejected:
 
 - Two buttons both called **Start**: Mary cannot say on the phone which one to press.
 - A button or a screen that appears after the failure: one sentence in the message is enough, with Mary on the phone.
 - The block of the guest first: it serves once, the vault is opened many times.
 - Asking first "are you invited?": one more click for everybody, also on the day when the vault is really needed.
 
-**The guest's screens (decided on 2026-12-17).** Bob sends his code and closes the vault. Mary calls three weeks later. Bob reopens the vault, presses **Prove my identity**, types his 6 words and finds his 4 control words: no page has to stay open. So the screens announce the whole story first (screen 2: passphrase, invitation code, control words, new vault), and the code screen lists what to do in the order Bob lives it: send, close but keep the file, come back at the call, open the new vault and delete the first one. Since 2026-12-20 the control words are no longer on the code screen: the same code screen is shown when Bob comes back to send his code again. The check screen keeps its own warning (`invite.check_warning`), which repeats the shorter one of the passphrase screen (`invite.warning`). The hint in the passphrase field is a `data-placeholder` attribute, 14 px, and fits on 360 px. The vault version sits under the two blocks, outside of them. The pale blue stays for the control words only (spec I-09).
+**The guest's screens (decided on 2026-12-20).** People do not read. **Send my invitation code** now leads straight to the 6 words: the screen that announced the whole story first is gone. The code screen keeps three short lines: send this code, close but keep this file, press **Prove my identity** when the owner calls. What happens to the new vault is said later, under the control words. No page has to stay open: Bob comes back three weeks later, types his 6 words and finds the same code and control words.
+
+- **Trap: step 1 always draws a new passphrase.** A Bob who presses it again has two papers, and the code he already sent belongs to the first one. So the way back to the code is **Prove my identity**, then **Show my invitation code**. Rejected: a button "I already have my passphrase on paper" on the passphrase screen, one more choice to read before having any words.
+- The passphrase screen of a guest has a **Back** button: without it, a press by mistake leaves only a reload.
+- The check screen keeps its own warning (`invite.check_warning`), which repeats the shorter one of the passphrase screen (`invite.warning`).
+- The hint "No passphrase yet?" names the button. It is inside the field on a computer and under it on a phone (`app.js`), where it would be cut off.
+- On a computer, the check screen puts the cursor in the field. On a phone, only a returning guest gets that, because the keyboard hides the text.
+- The vault version sits under the two blocks, outside of them. The pale blue stays for the control words only (spec I-09).
 
 **Entries that nobody sees.** The vault of Mary has three entries: bank, phone, surprise. She adds Bob, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Bob. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
 
@@ -318,7 +325,7 @@ In `app.js`, `session` describes the opened vault. `session.changed` says that s
 
 ### How one screen serves the owner and the guest
 
-Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for four cases: `create` (the owner), `invite` (a guest), `comeBack` (a guest who sends the code again) and `prove` (a guest on the phone with the owner, who gets the control words). In the last two cases the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
+Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for three cases: `create` (the owner), `invite` (a guest) and `prove` (a returning guest, who gets the control words and can see the code again). In the last case the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
 
 ### Why the page reopens the last saved vault
 

@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-20
-**Current phase:** V1 alpha (`v1.0.0-alpha.6`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.7`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -98,6 +98,20 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - **Decided (author).** iPhone and iPad are not supported in V1: use a computer or an Android phone. Instead of a
   blank page, the file says so. Rejected for now: a hosted page (no server) and a native app. Spec C-03.
   Tried on an iPhone on 2026-12-20: the preview shows the message.
+
+## Decided on 2026-12-20 (less to read, after the alpha session)
+
+Example: Bob presses **Send my invitation code** and gets a screen of text that he does not read, with three buttons.
+
+- "Check your copy": on a computer the cursor is in the field, for the owner and for a guest. Typing stays hidden.
+- Lock screen hint: `No passphrase yet? Press "Send my invitation code"` instead of "See below". Inside the field on a computer,
+  under it on a phone, where it would be cut off.
+- The screen "Your invitation" is gone: the button leads to the 6 words, which have a **Back** button.
+- Code screen, 3 lines: send this code; close but keep this file; when the owner calls, press "Prove my identity".
+- The way back to the code is "Prove my identity", then **Show my invitation code**. "I already have my passphrase on
+  paper" is gone, because step 1 draws a new passphrase. Known limit: nothing tells Bob that his code is there.
+  Rejected: keeping the button on the passphrase screen.
+- Coded and checked in headless Chrome (computer and 360 px). Not tried by hand yet. Tagged `v1.0.0-alpha.7`.
 
 ## Decided on 2026-12-20 (the list of entries)
 
@@ -378,6 +392,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v1.0.0-alpha.7`.
 - 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
 - 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.
 - 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.

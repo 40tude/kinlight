@@ -25,7 +25,8 @@
       <form id="unlock-form" autocomplete="off">
         <h2 data-text="unlock.title"></h2>
         <label for="passphrase" data-text="unlock.passphrase"></label>
-        <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="unlock-status" data-placeholder="unlock.hint">
+        <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="passphrase-hint unlock-status" data-placeholder="unlock.hint">
+        <p id="passphrase-hint" class="muted"></p>
         <label class="check"><input id="show-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
         <button id="unlock-button" type="submit" data-text="unlock.open"></button>
         <p id="unlock-status" class="status" role="status"></p>
@@ -36,6 +37,7 @@
       <h2 class="first" data-text="invite.identity_title"></h2>
       <h3 data-text="invite.step_code"></h3>
       <button id="invite-start" type="button" class="secondary" data-text="invite.send_code"></button>
+      <p id="invite-status" class="status" role="status"></p>
       <h3 data-text="invite.step_prove"></h3>
       <button id="prove-start" type="button" class="secondary" data-text="invite.prove"></button>
     </div>
@@ -57,23 +59,6 @@
       <button type="submit" data-text="create.continue"></button>
     </form>
 
-    <div id="invited-step" hidden>
-      <h2 tabindex="-1" data-text="invite.welcome_title"></h2>
-      <p data-text="invite.welcome_intro"></p>
-      <ol>
-        <li data-text="invite.welcome_passphrase"></li>
-        <li data-text="invite.welcome_code"></li>
-        <li data-text="invite.welcome_words"></li>
-        <li data-text="invite.welcome_vault"></li>
-      </ol>
-      <p id="invited-status" class="status" role="status"></p>
-      <div class="actions">
-        <button id="draw-passphrase" type="button" data-text="invite.draw"></button>
-        <button id="have-written" type="button" class="secondary" data-text="invite.already_written"></button>
-        <button id="leave-invited" type="button" class="secondary" data-text="invite.back_short"></button>
-      </div>
-    </div>
-
     <div id="passphrase-step" hidden>
       <h2 tabindex="-1" data-text="create.passphrase_title"></h2>
       <p id="owner-name" class="muted"></p>
@@ -83,6 +68,7 @@
       <div class="actions">
         <button id="written" type="button" data-text="create.written"></button>
         <button id="change-name" type="button" class="secondary" data-text="create.change_name"></button>
+        <button id="leave-passphrase" type="button" class="secondary" data-text="invite.back_short"></button>
       </div>
     </div>
 
@@ -110,7 +96,6 @@
         <li data-text="invite.next_send"></li>
         <li data-text="invite.next_close"></li>
         <li data-text="invite.next_again"></li>
-        <li data-text="invite.next_new"></li>
       </ol>
       <div class="actions">
         <button id="leave-code" type="button" class="secondary" data-text="invite.back"></button>
@@ -129,6 +114,7 @@
       </ol>
       <div class="actions">
         <button id="leave-words" type="button" data-text="invite.done"></button>
+        <button id="show-code" type="button" class="secondary" data-text="invite.show_code"></button>
       </div>
     </div>
 

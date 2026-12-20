@@ -36,6 +36,7 @@ button:disabled { opacity: .55; cursor: wait; }
 /* Titles only take the focus so that screen readers announce a new screen. */
 h1:focus, h2:focus, p:focus, div:focus, form:focus { outline: none; }
 .status { min-height: 1.5em; margin: .75rem 0; }
+#invite-status:empty, #passphrase-hint:empty { min-height: 0; margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 #file-name, #delete-file .secret { font-size: .95rem; }
 .warning { border-left: .3rem solid var(--error); padding: .25rem 0 .25rem .75rem; font-weight: 600; }
@@ -53,7 +54,8 @@ details > .actions, details > .question { margin-top: 1.25rem; }
 .save-status ul { margin: 0 0 .5rem; padding-left: 1.5rem; }
 .drawn { font-size: 1.3rem; font-weight: 600; line-height: 1.7; padding: .75rem; border: 2px solid var(--ink); border-radius: .5rem; overflow-wrap: anywhere; }
 .or { margin: 0 0 .75rem; text-align: center; color: var(--muted); font-weight: 600; }
-/* Hint inside a field: readable on a phone, and short enough to fit in 360 px. */
+/* Hint inside a field, on a computer. On a phone the passphrase hint would be cut off: app.js puts it under the field. */
+#passphrase-hint { font-size: .9rem; }
 ::placeholder { color: var(--muted); opacity: 1; font-size: .9rem; }
 /* The passphrase, the invitation code and the control words must never look alike (spec I-09). */
 .code { font: 1rem/1.6 ui-monospace, Consolas, monospace; padding: .75rem; border: 1px dashed var(--field); border-radius: .5rem; background: var(--bg); overflow-wrap: anywhere; }
