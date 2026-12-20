@@ -57,7 +57,11 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   phone"). Not tried yet: the old Galaxy with the latest screens, a relative, a remote person.
 - Renaming, removing and the dropdown were checked in headless Chrome on 360 px on 2026-12-18: duplicate name,
   cancel, removal with and without an heir, a saved and an unsaved person, the refused save, 7 and 13
-  beneficiaries, search, and the saved file opened by a removed and a remaining person. Not tried by hand yet.
+  beneficiaries, search, and the saved file opened by a removed and a remaining person.
+- Fixed on 2026-12-20, after alpha.7: "Edit" on a beneficiary did nothing from 5 entries (`askEdit` read the list of
+  entries before it existed). The check of 2026-12-18 had not covered that case. Reproduced and checked in headless
+  Chrome with 3, 4 and 5 entries, then tried by hand. A file saved before the fix keeps the bug: it carries its own
+  page.
 
 - Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
   360 px screen, on 2026-12-18. Tagged `v1.0.0-alpha.5`. Hand tests to do are listed in
@@ -392,6 +396,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-20: Fixed "Edit" on a beneficiary with 5 entries or more, tried by hand. Diagrams checked, no change. No tag.
 - 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v1.0.0-alpha.7`.
 - 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
 - 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.

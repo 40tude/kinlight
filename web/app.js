@@ -832,7 +832,9 @@ function askEdit(person, show) {
   const before = entries.filter(({ visibleTo }) => visibleTo.includes(person.id)).map(({ id }) => id);
   const unseen = el("div", {});
   const warn = () => unseen.replaceChildren(...unseenWarning(choice.ticked(), person.id, "person.edit_unseen_fix"));
-  const choice = entries.length ? entryChoice(text("person.entries"), entries, before, () => choice && warn()) : undefined;
+  // A long list calls back while it is built, before `choice` has its value: `let` keeps that readable.
+  let choice;
+  choice = entries.length ? entryChoice(text("person.entries"), entries, before, () => choice && warn()) : undefined;
   const ticked = () => choice?.ticked() ?? [];
   const changed = () => first.value.trim() !== person.firstName || last.value.trim() !== person.lastName
     || ticked().join() !== before.join();
