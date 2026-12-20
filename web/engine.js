@@ -27,7 +27,7 @@ function startEngine(wasm) {
         }
         try {
           const { name, damagedCount } = view;
-          return { name, isOwner: false, damagedCount, entries: view.entries().map(readEntry) };
+          return { name, isOwner: false, damagedCount, entries: byTitle(view.entries().map(readEntry)) };
         } finally { view.free(); }
       } finally { vault.free(); }
     },
@@ -152,7 +152,7 @@ function startEngine(wasm) {
 /** Copies everything the owner sees, with the identifiers of the people who see each entry. */
 function readOwner(owner) {
   const beneficiaries = readBeneficiaries(owner);
-  const entries = owner.entries().map((entry) => ({ ...readEntry(entry), visibleTo: [] }));
+  const entries = byTitle(owner.entries().map((entry) => ({ ...readEntry(entry), visibleTo: [] })));
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   for (const person of beneficiaries) {
     for (const seen of owner.viewAs(person.id)) {
@@ -175,6 +175,12 @@ function readBeneficiaries(owner) {
     return { id, name, firstName, lastName };
   });
   return people.sort((a, b) => compare(a.lastName, b.lastName) || compare(a.firstName, b.firstName));
+}
+
+/** Sorts entries in the order of every list: by title, accents next to the plain letters (spec V-12). */
+function byTitle(entries) {
+  const { compare } = new Intl.Collator("en-US");
+  return entries.sort((a, b) => compare(a.title, b.title));
 }
 
 /** Copies an entry into a plain object, then wipes the original. */

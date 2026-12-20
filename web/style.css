@@ -72,6 +72,10 @@ ul.options { padding: 0 .5rem; }
 button.name { font-weight: 400; }
 button.name { flex: 1 1 12rem; text-align: left; color: var(--ink); background: transparent; border-color: transparent; }
 button.name[aria-expanded=true] { background: var(--tint); }
+/* Rows of a fixed height, so that --rows of them are in sight. */
+ul.entries { max-height: calc(var(--rows) * 2.75rem + 2px); margin: 0 0 .75rem; background: var(--card); }
+.entries li { margin: 0; }
+.entries button.name { width: 100%; min-height: 2.75rem; padding-top: .25rem; padding-bottom: .25rem; }
 .picker summary { font-weight: 400; min-height: 2.75rem; padding: .5rem 0; }
 /* 5 rows of 3rem. The scroll bar stays drawn: phones hide their own, and people miss the names below. */
 .options { max-height: 15.25rem; overflow-y: auto; border: 1px solid var(--line); border-radius: .5rem; padding: 0 .75rem; }

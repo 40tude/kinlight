@@ -111,6 +111,7 @@
   "vault.empty_owner": "There is no entry in your vault yet.",
   "vault.empty": "There is no entry for you in this vault.",
   "entry.list": "Entries",
+  "entry.count": "{count} entries",
   "entry.found": "{shown} of {count} entries",
   "entries.search": "Search a title",
   "entries.ticked": "{ticked} of {count} ticked",

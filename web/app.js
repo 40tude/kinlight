@@ -421,7 +421,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
-  session = { view, search: "", peopleOpen: false, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  session = { view, search: "", chosen: undefined, peopleOpen: false, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -450,7 +450,8 @@ async function lock() {
 /**
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
  * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
- * the last save went, `search` what is typed to filter the entries, `peopleOpen` whether the long list of
+ * the last save went, `search` what is typed to filter the entries, `chosen` the entry shown under their list and `choose`
+ * what shows another one (undefined with a few entries), `peopleOpen` whether the long list of
  * beneficiaries is unfolded, `editing` tells whether the open form of a person holds changes. Undefined
  * when the vault is locked.
  */
@@ -497,27 +498,49 @@ function showVault() {
   if (view.entries.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
-  const cards = view.entries.map((entry) => {
-    const card = entryCard(entry);
-    card.open = open.has(entry.id);
-    return { card, name: searchable(entry.title) };
-  });
-  if (cards.length >= ENTRY_SEARCH_FROM) parts.push(...entryFilter(cards));
-  else session.search = "";
-  parts.push(...cards.map(({ card }) => card));
+  session.choose = undefined;
+  if (view.entries.length >= ENTRY_SEARCH_FROM) parts.push(...entryList(view.entries));
+  else {
+    session.search = "";
+    parts.push(...view.entries.map((entry) => Object.assign(entryCard(entry), { open: open.has(entry.id) })));
+  }
   parts.push(el("p", { id: "open-version", className: "muted" }, versionText()));
   $("vault-screen").replaceChildren(...parts);
   $("vault-screen").hidden = false;
 }
 
-/** Returns the search field of the entries, and the line that counts what it found. */
-function entryFilter(cards) {
+/**
+ * Returns the entries as a list with a search field, one line each, and the chosen entry below it
+ * (spec V-12). `session.choose` chooses an entry from elsewhere.
+ */
+function entryList(entries) {
+  const below = el("div", {});
+  const rows = entries.map((entry) => {
+    const pick = button(entry.title, () => choose(session.chosen === entry.id ? undefined : entry.id), "name");
+    pick.dataset.entry = entry.id;
+    return { entry, pick, row: el("li", {}, pick), name: searchable(entry.title) };
+  });
+  // The card is built when chosen only: a password shown before is hidden again.
+  const choose = (id) => {
+    session.chosen = id;
+    for (const { entry, pick } of rows) pick.setAttribute("aria-expanded", String(entry.id === id));
+    const chosen = rows.find(({ entry }) => entry.id === id);
+    below.replaceChildren(...(chosen ? [Object.assign(entryCard(chosen.entry), { open: true })] : []));
+  };
+  session.choose = choose;
+  choose(session.chosen);
+
+  const list = el("ul", { className: "options entries" }, ...rows.map(({ row }) => row));
+  list.style.setProperty("--rows", ENTRY_ROWS_IN_SIGHT);
   const found = el("p", { className: "muted" });
   found.setAttribute("role", "status");
   const filter = (wanted) => {
-    for (const { card, name } of cards) card.hidden = !name.includes(wanted);
-    const shown = cards.filter(({ card }) => !card.hidden).length;
-    found.textContent = wanted ? text("entry.found", { shown, count: cards.length }) : "";
+    for (const { row, name } of rows) row.hidden = !name.includes(wanted);
+    const shown = rows.filter(({ row }) => !row.hidden).length;
+    list.hidden = shown === 0;
+    // No card for an entry that the search leaves out.
+    if (rows.some(({ entry, row }) => entry.id === session.chosen && row.hidden)) choose(undefined);
+    found.textContent = wanted ? text("entry.found", { shown, count: rows.length }) : text("entry.count", { count: rows.length });
   };
   const search = titleSearch(session.search, (wanted) => {
     session.search = search.value;
@@ -525,7 +548,7 @@ function entryFilter(cards) {
   });
   search.id = "entry-search";
   filter(searchable(session.search.trim()));
-  return [search, found];
+  return [search, found, list, below];
 }
 
 /** Shows every entry again, before the page points at some of them. */
@@ -538,11 +561,22 @@ function clearEntrySearch() {
 
 const cardOf = (id) => [...$("vault-screen").querySelectorAll("details[data-id]")].find((card) => card.dataset.id === id);
 
-/** Opens the card of an entry and puts the focus on it. */
-function showEntry(id) {
+/** Puts the focus on an entry, with its card open unless `open` is false. */
+function showEntry(id, { open = true } = {}) {
+  if (session.choose) {
+    const pick = [...$("vault-screen").querySelectorAll("[data-entry]")].find((node) => node.dataset.entry === id);
+    if (pick.parentElement.hidden) clearEntrySearch();
+    session.choose(open ? id : undefined);
+    const list = pick.closest("ul");
+    list.scrollTop += pick.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (!open) {
+      pick.focus();
+      pick.scrollIntoView({ block: "center" });
+      return;
+    }
+  }
   const card = cardOf(id);
-  if (card.hidden) clearEntrySearch();
-  card.open = true;
+  card.open = open;
   card.querySelector("summary").focus();
   card.scrollIntoView({ block: "center" });
 }
@@ -675,7 +709,9 @@ function showRefusal({ message, entryIds }) {
   } else if (message === "orphan_entries") {
     const titles = session.view.entries.filter(({ id }) => entryIds.includes(id)).map(({ title }) => el("li", {}, title));
     clearEntrySearch();
-    for (const id of entryIds) cardOf(id).open = true;
+    // The message names them all. A long list shows one at a time.
+    if (session.choose) session.choose(entryIds[0]);
+    else for (const id of entryIds) cardOf(id).open = true;
     showSaveStatus(true, text("vault.save_orphans"), el("ul", {}, ...titles), text("vault.save_orphans_fix"));
   } else {
     showSaveStatus(true, text("vault.unexpected"));
@@ -973,8 +1009,10 @@ function searchField(labels, more) {
 
 // ---------- choice of entries ----------
 
-/** From this number of entries, they are in a list with a search field (spec V-11, F-46). */
+/** From this number of entries, they are in a list with a search field (spec V-11, V-12, F-46). */
 const ENTRY_SEARCH_FROM = 5;
+/** Rows that the list of the vault screen shows before it scrolls. Change it here only. */
+const ENTRY_ROWS_IN_SIGHT = 5;
 /** Titles that a warning names before it only counts the others. */
 const TITLES_NAMED = 5;
 
@@ -1359,12 +1397,12 @@ function editEntry(entry) {
   else $("entry-title").focus();
 }
 
-/** Goes back to the vault, on the entry that was edited when there is one. */
-function closeEntryForm(id = editedId) {
+/** Goes back to the vault, on the entry that was edited or added when there is one. */
+function closeEntryForm(id = editedId, { open = true } = {}) {
   $("entry-screen").hidden = true;
   clearEntryForm();
   showVault();
-  if (id) showEntry(id);
+  if (id) showEntry(id, { open });
   else $("vault-screen").querySelector("h1").focus();
 }
 
@@ -1382,7 +1420,8 @@ async function submitEntry(event) {
   }
   session.view = result.view;
   markChanged();
-  closeEntryForm(result.id);
+  // A new entry arrives closed: its owner has just typed what it holds.
+  closeEntryForm(result.id, { open: Boolean(editedId) });
 }
 
 function passwordField(password) {
