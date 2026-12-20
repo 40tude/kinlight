@@ -31,10 +31,12 @@ Status: open
 
 ## Interface
 
+* Do we need the button "We are in the same room?" 
+    * We should simplify the process if both person are in the same room
 * Edit/View button over Note
 * Should we say "Note" or "My notes"? Just to make sure user understand he can type his own notes?
-    * What happen his the beneficiary receive a new vault? Does he loose his notes? 
-* Favicon.
+    * What happen if a beneficiary receive a new vault? Does he loose his notes? 
+* Favicon missing?
 * Don't make me think principles? 
 * Nudge: congratulate, encourage the user after the 6 words are copied correctly.
 
