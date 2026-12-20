@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-20
-**Current phase:** V1 alpha (`v1.0.0-alpha.5`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (`v1.0.0-alpha.6`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -65,8 +65,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - On 2026-12-20, after alpha.5: new lock screen with "Prove my identity", and the entries shown as a list from 5.
   Checked in headless Chrome (computer and 360 px). The list was tried by hand on a PC and adjusted (5 rows, a new
   entry arrives closed, search). The new guest screens were tried by hand and accepted. The last screen of the
-  creation is shorter ("Your vault is saved"). Still to try by hand: the last fix of the search and the iPhone
-  message. No tag.
+  creation is shorter ("Your vault is saved"). The iPhone message was tried on an iPhone, and the search of the list
+  by hand on a PC. Tagged `v1.0.0-alpha.6`.
 
 ## Next (V1)
 
@@ -97,7 +97,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   author.
 - **Decided (author).** iPhone and iPad are not supported in V1: use a computer or an Android phone. Instead of a
   blank page, the file says so. Rejected for now: a hosted page (no server) and a native app. Spec C-03.
-  Left: try the message in the iPhone preview.
+  Tried on an iPhone on 2026-12-20: the preview shows the message.
 
 ## Decided on 2026-12-20 (the list of entries)
 
@@ -381,6 +381,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
 - 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.
 - 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.
+- 2026-12-20: Hand tests passed (guest screens, list and search, iPhone message). Tag `v1.0.0-alpha.6`.
 - 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
 - 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
 - 2026-12-18: Tag `v1.0.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.
