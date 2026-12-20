@@ -396,6 +396,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-20: Author confirms that `v1.0.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).
 - 2026-12-20: Fixed "Edit" on a beneficiary with 5 entries or more, tried by hand. Diagrams checked, no change. No tag.
 - 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v1.0.0-alpha.7`.
 - 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
