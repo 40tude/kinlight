@@ -11,14 +11,14 @@ Status: open
 
 Pour tes tests, plus tard, avec un coffre neuf sur le S25 :
 
-- [ ] Invite au moins 5 personnes (le PC peut les jouer) pour voir la liste déroulante. Vérifie que l'ascenseur reste affiché.
-- [ ] Retire une personne qui est seule à voir une entrée, donne cette entrée à une autre, puis Save.
-- [ ] Vérifie que la page nomme bien les personnes à qui envoyer le nouveau fichier.
-- [ ] Renomme quelqu'un et regarde le tri "NOM, Prénom".
+- [x] Invite au moins 5 personnes (le PC peut les jouer) pour voir la liste déroulante. Vérifie que l'ascenseur reste affiché.
+- [x] Retire une personne qui est seule à voir une entrée, donne cette entrée à une autre, puis Save.
+- [x] Vérifie que la page nomme bien les personnes à qui envoyer le nouveau fichier.
+- [x] Renomme quelqu'un et regarde le tri "NOM, Prénom".
 
 ## Plan for alpha.5
 
-Approved on 2026-12-18. One commit per step, push at the end. Tag `v0.1.0-alpha.5` waits for hand tests or an explicit go.
+Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.5` waits for hand tests or an explicit go.
 
 | Step | Items | Work | Done |
 |---|---|---|---|

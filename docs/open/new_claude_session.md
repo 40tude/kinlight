@@ -7,6 +7,6 @@
 - Pour un choix de conception : d'abord un scénario concret, puis la règle proposée et les options rejetées.
 - Pour un écran ou un parcours : un dessin en mode texte et le déroulé étape par étape.
 - Réponses courtes et claires, en français.
-- À la fin mettre à jour STATUS.md, DEVELOPERS.md
+- À la fin mettre à jour STATUS.md, DEVELOPERS.md, ROADMAP.md... Vérifier si les .drawio de assets/ sont toujours à jour
 
 Sujet de cette session : <à compléter, ou supprimer cette ligne>
