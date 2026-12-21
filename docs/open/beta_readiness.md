@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-21 : Version names decided: `1.0.0` became `0.1.0` everywhere; real data and the freeze of the format come with `0.1.0`.
 * 2026-12-20 : Feedback of the author: a lost passphrase is not recoverable, changes reach people only with a new
   file, iPhone is settled. Decision 3 closed.
 * 2026-12-20 : Initial document: full review of the spec, the code, the test notes and the open issues.
@@ -13,7 +14,7 @@ Status: open
 What must be built and tested before Kinlight goes to people whom nobody helps? The decisions are listed in
 section F and are meant to be taken one at a time.
 
-State reviewed: commit `bb2298b`, four commits after tag `v1.0.0-alpha.7`, clean tree. On 2026-12-20,
+State reviewed: commit `bb2298b`, four commits after tag `v0.1.0-alpha.7`, clean tree. On 2026-12-20,
 `cargo test --workspace` (86 tests), `cargo clippy` and `node test-vectors/v1/decode.mjs` pass. The page was
 reviewed by reading its code, not by running it.
 
@@ -102,7 +103,7 @@ reviewed by reading its code, not by running it.
 | Tickable procedures | Not met | Remove from the beta criteria (decision 4) |
 | Firefox and Safari on macOS | Not met | Keep. Safari needs access to a Mac |
 | User guide (#3) | Not met | Keep, after the vocabulary |
-| Format ready to be frozen | Not met, and not defined | Modify, see the checklist below |
+| Format ready to be frozen | Not met, and not defined | Modify: frozen at the release `0.1.0` (decided on 2026-12-21), see the checklist below |
 
 Proposed additions:
 
@@ -113,7 +114,7 @@ Proposed additions:
 
 "Format ready to be frozen" would mean:
 
-* Every field needed by `v1.0.0` is decided, even if its screen comes later (criticality, "start here", 2FA).
+* Every field needed by `0.1.0` is decided, even if its screen comes later (criticality, "start here", 2FA).
 * Decided what an older program does with a field it does not know. Today it reads the vault, and a save
   drops the field.
 * The sample data is in English and the sample vault is regenerated (#1).
@@ -151,7 +152,7 @@ decision first and touches several layers.
 | "Start here" (E-02, F-22) | Workaround for the guide: an entry titled "0 - Start here" sorts first |
 | Preview "as" a beneficiary (V-07) | The core is ready |
 | Copy button for the control words (#4), diagram (#2), phone shortcut (#5) | #5 goes in the guide |
-| Beneficiary notes, criticality, templates, dependencies, 2FA and devices, assistants, CSV import, printout | Decide first whether any belongs to `v1.0.0` (decision 1) |
+| Beneficiary notes, criticality, templates, dependencies, 2FA and devices, assistants, CSV import, printout | Decide first whether any belongs to `0.1.0` (decision 1) |
 | Automatic lock after idle time | Not in the spec. Today an open vault stays open |
 
 ## D. Tests before the beta
@@ -213,15 +214,15 @@ No help given. Write down the time, the mistakes and every question asked.
 
 Each one is a proposal. Nothing here is decided.
 
-### 1. Which "M" requirements belong to `v1.0.0`?
+### 1. Which "M" requirements belong to `0.1.0`?
 
 Example: Mary reads the spec and expects a "Where to start" page and a note per entry. The page has neither.
 
-Proposed rule: `v1.0.0` is what works today plus sections C "Must have" and "Should have". F-10, F-11, F-21,
-F-22, F-30, F-31, E-02 and B-01 to B-04 are moved after `v1.0.0` in the spec.
+Proposed rule: `0.1.0` is what works today plus sections C "Must have" and "Should have". F-10, F-11, F-21,
+F-22, F-30, F-31, E-02 and B-01 to B-04 are moved after `0.1.0` in the spec.
 
 Rejected: building them all before the beta (months of screens before any feedback). Leaving the spec as it
-is (nobody can say when `v1.0.0` is complete).
+is (nobody can say when `0.1.0` is complete).
 
 ### 2. How does a vault get a newer page?
 
@@ -268,7 +269,7 @@ Browser storage (unreliable for a local file, lost when the file or the device c
 
 Example: a visitor saw the paper of Mary.
 
-Proposed rule: after the beta, before `v1.0.0`: draw, write, type back, save. The page says that older files
+Proposed rule: after the beta, before `0.1.0`: draw, write, type back, save. The page says that older files
 still open with the old passphrase. The guide says it meanwhile.
 
 Rejected: dropping it from the spec (the only answer would be a new vault and new invitations).
@@ -277,7 +278,7 @@ Rejected: dropping it from the spec (the only answer would be a new vault and ne
 
 Example: a friend of a friend finds Kinlight and fills it with real bank passwords.
 
-Proposed rule: "Test version 1.0.0-beta.1. Use fake data only." under the lock screen and the creation screen,
+Proposed rule: "Test version 0.1.0-beta.1. Use fake data only." under the lock screen and the creation screen,
 and a GitHub release that holds the creator file and its checksum.
 
 Rejected: a notice in the release text only (the file travels without it).

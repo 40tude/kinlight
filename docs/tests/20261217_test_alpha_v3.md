@@ -10,7 +10,7 @@ Status: open
 
 ## Ce que « alpha » veut dire ici
 - **Qui** : toi d'abord, puis 2 ou 3 proches que tu accompagnes.
-- **Données fausses uniquement** : le format n'est pas figé avant `v1.0.0`. Un coffre créé aujourd'hui pourrait ne plus s'ouvrir avec une version suivante, et il n'y a pas eu d'audit.
+- **Données fausses uniquement** : le format n'est pas figé avant `0.1.0`. Un coffre créé aujourd'hui pourrait ne plus s'ouvrir avec une version suivante, et il n'y a pas eu d'audit.
 - **Il manque encore des fonctions** : renommer ou retirer un bénéficiaire, remplacer une phrase de passe perdue, cocher les étapes d'une procédure.
 
 ## Dans quel ordre
@@ -73,4 +73,4 @@ Je propose ces critères, à toi de trancher :
 - [ ] le guide utilisateur (#3) existe ;
 - [ ] le format est prêt à être figé.
 
-La bêta irait à des gens que tu n'accompagnes pas. Les vraies données attendraient `v1.0.0`.
+La bêta irait à des gens que tu n'accompagnes pas. Les vraies données attendraient `0.1.0` (la première release).

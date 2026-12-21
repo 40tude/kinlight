@@ -381,7 +381,59 @@ It means that the file format changed, and that vaults already saved may no long
 cargo run -p kinlight-core --example make_test_vectors -- test-vectors/v1
 ```
 
-After the `v1.0.0` release, the `kinlight-v1` format must not change any more.
+From release `0.1.0`, the `kinlight-v1` format must not change any more (see "Versioning").
+
+## Versioning
+
+Decided on 2026-12-21. Kinlight follows [Semantic Versioning](https://semver.org), with a 0.x phase before `1.0.0`.
+
+### Three numbers, not to be mixed
+
+| Number | Example | Says | Where |
+|---|---|---|---|
+| Version of the program | `0.1.0-alpha.8` | Which Kinlight this is | `version` in `[workspace.package]` of `Cargo.toml`, then the git tag `v0.1.0-alpha.8` |
+| Format of the file | `kinlight-v1` | Which files a program can read | Inside every vault, `docs/FORMAT-v1.md` |
+| Version of the content | `20261216_112543` | Which save is the newest | Inside every vault and in its file name |
+
+"V(-1)", "V0" and "V1" name the generations of the project (and `kinlight-v1` the format): they are not release numbers.
+
+### The scheme
+
+| Version | Meaning |
+|---|---|
+| `0.1.0-alpha.N` | Alphas on the way to the first release. Fake data only. The counter goes on from the first alpha |
+| `0.1.0-beta.N` | Betas on the way to the same release. Fake data only, given to people whom nobody helps |
+| `0.1.0` | The first release. Real data is allowed, so the format is frozen |
+| `0.2.0`, `0.3.0`, up to `0.99.0` | One minor version per main feature of `docs/ROADMAP.md` |
+| `0.3.1` | A fix only, no new feature |
+| `1.0.0` | A promise, defined by criteria written in `docs/ROADMAP.md`. It is not the first release |
+
+A suffix says which release the program leads to: `0.1.0-alpha.8` is an alpha of `0.1.0`. Numbers compare as numbers, so `0.10.0` comes after `0.9.0`.
+
+### Rules
+
+- The version is written once, in `Cargo.toml`. It is the version being prepared. Change it before the commit that you tag, and run `cargo build --workspace` so that `Cargo.lock` follows.
+- A tag is the name of the version with a `v` in front, on the commit that carries it. Tags are annotated.
+- Each tag has a line in the log of `docs/STATUS.md`.
+
+```powershell
+git tag -a v0.1.0-alpha.8 -m "alpha.8: what changed in one line"
+git push origin v0.1.0-alpha.8
+```
+
+### Example
+
+Mary's friend asks which Kinlight he has. The page shows `0.1.0-beta.2`: a beta of the first release, so fake data only. After the first release, `0.1.0`, a page showing `0.4.0` has the four features that came after it. Showing the number in the page is a task of `docs/ROADMAP.md`.
+
+### Rejected
+
+- **`YY.MM` (26.12, 27.04).** It needs a release calendar, and there is none, and there will not be one.
+- **A plain counter (1, 2, 3).** It says neither the stage nor the size of the change.
+- **Calling the first release `1.0.0`.** It would be presumptuous: `1.0.0` has to be earned.
+
+### Old tags
+
+On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `v0.1.0-alpha.7`, on the same commits. They were named for the first release when the project did not have this scheme. `proto-v-1` and `proto-v0` stay as they are: they are prototypes, not releases.
 
 ## Common tasks
 

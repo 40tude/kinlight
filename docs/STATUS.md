@@ -3,8 +3,8 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-20
-**Current phase:** V1 alpha (`v1.0.0-alpha.7`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Last update:** 2026-12-21
+**Current phase:** V1 alpha (last tag `v0.1.0-alpha.7`, `Cargo.toml` says `0.1.0-alpha.8`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -64,13 +64,13 @@ update it (and commit) at the end. Keep it short: move old details to the log.
   page.
 
 - Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
-  360 px screen, on 2026-12-18. Tagged `v1.0.0-alpha.5`. Hand tests to do are listed in
+  360 px screen, on 2026-12-18. Tagged `v0.1.0-alpha.5`. Hand tests to do are listed in
   `docs/tests/20261218_test_alpha_v4.md`.
 - On 2026-12-20, after alpha.5: new lock screen with "Prove my identity", and the entries shown as a list from 5.
   Checked in headless Chrome (computer and 360 px). The list was tried by hand on a PC and adjusted (5 rows, a new
   entry arrives closed, search). The new guest screens were tried by hand and accepted. The last screen of the
   creation is shorter ("Your vault is saved"). The iPhone message was tried on an iPhone, and the search of the list
-  by hand on a PC. Tagged `v1.0.0-alpha.6`.
+  by hand on a PC. Tagged `v0.1.0-alpha.6`.
 
 ## Next (V1)
 
@@ -80,6 +80,16 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-21 (version names)
+
+Written in `docs/DEVELOPERS.md`, "Versioning". Example: the page shows `0.1.0-beta.2`, so a tester knows it is a beta of the first release and uses fake data only.
+
+- Semantic Versioning: `0.1.0-alpha.N`, `0.1.0-beta.N`, then the release `0.1.0`, then `0.2.0` up to `0.99.0` (one minor version per main feature), `1.0.0` only when criteria written in the roadmap are met. A fix alone is a patch, such as `0.3.1`.
+- **Real data is allowed from `0.1.0`, so the format is frozen at `0.1.0`** (it was `1.0.0` before). Before that, fake data only.
+- Old tags `v1.0.0-alpha.1` to `7` were renamed `v0.1.0-alpha.1` to `7`, same commits. `Cargo.toml` is at `0.1.0-alpha.8`.
+- Rejected: `YY.MM` (no release calendar), a plain counter, calling the first release `1.0.0`.
+- To do: show the program version in the page (next to "test version, fake data only"), and write `docs/ROADMAP.md`: one line per feature, with its version.
 
 ## Decided on 2026-12-20 (lost passphrase, new versions, iPhone)
 
@@ -125,7 +135,7 @@ Example: Bob presses **Send my invitation code** and gets a screen of text that 
 - The way back to the code is "Prove my identity", then **Show my invitation code**. "I already have my passphrase on
   paper" is gone, because step 1 draws a new passphrase. Known limit: nothing tells Bob that his code is there.
   Rejected: keeping the button on the passphrase screen.
-- Coded and checked in headless Chrome (computer and 360 px). Not tried by hand yet. Tagged `v1.0.0-alpha.7`.
+- Coded and checked in headless Chrome (computer and 360 px). Not tried by hand yet. Tagged `v0.1.0-alpha.7`.
 
 ## Decided on 2026-12-20 (the list of entries)
 
@@ -150,7 +160,7 @@ passphrase": the testers did not find that they had to press **Start** further d
 
 ## Decided on 2026-12-18 (feedback from the hand tests of alpha.4)
 
-Details and reasons for each item (F1 to F9): `docs/tests/20261218_test_alpha_v4.md`. Planned for `v1.0.0-alpha.5`.
+Details and reasons for each item (F1 to F9): `docs/tests/20261218_test_alpha_v4.md`. Planned for `v0.1.0-alpha.5`.
 
 - **Invitation code.** Example: Mary selects the code in a mail and takes a line break with it. The field drops what
   cannot be seen and shows the clean code; a word, a second code or a changed character is refused with the reason.
@@ -253,12 +263,12 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 
 ## Decided on 2026-12-17 (alpha)
 
-- **Alpha starts with `v1.0.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
+- **Alpha starts with `v0.1.0-alpha.1`.** For the first time, the whole story works: create, fill in, invite, open.
   What is left to check needs real devices and real people.
 - **Who and how.** The author alone first (PC and old Galaxy), then a relative in the same room, then a relative
   on the phone. The steps of the first day are in `docs/tests/20261217_test_alpha_v3.md` (in French).
-- **Fake data only.** The format is not frozen before `v1.0.0`. Example: a vault filled today with real passwords
-  might not open with a later version. Real data waits for `v1.0.0`.
+- **Fake data only.** The format is not frozen before `0.1.0`. Example: a vault filled today with real passwords
+  might not open with a later version. Real data waits for `0.1.0` (decided on 2026-12-21; it was `1.0.0`).
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
   removing a beneficiary and tickable procedures are done (replacing a lost passphrase was dropped on 2026-12-20); Firefox and Safari on
   macOS are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
@@ -405,32 +415,33 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
   file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.
 - Beta without a preliminary user guide?
-- What "the format is ready to be frozen" means.
+- What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
 
 ## Log
 
+- 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.
 - 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
-- 2026-12-20: Author confirms that `v1.0.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).
+- 2026-12-20: Author confirms that `v0.1.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).
 - 2026-12-20: Fixed "Edit" on a beneficiary with 5 entries or more, tried by hand. Diagrams checked, no change. No tag.
-- 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v1.0.0-alpha.7`.
+- 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v0.1.0-alpha.7`.
 - 2026-12-20: iPhone: the mail preview runs no JavaScript. A Shortcuts workaround works but is not acceptable for users. iPhone and iPad left out of V1; the blank page is replaced by a message.
 - 2026-12-20: From 5 entries, the vault screen is a list sorted by title. Tried by hand on a PC, then adjusted.
 - 2026-12-20: Real tests: a guest who comes back was stuck on the lock screen. New lock screen, "Prove my identity", control words only at the second visit. Checked in headless Chrome (computer and 360 px), not tried by hand; no tag yet.
-- 2026-12-20: Hand tests passed (guest screens, list and search, iPhone message). Tag `v1.0.0-alpha.6`.
-- 2026-12-19: Tag `v1.0.0-alpha.5` on `21b54e2`.
+- 2026-12-20: Hand tests passed (guest screens, list and search, iPhone message). Tag `v0.1.0-alpha.6`.
+- 2026-12-19: Tag `v0.1.0-alpha.5` on `21b54e2`.
 - 2026-12-18: Feedback from hand tests coded for alpha.5: check of the invitation code, search and "Tick all" for many entries, "Edit" a beneficiary, folded list, smaller buttons on a computer.
-- 2026-12-18: Tag `v1.0.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.
+- 2026-12-18: Tag `v0.1.0-alpha.4` on `2670e2d`: rename and remove beneficiaries, dropdown of people, send reminder, names as "LAST, First", `entry` in the file format.
 - 2026-12-18: Three diagrams added to `encryption_flow.drawio` (which code runs what, from source to one file, life of a vault), shown in `docs/DEVELOPERS.md`, whose numbered list now follows the numbers of the first diagram.
 - 2026-12-18: The owner renames and removes beneficiaries; dropdown of people from 5; lists show "LAST, First"; after a save, the page names everyone whose view changed. Checked in headless Chrome, not tried by hand yet. Automated page tests: https://github.com/40tude/kinlight/issues/6
 - 2026-12-18: Alpha test 2 passed (owner on a Galaxy S25 Ultra, guest on a PC): add a person, save, send the new file, open it as the guest. It works, but handling files on the phone is painful. Next: test 3, with real people.
 - 2026-12-18: Five encryption diagrams in `docs/assets/encryption_flow.drawio` (source of truth: who does what, key chain, vault anatomy, invitation, save and the two vaults). `docs/assets/export_diagrams.ps1` rebuilds the `flow_NN_*.webp` images, which are shown in `docs/DEVELOPERS.md` and `docs/open/add_beneficiary.md`.
-- 2026-12-18: Renamed in the code and the sample vault: Pierre is now Bob RAZOWSKI (examples and tests), and `fiche` is now `entry` everywhere, file format included (`"entries"`, ids `e_...`, `kinlight-v1/entry/` in the authenticated data). Vaults saved before this date no longer open, which is allowed until `v1.0.0` (fake data only). Sample vault regenerated, passphrases unchanged.
+- 2026-12-18: Renamed in the code and the sample vault: Pierre is now Bob RAZOWSKI (examples and tests), and `fiche` is now `entry` everywhere, file format included (`"entries"`, ids `e_...`, `kinlight-v1/entry/` in the authenticated data). Vaults saved before this date no longer open, which is allowed until `0.1.0` (fake data only). Sample vault regenerated, passphrases unchanged.
 - 2026-12-18: `docs/` reorganized (see `docs/README.md`). The specification was translated to US English and renamed `docs/SPECIFICATION.md`; requirement ids and text keys are unchanged.
 
-- 2026-12-17: Tag `v1.0.0-alpha.3` on `d17e46f`: simpler guest screens, text-only entries, web address warning, fixes.
+- 2026-12-17: Tag `v0.1.0-alpha.3` on `d17e46f`: simpler guest screens, text-only entries, web address warning, fixes.
 - 2026-12-17: Bug fixed: the question "Lock and lose my changes" stayed on screen after a save. The vault screen is now drawn again after each save.
-- 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v1.0.0-alpha.2` set on them; `v1.0.0-alpha.1` stays on the commit before.
-- 2026-12-17: Alpha phase started, tag `v1.0.0-alpha.1`. Criteria for the beta decided.
+- 2026-12-17: The 5 guest screens written in the interface and checked on 360 px. Tag `v0.1.0-alpha.2` set on them; `v0.1.0-alpha.1` stays on the commit before.
+- 2026-12-17: Alpha phase started, tag `v0.1.0-alpha.1`. Criteria for the beta decided.
 - 2026-12-17: Invitation screens written and checked in headless Chrome: guest, owner, message after the save.
 - 2026-12-16: Invitation screens discussed step by step and decided.
 - 2026-12-16: The owner edits the entries, chooses who sees them and saves a new file. Rules for a late

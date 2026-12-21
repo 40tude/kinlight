@@ -2,7 +2,7 @@
 
 This page is enough to write a decoder without any Kinlight code. `test-vectors/v1/decode.mjs` is such a decoder, about 150 lines long, and `test-vectors/v1/` holds a sample vault with fake data.
 
-The format is not frozen until the `v1.0.0` tag.
+The format is not frozen until release `0.1.0` (see `docs/DEVELOPERS.md`, "Versioning").
 
 ## Terms
 

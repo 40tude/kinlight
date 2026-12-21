@@ -18,7 +18,7 @@ Pour tes tests, plus tard, avec un coffre neuf sur le S25 :
 
 ## Plan for alpha.5
 
-Approved on 2026-12-18. One commit per step, push at the end. Tag `v1.0.0-alpha.5` waits for hand tests or an explicit go.
+Approved on 2026-12-18. One commit per step, push at the end. Tag `v0.1.0-alpha.5` waits for hand tests or an explicit go.
 
 | Step | Items | Work | Done |
 |---|---|---|---|

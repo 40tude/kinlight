@@ -41,7 +41,7 @@ More information on this [page](https://www.40tude.fr/docs/04_windows/030_onedri
 
 ## Versions
 
-Milestones are git tags (`proto-v-1`, `proto-v0`, then `v1.0.0`...).
+Milestones are git tags (`proto-v-1`, `proto-v0`, then `v0.1.0-alpha.8`, `v0.1.0`...).
 The vault file format has its own identifier (`kinlight-v1`) stored in every vault.
 
 ## License

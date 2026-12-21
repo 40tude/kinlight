@@ -75,7 +75,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - `crates/kinlight-cli`: native independent decoder built from the same core.
 - `web/`: UI in plain HTML/CSS/JS (no framework). `xtask` inlines the WASM (base64) and
   the vault into **one** HTML file.
-- Versioning: milestones are git tags (`proto-v-1`, `proto-v0`, `v1.0.0`…). The format id
+- Versioning: milestones are git tags (`proto-v-1`, `proto-v0`, then `v0.1.0-alpha.8`, `v0.1.0-beta.1`, `v0.1.0`…, see
+  `docs/DEVELOPERS.md`, "Versioning"). The format id
   is stored in every vault. Vault content version = timestamp `YYYYMMDD_HHMMSS`.
 
 ## Vocabulary
