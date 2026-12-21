@@ -51,7 +51,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Owner (*Titulaire*) edits; beneficiaries (*Bénéficiaires*) read only.
 - Beneficiary requires NOM + Prénom. Cap `MAX_BENEFICIARIES = 999`; warn above 10.
 - A new beneficiary sees nothing by default; the owner ticks what each person sees.
-- Edit/delete beneficiaries and change passphrases are supported.
+- Edit and delete beneficiaries are supported. A lost passphrase is lost for good (owner or beneficiary): the
+  owner removes the person and invites them again.
 
 **Invitation (V1)**
 - The page draws the beneficiary's passphrase on their own device; the owner never knows it.

@@ -74,13 +74,23 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: replacing a lost passphrase and tickable
-   procedures.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-20 (lost passphrase, new versions, iPhone)
+
+- **A lost passphrase is lost for good**, for a beneficiary as for the owner. By design. Example: Bob loses his paper.
+  Nothing can give him back his access. Mary, if alive, removes him from the current vault and invites him again from
+  the start, then sends the new file. Rejected: "replace the passphrase" of a beneficiary. Spec I-05, V-08.
+- **A change reaches people only with a new file.** After a new entry, a changed password or a fixed bug, the owner
+  redistributes the vault; a beneficiary who did not receive it stays on the previous version. By design. Spec A-09.
+  This does not say how an owner gets a fixed page into an existing vault: see "Open decisions".
+- **iPhone and iPad: settled for now.** The file says to use a computer (PC or Mac) or an Android phone. A vault
+  received as an attachment is expected to open on a Mac; not tried yet.
 
 ## iPhone: findings of 2026-12-20
 
@@ -250,7 +260,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - **Fake data only.** The format is not frozen before `v1.0.0`. Example: a vault filled today with real passwords
   might not open with a later version. Real data waits for `v1.0.0`.
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
-  removing a beneficiary, replacing a lost passphrase and tickable procedures are done; Firefox and Safari on
+  removing a beneficiary and tickable procedures are done (replacing a lost passphrase was dropped on 2026-12-20); Firefox and Safari on
   macOS are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
   be frozen.
 
@@ -392,10 +402,14 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 - Vocabulary for the file, the screens and the invitation: proposal in `docs/open/add_beneficiary.md`, to validate before the interface changes.
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-
+- How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
+  file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.
+- Beta without a preliminary user guide?
+- What "the format is ready to be frozen" means.
 
 ## Log
 
+- 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
 - 2026-12-20: Author confirms that `v1.0.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).
 - 2026-12-20: Fixed "Edit" on a beneficiary with 5 entries or more, tried by hand. Diagrams checked, no change. No tag.
 - 2026-12-20: Alpha session: less to read for a guest (screen "Your invitation" removed, shorter code screen, clearer hint). Checked in headless Chrome, not tried by hand yet. Tag `v1.0.0-alpha.7`.

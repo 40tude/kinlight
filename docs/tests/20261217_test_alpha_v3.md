@@ -60,7 +60,7 @@ Status: open
 - [x] si elle essaie d'ouvrir le premier fichier avec sa phrase de passe ;
 - [x] si toi, après Save, tu envoies bien le **nouveau** fichier.
 
-**4. Plus tard** : Firefox, et Safari sur iPhone.
+**4. Plus tard** : Firefox, et Safari sur Mac. (iPhone et iPad : hors V1 depuis le 2026-12-20, la page le dit.)
  - [x] Voir modification car impossible d'ouvir simplement une PJ .html
  - [ ] Firefox 
 
@@ -69,7 +69,7 @@ Status: open
 Je propose ces critères, à toi de trancher :
 - [x] les trois étapes ci-dessus réussissent sans ton aide ;
 - [x] les fonctions manquantes sont faites ;
-- [ ] Firefox et Safari sur iPhone sont testés ;
+- [ ] Firefox et Safari sur Mac sont testés ;
 - [ ] le guide utilisateur (#3) existe ;
 - [ ] le format est prêt à être figé.
 

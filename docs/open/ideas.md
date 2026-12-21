@@ -15,9 +15,10 @@ Status: open
 * When carried out: move it to "Done" below, with the date and where to find the result.
 
 ## Guides
-
-* Start the Q&A.
-* Start the user guide (issue #3).
+* In DEVELOPERS.md, explain how the content of the vault is made "invisible". What makes it "visible" and how solid/secure is this option. What would it take to a hacker having the vault in its hands to crack it and make it visible?
+* Add TOC in DEVELOPERS
+* Create and start to write QA.md.
+* Create and start to write USERS.md (user guide, issue #3)
   * Insist: about 5 beneficiaries is the number to aim for.
   * Bank - My Bank
   * Bank - Swiss Bank

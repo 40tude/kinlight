@@ -6,7 +6,7 @@ Dec 16, 2026 · @Philippe BAUCOUR
 
 ## Status as of December 16, 2026: one file, several views
 
-Kinlight fits in **one single, self-contained, encrypted HTML file**: the data lives inside the page, which opens offline in any browser, phones included. Each person opens it with their own passphrase and sees only the entries meant for them. The V0 mockup passed the go/no-go grid on December 16, 2026.
+Kinlight fits in **one single, self-contained, encrypted HTML file**: the data lives inside the page, which opens offline in a web browser, on a computer or an Android phone (not on iPhone and iPad, see C-03). Each person opens it with their own passphrase and sees only the entries meant for them. The V0 mockup passed the go/no-go grid on December 16, 2026.
 
 **Chosen form factor**
 
@@ -288,7 +288,7 @@ The vault stays single, but each beneficiary sees only the entries that the owne
 - V-05 (M) One file for everyone, different views: each entry has its own key, stored in the "slot" of each authorized person (S-03). Done in V0. The old rule "one export per beneficiary" is abandoned.
 - V-06 (M) Accepted consequence of V-05: without a passphrase, one can count the people and the entries and estimate their size. Nothing else (titles, names, secrets) is readable.
 - V-07 (S) Summary table for the owner: who sees what. In V0: the Beneficiaries card shows the number of entries seen by each, and the owner can display the vault "as" a beneficiary.
-- V-08 (M) Beneficiaries identified by required LAST NAME and First name, Lists show "LAST, First" and are sorted by last name then first name, accented letters next to the plain ones (Évrard before Zola). Sentences, titles and the summary of a dropdown show "First LAST" (decided on December 18, 2026). Duplicate refused (case ignored). Add, edit, delete and change of passphrase. Renaming keeps the same passphrase, with no new invitation (decided on December 18, 2026). Done in V0; in V1, adding, editing and removing are done. "Edit" on a person changes their name and the entries they can see, with the same warning about entries that nobody would see as at the addition (decided on December 18, 2026).
+- V-08 (M) Beneficiaries identified by required LAST NAME and First name, Lists show "LAST, First" and are sorted by last name then first name, accented letters next to the plain ones (Évrard before Zola). Sentences, titles and the summary of a dropdown show "First LAST" (decided on December 18, 2026). Duplicate refused (case ignored). Add, edit and delete. A passphrase cannot be changed or replaced by the owner (I-05, decided on December 20, 2026). Renaming keeps the same passphrase, with no new invitation (decided on December 18, 2026). Done in V0; in V1, adding, editing and removing are done. "Edit" on a person changes their name and the entries they can see, with the same warning about entries that nobody would see as at the addition (decided on December 18, 2026).
 - V-09 (M) 999 beneficiaries at most (a single constant, MAX\_BENEFICIARIES, easy to adjust); warning above 10, where the risk of confusion grows. Done in V0 and V1.
 - V-10 (M) From 5 beneficiaries, each list of people to tick ("Visible to", and the heirs of V-03) becomes a multi-select dropdown, with scrolling; the people ticked stay visible in a summary ("3 people: ..."). The open list shows 5 names, with a scroll bar that stays drawn where the browser allows it, and says how many people there are when some are out of sight. From 11 beneficiaries, it also has a search field by last or first name. Below 5, the checkboxes stay in sight (decided on December 18, 2026). From 5, the "Beneficiaries" section of the owner is folded in the same way: a row shows a name, "Edit" and "Remove" appear on the chosen row only, and the form or the removal question is shown below the list (decided on December 18, 2026). Done in V1.
 - V-12 (M) The vault screen, for the owner and for a beneficiary: entries are sorted by title, accented letters next to the plain ones. From 5 entries, they are a list of one line each with the search field, 5 rows in sight (a single constant) and a scroll bar; the chosen entry is shown below the list. A new entry arrives closed; an edited one comes back open. No automatic groups: titles such as "Bank - ..." and the search do the job (decided on December 20, 2026).
@@ -325,7 +325,7 @@ Once the new file is open, the guest can delete the first one: it contains nothi
 - I-02 (M) Golden rule: the file and the passphrase never travel through the same channel.
 - I-03 (M) The invitation code may travel in clear; no technical term ("public key") in the interface. Done in V1.
 - I-04 (M) 4 control words derived from the code, shown on both sides, checked aloud. If they differ, the guest first checks their 6 words on their paper, without reading them out; if they still differ, stop. Done in V1.
-- I-05 (M) Lost passphrase: the beneficiary does a new invitation; the owner reinstates them at the next save.
+- I-05 (M) Lost passphrase, decided on December 20, 2026: it is lost for good, for a beneficiary as for the owner. This is by design: nobody can recover or replace it. An owner who is alive removes the person from the current vault, adds them again through the whole invitation procedure (new passphrase, new code, control words, entries ticked again), saves and sends the new file. Example: Bob loses his paper; Mary removes Bob, then Bob is invited as a new person. Rejected: a "new passphrase" action on an existing beneficiary. Done in V1.
 - I-06 (M) Passphrase generator: a single phrase of 6 words, in capitals, separated by hyphens, drawn from the English BIP-39 list (2048 words, 66 bits). Done in V1.
 - I-07 (C) Backup duplicate in an envelope at the notary.
 - I-08 (M) Real tests before freezing: a spouse in person, an elderly person guided over the phone; note the blockages and the time spent. In particular, measure the copying and typing of the 6 English words of the passphrase (S-04), and check that nobody confuses passphrase and control words (I-09).
@@ -362,7 +362,7 @@ The proposed principle: for each critical account, the tool computes a **cold ac
 
 ## 6. Architecture: one self-contained file
 
-The vault is a single self-contained HTML file: interface, decryption engine and encrypted data in the same page. It opens by double-click, offline, in any recent browser, phones included. There is no server, no hosting, no app to install.
+The vault is a single self-contained HTML file: interface, decryption engine and encrypted data in the same page. It opens by double-click, offline, in any recent browser, on computers and Android phones (not on iPhone and iPad, see C-03). There is no server, no hosting, no app to install.
 
 The owner opens the file with their passphrase, edits it, then saves: the page downloads a new file, which replaces the old one. They distribute identical copies; each beneficiary sees their own view there.
 
@@ -374,13 +374,14 @@ The owner opens the file with their passphrase, edits it, then saves: the page d
 - A-06 (C) Paper printout of the vital secrets only, for the notary or a bank safe.
 - A-07 (M) No Git, no branches, no account for anyone.
 - A-08 (M) The file is the only source of truth: the owner keeps the last saved file as the reference; there is no separate "source".
+- A-09 (M) A change reaches a person only with a new file, decided on December 20, 2026. A file never updates itself: after a save (new entries, a changed password, a fixed page), the owner distributes the new vault again. Until a beneficiary receives it, they keep the previous version and see the previous content. This is by design: no server, no synchronization. The page names the people to send it to (F-42).
 
 **Open points**
 
 - ??? How does the owner find their most recent reference copy (several files in Downloads, on OneDrive)? Is a filing instruction needed?
 - ??? Saving from a phone: downloading and reopening remain to be checked.
 - ??? File size limit (attachments would blow it up; some webmails refuse above 20 to 25 MB).
-- ??? Firefox, Safari and iOS: not tested (secure context required by WebCrypto, 64 MB of memory for Argon2id on an old phone).
+- ??? Firefox, and Safari on macOS: not tested (secure context required by WebCrypto, 64 MB of memory for Argon2id on an old phone). iPhone and iPad are not supported in V1 (C-03).
 
 ## 7. Security and cryptography
 
@@ -425,7 +426,7 @@ Rust libraries: `argon2`, `aes-gcm` and `sha2` (RustCrypto project), `x25519-dal
 
 **Open points**
 
-- Lost beneficiary passphrase: they do a new invitation and the owner reinstates them at the next save (I-05). ??? Later: duplicate in an envelope at the notary, Shamir secret sharing among beneficiaries (e.g. 2 of 3) for the owner's passphrase.
+- Lost passphrase: decided, it cannot be recovered (I-05, S-11). ??? Later: duplicate in an envelope at the notary, Shamir secret sharing among beneficiaries (e.g. 2 of 3) for the owner's passphrase.
 - ??? Threat model to write: theft of a USB stick or a phone, compromised mailbox, invitation code replaced on the way, malicious beneficiary who keeps an old copy, burglary at the notary.
 
 ## 8. Longevity, beneficiary ergonomics, constraints
@@ -493,7 +494,7 @@ The five prototype blockers are lifted, except the storage of beneficiary notes.
 
 - [x] Owner input: in the same file, edit mode opened by their passphrase (F-40).
 - [ ] Storage of the beneficiary's private notes (F-31).
-- [x] Lost beneficiary passphrase: new invitation (I-05); notary and Shamir later (section 7).
+- [x] Lost beneficiary passphrase: not recoverable; the owner removes the person and invites them again (I-05).
 - [x] Container format: in-house, documented, checked by an independent decoder (L-01, L-05).
 - [x] Parameters: Argon2id 64 MiB / 3 passes, AES-256-GCM, retained and frozen for V1 (S-01, S-02).
 

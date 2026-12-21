@@ -8,7 +8,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, edit and remove beneficiaries, search the entries, and save a new file. It cannot replace a lost passphrase yet.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, edit and remove beneficiaries, search the entries, and save a new file. A lost passphrase cannot be recovered or replaced, by design: the owner removes the person and invites them again.
 
 | Part | Role | State |
 |---|---|---|
@@ -321,7 +321,7 @@ The page never touches the vault itself. `app.js` sends each request to `engine.
 
 The engine keeps the opened `OwnerVault` in the worker, with the changes that are not saved yet. The page only has a copy of the entries, to show them. Each change goes to the engine first (`putEntry`, `removeEntry`, `setVisible`, `addBeneficiary`, `editBeneficiary`, `removeBeneficiary`, `acceptLoss`; `checkCode` changes nothing). **Lock** frees the vault in the engine and removes every entry from the page.
 
-In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry, of a new beneficiary or of an edited one (`session.editing`). Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning, and Safari on iPhone does not show it.
+In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry, of a new beneficiary or of an edited one (`session.editing`). Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning.
 
 ### How one screen serves the owner and the guest
 

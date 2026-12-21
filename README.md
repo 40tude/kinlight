@@ -1,7 +1,8 @@
 # Kinlight
 
 **Digital legacy vault**: your passwords and the procedures your loved ones will need,
-in **one self-contained encrypted HTML file** that opens in any browser, offline, for decades.
+in **one self-contained encrypted HTML file** that opens offline, for decades, in a web browser on a computer or an
+Android phone (not on iPhone or iPad).
 
 - One file, many views: each beneficiary opens the same file with their own passphrase
   and only sees what the owner shared with them.
@@ -19,7 +20,7 @@ crates/kinlight-wasm   WebAssembly wrapper used by the browser UI
 crates/kinlight-cli    native command-line tool (independent decoder)
 xtask/                 build helper: wasm + web/ -> one self-contained HTML
 web/                   browser UI source (plain HTML/CSS/JS)
-docs/                  specification (French), file format, developer guide
+docs/                  specification, file format, developer guide
 test-vectors/          fixed vaults for tests (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 ```
