@@ -74,7 +74,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
+   (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
@@ -102,7 +103,7 @@ Threats, screens and reasons: `docs/archive/update_vault.md`. Example: Mary's va
   place and the guide reduce it. Spec S-15.
 
 - While coding: the "Wrong passphrase" message of the update screen leaves out "Prove my identity", a button that
-  this screen does not show. A chosen file above 100 MiB is refused.
+  this screen does not show (accepted, exception written in `CLAUDE.md`). A chosen file above 100 MiB is refused.
 - Checked in headless Chrome on 360 px with fake data: trapped old file, newer version and revision, old format, file
   without a vault, beneficiary, lock before save, saved file opened by a beneficiary, 6 beneficiaries.
 

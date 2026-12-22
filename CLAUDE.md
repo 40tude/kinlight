@@ -42,7 +42,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
   two pieces of advice, whatever was typed: check that there is no space before or after the
   passphrase (decided on 2026-12-16), and, if the owner has not sent the new file yet, use "Prove
   my identity" (decided on 2026-12-20). The input is never trimmed. Reveal nothing else about the
-  expected form.
+  expected form. Exception (decided on 2026-12-22): the screen that updates a vault has no "Prove
+  my identity" button, so its message gives the first advice only.
 - Passphrases are imposed on everyone, owner included: 6 random words from the English BIP-39
   list, uppercase, separated by hyphens. Never chosen by the person.
 - Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
