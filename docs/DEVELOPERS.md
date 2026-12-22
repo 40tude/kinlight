@@ -27,7 +27,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 You need:
 
 - Rust 1.89 or later, installed with [rustup](https://rustup.rs).
-- Node.js 24.7 or later, only for the independent decoder.
+- Node.js 24.7 or later, only for the independent decoder and the tests of the page.
 
 The commands below are for PowerShell. They also work in other shells.
 
@@ -450,7 +450,7 @@ There are two families of tests:
 | Family | What it runs | State |
 |---|---|---|
 | Rust and decoder | The engine, the command-line decoder, the assembly of the file, the sample vault. No browser | Written |
-| Page (end to end) | The built HTML file, in real browsers | Decided, **not written yet** |
+| Page (end to end) | The built HTML file, in real browsers | First scenario written, three to come |
 
 ### Rust and decoder
 
@@ -477,9 +477,14 @@ node test-vectors/v1/decode.mjs
 
 ### The page
 
-**Today** nothing tests the page automatically: none of the commands above runs `web/app.js`. After a change in `web`, build the file with `xtask` and try it in a browser, with a vault and without one.
+**Today** one scenario is written: Bob opens the sample vault. The others (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
 
-The rest of this part describes the tests that are decided and not written yet (issue #6). The commands do not work until then. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
+| File of `e2e/` | What you find there |
+|---|---|
+| `playwright.config.js` | The four configurations and the rules of a run |
+| `build-pages.js` | Builds the two pages before the tests |
+| `tests/kinlight.js` | What the scenarios share: texts, sample people, typing a passphrase |
+| `tests/*.spec.js` | One scenario per file |
 
 **What a page test is.** A program that plays the user: it opens the built file, clicks, types, reads what is shown and compares. It has three parts: set up the situation, do what the user does, state what must be true. Example: open a vault with 5 entries and a beneficiary, press "Edit" on this person, expect their form on the screen. With 4 entries, this test would miss a bug that happened.
 
@@ -501,13 +506,13 @@ npx playwright test --project=chromium-computer  # one configuration
 npx playwright test --ui                         # a window that shows each step
 ```
 
-The test command builds the two pages with `xtask` before it starts, so it never tests an old file.
+The test command builds the two pages with `xtask` before it starts, so it never tests an old file. With `--ui`, the pages are built when the window opens: after a change in `web`, close it and start again.
 
 Each scenario runs in four configurations: Chromium on a computer, Chromium as a phone (360 px, touch), Firefox and WebKit on a computer. An emulated phone is not a phone, and WebKit is not Safari: a real phone and a real Mac are still tried by hand.
 
-The browsers are installed outside the repository. `node_modules` stays in `e2e/`, ignored by git. Results and reports go to the temporary folder of the system.
+The browsers are installed outside the repository. `node_modules` stays in `e2e/`, ignored by git. Results go to the temporary folder of the system, and are not kept: after a failure, Playwright writes there a copy of the screen, with what was typed in its fields.
 
-On GitHub, the same tests will run on Windows and Linux, after the other checks. No report is kept there: read the log, then run the failed test at home.
+On GitHub, the same tests run on Windows and Linux, after the other checks. No report is kept there: read the log, then run the failed test at home.
 
 **A test that fails now and then** is a bug, in the test or in the page. Tests are never retried automatically. Run it many times to reproduce it (`npx playwright test --repeat-each=20`) and fix the cause, without a fixed pause: wait for something visible. If it cannot be fixed at once, mark it `test.fixme` and open a GitHub issue.
 
@@ -533,7 +538,7 @@ Two workflows in `.github/workflows` run on a push to `main`, on a pull request 
 
 | Workflow | What it does |
 |---|---|
-| `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page and the page with the sample vault. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
+| `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
 | `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
 
 A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/STATUS.md`, "CI".
@@ -615,7 +620,7 @@ On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `
 ## Rules that protect users
 
 - Never commit a real vault. Use fake data only, and only in `prototypes/` and `test-vectors/`.
-- Never print or log a passphrase or decrypted content, even in a test.
+- Never print or log a passphrase or decrypted content, even in a test. One exception: a failed test may show the titles and texts of the sample data, which are public in this repository. Never a passphrase.
 - Do not write your own cryptography. If `crypto.rs` is not enough, discuss it first.
 - A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
 - The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule.

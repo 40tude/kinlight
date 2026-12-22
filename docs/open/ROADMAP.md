@@ -45,7 +45,7 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Automated tests of the page, then run by the CI | planned | #6 |
+| Automated tests of the page, then run by the CI | in progress | #6 |
 | Tick the steps of a procedure and keep the progress | to decide: where progress is kept | F-21, F-31 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 

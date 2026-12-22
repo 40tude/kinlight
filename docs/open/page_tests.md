@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Scenario 1 written: Playwright works with the page in the four configurations.
 * 2026-12-22 : All questions settled, not coded. Stays open: to see again when the four scenarios run.
 * 2026-12-22 : Initial document: the notions.
 
@@ -52,7 +53,7 @@ Versions checked on 2026-12-22.
 | Automatic waiting | Yes | Partly | Mostly written by hand |
 | Weight | A few hundred MB of browsers, less with the installed Chrome or Edge | Downloads a Chrome | One driver per browser |
 
-WebKit is the engine of Safari, not Safari: a try on a real Mac is still needed. Not checked yet: that Playwright works with this page (local file, Web Worker, network policy). Try it before writing any scenario.
+WebKit is the engine of Safari, not Safari: a try on a real Mac is still needed. Checked on 2026-12-22: Playwright works with this page (local file, Web Worker, network policy) in the four configurations.
 
 ## Decision
 
@@ -93,6 +94,7 @@ Settled so far, also in `docs/STATUS.md`:
   }
   ```
 
-  Never assert the value of a secret field (a failure would print both values), and record no trace in the CI. Check with a failure made on purpose, then read the log. Price: a less detailed error at this place. Rejected: accepting it because the data is fake (the habit would be copied), filling the field without the typing of Playwright (the test would no longer act as a user), and filtering the log afterwards.
+  Never assert the value of a secret field (a failure would print both values), and record no trace in the CI. Check with a failure made on purpose, then read the log. Price: a less detailed error at this place. The function is not enough alone: after any failure, Playwright writes a copy of the screen in the output folder, with the typed passphrase, so the output is not kept (`preserveOutput: "never"`).
+* **Sample data may show in a failure** (2026-12-22): its titles and texts are public in the repository. Example: Bob does not see the right entries, and the failure lists their titles. Passphrases stay forbidden. Rejected: masking them, a failure would then say almost nothing. Rejected: accepting it because the data is fake (the habit would be copied), filling the field without the typing of Playwright (the test would no longer act as a user), and filtering the log afterwards.
 * **Tried by hand** (2026-12-22): tests check that a button does what it must, not that people understand what to do or find a saved file again on a phone. The short fixed list is in `docs/DEVELOPERS.md`, "What is still tried by hand". Every bug found by hand gets a test, when a test can see it. Rejected: nothing written (a case is forgotten), everything by hand at each tag (too long, steps get skipped), and renting phones online (paid, and the file would go to an outside service).
 * **Flaws in the npm packages** (2026-12-22): nothing more than the Dependabot alerts and security updates already decided. Playwright runs the tests only and is not in the delivered page. Its browsers change when its version does: raise it by hand before the beta, then at each version. Rejected: `npm audit` in the CI, and automatic version updates.

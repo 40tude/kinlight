@@ -47,7 +47,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Editing and saving were checked the same way on 2026-12-16: add, edit, delete, several saves in a row,
   "Visible to" and a refused entry, the view of each beneficiary, a damaged entry, unsaved changes, a
   device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
-  the page, in `kinlight-cli` and in `decode.mjs`. No automated test of the page in the repository yet.
+  the page, in `kinlight-cli` and in `decode.mjs`. First automated test of the page on 2026-12-22 (`e2e/`).
 - The invitation was checked the same way on 2026-12-17: the whole story from the creation to the guest who
   opens the new file, a guest who closes the page and comes back, a wrong word typed back, a damaged code,
   a code of another vault, a name already used, a code used twice, a second guest, 11 beneficiaries, a refused
@@ -76,8 +76,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: decided (`docs/open/page_tests.md`), not coded. First, check
-   that Playwright works with the page.
+0. Automated tests of the page (#6), then run by the CI: scenario 1 of 4 written in `e2e/`, added to the CI,
+   not yet run there (`docs/open/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -129,6 +129,11 @@ the page.
   in the CI. Check with a failure made on purpose.
 - Rejected: accepting it because the data is fake, filling the field without the typing of Playwright, and filtering the
   log afterwards.
+- **The output folder of the tests is not kept** (`preserveOutput: "never"`): after a failure, Playwright writes there a
+  copy of the screen, which can hold a typed passphrase.
+- **A failed test may show the titles and texts of the sample data**, public in this repository. Passphrases stay
+  forbidden. Example: Bob does not see the right entries, and the failure lists their titles.
+- Rejected: masking them, a failure would then say almost nothing.
 - **A short fixed list is still tried by hand** (`docs/DEVELOPERS.md`, "What is still tried by hand"), before each tag
   that changes `web/` and, for real devices and people, before the beta. Every bug found by hand gets a test, when a
   test can see it.
@@ -642,6 +647,8 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: First page test written (`e2e/`): Playwright works with the page in the four configurations. The output
+  folder of the tests is not kept, because it can hold a typed passphrase.
 - 2026-12-22: Automated tests of the page discussed and decided, not coded (`docs/open/page_tests.md`).
 - 2026-12-22: Tickable procedures placed before the beta in the roadmap. Roadmap path and sample data language fixed in the docs.
 - 2026-12-22: CI decided and written (checks on Windows, Linux and the minimum versions; `cargo audit`). Minimum Rust

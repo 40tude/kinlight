@@ -1,7 +1,7 @@
 # web
 
 Source of the browser UI (plain HTML, CSS, JavaScript, no framework, no npm package). npm is only for the automated tests of the page, which
-are not written yet and live in their own folder (`docs/open/page_tests.md`).
+live in their own folder, `e2e/` (`docs/open/page_tests.md`).
 
 | File | Role |
 |---|---|

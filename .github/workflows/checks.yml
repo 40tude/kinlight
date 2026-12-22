@@ -60,6 +60,15 @@ jobs:
         run: cargo run --locked -p xtask -- dist
       - name: Page with the sample vault
         run: cargo run --locked -p xtask -- dist test-vectors/v1/family.vault.json
+      - name: Packages of the page tests
+        working-directory: e2e
+        run: npm ci
+      - name: Browsers of the page tests
+        working-directory: e2e
+        run: npx playwright install --with-deps
+      - name: Page tests
+        working-directory: e2e
+        run: npx playwright test
 
   # The oldest versions that docs/DEVELOPERS.md announces. Change them together,
   # with rust-version in Cargo.toml.

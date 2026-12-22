@@ -117,7 +117,8 @@ outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-1
 - **Never commit a real vault.** `kinlight_vault_*`, `kinlight_2*.html`, `coffre_2*.html` (V0) and
   `*.kinlight.html` are git-ignored; keep it so.
 - Fake data only, in samples, tests and docs. GitGuardian excludes `prototypes/` and `test-vectors/` only.
-- Never print, log or persist passphrases or decrypted content (including in tests' output).
+- Never print, log or persist passphrases or decrypted content (including in tests' output). Exception (decided on
+  2026-12-22): tests may show the titles and texts of the sample data, public in this repository. Never a passphrase.
 
 ## Commands
 

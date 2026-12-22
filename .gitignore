@@ -2,6 +2,7 @@
 target/
 temp/
 dist/
+node_modules/
 pkg/
 
 # Local machine config
