@@ -72,6 +72,7 @@ Read them in this order.
 | `tests/open_sample.spec.js` | The first scenario, short and commented. Start here |
 | `tests/whole_story.spec.js` | The second one: from the blank page to the new file that Bob opens. `test.step` names each part, and `--ui` shows it as a group |
 | `tests/remove_beneficiary.spec.js` | The third one: with 5 entries, Mary edits then removes Bob. Two tests share their start: the entries that nobody else would see go to Han, or to nobody |
+| `tests/html_is_text.spec.js` | The fourth one: HTML pasted in every field, names included, stays text, also in the saved file |
 | `tests/kinlight.js` | What scenarios share: texts and buttons of the page, people of the sample vault, typing and writing down a passphrase, opening and saving a file |
 | `playwright.config.js` | The four configurations: Chromium on a computer and as a phone, Firefox, WebKit |
 | `build-pages.js` | Builds the two pages before the tests |

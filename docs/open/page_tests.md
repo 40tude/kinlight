@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Scenario 4 written: the first four scenarios run.
 * 2026-12-22 : Scenario 3 written, as two tests with the same start: the entries that nobody else would see go to Han, or to nobody and the save is refused.
 * 2026-12-22 : Scenario 2 written: saved files are caught and opened in the four configurations.
 * 2026-12-22 : First CI run: browsers installed in 38 s on Linux and 4 min on Windows, tests in 5 to 9 s. Job of 6 min 22 s on Windows.

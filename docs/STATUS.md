@@ -76,7 +76,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: scenarios 1 to 3 of 4 written in `e2e/`
+0. Automated tests of the page (#6), then run by the CI: the first 4 scenarios are written in `e2e/`
    (`docs/open/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
@@ -647,6 +647,8 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: Fourth page test written: HTML pasted in every field stays text (F-47). Seen to fail with the page
+  broken on purpose. No flaw found.
 - 2026-12-22: Third page test written: with 5 entries, edit then removal of a beneficiary (V-03, S-08). Seen to fail
   with the page broken on purpose; no passphrase in the output.
 - 2026-12-22: Page test green in the CI. Measured: Linux job 1 min 27 s; Windows job 6 min 22 s, of which 4 min to
