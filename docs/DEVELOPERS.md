@@ -235,6 +235,82 @@ Two other solutions were rejected:
 
 One limit remains. A page knows only the file that it opened. If the owner opens the same old file twice on a device that is behind, the two new files can have the same version. The message about the clock is there to avoid this.
 
+## How the encryption protects a vault
+
+This chapter answers three questions: how the content is hidden in the HTML file, why this can be trusted, and how long somebody who stole a file would need to open it. The exact bytes are in [FORMAT-v1.md](FORMAT-v1.md).
+
+### The page is not hidden, its content is
+
+Anybody can open a vault file in a text editor and read the page, the program and the name of the owner. This is normal: the program is public anyway. The entries are in the same file as encrypted text, in the `kinlight-vault` element.
+
+So the lock screen is not a door in front of readable data. The page has no "is the passphrase right?" test that a hacker could remove. Without a passphrase, the keys that decrypt the entries cannot be computed, and no change to the page helps.
+
+### From the passphrase to an entry
+
+Mary types her 6 words. The page then does this, on her device only:
+
+| Step | What happens | Algorithm | Why |
+|---|---|---|---|
+| 1 | The 6 words and the salt of the vault become a 32-byte seed | Argon2id, 64 MiB of memory, 3 passes | Makes each guess slow and costly |
+| 2 | The seed becomes a pair of keys, one secret and one public | X25519 | Lets Mary lock a slot for Bob without knowing his passphrase |
+| 3 | The secret key opens the slot of this person | HPKE, with AES-256-GCM | One file, a different view for each person |
+| 4 | The keys found in the slot open the entries | AES-256-GCM, one random key per entry | Bob cannot open an entry that is not shared with him |
+
+A **salt** is a random value stored in clear in the file. It is different for each vault, so a table of guesses computed for one vault is useless against another.
+
+AES-256-GCM also detects changes. If one bit of an entry is modified, or if an entry is swapped with another one or with an older copy, it does not open.
+
+### Why it can be trusted
+
+- **Nothing is invented here.** The algorithms are public standards, studied by experts for years: Argon2id (RFC 9106), HPKE (RFC 9180), X25519 (RFC 7748), AES-256-GCM (NIST SP 800-38D). Kinlight only chooses the parameters and calls known Rust libraries, in one short file, `crypto.rs`.
+- **The secret is the passphrase, not the method.** The code and the format are public. A hacker who knows everything about Kinlight still has to find the 6 words.
+- **Nobody chooses a weak passphrase.** The page draws the 6 words at random.
+- **Nothing leaves the device.** There is no server to attack, and a rule in `index.html` forbids the page to use the network.
+- **It can be checked.** The tests compare our calls with published examples of Argon2id, AES-256-GCM and the X25519 key pair. A Node.js decoder that shares no code with the Rust crates opens the same sample vault.
+
+What is missing, to say as clearly as the rest: **nobody independent has audited Kinlight yet**. About its libraries, [NCC Group reviewed](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/) an earlier version of `aes-gcm` in 2020, and Cloudflare reviewed version 0.8 of `hpke`, which [has had no formal audit](https://github.com/rozbb/rust-hpke). We use later versions of both.
+
+### How long to open a stolen file
+
+A hacker finds the USB stick of Mary. They copy the file and try passphrases on their own machines, so nothing can block them after three mistakes. Only two things stop them: the number of possible passphrases, and the cost of each try.
+
+**The number of passphrases.** 6 words from a list of 2048 give 2048^6 = 2^66, about 74 billion billion.
+
+**The cost of a try.** We count 3,000 tries per second for one RTX 5090, a very fast graphics card. This is an estimate, not a measurement of Kinlight: [a test on this card](https://github.com/openwall/john/issues/5809) reached 11,465 tries per second with Argon2d, 3 passes and 16 MiB. Argon2id does nearly the same work, and Kinlight uses 4 times more memory, so we divide by 4 and round up.
+
+**The result**, to find the passphrase of one given person:
+
+| The hacker has | Average time | Time to try everything |
+|---|---|---|
+| 1 card | 390 million years | 780 million years |
+| 1,000 cards | 390,000 years | 780,000 years |
+| 1 million cards | 390 years | 780 years |
+
+The formula is `2^66 / (3,000 x number of cards)` seconds, and half of it on average. At the 445 W measured in the same test, the average search uses about 1,600 TWh of electricity, however many cards share the work.
+
+Three things change these numbers:
+
+- **More people in the vault.** One try is tested against all the slots at almost no extra cost. If any passphrase will do, the average is `780 / (people + 1)` years with 1 million cards: about 160 years for Mary and 3 beneficiaries, 70 years for 10 people.
+- **Faster hardware.** A stolen file can be kept for decades. With cards 1,000 times faster than today, 1 million of them would need about 5 months.
+- **A paper that is partly read.** Each known word, with its place, divides the time by 2048. With one card, 3 missing words take at most 33 days, 2 missing words 23 minutes, 1 missing word less than a second.
+
+For comparison, if people chose their own passphrase and it was among the billion most common ones, one card would find it in 4 days at most. This is why Kinlight imposes the 6 words.
+
+Attacking the keys instead of the passphrase is much harder: an entry key is one of 2^256 random values, and the best known attack on X25519 needs about 2^128 operations.
+
+### What the encryption does not protect against
+
+A real hacker will not try 2^66 passphrases. They will look for an easier way:
+
+- **The paper with the 6 words**, or a photo of it. File and passphrase must never be kept or sent together.
+- **An infected device.** A program that records the keyboard or the screen sees the passphrase and the entries.
+- **A fake page.** Somebody who can replace the file can replace the page with one that steals the passphrase. No page can prove that it is genuine (spec S-15).
+- **A beneficiary.** They can copy what they see, and an old file keeps opening with their passphrase after they are removed.
+- **Visible information.** The file shows the name of the owner, the save date, the number of people and entries, and their approximate size.
+- **A future quantum computer.** With the file and the invitation code of Bob, a large one could open what Bob sees. None exists today. The file alone is not enough, because it does not contain his public key in clear.
+
+If a file is stolen but no passphrase is, there is no emergency, but the file can be kept until hardware is faster: change the important passwords calmly. If a passphrase may be known too, the owner must quickly change the passwords stored in the entries that this person sees: a new vault does not close the stolen one.
+
 ## One file, nothing else
 
 The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. There is no npm and no third-party JavaScript. The engine has few direct dependencies, listed in the diagram.
@@ -340,6 +416,25 @@ So the page keeps the last saved vault in memory, still encrypted, and opens thi
 
 One limit remains: a page that is reloaded, or opened again from the old file, shows the old vault, because a page cannot change its own file. This is why the message after a save names the file that is replaced.
 
+### How a vault gets a newer page
+
+A file keeps the page it was saved with, so a fix never reaches it by "Save". The creator file therefore offers
+"Update a vault I already have" (spec A-10, reasons in `docs/archive/update_vault.md`).
+
+<img src="assets/flow_09_update_vault.webp" alt="Update a vault: only the vault is taken from the old file, the page comes from the new creator" width="100%">
+
+- `readOldFile` in `app.js` parses the chosen file with `DOMParser`, which runs nothing and loads nothing, and takes
+  three texts: the vault block, the owner name (shown only) and the program version (compared only). **Never put a
+  node of this document in the page.** The page that "Save" copies is the one of the creator.
+- A file is refused when its program version is higher (`isNewerProgram`), when the core cannot read it, or when its
+  format revision is higher (`Vault::is_newer`).
+- Until the first save, the page is in update mode: `update` for the lock screen, `session.update` for the open vault.
+  Only the owner passphrase goes further. The vault counts as not saved.
+- After the first save, `updatedFile` holds the name of the last file: the name of the page is the creator, not the
+  file that the next save replaces.
+
+When you add a field to the vault, increase `FORMAT_REVISION` in the core.
+
 ### How a file is written
 
 A vault file is always written by the page that is open. The first statement of `app.js` copies the page before anything changes it. `vaultFile` puts a new vault in this copy, with the name of its owner in the `kinlight-owner` element, and `download` gives the result to the person. Keep this copy first: a change made to the page before it would end up in every saved file.
@@ -437,7 +532,7 @@ On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `
 
 ## Common tasks
 
-**Add a field to an entry.** Edit the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
+**Add a field to an entry.** Edit the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Increase `FORMAT_REVISION` in `lib.rs`, never remove a field, then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`.
 
