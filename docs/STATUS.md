@@ -76,7 +76,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: scenario 1 of 4 written in `e2e/`, green in the CI
+0. Automated tests of the page (#6), then run by the CI: scenarios 1 and 2 of 4 written in `e2e/`
    (`docs/open/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.

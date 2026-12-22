@@ -450,7 +450,7 @@ There are two families of tests:
 | Family | What it runs | State |
 |---|---|---|
 | Rust and decoder | The engine, the command-line decoder, the assembly of the file, the sample vault. No browser | Written |
-| Page (end to end) | The built HTML file, in real browsers | First scenario written, three to come |
+| Page (end to end) | The built HTML file, in real browsers | Two scenarios written, two to come |
 
 ### Rust and decoder
 
@@ -477,7 +477,7 @@ node test-vectors/v1/decode.mjs
 
 ### The page
 
-**Today** one scenario is written: Bob opens the sample vault. The others (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
+**Today** two scenarios are written: Bob opens the sample vault, and the whole story from the blank page to the new file that Bob opens. The others (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 

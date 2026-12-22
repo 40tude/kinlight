@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Scenario 2 written: saved files are caught and opened in the four configurations.
 * 2026-12-22 : First CI run: browsers installed in 38 s on Linux and 4 min on Windows, tests in 5 to 9 s. Job of 6 min 22 s on Windows.
 * 2026-12-22 : Scenario 1 written: Playwright works with the page in the four configurations.
 * 2026-12-22 : All questions settled, not coded. Stays open: to see again when the four scenarios run.

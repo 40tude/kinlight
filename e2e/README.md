@@ -70,7 +70,8 @@ Read them in this order.
 | File | What you find there |
 |---|---|
 | `tests/open_sample.spec.js` | The first scenario, short and commented. Start here |
-| `tests/kinlight.js` | What scenarios share: texts of the page, people of the sample vault, typing a passphrase |
+| `tests/whole_story.spec.js` | The second one: from the blank page to the new file that Bob opens. `test.step` names each part, and `--ui` shows it as a group |
+| `tests/kinlight.js` | What scenarios share: texts and buttons of the page, people of the sample vault, typing and writing down a passphrase, opening and saving a file |
 | `playwright.config.js` | The four configurations: Chromium on a computer and as a phone, Firefox, WebKit |
 | `build-pages.js` | Builds the two pages before the tests |
 | `package.json` | The only place of the project that uses npm packages |
@@ -85,7 +86,7 @@ Add a file `tests/something.spec.js`. A test has three parts:
 
 ## Rules that will save you time
 
-- **A passphrase is typed with `typePassphrase`, never with `fill`.** When `fill` fails, Playwright prints what it was typing. Never assert the value of a secret field either.
+- **A passphrase is typed with `typePassphrase`, never with `fill`.** When `fill` fails, Playwright prints what it was typing. A passphrase drawn by the page is read with `writeDownPassphrase`, for the same reason. Never assert the value of a secret field either.
 - **Fake data only.** The people of the sample vault are public test values.
 - **No fixed pause** such as "wait 3 seconds". `expect` already waits: wait for something visible.
 - **A test that fails now and then is a bug**, in the test or in the page. There is no automatic retry. Run it again and again with `--repeat-each=20` and find the cause.
