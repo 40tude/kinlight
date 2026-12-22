@@ -32,6 +32,7 @@ Status: open
 | No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
 | One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/STATUS.md`, "vault and file" |
 | Under the first screen: program version, test notice, name of the owner | F-49 |
+| Sample data in English | #1 |
 
 ## Toward 0.1.0: alpha
 
@@ -39,7 +40,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Sample data in English | planned | #1 |
 | Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
 | Automated tests of the page, and CI on GitHub | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |

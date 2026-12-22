@@ -342,10 +342,10 @@ mod tests {
 
     #[test]
     fn slot_opens_only_for_its_owner_and_version() {
-        let (bob, paul) = (identity(1), identity(2));
+        let (bob, han) = (identity(1), identity(2));
         let slot = SealedSlot::seal(bob.public(), VERSION, b"fake").unwrap();
         assert_eq!(slot.open(&bob, VERSION).unwrap().as_slice(), b"fake");
-        assert!(slot.open(&paul, VERSION).is_none());
+        assert!(slot.open(&han, VERSION).is_none());
         assert!(slot.open(&bob, "20991231_235959").is_none());
     }
 

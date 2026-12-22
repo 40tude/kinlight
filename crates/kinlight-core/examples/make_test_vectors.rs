@@ -18,7 +18,7 @@ use serde_json::{Value, json};
 const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
 /// Lowercase, as a person may type it.
 const BOB: &str = "bicycle-cloud-toast-castle-giraffe-river";
-const PAUL: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
+const HAN: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let folder: PathBuf = env::args_os()
@@ -26,10 +26,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         .ok_or("usage: make_test_vectors <folder>")?
         .into();
 
-    let mut owner = OwnerVault::create(
-        PersonName::new("Titulaire", "Exemple")?,
-        &Passphrase::new(OWNER),
-    )?;
+    let mut owner =
+        OwnerVault::create(PersonName::new("Mary", "Poppins")?, &Passphrase::new(OWNER))?;
     let empty = owner.save("20261216_100000".parse()?)?;
 
     let mut invite = |first: &str, last: &str, passphrase: &str| -> kinlight_core::Result<_> {
@@ -42,28 +40,28 @@ fn main() -> Result<(), Box<dyn Error>> {
         Ok((id, shown))
     };
     let (bob, bob_invitation) = invite("Bob", "Razowski", BOB)?;
-    let (paul, paul_invitation) = invite("Paul", "Durand", PAUL)?;
+    let (han, han_invitation) = invite("Han", "Solo", HAN)?;
 
     let shared = Entry {
-        title: "Compte Microsoft (EXEMPLE)".into(),
+        title: "Microsoft account (SAMPLE)".into(),
         url: "https://account.example".into(),
-        login: "titulaire.exemple@outlook.example".into(),
-        password: "Faux-Soleil-Biscuit-42".into(),
-        procedure: "Se connecter avec l'identifiant ci-dessus\nV\u{e9}rifier l'abonnement".into(),
-        notes: "Fiche commune : Bob ET Paul doivent la voir.".into(),
+        login: "mary.poppins@outlook.example".into(),
+        password: "Fake-Sun-Cookie-42".into(),
+        procedure: "Sign in with the login above\nCheck the subscription".into(),
+        notes: "Shared entry: Bob AND Han must see it.".into(),
     };
-    let mut bank = Entry::new("Banque Exemple (BOB SEUL)");
-    bank.password = "Faux-Nuage-Train-77".into();
-    bank.notes = "Mot rep\u{e8}re : ZEBRE-BOB.".into();
-    let mut wallet = Entry::new("Wallet Ledger (PAUL SEUL)");
+    let mut bank = Entry::new("Sample bank (BOB ONLY)");
+    bank.password = "Fake-Cloud-Train-77".into();
+    bank.notes = "Marker word: ZEBRA-BOB.".into();
+    let mut wallet = Entry::new("Ledger wallet (HAN ONLY)");
     // Longer than one padding block.
-    wallet.procedure = "Ouvrir le tiroir du bureau (EXEMPLE)\n".repeat(60);
+    wallet.procedure = "Open the desk drawer (SAMPLE)\n".repeat(60);
 
     let contents = [&shared, &bank, &wallet].map(|entry| json!(entry));
     for (entry, people) in [
-        (shared, vec![&bob, &paul]),
+        (shared, vec![&bob, &han]),
         (bank, vec![&bob]),
-        (wallet, vec![&paul]),
+        (wallet, vec![&han]),
     ] {
         let id = owner.add_entry(entry)?;
         for person in people {
@@ -79,20 +77,20 @@ fn main() -> Result<(), Box<dyn Error>> {
         "people": [
             {
                 "passphrase": OWNER, "kind": "owner",
-                "firstName": "Titulaire", "lastName": "Exemple",
-                "entries": [bank, shared, wallet],
+                "firstName": "Mary", "lastName": "Poppins",
+                "entries": [wallet, shared, bank],
             },
             {
                 "passphrase": BOB, "kind": "beneficiary",
                 "firstName": "Bob", "lastName": "Razowski",
-                "entries": [bank, shared],
+                "entries": [shared, bank],
                 "invitation": bob_invitation,
             },
             {
-                "passphrase": PAUL, "kind": "beneficiary",
-                "firstName": "Paul", "lastName": "Durand",
-                "entries": [shared, wallet],
-                "invitation": paul_invitation,
+                "passphrase": HAN, "kind": "beneficiary",
+                "firstName": "Han", "lastName": "Solo",
+                "entries": [wallet, shared],
+                "invitation": han_invitation,
             },
         ],
         "wrongPassphrases": [

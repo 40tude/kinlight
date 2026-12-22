@@ -178,7 +178,7 @@ impl Vault {
     ///
     /// # fn main() -> kinlight_core::Result<()> {
     /// # let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
-    /// # let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &passphrase)?;
+    /// # let mut owner = OwnerVault::create(PersonName::new("Mary", "Poppins")?, &passphrase)?;
     /// # let vault = owner.save("20261216_112543".parse()?)?;
     /// // On the device of the beneficiary, who received the vault.
     /// let invitation = vault.invite(&Passphrase::new("BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER"))?;

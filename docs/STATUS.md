@@ -81,6 +81,16 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-22 (sample data in English)
+
+Example: a tester opens the sample vault. The screens are in English, but the entries were in French.
+
+- **Sample data, tests and code examples are in English.** The sample vault of `test-vectors/v1` is regenerated, with
+  the same three passphrases: Mary POPPINS (owner), Bob RAZOWSKI and Han SOLO. Mary is not a RAZOWSKI, which is the
+  name of Bob. Some tests keep accented text, to check that it survives encryption. Part of #1.
+- The diagrams, the specification and `docs/DEVELOPERS.md` use the same names. The history of decisions, the test
+  notes and `prototypes/` keep the old ones.
+
 ## Decided on 2026-12-22 (under the first screen)
 
 Example: a friend receives the creator file, fills a vault with real passwords, then reports a bug. Bob, for his part,
@@ -470,7 +480,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
-- 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside. Program version, test notice and owner name under the first screen.
+- 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside. Program version, test notice and owner name under the first screen. Sample data in English, vault regenerated.
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.
 - 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
 - 2026-12-20: Author confirms that `v0.1.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).

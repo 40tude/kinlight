@@ -41,7 +41,7 @@ impl Entry {
     /// ```
     /// use kinlight_core::Entry;
     ///
-    /// let mut entry = Entry::new("Banque (EXEMPLE)");
+    /// let mut entry = Entry::new("Bank (SAMPLE)");
     /// entry.procedure = "Appeler la banque\nDemander le service successions".into();
     /// ```
     #[must_use]
@@ -136,7 +136,7 @@ mod tests {
     #[test]
     fn debug_hides_the_content() {
         let mut entry = Entry::new("Faux titre");
-        entry.password = "Faux-Secret".into();
+        entry.password = "Fake-Secret".into();
         let shown = format!("{entry:?} {:?}", PersonName::new("Bob", "Razowski"));
         assert!(shown.contains("Entry"));
         for hidden in ["Faux", "Bob", "Razowski"] {
@@ -147,7 +147,7 @@ mod tests {
     #[test]
     fn both_names_are_required() {
         assert!(PersonName::new("Bob", " ").unwrap_err().is_invalid_name());
-        assert!(PersonName::new("", "Durand").unwrap_err().is_invalid_name());
+        assert!(PersonName::new("", "Solo").unwrap_err().is_invalid_name());
         let name = PersonName::new(" Bob ", "Razowski").unwrap();
         assert_eq!(name.to_string(), "Bob RAZOWSKI");
     }

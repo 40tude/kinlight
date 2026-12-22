@@ -119,7 +119,7 @@ Proposed additions:
 * Every field needed by `0.1.0` is decided, even if its screen comes later (criticality, "start here", 2FA).
 * Decided what an older program does with a field it does not know. Today it reads the vault, and a save
   drops the field.
-* The sample data is in English and the sample vault is regenerated (#1).
+* The sample data is in English and the sample vault is regenerated (#1). Done on 2026-12-22.
 * The vocabulary used by the file format is settled.
 
 ## C. Features before the beta
@@ -142,7 +142,6 @@ decision first and touches several layers.
 | Feature | Scenario | Effort | Risk |
 |---|---|---|---|
 | "Save the file again" after a save | On a phone, the download fails silently. The unsaved banner is already gone | S | Low. First check on a phone whether it happens |
-| Sample data in English (#1) | A new tester reads French entries in the sample vault | S | Low. Required before the freeze anyway |
 
 ### After the beta
 

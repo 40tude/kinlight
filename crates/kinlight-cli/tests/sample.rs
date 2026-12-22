@@ -122,8 +122,8 @@ fn owner_sees_who_reads_each_entry() {
         .lines()
         .filter_map(|line| line.strip_prefix("Visible to: "))
         .collect();
-    // Same order as the entries: bank, shared, wallet.
-    assert!(visible == ["Bob RAZOWSKI", "Paul DURAND, Bob RAZOWSKI", "Paul DURAND"]);
+    // Same order as the entries: wallet, shared, bank.
+    assert!(visible == ["Han SOLO", "Bob RAZOWSKI, Han SOLO", "Bob RAZOWSKI"]);
 }
 
 #[test]

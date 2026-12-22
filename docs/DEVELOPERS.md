@@ -53,7 +53,7 @@ Type the passphrase, then press Enter. Nothing appears while you type and the cu
 |---|---|---|
 | `CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER` | The owner | All 3 |
 | `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER` | Bob | 2 |
-| `SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW` | Paul | 2 |
+| `SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW` | Han | 2 |
 
 Same file, three different views: this is the heart of the project.
 
@@ -76,7 +76,7 @@ Without a vault, the same command builds a blank page, `kinlight_creator.html`:
 cargo run -p xtask -- dist
 ```
 
-Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Pierre_DURAND_20261216_112543.html`. The name of the owner is in the file name and in the file, where the first screen reads it. No other name is readable. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
+Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Mary_POPPINS_20261216_112543.html`. The name of the owner is in the file name and in the file, where the first screen reads it. No other name is readable. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
 
 ### Build the command-line decoder
 
@@ -196,10 +196,10 @@ All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact
 
 **Entries that nobody sees.** The vault of Mary has three entries: bank, phone, surprise. She adds Bob, her first beneficiary, and ticks only the bank. The save will be refused, because every entry needs at least one beneficiary who sees it. If she learned it only then, she would already have hung up. So the form lists the phone and the surprise before she adds Bob. She can still add him, then add Paul, who will see the other two, and save once. Two other solutions were rejected:
 
-- Refusing to add Bob: Mary would have to show him the surprise, then untick it once Paul is there.
+- Refusing to add Bob: Mary would have to show him the surprise, then untick it once Han is there.
 - Saying nothing before the save.
 
-**Adding is not saving.** Mary changed the password of the bank, then adds Bob and Paul. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Bob and Paul. It also names the people who already had a file and whose view changed, such as Anna when Mary gives her one more entry: `session.sent` in `app.js` keeps what each person sees in the last file, and the save compares. One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Mary asking for it.
+**Adding is not saving.** Mary changed the password of the bank, then adds Bob and Han. **Add this beneficiary** only changes the opened vault, as for an entry, and **Save** writes one file with everything. The page then says to send it to Bob and Paul. It also names the people who already had a file and whose view changed, such as Anna when Mary gives her one more entry: `session.sent` in `app.js` keeps what each person sees in the last file, and the save compares. One button that adds and saves was rejected: the first of the two files would already be out of date, and the change of the bank would leave without Mary asking for it.
 
 **Removing a person.** Mary removes Bob, the only one who sees the entry of the bank. The page says that the file Bob already has still opens, lists what he can see, and offers to give the bank to Paul in the same step (`askRemoval` in `app.js`). Nothing prevents Mary from removing Bob and choosing nobody: the save is then refused until the bank has a reader.
 
@@ -251,7 +251,7 @@ use kinlight_core::{Entry, OwnerVault, Passphrase, PersonName, Unlocked, Vault};
 fn main() -> kinlight_core::Result<()> {
     // The owner creates a vault and saves it once, still empty.
     let owner_pass = Passphrase::generate()?;
-    let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &owner_pass)?;
+    let mut owner = OwnerVault::create(PersonName::new("Mary", "Poppins")?, &owner_pass)?;
     let first_file = owner.save("20261216_100000".parse()?)?;
 
     // Bob opens this file and gets a passphrase and an invitation code.
@@ -260,7 +260,7 @@ fn main() -> kinlight_core::Result<()> {
 
     // The owner adds Bob, shares an entry with him, and saves again.
     let bob = owner.add_beneficiary(PersonName::new("Bob", "Razowski")?, invitation.code())?;
-    let bank = owner.add_entry(Entry::new("Banque (EXEMPLE)"))?;
+    let bank = owner.add_entry(Entry::new("Bank (SAMPLE)"))?;
     owner.set_visible(&bank, &bob, true)?;
     let json = owner.save("20261216_112543".parse()?)?.to_json();
 

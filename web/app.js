@@ -664,7 +664,7 @@ function fingerprints({ isOwner, entries, beneficiaries }) {
   const byId = [...entries].sort((a, b) => a.id.localeCompare(b.id));
   return new Map(beneficiaries.map((person) => {
     const seen = byId.filter(({ visibleTo }) => visibleTo.includes(person.id));
-    // Without `visibleTo`: giving an entry to Paul changes nothing for Anna.
+    // Without `visibleTo`: giving an entry to Han changes nothing for Anna.
     return [person.id, JSON.stringify(seen.map((entry) => [entry.id, ...ENTRY_FIELDS.map((field) => entry[field])]))];
   }));
 }
@@ -1000,7 +1000,7 @@ function peopleChoice(legend, people, ids, onChange = () => {}) {
   // Built at the first opening only: with many people, one list per entry would freeze the page.
   dropdown.addEventListener("toggle", () => {
     if (labels || !dropdown.open) return;
-    // Found by "paul durand" as well as by "durand, paul".
+    // Found by "han solo" as well as by "solo, han".
     labels = people.map((person) => ({ name: searchable(`${person.name}\n${listName(person)}`), label: checkbox(person) }));
     list.append(...labels.map(({ label }) => label));
     const more = people.length > ROWS_IN_SIGHT

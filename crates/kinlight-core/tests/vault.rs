@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 
 const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
 const BOB: &str = "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER";
-const PAUL: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
+const HAN: &str = "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW";
 const NEWCOMER: &str = "ROCKET-PENCIL-MAPLE-ISLAND-COPPER-VELVET";
 const SECOND: &str = "WINTER-CANDY-PLANET-RABBIT-SILVER-TRUMPET";
 const NEW_OWNER: &str = "ARROW-BASKET-CAMERA-DOLPHIN-ENGINE-FABRIC";
@@ -31,8 +31,8 @@ fn version(text: &str) -> Version {
 fn entry(title: &str) -> Entry {
     let mut entry = Entry::new(title);
     entry.login = "faux.login@example".into();
-    entry.password = "Faux-Secret-42".into();
-    entry.procedure = "Étape une\nÉtape deux".into();
+    entry.password = "Fake-Secret-42".into();
+    entry.procedure = "Step one at the café\nStep two".into();
     entry
 }
 
@@ -58,14 +58,14 @@ struct Family {
     owner: OwnerVault,
     vault: Vault,
     bob: BeneficiaryId,
-    paul: BeneficiaryId,
+    han: BeneficiaryId,
     shared: EntryId,
     bank: EntryId,
 }
 
-/// Bob sees "Commune" and "Banque", Paul sees "Commune" and "Wallet".
+/// Bob sees "Shared" and "Bank", Han sees "Shared" and "Wallet".
 fn family() -> Family {
-    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    let mut owner = OwnerVault::create(name("Mary", "Poppins"), &pass(OWNER)).unwrap();
     let empty = owner.save(version("20261216_100000")).unwrap();
     let mut invite = |first: &str, last: &str, secret: &str| {
         let sent = empty.invite(&pass(secret)).unwrap().code().to_string();
@@ -73,15 +73,15 @@ fn family() -> Family {
         owner.add_beneficiary(name(first, last), &code).unwrap()
     };
     let bob = invite("Bob", "Razowski", BOB);
-    let paul = invite("Paul", "Durand", PAUL);
-    let shared = owner.add_entry(entry("Commune")).unwrap();
-    let bank = owner.add_entry(entry("Banque")).unwrap();
+    let han = invite("Han", "Solo", HAN);
+    let shared = owner.add_entry(entry("Shared")).unwrap();
+    let bank = owner.add_entry(entry("Bank")).unwrap();
     let wallet = owner.add_entry(entry("Wallet")).unwrap();
     for (entry, person) in [
         (&shared, &bob),
-        (&shared, &paul),
+        (&shared, &han),
         (&bank, &bob),
-        (&wallet, &paul),
+        (&wallet, &han),
     ] {
         owner.set_visible(entry, person, true).unwrap();
     }
@@ -90,7 +90,7 @@ fn family() -> Family {
         owner,
         vault,
         bob,
-        paul,
+        han,
         shared,
         bank,
     }
@@ -110,23 +110,23 @@ fn one_file_gives_each_person_their_own_view() {
     assert_eq!(vault, f.vault);
 
     let owner = open_owner(&vault, OWNER);
-    assert_eq!(titles(owner.entries()), ["Banque", "Commune", "Wallet"]);
+    assert_eq!(titles(owner.entries()), ["Bank", "Shared", "Wallet"]);
     let names: Vec<_> = owner
         .beneficiaries()
         .iter()
         .map(|b| b.name().to_string())
         .collect();
-    assert_eq!(names, ["Paul DURAND", "Bob RAZOWSKI"]);
+    assert_eq!(names, ["Bob RAZOWSKI", "Han SOLO"]);
 
     let bob = open_beneficiary(&vault, BOB);
     assert_eq!(bob.name().to_string(), "Bob RAZOWSKI");
-    assert_eq!(titles(bob.entries()), ["Banque", "Commune"]);
+    assert_eq!(titles(bob.entries()), ["Bank", "Shared"]);
     let (id, content) = bob.entries().next().unwrap();
     assert_eq!(*id, f.bank);
-    assert!(*content == entry("Banque"));
+    assert!(*content == entry("Bank"));
 
-    let paul = open_beneficiary(&vault, PAUL);
-    assert_eq!(titles(paul.entries()), ["Commune", "Wallet"]);
+    let han = open_beneficiary(&vault, HAN);
+    assert_eq!(titles(han.entries()), ["Shared", "Wallet"]);
 }
 
 #[test]
@@ -160,15 +160,15 @@ fn nothing_readable_leaks_in_the_file() {
     let json = family().vault.to_json();
     for secret in [
         "Bob",
-        "Paul",
-        "Durand",
-        "DURAND",
+        "Solo",
+        "SOLO",
         "Razowski",
         "RAZOWSKI",
-        "Titulaire",
-        "Commune",
-        "Banque",
-        "Faux",
+        "Mary",
+        "Poppins",
+        "Shared",
+        "Bank",
+        "Fake",
         "owner",
         "beneficiary",
         "b_",
@@ -222,7 +222,7 @@ fn a_late_clock_never_makes_a_new_file_look_old() {
 
 #[test]
 fn quick_saves_are_ordered_without_a_warning() {
-    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    let mut owner = OwnerVault::create(name("Mary", "Poppins"), &pass(OWNER)).unwrap();
     let now = version("20261216_112543");
     assert!(!owner.is_clock_behind(&version("20000101_000000")));
     let first = owner.save(now.clone()).unwrap();
@@ -237,7 +237,7 @@ fn quick_saves_are_ordered_without_a_warning() {
 
 #[test]
 fn short_entries_have_the_same_size() {
-    let mut owner = OwnerVault::create(name("Titulaire", "Exemple"), &pass(OWNER)).unwrap();
+    let mut owner = OwnerVault::create(name("Mary", "Poppins"), &pass(OWNER)).unwrap();
     owner.add_entry(Entry::new("A")).unwrap();
     owner
         .add_entry(entry("Un titre nettement plus long"))
@@ -252,9 +252,7 @@ fn short_entries_have_the_same_size() {
 fn owner_edits_survive_a_round_trip() {
     let f = family();
     let mut owner = open_owner(&f.vault, OWNER);
-    owner
-        .update_entry(&f.bank, entry("Banque (close)"))
-        .unwrap();
+    owner.update_entry(&f.bank, entry("Bank (close)")).unwrap();
     owner.remove_entry(&f.shared).unwrap();
     owner
         .rename_beneficiary(&f.bob, name("Bobby", "Razowski"))
@@ -263,7 +261,7 @@ fn owner_edits_survive_a_round_trip() {
 
     let view = open_beneficiary(&vault, BOB);
     assert_eq!(view.name().to_string(), "Bobby RAZOWSKI");
-    assert_eq!(titles(view.entries()), ["Banque (close)"]);
+    assert_eq!(titles(view.entries()), ["Bank (close)"]);
     assert!(owner.remove_entry(&f.shared).unwrap_err().is_not_found());
 }
 
@@ -281,8 +279,8 @@ fn new_beneficiary_sees_an_empty_vault() {
 #[test]
 fn removed_beneficiary_cannot_open_the_next_file() {
     let mut f = family();
-    f.owner.remove_beneficiary(&f.paul).unwrap();
-    // "Wallet" was only for Paul: saving is refused until someone else sees it.
+    f.owner.remove_beneficiary(&f.han).unwrap();
+    // "Wallet" was only for Han: saving is refused until someone else sees it.
     let err = f.owner.save(version("20270101_000000")).unwrap_err();
     let [orphan] = err.orphan_entries() else {
         panic!("expected one orphan entry")
@@ -290,10 +288,10 @@ fn removed_beneficiary_cannot_open_the_next_file() {
     f.owner.set_visible(&orphan.clone(), &f.bob, true).unwrap();
 
     let vault = f.owner.save(version("20270101_000000")).unwrap();
-    assert!(vault.unlock(&pass(PAUL)).unwrap_err().is_wrong_passphrase());
+    assert!(vault.unlock(&pass(HAN)).unwrap_err().is_wrong_passphrase());
     assert_eq!(open_beneficiary(&vault, BOB).entries().len(), 3);
     // Known limit: the old copy still opens.
-    assert!(f.vault.unlock(&pass(PAUL)).is_ok());
+    assert!(f.vault.unlock(&pass(HAN)).is_ok());
 }
 
 #[test]
@@ -304,7 +302,7 @@ fn lost_passphrase_is_fixed_by_a_new_invitation() {
     let vault = f.owner.save(version("20270101_000000")).unwrap();
     assert!(vault.unlock(&pass(BOB)).unwrap_err().is_wrong_passphrase());
     let view = open_beneficiary(&vault, SECOND);
-    assert_eq!(titles(view.entries()), ["Banque", "Commune"]);
+    assert_eq!(titles(view.entries()), ["Bank", "Shared"]);
 }
 
 #[test]
@@ -320,7 +318,7 @@ fn owner_changes_their_passphrase() {
             .is_wrong_passphrase()
     );
     assert_eq!(open_owner(&vault, NEW_OWNER).entries().len(), 3);
-    assert_eq!(open_beneficiary(&vault, PAUL).entries().len(), 2);
+    assert_eq!(open_beneficiary(&vault, HAN).entries().len(), 2);
 }
 
 #[test]
@@ -333,7 +331,7 @@ fn two_people_cannot_share_a_passphrase() {
             .add_beneficiary(name("Alice", "Martin"), &code)
             .unwrap_err();
         assert!(err.is_passphrase_in_use());
-        let err = f.owner.replace_code(&f.paul, &code).unwrap_err();
+        let err = f.owner.replace_code(&f.han, &code).unwrap_err();
         assert!(err.is_passphrase_in_use());
     }
     let err = f.owner.change_passphrase(&pass(BOB)).unwrap_err();
@@ -351,12 +349,12 @@ fn homonyms_are_refused_whatever_the_case() {
     assert!(err.is_duplicate_name());
     let err = f
         .owner
-        .rename_beneficiary(&f.paul, name("Bob", "Razowski"))
+        .rename_beneficiary(&f.han, name("Bob", "Razowski"))
         .unwrap_err();
     assert!(err.is_duplicate_name());
     // Fixing the capitals of one's own name is not a conflict.
     f.owner
-        .rename_beneficiary(&f.paul, name("PAUL", "Durand"))
+        .rename_beneficiary(&f.han, name("HAN", "Solo"))
         .unwrap();
 }
 
@@ -399,7 +397,7 @@ fn control_words_match_on_both_sides_and_expose_a_swapped_code() {
 #[test]
 fn code_of_another_vault_is_refused() {
     let f = family();
-    let mut other = OwnerVault::create(name("Autre", "Exemple"), &pass(OTHER)).unwrap();
+    let mut other = OwnerVault::create(name("Other", "Sample"), &pass(OTHER)).unwrap();
     let code = *f.vault.invite(&pass(NEWCOMER)).unwrap().code();
     assert!(other.control_words(&code).unwrap_err().is_foreign_code());
     let err = other
@@ -492,12 +490,12 @@ fn beneficiary_reads_the_other_entries_and_is_warned_of_the_damaged_one() {
         })
         .unwrap();
         let bob = open_beneficiary(&vault, BOB);
-        assert_eq!(titles(bob.entries()), ["Commune"]);
+        assert_eq!(titles(bob.entries()), ["Shared"]);
         assert_eq!(bob.damaged_count(), 1);
-        // Paul never had access to this entry: no warning, which would reveal that it exists.
-        assert_eq!(open_beneficiary(&vault, PAUL).damaged_count(), 0);
+        // Han never had access to this entry: no warning, which would reveal that it exists.
+        assert_eq!(open_beneficiary(&vault, HAN).damaged_count(), 0);
         let owner = open_owner(&vault, OWNER);
-        assert_eq!(titles(owner.entries()), ["Commune", "Wallet"]);
+        assert_eq!(titles(owner.entries()), ["Shared", "Wallet"]);
         assert_eq!(owner.damaged_count(), 1);
         assert!(!vault.to_json().contains('<'));
     }
@@ -522,7 +520,7 @@ fn owner_cannot_lose_a_damaged_entry_by_accident() {
     let saved = owner.save(later).unwrap();
     assert_eq!(open_owner(&saved, OWNER).damaged_count(), 0);
     let bob = open_beneficiary(&saved, BOB);
-    assert_eq!(titles(bob.entries()), ["Commune"]);
+    assert_eq!(titles(bob.entries()), ["Shared"]);
     assert_eq!(bob.damaged_count(), 0);
 }
 
@@ -533,7 +531,7 @@ fn damaged_slot_only_affects_its_owner() {
         json["slots"][0]["enc"] = json!("not base64!")
     })
     .unwrap();
-    let opened = [OWNER, BOB, PAUL].map(|text| vault.unlock(&pass(text)).is_ok());
+    let opened = [OWNER, BOB, HAN].map(|text| vault.unlock(&pass(text)).is_ok());
     assert_eq!(opened.iter().filter(|ok| **ok).count(), 2);
 }
 
@@ -585,7 +583,7 @@ fn debug_output_shows_no_content() {
         f.vault.unlock(&pass("FAKE-WRONG")),
     );
     for secret in [
-        "Bob", "Razowski", "Durand", "Banque", "Faux", "BICYCLE", "WRONG",
+        "Bob", "Razowski", "Solo", "Bank", "Faux", "BICYCLE", "WRONG",
     ] {
         assert!(!shown.contains(secret), "{secret} is shown");
     }

@@ -31,8 +31,8 @@ const CLOCK_TOLERANCE: u32 = 60;
 ///
 /// # fn main() -> kinlight_core::Result<()> {
 /// let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
-/// let mut owner = OwnerVault::create(PersonName::new("Titulaire", "Exemple")?, &passphrase)?;
-/// owner.add_entry(Entry::new("Banque (EXEMPLE)"))?;
+/// let mut owner = OwnerVault::create(PersonName::new("Mary", "Poppins")?, &passphrase)?;
+/// owner.add_entry(Entry::new("Bank (SAMPLE)"))?;
 /// let json = owner.save("20261216_112543".parse()?)?.to_json();
 ///
 /// let Unlocked::Owner(reopened) = Vault::from_json(&json)?.unlock(&passphrase)? else {

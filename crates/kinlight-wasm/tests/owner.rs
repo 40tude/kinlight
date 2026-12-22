@@ -5,7 +5,7 @@ use kinlight_wasm::{Entry, OwnerVault, Vault, generate_passphrase};
 
 fn owner() -> (OwnerVault, String) {
     let passphrase = generate_passphrase().unwrap();
-    let owner = OwnerVault::create("Titulaire", "Exemple", passphrase.clone()).unwrap();
+    let owner = OwnerVault::create("Mary", "Poppins", passphrase.clone()).unwrap();
     (owner, passphrase)
 }
 
@@ -16,8 +16,8 @@ fn titles(entries: &[Entry]) -> Vec<String> {
 #[test]
 fn an_invited_person_sees_only_what_the_owner_opened() {
     let (mut owner, owner_passphrase) = owner();
-    let mut bank = Entry::new("Banque (EXEMPLE)".into());
-    bank.set_password("Faux-Secret-42".into());
+    let mut bank = Entry::new("Bank (SAMPLE)".into());
+    bank.set_password("Fake-Secret-42".into());
     let bank = owner.add_entry(&bank).unwrap();
     let first = owner.save("20261216_112543").unwrap();
 
@@ -40,9 +40,9 @@ fn an_invited_person_sees_only_what_the_owner_opened() {
 
     let paul_passphrase = generate_passphrase().unwrap();
     let code = first.invite(paul_passphrase).unwrap().code();
-    let paul = owner.add_beneficiary("Paul", "Durand", &code).unwrap();
-    owner.set_visible(&hidden, &paul, true).unwrap();
-    assert_eq!(titles(&owner.view_as(&bob).unwrap()), ["Banque (EXEMPLE)"]);
+    let han = owner.add_beneficiary("Han", "Solo", &code).unwrap();
+    owner.set_visible(&hidden, &han, true).unwrap();
+    assert_eq!(titles(&owner.view_as(&bob).unwrap()), ["Bank (SAMPLE)"]);
 
     let json = owner.save("20261216_112545").unwrap().to_json();
     let saved = Vault::new(&json).unwrap();
@@ -50,8 +50,8 @@ fn an_invited_person_sees_only_what_the_owner_opened() {
     assert!(!view.is_owner());
     assert_eq!(view.name(), "Bob RAZOWSKI");
     let entries = view.entries();
-    assert_eq!(titles(&entries), ["Banque (EXEMPLE)"]);
-    assert!(entries[0].password() == "Faux-Secret-42");
+    assert_eq!(titles(&entries), ["Bank (SAMPLE)"]);
+    assert!(entries[0].password() == "Fake-Secret-42");
     assert!(view.into_owner().is_none());
 
     let reopened = saved.unlock(owner_passphrase).unwrap().into_owner();
@@ -62,11 +62,11 @@ fn an_invited_person_sees_only_what_the_owner_opened() {
 fn edits_are_kept_by_a_save() {
     let (mut owner, _) = owner();
     let kept = owner.add_entry(&Entry::new("Avant".into())).unwrap();
-    let removed = owner.add_entry(&Entry::new("Supprimée".into())).unwrap();
-    let mut edited = Entry::new("Après".into());
+    let removed = owner.add_entry(&Entry::new("Removed".into())).unwrap();
+    let mut edited = Entry::new("After".into());
     edited.set_url("https://account.example".into());
     edited.set_login("faux.login@example".into());
-    edited.set_procedure("Étape une\nÉtape deux".into());
+    edited.set_procedure("Step one at the café\nStep two".into());
     edited.set_notes("Notes fausses".into());
     owner.update_entry(&kept, &edited).unwrap();
     owner.remove_entry(&removed).unwrap();
@@ -77,16 +77,16 @@ fn edits_are_kept_by_a_save() {
     let entries = saved.unlock(passphrase).unwrap().entries();
     assert_eq!(entries.len(), 1);
     assert_eq!(entries[0].id(), Some(kept));
-    assert_eq!(entries[0].title(), "Après");
+    assert_eq!(entries[0].title(), "After");
     assert_eq!(entries[0].url(), "https://account.example");
     assert_eq!(entries[0].login(), "faux.login@example");
-    assert_eq!(entries[0].procedure(), "Étape une\nÉtape deux");
+    assert_eq!(entries[0].procedure(), "Step one at the café\nStep two");
     assert_eq!(entries[0].notes(), "Notes fausses");
 }
 
 #[test]
 fn a_blank_name_is_refused_and_keeps_the_code_usable() {
-    for (first, last) in [("", "Durand"), ("Bob", ""), ("", ""), (" ", "\t")] {
+    for (first, last) in [("", "Solo"), ("Bob", ""), ("", ""), (" ", "\t")] {
         let passphrase = generate_passphrase().unwrap();
         let refused = OwnerVault::create(first, last, passphrase).err();
         assert_eq!(refused.unwrap().code(), "invalid_name");
@@ -95,7 +95,7 @@ fn a_blank_name_is_refused_and_keeps_the_code_usable() {
     let (mut owner, _) = owner();
     let vault = owner.save("20261216_112543").unwrap();
     let code = vault.invite(generate_passphrase().unwrap()).unwrap().code();
-    for (first, last) in [("", "Durand"), ("Bob", ""), ("", ""), (" ", "\t")] {
+    for (first, last) in [("", "Solo"), ("Bob", ""), ("", ""), (" ", "\t")] {
         let refused = owner.add_beneficiary(first, last, &code);
         assert_eq!(refused.unwrap_err().code(), "invalid_name");
     }
@@ -137,7 +137,7 @@ fn each_refusal_has_its_code() {
     let code = vault.invite(generate_passphrase().unwrap()).unwrap().code();
     let bob = owner.add_beneficiary("Bob", "Razowski", &code).unwrap();
 
-    let again = owner.add_beneficiary("Paul", "Durand", &code);
+    let again = owner.add_beneficiary("Han", "Solo", &code);
     assert_eq!(again.unwrap_err().code(), "passphrase_in_use");
     let other_code = vault.invite(generate_passphrase().unwrap()).unwrap().code();
     let twin = owner.add_beneficiary("bob", "razowski", &other_code);
@@ -195,7 +195,7 @@ fn the_page_learns_the_version_and_that_the_clock_is_behind() {
 fn losing_damaged_entries_needs_an_agreement() {
     let (mut owner, passphrase) = owner();
     owner
-        .add_entry(&Entry::new("Banque (EXEMPLE)".into()))
+        .add_entry(&Entry::new("Bank (SAMPLE)".into()))
         .unwrap();
     let json = owner.save("20261216_112543").unwrap().to_json();
     let mut damaged: serde_json::Value = serde_json::from_str(&json).unwrap();
