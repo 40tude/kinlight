@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Decision 2 closed: see `docs/open/update_vault.md`.
 * 2026-12-22 : E-05 closed: no "Copy" button next to a password. Decision 6 (version and notice in the page) closed, see
   `docs/STATUS.md`, "under the first screen"; the download from a release is still open.
 * 2026-12-21 : Version names decided: `1.0.0` became `0.1.0` everywhere; real data and the freeze of the format come with `0.1.0`.
@@ -226,7 +227,8 @@ is (nobody can say when `0.1.0` is complete).
 
 ### 2. How does a vault get a newer page?
 
-Decided on 2026-12-20: a new file must be redistributed (spec A-09). Still open: how the owner gets the newer page.
+Decided on 2026-12-20: a new file must be redistributed (spec A-09). Decided on 2026-12-22: how the owner gets the newer
+page, see `docs/open/update_vault.md`, which replaces the proposal below.
 
 Example: Mary's vault was made with `alpha.6`. She wants the fix of "Edit" without typing 40 entries again.
 

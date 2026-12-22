@@ -5,6 +5,7 @@
 # Pages (order in the draw.io tab bar):
 #   1 who does what, when   2 key chain   3 anatomy of the vault   4 invitation   5 save and two vaults
 #   6 which code runs what   7 from source to one file   8 life of a vault
+#   9 update a vault
 
 $ErrorActionPreference = "Stop"
 $drawio = "$env:LOCALAPPDATA\Programs\draw.io\draw.io.exe"
@@ -21,7 +22,8 @@ $pages = @(
     @(5, "flow_05_save_two_vaults"),
     @(6, "flow_06_who_runs_what"),
     @(7, "flow_07_source_to_file"),
-    @(8, "flow_08_life_of_a_vault")
+    @(8, "flow_08_life_of_a_vault"),
+    @(9, "flow_09_update_vault")
 )
 
 foreach ($page in $pages) {

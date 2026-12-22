@@ -378,6 +378,7 @@ The owner opens the file with their passphrase, edits it, then saves: the page d
 - A-07 (M) No Git, no branches, no account for anyone.
 - A-08 (M) The file is the only source of truth: the owner keeps the last saved file as the reference; there is no separate "source".
 - A-09 (M) A change reaches a person only with a new file, decided on December 20, 2026. A file never updates itself: after a save (new entries, a changed password, a fixed page), the owner distributes the new vault again. Until a beneficiary receives it, they keep the previous version and see the previous content. This is by design: no server, no synchronization. The page names the people to send it to (F-42).
+- A-10 (M) Update of a vault to a newer page, decided on December 22, 2026, not yet built. A file keeps the page it was saved with, so the new creator file offers "Update a vault I already have". The old file is read as data, never run; the whole vault is taken, nothing of the page. Only the owner passphrase updates. The opened vault says that it is not updated yet and asks whether it is the latest one; nothing is written before "Save". The page then names all beneficiaries and the old file to delete. It refuses a vault saved by a newer version of Kinlight or with a newer format revision. From release 0.1.0, every newer page reads every older vault without loss, and no field is ever removed. Details: `docs/open/update_vault.md`.
 
 **Open points**
 
@@ -426,11 +427,12 @@ Rust libraries: `argon2`, `aes-gcm` and `sha2` (RustCrypto project), `x25519-dal
 - S-12 (S) What stays visible without a passphrase: first and last name of the owner, in the file name and in the file (renaming the file does not hide it, decided on 2026-12-22), save date, number of slots (≈ people), number of entries, and the size of each rounded up to the next KiB (V1).
 - S-13 (M) Invitation (4.10): the invitation code is an X25519 public key derived from the beneficiary's passphrase by Argon2id, together with a vault fingerprint and a checksum. The owner encrypts the beneficiary's slot to this key; only the passphrase can open it. 4 control words (English BIP-39 list, 2048 words, i.e. 44 bits) protect against substitution of the code. They are computed with Argon2id, to make the search for a fake code giving the same words very costly. The interface must not let them be confused with the passphrase (I-09). Done in V1.
 - S-14 (M) Damaged entry: the beneficiary and the owner read the other entries, and the interface warns them clearly that one entry (or several) is damaged and that another copy of the vault should be tried. On the owner's side, saving is blocked until they explicitly accept to lose this entry, because it would disappear from the next files. The title of the damaged entry cannot be displayed, because it is encrypted with it. Done in V1.
+- S-15 (M) Fake Kinlight, decided on December 22, 2026: someone sends a page that looks like a new version and asks for the vault file and the passphrase. No page can prove that it is genuine, so the page does not try. One official place to download from, with a checksum, and the guide says that Kinlight never sends an update and that only the owner updates. The risk remains.
 
 **Open points**
 
 - Lost passphrase: decided, it cannot be recovered (I-05, S-11). ??? Later: duplicate in an envelope at the notary, Shamir secret sharing among beneficiaries (e.g. 2 of 3) for the owner's passphrase.
-- ??? Threat model to write: theft of a USB stick or a phone, compromised mailbox, invitation code replaced on the way, malicious beneficiary who keeps an old copy, burglary at the notary.
+- ??? Threat model to write: theft of a USB stick or a phone, compromised mailbox, fake Kinlight (S-15), invitation code replaced on the way, malicious beneficiary who keeps an old copy, burglary at the notary.
 
 ## 8. Longevity, beneficiary ergonomics, constraints
 

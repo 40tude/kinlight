@@ -74,12 +74,33 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures, and the update of a vault to a
+   newer page (spec A-10, `docs/open/update_vault.md`), with `Cargo.toml` at `0.1.0-alpha.9`.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-22 (update a vault to a newer page)
+
+Threats, screens and reasons: `docs/open/update_vault.md`. Example: Mary's vault was made with a page that has a bug.
+"Save" copies that page, so the fix never reaches her vault. **Not coded yet.**
+
+1. The new creator file has a button "Update a vault I already have". The old file is read as data, never run.
+2. The whole vault is taken, nothing of the page. Same passphrases, nobody to invite again.
+3. The opened vault says "NOT updated yet. Is this your latest vault?", with the file version and the usual lists.
+   Nothing is written before "Save".
+4. Only the owner passphrase updates. A beneficiary is refused.
+5. Nothing is saved automatically.
+6. After the save: "Open the new file once, then delete:" and the name of the chosen file.
+7. Same message: send the new file to all beneficiaries (exception to the rule of 2026-12-18).
+8. Before release `0.1.0`, no conversion. From `0.1.0`, every newer page reads every older vault **without loss**, no
+   field is ever removed, and the vault carries a format revision.
+9. A page refuses a vault saved by a newer version of Kinlight or with a newer format revision.
+
+- **Known risk, not removed: a fake Kinlight** that asks for the file and the passphrase. Only one official download
+  place and the guide reduce it. Spec S-15.
 
 ## Decided on 2026-12-22 (sample data in English)
 
@@ -471,8 +492,6 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 ## Open decisions
 
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-- How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
-  file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.
 - Beta without a preliminary user guide?
 - Link to an online user guide: whether the guide is online at all. Proposal: one link, under the first screen only, no
   link per screen (an old file keeps its links for years).
@@ -480,6 +499,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: Update of a vault to a newer page designed and decided, not coded (`docs/open/update_vault.md`, spec A-10 and S-15, diagram 9).
 - 2026-12-22: Tag `v0.1.0-alpha.8`: "vault" and "file", version and owner under the first screen, sample data in English. Issue #1 closed.
 - 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside. Program version, test notice and owner name under the first screen. Sample data in English, vault regenerated.
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.

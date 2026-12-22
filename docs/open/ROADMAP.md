@@ -40,7 +40,7 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
+| Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | planned (design decided on 2026-12-22) | A-10, `docs/open/update_vault.md` |
 | Automated tests of the page, and CI on GitHub | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 
@@ -121,7 +121,7 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 | Format and license of templates | F-04, 10 | Needed before 0.10.0 |
 | Where the owner keeps the most recent file, and saving from a phone | section 6, #5 | For the guide, the page does nothing |
 | Research: do French or European "digital will" services handle procedures? | section 9 | Not covered by the first study |
-| Write the spec requirements for what the roadmap added: update to a newer page, automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
+| Write the spec requirements for what the roadmap added: automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
 
 ## Toward 1.0.0
 
@@ -138,7 +138,7 @@ A promise, not a date. Proposed criteria, to complete:
 
 1. Is a beta possible without a user guide? A short guide is cheap.
 2. What does the freeze of the format at `0.1.0` cover?
-3. How does an owner move an existing vault to a newer page, and in which alpha?
+3. Update of a vault to a newer page: design decided on 2026-12-22 (A-10). In which alpha is it delivered?
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
 5. Where do a beneficiary's progress and notes live (0.2.0, 0.3.0)?
 6. Where does each line of "To place" go, or is it not planned?
