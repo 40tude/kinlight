@@ -76,7 +76,7 @@ Without a vault, the same command builds a blank page, `kinlight_creator.html`:
 cargo run -p xtask -- dist
 ```
 
-Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Pierre_DURAND_20261216_112543.html`. The name of the owner is in the file name, but never readable inside the file. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
+Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Pierre_DURAND_20261216_112543.html`. The name of the owner is in the file name and in the file, where the first screen reads it. No other name is readable. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
 
 ### Build the command-line decoder
 
@@ -124,7 +124,7 @@ passphrase --> key pair --> opens one slot --> entry keys --> opens some entries
 
 When the owner saves, all the entry keys are drawn again and all the slots are rebuilt.
 
-What the vault file holds. Only the header is readable without a passphrase:
+What the vault file holds. In the vault block, only the header is readable without a passphrase. Outside of it, the page holds the name of the owner:
 
 <img src="assets/flow_03_vault_anatomy.webp" alt="Anatomy of the vault file: page, engine, header, slots and entries" width="100%">
 
@@ -342,7 +342,7 @@ One limit remains: a page that is reloaded, or opened again from the old file, s
 
 ### How a file is written
 
-A vault file is always written by the page that is open. The first statement of `app.js` copies the page before anything changes it. `vaultFile` puts a new vault in this copy, and `download` gives the result to the person. Keep this copy first: a change made to the page before it would end up in every saved file.
+A vault file is always written by the page that is open. The first statement of `app.js` copies the page before anything changes it. `vaultFile` puts a new vault in this copy, with the name of its owner in the `kinlight-owner` element, and `download` gives the result to the person. Keep this copy first: a change made to the page before it would end up in every saved file.
 
 The vault element of a blank page holds `null`. This is the only value that shows the creation screen. An empty, cut or missing vault is a damaged one, and the page says so when the person tries to open it.
 
@@ -423,7 +423,7 @@ git push origin v0.1.0-alpha.8
 
 ### Example
 
-Mary's friend asks which Kinlight he has. The page shows `0.1.0-beta.2`: a beta of the first release, so fake data only. After the first release, `0.1.0`, a page showing `0.4.0` has the four features that came after it. Showing the number in the page is a task of `docs/ROADMAP.md`.
+Mary's friend asks which Kinlight he has. The page shows `0.1.0-beta.2`: a beta of the first release, so fake data only. After the first release, `0.1.0`, a page showing `0.4.0` has the four features that came after it. The number is under the first screen: `xtask` writes the version of the workspace in the page, and the page adds "Test version. Do not store real passwords." as long as the number has a suffix.
 
 ### Rejected
 

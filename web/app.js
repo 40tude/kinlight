@@ -150,6 +150,18 @@ let vaultJson = $("kinlight-vault")?.textContent ?? "";
 /** Only the build writes null, in a page where no vault was created yet. */
 const HAS_NO_VAULT = vaultJson.trim() === "null";
 
+/** The owner of the vault of the lock screen, or "" when this file does not say. Follows `vaultJson`. */
+let vaultOwner = readOwner();
+
+function readOwner() {
+  try {
+    const owner = JSON.parse($("kinlight-owner")?.textContent ?? "null");
+    return typeof owner === "string" ? owner : "";
+  } catch {
+    return "";
+  }
+}
+
 /** Returns the current UTC time, written as a vault version, YYYYMMDD_HHMMSS. */
 function currentTime() {
   return new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_");
@@ -184,6 +196,8 @@ function vaultFile(json, owner, version) {
   const page = PRISTINE_PAGE.cloneNode(true);
   // The engine never writes "<" in this block, so it cannot close its element.
   page.querySelector("#kinlight-vault").textContent = `\n${json}\n`;
+  // A name must not close this element: "<" is escaped.
+  page.querySelector("#kinlight-owner").textContent = JSON.stringify(owner).replace(/</g, "\\u003c");
   return { name: vaultFileName(owner, version), html: `<!DOCTYPE html>\n${page.outerHTML}\n` };
 }
 
@@ -253,6 +267,8 @@ function showStep(id) {
   setStatus("check-status", "");
   setStatus("copy-status", "");
   $("setup-screen").hidden = false;
+  if (id === "name-step") showAbout();
+  else $("about").hidden = true;
   $("setup-title").textContent = text(STEP_TITLES[id] ?? FLOWS[flow].title);
   if (STEP_TITLES[id]) $("setup-title").focus();
   // On a phone, only a returning guest gets the keyboard at once: the others have a text to read first.
@@ -401,7 +417,7 @@ function showLockScreen() {
   clearEntryForm();
   clearPersonForm();
   resetPassphrase("passphrase");
-  $("file-version").textContent = versionText();
+  showAbout();
   setStatus("unlock-status", "");
   setStatus("invite-status", "");
   $("lock-screen").hidden = false;
@@ -423,6 +439,7 @@ async function unlock(event) {
   }
   $("passphrase").value = "";
   $("lock-screen").hidden = true;
+  $("about").hidden = true;
   session = { view, search: "", chosen: undefined, peopleOpen: false, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
@@ -674,6 +691,7 @@ async function saveVault() {
   }
   const file = vaultFile(saved.json, saved.owner, saved.version);
   vaultJson = saved.json;
+  vaultOwner = saved.owner;
   $("open-version").textContent = versionText();
   $("loss-accepted")?.remove(); // It spoke about this save.
   markChanged(false);
@@ -1444,6 +1462,19 @@ function passwordField(password) {
 function stepList(procedure) {
   const steps = procedure.split("\n").filter((step) => step.trim());
   return el("ol", {}, ...steps.map((step) => el("li", {}, step)));
+}
+
+/**
+ * Fills the footer of the first screen and shows it. A new vault has no owner and no file version yet.
+ * A program version with a suffix, such as 0.1.0-alpha.8, is a test version: fake data only.
+ */
+function showAbout() {
+  const { version } = $("about").dataset;
+  $("test-version").textContent = version.includes("-") ? text("footer.test_version") : "";
+  $("vault-owner").textContent = vaultOwner ? text("footer.vault_of", { name: vaultOwner }) : "";
+  $("file-version").textContent = HAS_NO_VAULT ? "" : versionText();
+  $("program-version").textContent = text("footer.program", { version });
+  $("about").hidden = false;
 }
 
 /** The version is readable without a passphrase. A damaged vault may have none. */

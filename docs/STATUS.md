@@ -81,6 +81,29 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-22 (under the first screen)
+
+Example: a friend receives the creator file, fills a vault with real passwords, then reports a bug. Bob, for his part,
+is the beneficiary of Mary and of Paul and does not know which file is in front of him.
+
+```text
+  Test version. Do not store real passwords.
+  Vault of Mary RAZOWSKI
+  File version: 20261220_170432 (UTC)           Kinlight 0.1.0-alpha.8
+```
+
+- **On the first screen only**, in grey: the lock screen, or the name of a new owner (no "Vault of" nor file version
+  there). Spec F-49.
+- **The notice tells the tester what to do.** "Use fake data only" could be read as "this vault holds fake data and
+  cannot be changed". It goes away by itself when the version has no suffix (`0.1.0`).
+- **The name of the owner is written in clear in the file** at each save (`kinlight-owner` element, outside of the
+  vault: the format does not change). The file name already shows it, but renaming the file no longer hides it. A file
+  saved before this change shows no name. Spec S-07, S-12.
+- Rejected: reading the name from the file name (lost when the file is renamed, and phones do not always give it), the
+  footer on every screen, a window to close at the start.
+- A link to an online user guide may come under the first screen. Not decided, see "Open decisions".
+- Checked in headless Chrome (360 px and computer): creation, save, lock, renamed file. Not tried by hand yet.
+
 ## Decided on 2026-12-22 (vault and file)
 
 Example: Bob receives Mary's file by mail. The interface said "vault", "file" or "page" for the same object, and he
@@ -115,7 +138,7 @@ Written in `docs/DEVELOPERS.md`, "Versioning". Example: the page shows `0.1.0-be
 - **Real data is allowed from `0.1.0`, so the format is frozen at `0.1.0`** (it was `1.0.0` before). Before that, fake data only.
 - Old tags `v1.0.0-alpha.1` to `7` were renamed `v0.1.0-alpha.1` to `7`, same commits. `Cargo.toml` is at `0.1.0-alpha.8`.
 - Rejected: `YY.MM` (no release calendar), a plain counter, calling the first release `1.0.0`.
-- To do: show the program version in the page (next to "test version, fake data only"), and write `docs/ROADMAP.md`: one line per feature, with its version.
+- To do: write `docs/ROADMAP.md`: one line per feature, with its version. The program version is in the page since 2026-12-22.
 
 ## Decided on 2026-12-20 (lost passphrase, new versions, iPhone)
 
@@ -440,11 +463,13 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 - How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
   file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.
 - Beta without a preliminary user guide?
+- Link to an online user guide: whether the guide is online at all. Proposal: one link, under the first screen only, no
+  link per screen (an old file keeps its links for years).
 - What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
 
 ## Log
 
-- 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside.
+- 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside. Program version, test notice and owner name under the first screen.
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.
 - 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
 - 2026-12-20: Author confirms that `v0.1.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).

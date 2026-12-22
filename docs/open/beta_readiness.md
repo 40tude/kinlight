@@ -4,7 +4,8 @@ Status: open
 
 ## History
 
-* 2026-12-22 : E-05 closed: no "Copy" button next to a password.
+* 2026-12-22 : E-05 closed: no "Copy" button next to a password. Decision 6 (version and notice in the page) closed, see
+  `docs/STATUS.md`, "under the first screen"; the download from a release is still open.
 * 2026-12-21 : Version names decided: `1.0.0` became `0.1.0` everywhere; real data and the freeze of the format come with `0.1.0`.
 * 2026-12-20 : Feedback of the author: a lost passphrase is not recoverable, changes reach people only with a new
   file, iPhone is settled. Decision 3 closed.

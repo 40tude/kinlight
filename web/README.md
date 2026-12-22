@@ -17,8 +17,8 @@ Nothing built goes here.
 Without a vault, `cargo run -p xtask -- dist` builds a blank page, `kinlight_creator.html`: its vault element holds `null`, and
 the page offers to create a vault. Any other unreadable content is a damaged vault.
 
-To write a file, `app.js` copies the page as it was opened and only replaces the vault in the copy
-(`vaultFile`). The copy is taken by the first statement of `app.js`, before any change to the page.
+To write a file, `app.js` copies the page as it was opened and only replaces the vault and the name of
+its owner in the copy (`vaultFile`). The copy is taken by the first statement of `app.js`, before any change to the page.
 
 To show a text, add it to `strings.en-US.json`, then use `data-text="area.name"` in the HTML or
 `text("area.name")` in JavaScript. `data-placeholder="area.name"` fills the hint of a field. Words between two pairs of asterisks, such as `**secret**`, are shown in bold, never as HTML. The build fails when a key is missing or no longer used.

@@ -31,6 +31,7 @@ Status: open
 | iPhone and iPad: the file says to use a computer or an Android phone | C-03 |
 | No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
 | One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/STATUS.md`, "vault and file" |
+| Under the first screen: program version, test notice, name of the owner | F-49 |
 
 ## Toward 0.1.0: alpha
 
@@ -38,7 +39,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Show the program version in the page, with "test version, fake data only" | planned | `docs/DEVELOPERS.md`, "Versioning" |
 | Sample data in English | planned | #1 |
 | Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
 | Automated tests of the page, and CI on GitHub | planned | #6 |
@@ -63,6 +63,7 @@ Real data is allowed (decided on 2026-12-21).
 |---|---|---|
 | The format `kinlight-v1` is frozen | to decide: what it covers | `docs/STATUS.md`, "Open decisions" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
+| A link to the online user guide under the first screen | to decide: is the guide online? | `docs/STATUS.md`, "Open decisions" |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
 
@@ -120,7 +121,7 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 | Format and license of templates | F-04, 10 | Needed before 0.10.0 |
 | Where the owner keeps the most recent file, and saving from a phone | section 6, #5 | For the guide, the page does nothing |
 | Research: do French or European "digital will" services handle procedures? | section 9 | Not covered by the first study |
-| Write the spec requirements for what the roadmap added: update to a newer page, program version in the page, automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
+| Write the spec requirements for what the roadmap added: update to a newer page, automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
 
 ## Toward 1.0.0
 

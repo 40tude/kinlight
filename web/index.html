@@ -18,7 +18,7 @@
        noscript. app.js removes it. -->
   <p id="no-script" class="card">{{text:app.no_script}}</p>
 
-  <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. The version is outside of both. -->
+  <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. -->
   <section id="lock-screen" hidden>
     <div class="card">
       <h1 data-text="app.title"></h1>
@@ -41,7 +41,6 @@
       <h3 data-text="invite.step_prove"></h3>
       <button id="prove-start" type="button" class="secondary" data-text="invite.prove"></button>
     </div>
-    <p id="file-version" class="muted"></p>
   </section>
 
   <!-- Gives a person their passphrase: the owner who creates a vault, or a guest. One step at a time.
@@ -218,12 +217,22 @@
       <p class="leave"><button id="person-cancel" type="button" class="secondary" data-text="person.cancel"></button></p>
     </div>
   </section>
+
+  <!-- Under the first screen only: the lock screen, or the name of a new owner. -->
+  <footer id="about" class="muted" data-version="{{version}}" hidden>
+    <p id="test-version"></p>
+    <p id="vault-owner"></p>
+    <p class="versions"><span id="file-version"></span><span id="program-version"></span></p>
+  </footer>
 </main>
 
 <!-- The encrypted vault, or null when none was created yet. Its format is public: docs/FORMAT-v1.md in https://github.com/40tude/kinlight -->
 <script id="kinlight-vault" type="application/json">
 {{vault}}
 </script>
+<!-- The full name of the owner, readable without a passphrase as in the name of the file. app.js writes
+     it at each save. -->
+<script id="kinlight-owner" type="application/json">null</script>
 <!-- Every text of the interface, by key. -->
 <script id="kinlight-strings" type="application/json">
 {{strings}}

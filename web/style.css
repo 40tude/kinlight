@@ -38,6 +38,9 @@ h1:focus, h2:focus, p:focus, div:focus, form:focus { outline: none; }
 .status { min-height: 1.5em; margin: .75rem 0; }
 #invite-status:empty, #passphrase-hint:empty { min-height: 0; margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+#about p { margin: 0; overflow-wrap: anywhere; }
+#about .versions { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+#program-version { margin-left: auto; }
 #file-name, #delete-file .secret { font-size: .95rem; }
 .warning { border-left: .3rem solid var(--error); padding: .25rem 0 .25rem .75rem; font-weight: 600; }
 textarea { display: block; resize: vertical; }

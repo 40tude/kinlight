@@ -77,6 +77,8 @@ pub fn assemble(parts: &Parts) -> Result<String> {
             "wasm" => Base64::encode_string(&parts.wasm),
             "strings" => parts.strings.to_json()?,
             "vault" => parts.vault.as_deref().unwrap_or(NO_VAULT).to_owned(),
+            // `xtask` has the version of the workspace, the same as the crates in the page.
+            "version" => env!("CARGO_PKG_VERSION").to_owned(),
             _ => match mark.strip_prefix("text:") {
                 Some(key) => escape(parts.strings.get(key)?),
                 None => bail!("unknown mark {{{{{mark}}}}} in the template"),
