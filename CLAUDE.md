@@ -104,9 +104,8 @@ outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-1
 ## Conventions
 
 - Since 2026-12-16, every message and every user interface (web, CLI, errors) is in US English.
-  This replaces the earlier rule "UI text in French". French labels quoted in this file, in the
-  spec and in `docs/STATUS.md` are waiting for their English wording:
-  https://github.com/40tude/kinlight/issues/1. Do not write new French UI text.
+  This replaces the earlier rule "UI text in French". French labels still quoted in this file, in the
+  spec and in `docs/STATUS.md` are history. Do not write new French UI text.
 - Web UI strings are looked up by dotted keys (`area.name`, e.g. `unlock.wrong_passphrase`); the real
   text lives only in the strings file.
 - Code comments, identifiers, commit messages and docs for developers in US English.
