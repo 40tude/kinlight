@@ -29,6 +29,7 @@ Status: open
 | Lists, search and dropdowns for many entries and people | V-10 to V-12, F-46 |
 | Plain text only, web address warning, damaged entries, late clock | F-47, F-48, S-14, A-04 |
 | iPhone and iPad: the file says to use a computer or an Android phone | C-03 |
+| No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
 
 ## Toward 0.1.0: alpha
 
@@ -36,13 +37,12 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
-| Show the program version in the page, with "test version, fake data only" | planned | `docs/DEVELOPERS.md`, "Versioning" |
-| Automated tests of the page, and CI on GitHub | planned | #6 |
 | Settle the vocabulary (vault, file, page) in the screens and the guide | to decide | `docs/open/add_beneficiary.md` |
+| Show the program version in the page, with "test version, fake data only" | planned | `docs/DEVELOPERS.md`, "Versioning" |
 | Sample data in English | planned | #1 |
+| Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
+| Automated tests of the page, and CI on GitHub | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
-| "Copy" button next to a password | to decide | E-05 |
 
 ## Toward 0.1.0: beta
 

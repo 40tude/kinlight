@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : E-05 closed: no "Copy" button next to a password.
 * 2026-12-21 : Version names decided: `1.0.0` became `0.1.0` everywhere; real data and the freeze of the format come with `0.1.0`.
 * 2026-12-20 : Feedback of the author: a lost passphrase is not recoverable, changes reach people only with a new
   file, iPhone is settled. Decision 3 closed.
@@ -87,7 +88,7 @@ reviewed by reading its code, not by running it.
 | L-06 | M | Partial | Standard libraries pinned by `Cargo.lock`, but not copied into the repository with their licenses |
 | E-01, E-03, E-04 | M | Done | E-04 still to check on more devices |
 | E-02 | M | Absent | No "Where to start" page |
-| E-05 | S | Partial | Password hidden by default. No "Copy" button |
+| E-05 | S | Done | Password hidden by default. No "Copy" button, by design (2026-12-22) |
 | E-06 | S | Absent | No welcome message |
 | C-01, C-02 | M | Done | |
 | C-03 | M | Partial | Chrome and Edge tried. Firefox and Safari on macOS not tried. No minimum version |
@@ -140,7 +141,6 @@ decision first and touches several layers.
 | Feature | Scenario | Effort | Risk |
 |---|---|---|---|
 | "Save the file again" after a save | On a phone, the download fails silently. The unsaved banner is already gone | S | Low. First check on a phone whether it happens |
-| "Copy" button on a password (E-05) | Bob retypes a 20 character password on his phone and fails | S | Medium: the password stays in the clipboard and its history |
 | Sample data in English (#1) | A new tester reads French entries in the sample vault | S | Low. Required before the freeze anyway |
 
 ### After the beta

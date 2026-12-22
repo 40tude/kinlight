@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-21
+**Last update:** 2026-12-22
 **Current phase:** V1 alpha (last tag `v0.1.0-alpha.7`, `Cargo.toml` says `0.1.0-alpha.8`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -80,6 +80,18 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-22 (no copy button for a password)
+
+Example: Bob opens the vault on his phone to sign in to the bank. The password has 20 characters. He presses "Show
+password", then types it again, or selects it and copies it himself.
+
+- **No "Copy" button next to the password of an entry.** The page never puts a secret in the clipboard by itself: the
+  clipboard can keep it in its history or sync it to another device. Spec E-05.
+- Known limit: the shown password can be selected and copied by hand. Without a button, Bob can also make a typing
+  mistake. The tests with people will say whether the button is missed.
+- Rejected: a "Copy" button, and a button that empties the clipboard after a delay (not reliable in a browser, and the
+  history stays).
 
 ## Decided on 2026-12-21 (version names)
 
@@ -419,6 +431,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: No "Copy" button next to a password (spec E-05).
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.
 - 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
 - 2026-12-20: Author confirms that `v0.1.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).
