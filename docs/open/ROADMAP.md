@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Ticking the steps of a procedure moved before the beta, later versions renumbered.
 * 2026-12-22 : CI workflows written.
 * 2026-12-22 : CI and automated tests of the page are two lines, CI first.
 * 2026-12-21 : Added the section "To place": spec items that no line of the roadmap covered.
@@ -17,7 +18,7 @@ Status: open
 * Fixes alone are patches (`0.3.1`) and are not listed.
 * Requirement ids (F-21, S-11...) are those of `docs/SPECIFICATION.md`. `#6` is a GitHub issue.
 * Placement after `0.1.0` is a proposal in order of usefulness. Reorder freely.
-* This file is a draft in `docs/open/`. Once agreed it moves to `docs/ROADMAP.md`, where `docs/DEVELOPERS.md` and `docs/STATUS.md` already point.
+* This file is a draft in `docs/open/`.
 
 ## Done so far (alphas)
 
@@ -45,6 +46,7 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 | Feature | State | Source |
 |---|---|---|
 | Automated tests of the page, then run by the CI | planned | #6 |
+| Tick the steps of a procedure and keep the progress | to decide: where progress is kept | F-21, F-31 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 
 ## Toward 0.1.0: beta
@@ -76,19 +78,18 @@ Proposed order.
 
 | Version | Main feature | State | Source |
 |---|---|---|---|
-| 0.2.0 | Tick the steps of a procedure and keep the progress | to decide: where progress is kept | F-21, F-31 |
-| 0.3.0 | A private note per entry for a beneficiary | to decide: same question as 0.2.0 | F-30, F-31 |
-| 0.4.0 | "Start here": priority entries shown first | planned | E-02, F-22 |
-| 0.5.0 | The owner changes their own passphrase | planned | S-11 |
-| 0.6.0 | Criticality red, orange, green, and a coverage table | planned | K-01, K-02 |
-| 0.7.0 | Richer entries: 2FA, recovery codes, devices, phone unlock code, alerts | planned | 4.1, B-01 to B-04 |
-| 0.8.0 | Dependencies between entries, warning on circular ones | planned | F-10, F-11 |
-| 0.9.0 | Who sees what: a summary table, and a preview as one person | planned | V-07 |
-| 0.10.0 | Templates per service, and standard procedures | planned | F-01 to F-05, F-23 |
-| 0.11.0 | Built-in emergency procedure, owner deceased and phone destroyed | planned | 4.8 |
-| 0.12.0 | Printable page for the vital secrets, and "how to open this vault" | planned | A-06, L-03, L-04 |
-| 0.13.0 | Import from a password manager (CSV) | planned | F-45 |
-| 0.14.0 | Guided assistants for the owner | planned | W-01 to W-06 |
+| 0.2.0 | A private note per entry for a beneficiary | to decide: same question as the progress of a procedure | F-30, F-31 |
+| 0.3.0 | "Start here": priority entries shown first | planned | E-02, F-22 |
+| 0.4.0 | The owner changes their own passphrase | planned | S-11 |
+| 0.5.0 | Criticality red, orange, green, and a coverage table | planned | K-01, K-02 |
+| 0.6.0 | Richer entries: 2FA, recovery codes, devices, phone unlock code, alerts | planned | 4.1, B-01 to B-04 |
+| 0.7.0 | Dependencies between entries, warning on circular ones | planned | F-10, F-11 |
+| 0.8.0 | Who sees what: a summary table, and a preview as one person | planned | V-07 |
+| 0.9.0 | Templates per service, and standard procedures | planned | F-01 to F-05, F-23 |
+| 0.10.0 | Built-in emergency procedure, owner deceased and phone destroyed | planned | 4.8 |
+| 0.11.0 | Printable page for the vital secrets, and "how to open this vault" | planned | A-06, L-03, L-04 |
+| 0.12.0 | Import from a password manager (CSV) | planned | F-45 |
+| 0.13.0 | Guided assistants for the owner | planned | W-01 to W-06 |
 | later | Full text search and filters, welcome message, automatic lock after idle time, access that needs a second person, import from JSON or Markdown | ideas | F-46, E-06, `docs/open/ideas.md` |
 
 ## To place
@@ -100,14 +101,14 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 | Feature | Source | Note |
 |---|---|---|
 | A step of a procedure cites an entry, and its secret shows in one click. Entry names unique, a missing reference flagged, references updated when an entry is renamed | F-20, use case 3 | "M" requirement, today a procedure is a numbered list only |
-| Other entry types: offline secret, contract or insurance, useful contact, subscription, digital wish | 4.1 | Only the online account and the device are in 0.7.0 |
+| Other entry types: offline secret, contract or insurance, useful contact, subscription, digital wish | 4.1 | Only the online account and the device are in 0.6.0 |
 | Attachments (scan, PDF) and a maximum file size | 4.1, 6, 10 | Some webmails refuse above 20 to 25 MB |
 | Other languages, French first, with a strings file added and the language chosen from the browser | F-44 (C) | The page is ready: all texts are in one file |
 | Update reminder for the owner: frequency, channel without a server | use case 7, W-03 | Today the guide only advises "about once a year" |
 | Deferred access: after a delay, a death certificate, or a copy left with a notary | section 3 | "Access that needs a second person" is only an idea in the last row above |
 | Graph of the access path to each critical account | F-12 (C) | |
 | Dated steps, such as "renew before March 15" | F-24 (C) | |
-| "Cold access path": for each critical account, computed without the phone, flagged when none exists | 5.2 | Needs the 2FA fields of 0.7.0 and the dependencies of 0.8.0 |
+| "Cold access path": for each critical account, computed without the phone, flagged when none exists | 5.2 | Needs the 2FA fields of 0.6.0 and the dependencies of 0.7.0 |
 | Guides to generate the recovery codes of the main services, and a "first power-on of the phone" procedure | 5.2 | Content more than code, close to the templates |
 | How to document passkeys, physical keys and hardware wallets | 5.2 | A product question first |
 | A paper copy of a passphrase at a notary, and sharing a secret among people | I-07, section 7 | To review: a lost passphrase is lost for good since 2026-12-20 |
@@ -121,7 +122,7 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 | Legal warning about signing in to the account of a deceased person | 5.2, 10 | Written in the guide, or shown by the page |
 | Write the threat model | section 7 | Also a criterion of `1.0.0` |
 | Emergency procedure for countries other than France | 4.8 | The text is valid for France only |
-| Format and license of templates | F-04, 10 | Needed before 0.10.0 |
+| Format and license of templates | F-04, 10 | Needed before 0.9.0 |
 | Where the owner keeps the most recent file, and saving from a phone | section 6, #5 | For the guide, the page does nothing |
 | Research: do French or European "digital will" services handle procedures? | section 9 | Not covered by the first study |
 | Write the spec requirements for what the roadmap added: automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
@@ -143,5 +144,5 @@ A promise, not a date. Proposed criteria, to complete:
 2. What does the freeze of the format at `0.1.0` cover?
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
-5. Where do a beneficiary's progress and notes live (0.2.0, 0.3.0)?
+5. Where do a beneficiary's progress (before the beta) and notes (0.2.0) live?
 6. Where does each line of "To place" go, or is it not planned?

@@ -76,7 +76,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI.
+0. Automated tests of the page (#6), then run by the CI: decided (`docs/open/page_tests.md`), not coded. First, check
+   that Playwright works with the page.
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -84,6 +85,69 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-22 (tests of the page: end to end)
+
+Details: `docs/open/page_tests.md` (#6). Example: "Edit" on a beneficiary did nothing from 5 entries, and no test ran
+the page.
+
+- **The page is tested end to end only:** a real browser on the file built by `xtask`, unchanged.
+- Rejected: JavaScript unit tests (`app.js` would have to be split, so the delivered page would change), a simulated page
+  such as jsdom (its Worker and network policy are not those of a browser), and screenshot comparison (too many
+  failures for nothing).
+- **The tool that drives the browser is Playwright** (Microsoft). The beta criteria need Firefox and Safari, and it
+  waits by itself for what appears, such as the entries after the passphrase.
+- Rejected: Puppeteer (nothing for Safari), Selenium (more code for the same test), and Rust crates limited to Chrome
+  (`chromiumoxide`, `headless_chrome`).
+- **The tests are written in JavaScript, and npm enters the repository for them only**, in their own folder with its
+  own `package.json`. The interface uses no npm package and the delivered page does not change.
+- Rejected: Python (a third language in the project, more packages) and Rust (`playwright-rs` is the work of one
+  person, before 1.0, and ships a Node.js runtime anyway).
+- **First four scenarios, in this order:** Bob opens the sample vault; the whole story from creation to the new file
+  opened by Bob; with 5 entries, edit then remove Bob; HTML pasted in every field stays text (F-47). Later: update of a
+  vault, wrong passphrase, lists and search, damaged vault.
+- Rejected: everything at once, and one test per screen.
+- **Four configurations for every scenario**, with the browsers that come with Playwright: Chromium on a computer
+  (1280 px), Chromium as a phone (360 px, touch), Firefox on a computer and WebKit on a computer. Start with Chromium on
+  a computer, then turn on the others as soon as the first scenario passes.
+- Rejected: WebKit as a phone (iPhone is not supported), Firefox as a phone (not really emulated), the installed Chrome
+  and Edge (versions differ between machines), and Chromium alone. A real phone and a real Mac are still tried by hand.
+- **The tests live in `e2e/` and one command runs them, which first builds the pages with `xtask`**, so an old file is
+  never tested. `docs/DEVELOPERS.md`, "Tests", explains them to a newcomer and is completed when they are written.
+- Rejected: building by hand before (forgotten one day) and a PowerShell script around (not the same on Linux).
+- **In the CI, the page tests are the last steps of the two "latest" jobs**, Windows and Linux, in the four
+  configurations. Playwright and the browsers are installed by commands. No report is kept: it would hold copies of the
+  built page. The added time is measured at the first run.
+- Rejected: Linux only, the "minimum" job (it checks old versions, not the page), a separate workflow (it would build
+  everything again), and caching the browsers.
+- **A test that fails one time in ten is a bug to fix, in the test or in the page.** No automatic retry, at home or in
+  the CI; no fixed pause, a test waits for something visible. One that cannot be fixed at once is set aside with
+  `test.fixme` and a GitHub issue.
+- Rejected: retries (a rare real bug would pass), removing the test, and longer timeouts everywhere.
+- **No passphrase in the output of the tests, even a fake one.** They are typed by one small function that replaces the
+  error of Playwright, which would quote them. The value of a secret field is never asserted, and no trace is recorded
+  in the CI. Check with a failure made on purpose.
+- Rejected: accepting it because the data is fake, filling the field without the typing of Playwright, and filtering the
+  log afterwards.
+- **A short fixed list is still tried by hand** (`docs/DEVELOPERS.md`, "What is still tried by hand"), before each tag
+  that changes `web/` and, for real devices and people, before the beta. Every bug found by hand gets a test, when a
+  test can see it.
+- Rejected: nothing written, everything by hand at each tag, and renting phones online.
+- **Nothing more for flaws in the npm packages:** Dependabot alerts and security updates cover them, and they are not in
+  the delivered page. The version of Playwright, and so of its browsers, is raised by hand before the beta, then at each
+  version.
+- Rejected: `npm audit` in the CI, and automatic version updates.
+- **`docs/open/page_tests.md` stays open.** To see again when the four scenarios run. Rejected for now: archiving it
+  before Playwright was tried on the page.
+
+## Decided on 2026-12-22 (tickable procedures before the beta)
+
+Example: Bob follows the procedure of the bank, stops at step 3 and comes back the next day.
+
+- **Ticking the steps of a procedure comes before the beta** (spec F-21), as the beta criteria of 2026-12-17 already
+  said. The roadmap had placed it in `0.2.0`.
+- Rejected: after `0.1.0`, proposed in `docs/open/beta_readiness.md` (decision 4).
+- Still open: where the progress is kept (F-31).
 
 ## Decided on 2026-12-22 (CI: when it runs)
 
@@ -249,7 +313,7 @@ Written in `docs/DEVELOPERS.md`, "Versioning". Example: the page shows `0.1.0-be
 - **Real data is allowed from `0.1.0`, so the format is frozen at `0.1.0`** (it was `1.0.0` before). Before that, fake data only.
 - Old tags `v1.0.0-alpha.1` to `7` were renamed `v0.1.0-alpha.1` to `7`, same commits. `Cargo.toml` is at `0.1.0-alpha.8`.
 - Rejected: `YY.MM` (no release calendar), a plain counter, calling the first release `1.0.0`.
-- To do: write `docs/ROADMAP.md`: one line per feature, with its version. The program version is in the page since 2026-12-22.
+- Roadmap: `docs/open/ROADMAP.md`, one line per feature, with its version. Still a draft. The program version is in the page since 2026-12-22.
 
 ## Decided on 2026-12-20 (lost passphrase, new versions, iPhone)
 
@@ -578,6 +642,8 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: Automated tests of the page discussed and decided, not coded (`docs/open/page_tests.md`).
+- 2026-12-22: Tickable procedures placed before the beta in the roadmap. Roadmap path and sample data language fixed in the docs.
 - 2026-12-22: CI decided and written (checks on Windows, Linux and the minimum versions; `cargo audit`). Minimum Rust
   is 1.89, not 1.88. Green on GitHub, then dependencies cached between runs.
 - 2026-12-22: Tag `v0.1.0-alpha.9`: update of a vault to a newer page, tried by hand. Encryption chapter in the developer guide.

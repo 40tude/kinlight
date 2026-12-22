@@ -102,7 +102,7 @@ It prints passwords in clear on the screen: with a real vault, do not redirect t
 | Invitation code | What a future beneficiary sends to the owner. Not a secret |
 | Control words | 4 words read by phone to check that the code was not replaced. Not a secret |
 
-Everything is in US English: interfaces, messages, code, comments and developer documentation. One thing is still in French: the sample data (the specification was translated on 2026-12-18). [Issue 1](https://github.com/40tude/kinlight/issues/1) tracks what must change. A fiche (French) is called an "Entry" everywhere: interfaces, code and file format. Only the specification mentions `fiche`, as the French term.
+Everything is in US English: interfaces, messages, code, comments, developer documentation and sample data. Some tests keep accented text on purpose, to check that it survives encryption. A fiche (French) is called an "Entry" everywhere: interfaces, code and file format. Only the specification mentions `fiche`, as the French term.
 
 ## How a vault works
 
@@ -313,7 +313,7 @@ If a file is stolen but no passphrase is, there is no emergency, but the file ca
 
 ## One file, nothing else
 
-The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. There is no npm and no third-party JavaScript. The engine has few direct dependencies, listed in the diagram.
+The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. The page holds no npm package and no third-party JavaScript: npm is only for the automated tests of the page, not written yet. The engine has few direct dependencies, listed in the diagram.
 
 <img src="assets/flow_07_source_to_file.webp" alt="From the source code to one HTML file: compile, assemble, dependencies and decoders" width="100%">
 
@@ -445,6 +445,15 @@ To understand the behavior quickly, start with `crates/kinlight-core/tests/vault
 
 ## Tests
 
+There are two families of tests:
+
+| Family | What it runs | State |
+|---|---|---|
+| Rust and decoder | The engine, the command-line decoder, the assembly of the file, the sample vault. No browser | Written |
+| Page (end to end) | The built HTML file, in real browsers | Decided, **not written yet** |
+
+### Rust and decoder
+
 | Command | What it checks |
 |---|---|
 | `cargo test --workspace` | Everything in Rust |
@@ -454,8 +463,6 @@ To understand the behavior quickly, start with `crates/kinlight-core/tests/vault
 | `cargo test -p kinlight-wasm` | The classes given to JavaScript, run natively |
 | `cargo test -p xtask` | The assembly of the HTML file |
 | `node test-vectors/v1/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
-
-The page itself has no automated test yet. After a change in `web`, build the file with `xtask` and try it in a browser, with a vault and without one.
 
 To run one test, add part of its name: `cargo test -p kinlight-core --test vault removed`.
 
@@ -467,6 +474,58 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 node test-vectors/v1/decode.mjs
 ```
+
+### The page
+
+**Today** nothing tests the page automatically: none of the commands above runs `web/app.js`. After a change in `web`, build the file with `xtask` and try it in a browser, with a vault and without one.
+
+The rest of this part describes the tests that are decided and not written yet (issue #6). The commands do not work until then. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
+
+**What a page test is.** A program that plays the user: it opens the built file, clicks, types, reads what is shown and compares. It has three parts: set up the situation, do what the user does, state what must be true. Example: open a vault with 5 entries and a beneficiary, press "Edit" on this person, expect their form on the screen. With 4 entries, this test would miss a bug that happened.
+
+**Tools.** [Playwright](https://playwright.dev) drives the browser and waits by itself for what appears. The tests are written in JavaScript, in the folder `e2e/`, which has its own `package.json`. npm is for these tests only: the page holds no npm package, and it does not change for the tests.
+
+**Once**, with Rust, the WebAssembly target and Node.js installed (see "Get started"):
+
+```powershell
+cd e2e
+npm ci                   # the packages, at the recorded versions
+npx playwright install   # Chromium, Firefox and WebKit
+```
+
+**Then**, from `e2e/`:
+
+```powershell
+npx playwright test                              # everything
+npx playwright test --project=chromium-computer  # one configuration
+npx playwright test --ui                         # a window that shows each step
+```
+
+The test command builds the two pages with `xtask` before it starts, so it never tests an old file.
+
+Each scenario runs in four configurations: Chromium on a computer, Chromium as a phone (360 px, touch), Firefox and WebKit on a computer. An emulated phone is not a phone, and WebKit is not Safari: a real phone and a real Mac are still tried by hand.
+
+The browsers are installed outside the repository. `node_modules` stays in `e2e/`, ignored by git. Results and reports go to the temporary folder of the system.
+
+On GitHub, the same tests will run on Windows and Linux, after the other checks. No report is kept there: read the log, then run the failed test at home.
+
+**A test that fails now and then** is a bug, in the test or in the page. Tests are never retried automatically. Run it many times to reproduce it (`npx playwright test --repeat-each=20`) and fix the cause, without a fixed pause: wait for something visible. If it cannot be fixed at once, mark it `test.fixme` and open a GitHub issue.
+
+**Passphrases never appear in the output**, even the fake ones: the error of Playwright quotes what it types. Type them only with the function made for it, never assert the value of a secret field, and record no trace in the CI.
+
+### What is still tried by hand
+
+No test says whether a screen is understood or pleasant, or whether a saved file is found again on a phone.
+
+**Before each tag that changes `web/`:**
+
+- On a PC, open the file with a double click.
+- On a phone, open a vault received as an attachment, save it, and find the new file again.
+- Look at the screens that changed.
+
+**Before the beta:** Safari on a real Mac, a real Firefox, several phones, the message shown on an iPhone, and tries with real people.
+
+**Every bug found by hand gets a test**, when a test can see it.
 
 ### What GitHub checks
 
@@ -512,9 +571,9 @@ Decided on 2026-12-21. Kinlight follows [Semantic Versioning](https://semver.org
 | `0.1.0-alpha.N` | Alphas on the way to the first release. Fake data only. The counter goes on from the first alpha |
 | `0.1.0-beta.N` | Betas on the way to the same release. Fake data only, given to people whom nobody helps |
 | `0.1.0` | The first release. Real data is allowed, so the format is frozen |
-| `0.2.0`, `0.3.0`, up to `0.99.0` | One minor version per main feature of `docs/ROADMAP.md` |
+| `0.2.0`, `0.3.0`, up to `0.99.0` | One minor version per main feature of `docs/open/ROADMAP.md` |
 | `0.3.1` | A fix only, no new feature |
-| `1.0.0` | A promise, defined by criteria written in `docs/ROADMAP.md`. It is not the first release |
+| `1.0.0` | A promise, defined by criteria written in `docs/open/ROADMAP.md`. It is not the first release |
 
 A suffix says which release the program leads to: `0.1.0-alpha.8` is an alpha of `0.1.0`. Numbers compare as numbers, so `0.10.0` comes after `0.9.0`.
 
