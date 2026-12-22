@@ -1,0 +1,70 @@
+name: Checks
+
+# Decisions and rejected options: docs/STATUS.md, "CI".
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  latest:
+    name: Latest (${{ matrix.os }})
+    strategy:
+      # A failure on one system must not hide the result of the other.
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+      - name: Select Rust
+        run: rustup default stable
+      # One command per step: on Windows, a script goes on after a command that fails.
+      - name: Format
+        run: cargo fmt --check
+      - name: Lints
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Rust tests
+        run: cargo test --locked --workspace
+      - name: Node.js decoder
+        run: node test-vectors/v1/decode.mjs
+      - name: Blank page
+        run: cargo run --locked -p xtask -- dist
+      - name: Page with the sample vault
+        run: cargo run --locked -p xtask -- dist test-vectors/v1/family.vault.json
+
+  # The oldest versions that docs/DEVELOPERS.md announces. Change them together,
+  # with rust-version in Cargo.toml.
+  minimum:
+    name: Minimum (Rust 1.89, Node.js 24.7)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.7.0
+      - name: Install Rust
+        run: rustup toolchain install 1.89 --profile minimal --target wasm32-unknown-unknown
+      - name: Select Rust
+        run: rustup default 1.89
+      - name: Rust tests
+        run: cargo test --locked --workspace
+      - name: Node.js decoder
+        run: node test-vectors/v1/decode.mjs
+      - name: Blank page
+        run: cargo run --locked -p xtask -- dist
+      - name: Page with the sample vault
+        run: cargo run --locked -p xtask -- dist test-vectors/v1/family.vault.json

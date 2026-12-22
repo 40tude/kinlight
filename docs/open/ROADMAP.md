@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : CI workflows written.
 * 2026-12-22 : CI and automated tests of the page are two lines, CI first.
 * 2026-12-21 : Added the section "To place": spec items that no line of the roadmap covered.
 * 2026-12-21 : Initial document: first draft to complete and agree on. Not decided yet.
@@ -42,7 +43,7 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| CI on GitHub: format, lints, Rust tests, Node.js decoder, page build | planned | `docs/DEVELOPERS.md`, "Tests" |
+| CI on GitHub: format, lints, Rust tests, Node.js decoder, page build, dependency audit | in progress: written, not run on GitHub yet | `docs/DEVELOPERS.md`, "Tests" |
 | Automated tests of the page, then run by the CI | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 

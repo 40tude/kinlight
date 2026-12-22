@@ -26,7 +26,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 
 You need:
 
-- Rust 1.88 or later, installed with [rustup](https://rustup.rs).
+- Rust 1.89 or later, installed with [rustup](https://rustup.rs).
 - Node.js 24.7 or later, only for the independent decoder.
 
 The commands below are for PowerShell. They also work in other shells.
@@ -467,6 +467,19 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 node test-vectors/v1/decode.mjs
 ```
+
+### What GitHub checks
+
+Two workflows in `.github/workflows` run on a push to `main`, on a pull request and by hand.
+
+| Workflow | What it does |
+|---|---|
+| `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page and the page with the sample vault. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
+| `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
+
+A red run warns and blocks nothing. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/STATUS.md`, "CI".
+
+The minimum versions are written in three places, to change together: "Get started", `rust-version` in `Cargo.toml` and the "minimum" job of `checks.yml`.
 
 ### When a sample vault test fails
 

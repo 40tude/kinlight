@@ -3,6 +3,7 @@ name = "xtask"
 description = "Build helper: builds the wasm and inlines it with web/ into one self-contained HTML"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish = false
 

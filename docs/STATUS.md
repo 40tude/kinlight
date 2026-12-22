@@ -16,7 +16,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - `CLAUDE.md` + this file.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
 - `kinlight-core`: key derivation, entry encryption, one slot per person, JSON container,
-  owner edits, passphrase generator, invitation code and 4 control words. 55 tests, clippy clean.
+  owner edits, passphrase generator, invitation code and 4 control words. 60 tests, clippy clean.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
   with the Rust crates.
@@ -74,6 +74,9 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
+0. CI: `.github/workflows/checks.yml` and `audit.yml` are written, not committed, never run on GitHub. After the
+   first push, check that both are green. The author turns on the Dependabot alerts in the repository settings. Then
+   automated tests of the page (#6).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -81,6 +84,72 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-22 (CI: when it runs)
+
+Example: one evening the author fixes a line of `kinlight-core`, commits on `main` without `cargo fmt --check` and
+pushes. A week later, `alpha.10` is tagged on that commit.
+
+- **The CI runs on a push to `main`, on a pull request, and by hand** (`workflow_dispatch`, for example after a new Rust
+  release). The failure shows before the tag, and an outside contribution is checked before the merge.
+- Rejected: on a tag (the tagged commit was already checked on `main`; the release line of the beta will add its own
+  trigger), on a push to every branch (each pull request would be checked twice), skipping commits that only touch the
+  docs (little to gain on a public repository, and a wrong filter skips a real check), and a scheduled run (to see again
+  with the dependency checks).
+
+Example: a path in `xtask` only works on Windows. Everything passes for the author, and `dist` fails for someone on
+Linux.
+
+- **The CI runs on Windows and Linux, with the same checks on both.** Windows is the machine of the author, checked from a
+  clean clone without `.cargo/config.toml`. Linux covers contributors and people who rebuild the page or the decoder.
+- Rejected: Linux only, Windows only, and macOS as a third system (the risk on a Mac is mostly Safari, which these checks
+  do not test; to see again with #6).
+
+Example: a dependency started to require Rust 1.89 while the guide announced 1.88. The author, on a much newer Rust,
+could not see it.
+
+- **Full checks on Windows and Linux with the latest stable Rust and the latest Node.js LTS.**
+- **A third "minimum" job, on Linux only,** with Rust 1.89 and Node.js 24.7: tests, page build and decoder. No format
+  nor lints, which change from one version to the next.
+- **`rust-version = "1.89"` in `Cargo.toml`** (to code): cargo tells whoever has an older Rust, and `cargo update` avoids
+  dependencies that require more.
+- Accepted limit: a new stable Rust may add a lint and turn the CI red without any change in the repository.
+- Rejected: latest versions only (the announced minimums would silently become false), minimum only, the minimum on
+  Windows too, and a pinned `rust-toolchain.toml` (to see again with the release and its checksum).
+
+Example: a stranger opens a pull request that changes the page to send the passphrase to a server. If the CI kept the
+built page, a trapped `kinlight_creator.html` could be downloaded from the official repository.
+
+- **The CI builds the page to check that it builds, then throws it away.** The only official download stays the future
+  release, with its checksum (spec S-15).
+- Rejected: keeping the page at every run, and keeping it on `main` only (a second place to download, without checksum,
+  for versions that nobody tried).
+
+Example: a flaw is published in `hpke`, which protects the keys of each person. Nothing was committed for three months,
+so nobody warns the author, and the page built from the repository holds the flaw.
+
+- **`cargo audit` in a separate workflow:** on a push to `main`, on pull requests and once a week. It is the one
+  exception to "no scheduled run". A red run for a flaw is not confused with a red run for the code.
+- **Dependabot alerts**, a repository setting that the author turns on.
+- **No automatic update of dependencies.**
+- Accepted limit: GitHub disables the weekly run of a public repository after 60 days without activity. The alerts stay.
+- Rejected: `cargo deny` (a configuration file to maintain; to see again with L-06), Dependabot pull requests (too much
+  noise for one person, on cryptography code), and nothing before the beta.
+
+Example: the account behind a third-party action is taken over and the called version is replaced; the next push runs
+this code in the CI.
+
+- **Only the official actions of GitHub** (`actions/...`), called by major version number. The rest is done with commands
+  (`rustup`, `cargo install cargo-audit --locked`).
+- **Read-only token** (`contents: read`) in every workflow.
+- Rejected: third-party actions pinned by SHA (to update by hand) or called by version number.
+
+Example: a format change breaks how `xtask` reads a vault. The blank page still builds, and the CI would stay green.
+
+- **The CI builds both the blank page and the page with the sample vault** (fake data only).
+- Rejected: the blank page only, and the page with a vault only (the blank page is the file that people receive).
+
+A failed check warns and blocks nothing: no branch protection rule was decided.
 
 ## Decided on 2026-12-22 (update a vault to a newer page)
 
@@ -504,6 +573,8 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: CI decided and written (checks on Windows, Linux and the minimum versions; `cargo audit`). Minimum Rust
+  is 1.89, not 1.88. Not run on GitHub yet.
 - 2026-12-22: Tag `v0.1.0-alpha.9`: update of a vault to a newer page, tried by hand. Encryption chapter in the developer guide.
 - 2026-12-22: Update of a vault to a newer page coded (`Cargo.toml` at `0.1.0-alpha.9`, format revision 1). Checked in headless Chrome, not tried by hand; no tag.
 - 2026-12-22: Update of a vault to a newer page designed and decided, not coded (`docs/archive/update_vault.md`, spec A-10 and S-15, diagram 9).
