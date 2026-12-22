@@ -91,7 +91,9 @@ could not tell whether he had one thing or three.
 - Rejected: "vault" everywhere ("Delete this vault" sounds like destroying Mary's data, and Bob sees a file in his
   Downloads folder), "file" everywhere (the name of the product is lost, and "lock the file" means nothing), and
   "vault file" (two words for one object). Replaces the proposal of `docs/open/add_beneficiary.md`.
-- Coded in `web/strings.en-US.json`. Left: the two messages "Close this page, open the file again".
+- The two unexpected error messages say "Close this tab", not "Close this page". Rejected: "Close this file" (a browser
+  does not close a file) and no closing step (opening the file again would leave two tabs).
+- Coded in `web/strings.en-US.json`.
 
 ## Decided on 2026-12-22 (no copy button for a password)
 
@@ -434,7 +436,6 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Open decisions
 
-- Vocabulary: what to say instead of "Close this page" in the two unexpected error messages ("vault" and "file" are decided).
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 - How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
   file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.

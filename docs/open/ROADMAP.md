@@ -30,6 +30,7 @@ Status: open
 | Plain text only, web address warning, damaged entries, late clock | F-47, F-48, S-14, A-04 |
 | iPhone and iPad: the file says to use a computer or an Android phone | C-03 |
 | No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
+| One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/STATUS.md`, "vault and file" |
 
 ## Toward 0.1.0: alpha
 
@@ -37,7 +38,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Settle the vocabulary (vault, file, page) in the screens and the guide | in progress | `docs/STATUS.md`, "vault and file" |
 | Show the program version in the page, with "test version, fake data only" | planned | `docs/DEVELOPERS.md`, "Versioning" |
 | Sample data in English | planned | #1 |
 | Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | to decide (design) | `docs/open/beta_readiness.md`, decision 2 |
