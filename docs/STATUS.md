@@ -76,8 +76,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI. Left for the CI: the author turns on the Dependabot alerts in
-   the repository settings.
+0. Automated tests of the page (#6), then run by the CI.
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -131,11 +130,14 @@ so nobody warns the author, and the page built from the repository holds the fla
 
 - **`cargo audit` in a separate workflow:** on a push to `main`, on pull requests and once a week. It is the one
   exception to "no scheduled run". A red run for a flaw is not confused with a red run for the code.
-- **Dependabot alerts**, a repository setting that the author turns on.
-- **No automatic update of dependencies.**
+- **Dependabot alerts and security updates**, repository settings, turned on by the author. A known flaw opens a pull
+  request with the fix. Nothing is merged without the author; before merging, try the built page, which the CI does not
+  test yet.
+- **No version updates** (no `dependabot.yml`): a new version without a flaw changes nothing by itself.
 - Accepted limit: GitHub disables the weekly run of a public repository after 60 days without activity. The alerts stay.
-- Rejected: `cargo deny` (a configuration file to maintain; to see again with L-06), Dependabot pull requests (too much
-  noise for one person, on cryptography code), and nothing before the beta.
+- Rejected: `cargo deny` (a configuration file to maintain; to see again with L-06), Dependabot version updates (too much
+  noise for one person, on cryptography code), alerts without security updates (the author would have to find the fix),
+  and nothing before the beta.
 
 Example: the account behind a third-party action is taken over and the called version is replaced; the next push runs
 this code in the CI.
