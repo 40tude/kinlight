@@ -36,6 +36,10 @@ npx playwright install   # Chromium, Firefox and WebKit, about 1.5 GB, outside t
 
 On Linux, use `npx playwright install --with-deps` to also get the system libraries of the browsers.
 
+### When you are done
+
+The window stays open, so that you can run tests again. Just close it. In the meantime the terminal shows a waiting cursor: the command is still running, and you get the prompt back once the window is closed. If you do not, press `Ctrl+C` in the terminal.
+
 ## Other useful commands
 
 Still from `e2e/`:
