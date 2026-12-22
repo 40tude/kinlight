@@ -19,7 +19,7 @@ Status: open
 * Placement after `0.1.0` is a proposal in order of usefulness. Reorder freely.
 * This file is a draft in `docs/open/`. Once agreed it moves to `docs/ROADMAP.md`, where `docs/DEVELOPERS.md` and `docs/STATUS.md` already point.
 
-## Done so far (alphas 1 to 9)
+## Done so far (alphas)
 
 | Feature | Source |
 |---|---|
@@ -36,6 +36,7 @@ Status: open
 | Under the first screen: program version, test notice, name of the owner | F-49 |
 | Sample data in English | #1 |
 | Update a vault to a newer page, from the creator page | A-10 |
+| CI on GitHub: format, lints, Rust tests, Node.js decoder, page build, dependency audit | `docs/DEVELOPERS.md`, "Tests" |
 
 ## Toward 0.1.0: alpha
 
@@ -43,7 +44,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| CI on GitHub: format, lints, Rust tests, Node.js decoder, page build, dependency audit | in progress: written, not run on GitHub yet | `docs/DEVELOPERS.md`, "Tests" |
 | Automated tests of the page, then run by the CI | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 

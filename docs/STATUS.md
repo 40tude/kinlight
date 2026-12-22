@@ -4,11 +4,13 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
 **Last update:** 2026-12-22
-**Current phase:** V1 alpha (last tag `v0.1.0-alpha.8`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (last tag `v0.1.0-alpha.9`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
 - Spec (US English): `docs/SPECIFICATION.md`.
+- CI on GitHub: format, lints, Rust tests, Node.js decoder and page build on Windows, Linux and the minimum versions,
+  plus `cargo audit`. See "CI" below.
 - V(-1): StatiCrypt single-file test passed (email, phone, USB). Tag `proto-v-1`.
 - V0: JS multi-view mockup (one file, per-person views, Argon2id + AES-GCM) passed the
   go/no-go (email, Chrome mobile < 1 s, USB Linux, OneDrive, independent decoder). Tag `proto-v0`.
@@ -74,9 +76,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. CI: `.github/workflows/checks.yml` and `audit.yml` are written, not committed, never run on GitHub. After the
-   first push, check that both are green. The author turns on the Dependabot alerts in the repository settings. Then
-   automated tests of the page (#6).
+0. Automated tests of the page (#6), then run by the CI. Left for the CI: the author turns on the Dependabot alerts in
+   the repository settings.
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -576,7 +577,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 ## Log
 
 - 2026-12-22: CI decided and written (checks on Windows, Linux and the minimum versions; `cargo audit`). Minimum Rust
-  is 1.89, not 1.88. Not run on GitHub yet.
+  is 1.89, not 1.88. Green on GitHub, then dependencies cached between runs.
 - 2026-12-22: Tag `v0.1.0-alpha.9`: update of a vault to a newer page, tried by hand. Encryption chapter in the developer guide.
 - 2026-12-22: Update of a vault to a newer page coded (`Cargo.toml` at `0.1.0-alpha.9`, format revision 1). Checked in headless Chrome, not tried by hand; no tag.
 - 2026-12-22: Update of a vault to a newer page designed and decided, not coded (`docs/archive/update_vault.md`, spec A-10 and S-15, diagram 9).
