@@ -10,8 +10,8 @@ use crate::crypto::{Identity, Kdf, PublicKey, SealedBody, pad, random};
 use crate::error::{Kind, Result};
 use crate::slot::{BeneficiaryRecord, KeyRing, SlotBody, decode_array, encode, encode_key};
 use crate::{
-    BeneficiaryId, CodeHolder, Entry, EntryId, MAX_BENEFICIARIES, Passphrase, PersonName, Vault,
-    Version,
+    BeneficiaryId, CodeHolder, Entry, EntryId, FORMAT_REVISION, MAX_BENEFICIARIES, Passphrase,
+    PersonName, Vault, Version,
 };
 
 /// How many seconds a clock may be behind before the owner is told.
@@ -400,6 +400,7 @@ impl OwnerVault {
 
         let vault = Vault {
             version,
+            revision: FORMAT_REVISION,
             kdf: self.kdf,
             slots: shuffle(slots)?,
             order: shuffle(entries.keys().cloned().collect())?,

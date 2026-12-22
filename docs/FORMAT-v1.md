@@ -29,6 +29,7 @@ Everything else in the file is a convenience. This JSON block, this page and a p
 ```json
 {
   "format": "kinlight-v1",
+  "revision": 1,
   "version": "20261216_112543",
   "kdf": { "alg": "argon2id", "salt": "<16 bytes>", "memKiB": 65536, "iterations": 3, "parallelism": 1 },
   "slots":  [ { "enc": "<32 bytes>", "ct": "<bytes>" } ],
@@ -44,6 +45,10 @@ Everything else in the file is a convenience. This JSON block, this page and a p
 - `slots` and `entries` are shuffled at each save.
 - An entry `id` is `e_` followed by 32 lowercase hexadecimal digits. It is random and does not change from one save to the next.
 - Readers ignore unknown fields.
+- `revision` grows each time a field is added under the same `format` name. A missing value means 0: files saved
+  before `0.1.0-alpha.9` have none. Because readers ignore unknown fields, a program that saves a file of a higher
+  revision than its own would drop them: an editor must refuse to do so. Reading it is fine. From release `0.1.0`,
+  every newer program reads every older file without loss, and no field is ever removed.
 
 Readers must refuse key derivation parameters outside of these bounds: `memKiB` from 65536 to 1048576, `iterations` from 3 to 16, `parallelism` equal to 1. Without the lower bounds, a forged file could make a future beneficiary compute a weak invitation code.
 

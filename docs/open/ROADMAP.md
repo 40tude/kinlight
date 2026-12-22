@@ -17,7 +17,7 @@ Status: open
 * Placement after `0.1.0` is a proposal in order of usefulness. Reorder freely.
 * This file is a draft in `docs/open/`. Once agreed it moves to `docs/ROADMAP.md`, where `docs/DEVELOPERS.md` and `docs/STATUS.md` already point.
 
-## Done so far (alphas 1 to 7)
+## Done so far (alphas 1 to 9)
 
 | Feature | Source |
 |---|---|
@@ -33,6 +33,7 @@ Status: open
 | One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/STATUS.md`, "vault and file" |
 | Under the first screen: program version, test notice, name of the owner | F-49 |
 | Sample data in English | #1 |
+| Update a vault to a newer page, from the creator page | A-10 |
 
 ## Toward 0.1.0: alpha
 
@@ -40,7 +41,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Update an existing vault to a newer page, with a button "Update a vault I already have" on the creator page. Without it, a fixed bug or a new feature never reaches an existing vault | planned (design decided on 2026-12-22) | A-10, `docs/open/update_vault.md` |
 | Automated tests of the page, and CI on GitHub | planned | #6 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 
@@ -138,7 +138,7 @@ A promise, not a date. Proposed criteria, to complete:
 
 1. Is a beta possible without a user guide? A short guide is cheap.
 2. What does the freeze of the format at `0.1.0` cover?
-3. Update of a vault to a newer page: design decided on 2026-12-22 (A-10). In which alpha is it delivered?
+3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
 5. Where do a beneficiary's progress and notes live (0.2.0, 0.3.0)?
 6. Where does each line of "To place" go, or is it not planned?

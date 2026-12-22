@@ -565,6 +565,22 @@ fn malformed_files_are_errors_not_panics() {
 }
 
 #[test]
+fn only_a_higher_revision_is_newer() {
+    let mut owner = OwnerVault::create(name("Mary", "Poppins"), &pass(OWNER)).unwrap();
+    let json = owner.save(version("20261222_100000")).unwrap().to_json();
+    let mut file: Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(file["revision"], kinlight_core::FORMAT_REVISION);
+    assert!(!Vault::from_json(&json).unwrap().is_newer());
+
+    file["revision"] = json!(kinlight_core::FORMAT_REVISION + 1);
+    assert!(Vault::from_json(file.to_string()).unwrap().is_newer());
+
+    // A file saved before the field existed.
+    file.as_object_mut().unwrap().remove("revision");
+    assert!(!Vault::from_json(file.to_string()).unwrap().is_newer());
+}
+
+#[test]
 fn unknown_fields_are_ignored() {
     let vault = tampered(&family().vault, |json| {
         json["comment"] = json!("later version")

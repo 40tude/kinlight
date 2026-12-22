@@ -23,17 +23,18 @@
     <div class="card">
       <h1 data-text="app.title"></h1>
       <form id="unlock-form" autocomplete="off">
-        <h2 data-text="unlock.title"></h2>
+        <h2 id="unlock-title" data-text="unlock.title"></h2>
         <label for="passphrase" data-text="unlock.passphrase"></label>
         <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="passphrase-hint unlock-status" data-placeholder="unlock.hint">
         <p id="passphrase-hint" class="muted"></p>
         <label class="check"><input id="show-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
         <button id="unlock-button" type="submit" data-text="unlock.open"></button>
+        <button id="unlock-other" type="button" class="secondary" data-text="update.other_file" hidden></button>
         <p id="unlock-status" class="status" role="status"></p>
       </form>
     </div>
-    <p class="or" data-text="unlock.or"></p>
-    <div class="card">
+    <p id="or-line" class="or" data-text="unlock.or"></p>
+    <div id="identity-card" class="card">
       <h2 class="first" data-text="invite.identity_title"></h2>
       <h3 data-text="invite.step_code"></h3>
       <button id="invite-start" type="button" class="secondary" data-text="invite.send_code"></button>
@@ -57,6 +58,13 @@
       <p id="name-status" class="status" role="status"></p>
       <button type="submit" data-text="create.continue"></button>
     </form>
+
+    <!-- On the creator file only: takes the vault of an older file, never its page. -->
+    <div id="update-offer" hidden>
+      <p class="or" data-text="unlock.or"></p>
+      <button id="update-start" type="button" class="secondary" data-text="update.button"></button>
+      <p class="muted" data-text="update.choose_hint"></p>
+    </div>
 
     <div id="passphrase-step" hidden>
       <h2 tabindex="-1" data-text="create.passphrase_title"></h2>
@@ -128,6 +136,14 @@
   </section>
 
   <section id="vault-screen" hidden></section>
+
+  <!-- Why the chosen file cannot be updated. -->
+  <section id="update-screen" class="card" hidden>
+    <div id="update-message" tabindex="-1"></div>
+    <button id="update-other" type="button" data-text="update.other_file"></button>
+  </section>
+
+  <input id="update-file" type="file" accept=".html,.htm" hidden>
 
   <!-- Shown instead of the vault while its owner adds or edits an entry. No spell check: some
        browsers send the text to a server. -->

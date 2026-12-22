@@ -94,6 +94,14 @@ function startEngine(wasm) {
       } finally { vault.free(); }
     },
 
+    /** Reads a vault taken from another file. Fails when it cannot be read. Fast. */
+    inspect(json) {
+      const vault = new wasm_bindgen.Vault(json);
+      try {
+        return { isNewer: vault.isNewer };
+      } finally { vault.free(); }
+    },
+
     /** Draws the passphrase of a new person. */
     drawPassphrase() {
       return wasm_bindgen.generatePassphrase();

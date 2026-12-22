@@ -15,7 +15,7 @@ Source of the browser UI (plain HTML, CSS, JavaScript, no framework, no npm).
 Nothing built goes here.
 
 Without a vault, `cargo run -p xtask -- dist` builds a blank page, `kinlight_creator.html`: its vault element holds `null`, and
-the page offers to create a vault. Any other unreadable content is a damaged vault.
+the page offers to create a vault, or to update the vault of an older file. Any other unreadable content is a damaged vault.
 
 To write a file, `app.js` copies the page as it was opened and only replaces the vault and the name of
 its owner in the copy (`vaultFile`). The copy is taken by the first statement of `app.js`, before any change to the page.

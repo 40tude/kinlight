@@ -10,7 +10,8 @@ use crate::crypto::{Identity, Kdf, SealedBody, SealedSlot};
 use crate::error::{Kind, Result};
 use crate::slot::{KeyRing, SlotBody, decode, decode_array, decode_key, encode};
 use crate::{
-    Entry, EntryId, FORMAT_ID, MAX_BENEFICIARIES, OwnerVault, Passphrase, PersonName, Version,
+    Entry, EntryId, FORMAT_ID, FORMAT_REVISION, MAX_BENEFICIARIES, OwnerVault, Passphrase,
+    PersonName, Version,
 };
 
 /// Name of the key derivation function, as written in the file.
@@ -23,6 +24,8 @@ const KDF_ALG: &str = "argon2id";
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Vault {
     pub(crate) version: Version,
+    /// Format revision of the file, 0 when the file does not say.
+    pub(crate) revision: u32,
     pub(crate) kdf: Kdf,
     pub(crate) slots: Vec<SealedSlot>,
     pub(crate) entries: BTreeMap<EntryId, SealedBody>,
@@ -76,6 +79,14 @@ impl Vault {
     #[must_use]
     pub fn version(&self) -> &Version {
         &self.version
+    }
+
+    /// Tells whether this file has a higher format revision than this crate writes.
+    ///
+    /// It can still be read, but it must not be saved again: its new fields would be lost.
+    #[must_use]
+    pub fn is_newer(&self) -> bool {
+        self.revision > FORMAT_REVISION
     }
 
     /// Opens the vault with the passphrase of any person. Slow on purpose.
@@ -190,6 +201,9 @@ impl Debug for BeneficiaryView {
 #[derive(Serialize, Deserialize)]
 struct VaultJson {
     format: String,
+    /// Absent from the files saved before 0.1.0-alpha.9.
+    #[serde(default)]
+    revision: u32,
     version: Version,
     kdf: KdfJson,
     slots: Vec<SlotJson>,
@@ -237,6 +251,7 @@ impl From<&Vault> for VaultJson {
         };
         Self {
             format: FORMAT_ID.to_owned(),
+            revision: vault.revision,
             version: vault.version.clone(),
             kdf: KdfJson {
                 alg: KDF_ALG.to_owned(),
@@ -296,6 +311,7 @@ impl TryFrom<VaultJson> for Vault {
         }
         Ok(Self {
             version: json.version,
+            revision: json.revision,
             kdf,
             slots,
             entries,

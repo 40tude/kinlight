@@ -34,6 +34,12 @@ pub use vault::{BeneficiaryView, Unlocked, Vault};
 /// Identifier of the vault file format implemented by this crate.
 pub const FORMAT_ID: &str = "kinlight-v1";
 
+/// Revision of [`FORMAT_ID`] that this crate writes in each file it saves.
+///
+/// Increase it when a field is added. A reader ignores the fields it does not know, so saving a
+/// file of a higher revision would drop them: see [`Vault::is_newer`].
+pub const FORMAT_REVISION: u32 = 1;
+
 /// Most beneficiaries a vault can have.
 ///
 /// A product limit, also used to refuse absurd files: opening a vault tries every slot in turn.

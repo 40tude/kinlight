@@ -119,10 +119,10 @@ function clearOnceNamed(status, message, ...fields) {
 /** A mouse or a touchpad: focusing a field does not open a keyboard over the page. */
 const onComputer = () => matchMedia("(pointer: fine)").matches;
 
-// On a phone, the hint of the passphrase field would be cut off: it goes under the field, on two lines.
-if (!onComputer()) {
-  $("passphrase-hint").textContent = $("passphrase").placeholder;
-  $("passphrase").placeholder = "";
+/** On a phone, the hint of the passphrase field would be cut off: it goes under the field, on two lines. */
+function showHint(hint) {
+  $("passphrase").placeholder = onComputer() ? hint : "";
+  $("passphrase-hint").textContent = onComputer() ? "" : hint;
 }
 
 /** Shows or hides what is typed in a passphrase field, which has a "show-" checkbox. */
@@ -211,6 +211,105 @@ function download({ name, html }) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
+// ---------- update of an older file ----------
+
+/** The file chosen for an update, `{ fileName }`, until its vault is saved in this page. */
+let update;
+/** The last file saved by a page that updated a vault: the next save replaces it, not this page. */
+let updatedFile;
+
+/**
+ * Larger files are refused without being read. Far above a real vault: 999 beneficiaries who see
+ * hundreds of entries stay under 50 MiB.
+ */
+const MAX_FILE_BYTES = 100 * 1024 * 1024;
+
+/**
+ * Reads the few things that an update takes from an older file. The document made by DOMParser is
+ * inert: no script runs and nothing is loaded. Only text leaves it, and it never enters this page.
+ */
+async function readOldFile(file) {
+  if (file.size > MAX_FILE_BYTES) throw new Error("too_large");
+  const old = new DOMParser().parseFromString(await file.text(), "text/html");
+  let owner;
+  try {
+    owner = JSON.parse(old.getElementById("kinlight-owner")?.textContent ?? "null");
+  } catch {
+    // Shown only: the name is written again from the vault at the next save.
+  }
+  return {
+    json: old.getElementById("kinlight-vault")?.textContent ?? "",
+    owner: typeof owner === "string" ? owner : "",
+    program: old.getElementById("about")?.dataset.version ?? "",
+  };
+}
+
+/** Splits a program version such as 0.1.0-alpha.9, or returns undefined for anything else. */
+function parseProgram(version) {
+  const found = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(version);
+  if (!found) return undefined;
+  return { numbers: found.slice(1, 4).map(Number), suffix: found[4]?.split(".") ?? [] };
+}
+
+/**
+ * Tells whether program version `a` comes after `b`, as in Semantic Versioning. A file without a
+ * readable version was saved before alpha.8: it is not newer.
+ */
+function isNewerProgram(a, b) {
+  const [left, right] = [parseProgram(a), parseProgram(b)];
+  if (!left || !right) return false;
+  for (let i = 0; i < 3; i++) {
+    if (left.numbers[i] !== right.numbers[i]) return left.numbers[i] > right.numbers[i];
+  }
+  // A release comes after its alphas and betas.
+  if (!left.suffix.length || !right.suffix.length) return right.suffix.length > left.suffix.length;
+  const { compare } = new Intl.Collator("en-US", { numeric: true });
+  for (let i = 0; i < Math.min(left.suffix.length, right.suffix.length); i++) {
+    const order = compare(left.suffix[i], right.suffix[i]);
+    if (order) return order > 0;
+  }
+  return left.suffix.length > right.suffix.length;
+}
+
+/** Says why nothing can be updated, in paragraphs. Nothing of the file stays. */
+function showUpdateRefusal(...paragraphs) {
+  update = undefined;
+  lock();
+  for (const id of ["lock-screen", "setup-screen", "about"]) $(id).hidden = true;
+  $("update-message").replaceChildren(...paragraphs.map((paragraph) => el("p", {}, paragraph)));
+  $("update-screen").hidden = false;
+  $("update-message").focus();
+}
+
+async function chooseOldFile({ target }) {
+  const file = target.files[0];
+  target.value = ""; // Choosing the same file again must work.
+  if (!file) return;
+  let old;
+  let found;
+  try {
+    old = await readOldFile(file);
+    const mine = $("about").dataset.version;
+    const newer = isNewerProgram(old.program, mine);
+    // A newer page may write what this one cannot read: its version is compared first.
+    if (!newer) found = await (await engine)("inspect", old.json);
+    if (newer || found.isNewer) {
+      const versions = parseProgram(old.program)
+        ? [text("update.older_vault", { version: old.program }), text("update.older_page", { version: mine })]
+        : [];
+      showUpdateRefusal(text("update.older"), ...versions, text("update.older_next"));
+      return;
+    }
+  } catch {
+    showUpdateRefusal(text("update.unreadable"));
+    return;
+  }
+  update = { fileName: file.name };
+  vaultJson = old.json;
+  vaultOwner = old.owner;
+  lock();
+}
+
 // ---------- setup screen: the owner creates a vault, or a guest gets an invitation code ----------
 
 /**
@@ -267,6 +366,7 @@ function showStep(id) {
   setStatus("check-status", "");
   setStatus("copy-status", "");
   $("setup-screen").hidden = false;
+  $("update-offer").hidden = id !== "name-step";
   if (id === "name-step") showAbout();
   else $("about").hidden = true;
   $("setup-title").textContent = text(STEP_TITLES[id] ?? FLOWS[flow].title);
@@ -411,7 +511,12 @@ function clearSetup() {
 // ---------- lock screen ----------
 
 function showLockScreen() {
-  for (const id of ["setup-screen", "vault-screen", "entry-screen", "person-screen"]) $(id).hidden = true;
+  for (const id of ["setup-screen", "vault-screen", "entry-screen", "person-screen", "update-screen"]) $(id).hidden = true;
+  // To update a file, one only opens it: its guests do not use this page.
+  for (const id of ["or-line", "identity-card"]) $(id).hidden = Boolean(update);
+  $("unlock-other").hidden = !update;
+  $("unlock-title").textContent = text(update ? "update.unlock_title" : "unlock.title");
+  showHint(update ? "" : text("unlock.hint"));
   $("vault-screen").replaceChildren();
   clearSetup();
   clearEntryForm();
@@ -432,15 +537,22 @@ async function unlock(event) {
   try {
     view = await askEngine($("unlock-form"), "unlock", argument);
   } catch ({ message }) {
-    const known = Object.hasOwn(UNLOCK_ERRORS, message);
-    setStatus("unlock-status", text(known ? UNLOCK_ERRORS[message] : "unlock.unexpected"), true);
+    let key = Object.hasOwn(UNLOCK_ERRORS, message) ? UNLOCK_ERRORS[message] : "unlock.unexpected";
+    // The usual message points at a button that the update does not show.
+    if (update && message === "wrong_passphrase") key = "unlock.wrong_passphrase_update";
+    setStatus("unlock-status", text(key), true);
     $("passphrase").select();
     return;
   }
   $("passphrase").value = "";
+  if (update && !view.isOwner) {
+    showUpdateRefusal(text("update.not_owner"), text("update.keep_file"));
+    return;
+  }
   $("lock-screen").hidden = true;
   $("about").hidden = true;
-  session = { view, search: "", chosen: undefined, peopleOpen: false, changed: false, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
+  // An update is not saved yet, even before the first edit.
+  session = { view, search: "", chosen: undefined, peopleOpen: false, changed: Boolean(update), edited: false, update: update?.fileName, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
   showVault();
   $("vault-screen").querySelector("h1").focus();
@@ -470,7 +582,8 @@ async function lock() {
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
  * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
  * the last save went, `search` what is typed to filter the entries, `chosen` the entry shown under their list and `choose`
- * what shows another one (undefined with a few entries), `peopleOpen` whether the long list of
+ * what shows another one (undefined with a few entries), `edited` whether the owner changed something since
+ * the file, `update` the name of the older file while its update is not saved, `peopleOpen` whether the long list of
  * beneficiaries is unfolded, `editing` tells whether the open form of a person holds changes. Undefined
  * when the vault is locked.
  */
@@ -627,7 +740,25 @@ function damagedCard(view) {
 
 // ---------- save ----------
 
+/** The bar of a vault taken from an older file: it asks whether this file is the latest one (A-10). */
+function updateBar() {
+  const banner = el("div", { id: "unsaved", className: "warning" },
+    el("div", {}, text("update.not_updated")), el("div", {}, text("update.latest")));
+  banner.setAttribute("role", "status");
+  const other = button(text("update.other_file"), (asked) => {
+    if (!session.edited) return $("update-file").click();
+    askBefore(asked, {
+      question: text("vault.lock_unsaved"), confirm: text("update.other_file"), keep: text("vault.keep_editing"),
+      action: () => $("update-file").click(),
+    });
+  });
+  return el("div", { id: "save-bar", className: "card" }, banner,
+    el("p", {}, versionText()), el("p", {}, text("update.check")),
+    el("div", { className: "actions" }, button(text("vault.save"), saveVault, ""), other));
+}
+
 function saveBar() {
+  if (session.update) return updateBar();
   const banner = el("p", { id: "unsaved", className: "warning", hidden: !session.changed }, text("vault.unsaved"));
   banner.setAttribute("role", "status");
   const bar = el("div", { id: "save-bar", className: "card top" }, banner, button(text("vault.save"), saveVault, ""));
@@ -640,10 +771,12 @@ function markChanged(changed = true) {
   // "Use this file from now on" is no longer true once something changed again.
   if (changed && !session.changed && !session.saveStatus.classList.contains("error")) showSaveStatus(false);
   session.changed = changed;
+  session.edited = changed;
   // The save bar is not there while the form of an entry is open.
   if ($("save-bar")) {
     $("unsaved").hidden = !changed;
-    $("save-bar").classList.toggle("sticky", changed);
+    // The bar of an update is too tall to stay over the lists.
+    $("save-bar").classList.toggle("sticky", changed && !session.update);
   }
 }
 
@@ -692,12 +825,24 @@ async function saveVault() {
   const file = vaultFile(saved.json, saved.owner, saved.version);
   vaultJson = saved.json;
   vaultOwner = saved.owner;
+  const replaced = session.update;
+  session.update = undefined;
+  update = undefined;
   $("open-version").textContent = versionText();
   $("loss-accepted")?.remove(); // It spoke about this save.
   markChanged(false);
   // A question such as "Lock and lose my changes" would stay on screen, and no longer be true.
   showVault();
-  const opened = pageFileName();
+  const { beneficiaries } = session.view;
+  if (replaced) {
+    updatedFile = file.name;
+    session.sent = fingerprints(session.view);
+    showSaveStatus(false, ...updatedParts(file.name, replaced, beneficiaries, saved.clockBehind));
+    download(file);
+    return;
+  }
+  const opened = updatedFile ?? pageFileName();
+  if (updatedFile) updatedFile = file.name;
   const parts = [
     text("vault.saved"),
     el("p", { className: "value secret" }, file.name),
@@ -705,7 +850,6 @@ async function saveVault() {
   ];
   // Both names look the same and stand alone on a line, so that the two files are easy to tell apart.
   if (opened) parts.push(el("p", { className: "value secret" }, opened));
-  const { beneficiaries } = session.view;
   const before = session.sent;
   session.sent = fingerprints(session.view);
   const tellToSend = (people, question, why) => {
@@ -719,6 +863,27 @@ async function saveVault() {
   if (saved.clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
   showSaveStatus(false, ...parts);
   download(file);
+}
+
+/**
+ * The message after an update. Everybody gets the new file, although no view changed: the page
+ * changed for all of them.
+ */
+function updatedParts(newFile, oldFile, people, clockBehind) {
+  const name = (file) => el("p", { className: "value secret" }, file);
+  const parts = [text("update.done"), text("update.new_file"), name(newFile)];
+  if (people.length) {
+    const names = el("ul", { className: people.length >= DROPDOWN_FROM ? "options" : "" },
+      ...people.map((person) => el("li", {}, listName(person))));
+    const summary = () => text("people.several", {
+      count: people.length, names: people.slice(0, NAMES_SHOWN).map((person) => person.name).join(", ") + ", ...",
+    });
+    parts.push(el("p", { className: "warning" }, text("update.send")),
+      people.length >= DROPDOWN_FROM ? el("details", { className: "picker" }, el("summary", {}, summary()), names) : names);
+  }
+  parts.push(el("p", { className: "warning" }, text("update.delete_old")), name(oldFile));
+  if (clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
+  return parts;
 }
 
 /** Explains why the engine refused to save, and what to do. */
@@ -1472,7 +1637,7 @@ function showAbout() {
   const { version } = $("about").dataset;
   $("test-version").textContent = version.includes("-") ? text("footer.test_version") : "";
   $("vault-owner").textContent = vaultOwner ? text("footer.vault_of", { name: vaultOwner }) : "";
-  $("file-version").textContent = HAS_NO_VAULT ? "" : versionText();
+  $("file-version").textContent = versionText(); // Empty without a vault.
   $("program-version").textContent = text("footer.program", { version });
   $("about").hidden = false;
 }
@@ -1513,6 +1678,10 @@ $("show-again").addEventListener("click", () => showStep("passphrase-step"));
 $("check-step").addEventListener("submit", submitCopy);
 $("save-again").addEventListener("click", () => download(createdFile));
 $("unlock-form").addEventListener("submit", unlock);
+for (const id of ["update-start", "unlock-other", "update-other"]) {
+  $(id).addEventListener("click", () => $("update-file").click());
+}
+$("update-file").addEventListener("change", chooseOldFile);
 $("entry-form").addEventListener("submit", submitEntry);
 $("entry-url").addEventListener("change", checkAddress);
 clearOnceNamed($("entry-status"), text("entry.missing_title"), $("entry-title"));

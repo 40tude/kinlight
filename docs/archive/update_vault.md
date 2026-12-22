@@ -4,7 +4,8 @@ Status: decided
 
 ## History
 
-* 2026-12-22 : Initial document: threats and nine decisions, taken one at a time with the author. Not coded yet.
+* 2026-12-22 : Coded for `0.1.0-alpha.9` and moved to `archive/`.
+* 2026-12-22 : Initial document: threats and nine decisions, taken one at a time with the author.
 
 ## Question
 
@@ -41,7 +42,7 @@ The risk remains.
 | To put code in the old file | Nothing runs | The file is read with `DOMParser` (inert), and only text is taken from it |
 | To get that code into the saved file | Impossible | Only the JSON written again by the engine is saved, never the original text |
 | To forge a vault that opens as owner with Mary's passphrase | Impossible without her passphrase or her owner public key, which is not readable in the file | None |
-| A huge file or extreme parameters | The page is slow, nothing leaks | Existing bounds on the key derivation, plus a maximum file size, to set when coding |
+| A huge file or extreme parameters | The page is slow, nothing leaks | Existing bounds on the key derivation, plus a maximum file size of 100 MiB |
 
 ### A genuine but old file
 
@@ -149,6 +150,9 @@ A beneficiary passphrase is refused, and no entry is shown:
 ```
 
 The passphrase screen of the update only opens: no "Confirm your identity with the owner" block.
+
+The "Wrong passphrase" message of this screen keeps the advice about spaces and leaves out "Prove my identity",
+a button that the screen does not show.
 
 Rejected: opening read-only for a beneficiary (Bob would believe that his vault is updated), and keeping the invitation
 block (a guest would be invited from the wrong file).

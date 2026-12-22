@@ -74,8 +74,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures, and the update of a vault to a
-   newer page (spec A-10, `docs/open/update_vault.md`), with `Cargo.toml` at `0.1.0-alpha.9`.
+1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
    that nobody confuses the control words with the passphrase (spec I-09).
@@ -84,8 +83,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Decided on 2026-12-22 (update a vault to a newer page)
 
-Threats, screens and reasons: `docs/open/update_vault.md`. Example: Mary's vault was made with a page that has a bug.
-"Save" copies that page, so the fix never reaches her vault. **Not coded yet.**
+Threats, screens and reasons: `docs/archive/update_vault.md`. Example: Mary's vault was made with a page that has a bug.
+"Save" copies that page, so the fix never reaches her vault. **Coded and tried by hand: `0.1.0-alpha.9`.**
 
 1. The new creator file has a button "Update a vault I already have". The old file is read as data, never run.
 2. The whole vault is taken, nothing of the page. Same passphrases, nobody to invite again.
@@ -101,6 +100,11 @@ Threats, screens and reasons: `docs/open/update_vault.md`. Example: Mary's vault
 
 - **Known risk, not removed: a fake Kinlight** that asks for the file and the passphrase. Only one official download
   place and the guide reduce it. Spec S-15.
+
+- While coding: the "Wrong passphrase" message of the update screen leaves out "Prove my identity", a button that
+  this screen does not show. A chosen file above 100 MiB is refused.
+- Checked in headless Chrome on 360 px with fake data: trapped old file, newer version and revision, old format, file
+  without a vault, beneficiary, lock before save, saved file opened by a beneficiary, 6 beneficiaries.
 
 ## Decided on 2026-12-22 (sample data in English)
 
@@ -499,7 +503,9 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
-- 2026-12-22: Update of a vault to a newer page designed and decided, not coded (`docs/open/update_vault.md`, spec A-10 and S-15, diagram 9).
+- 2026-12-22: Tag `v0.1.0-alpha.9`: update of a vault to a newer page, tried by hand. Encryption chapter in the developer guide.
+- 2026-12-22: Update of a vault to a newer page coded (`Cargo.toml` at `0.1.0-alpha.9`, format revision 1). Checked in headless Chrome, not tried by hand; no tag.
+- 2026-12-22: Update of a vault to a newer page designed and decided, not coded (`docs/archive/update_vault.md`, spec A-10 and S-15, diagram 9).
 - 2026-12-22: Tag `v0.1.0-alpha.8`: "vault" and "file", version and owner under the first screen, sample data in English. Issue #1 closed.
 - 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside. Program version, test notice and owner name under the first screen. Sample data in English, vault regenerated.
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.

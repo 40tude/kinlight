@@ -41,6 +41,13 @@ impl Vault {
         self.0.version().to_string()
     }
 
+    /// Tells whether this file has a higher format revision than this page writes.
+    #[wasm_bindgen(getter, js_name = isNewer)]
+    #[must_use]
+    pub fn is_newer(&self) -> bool {
+        self.0.is_newer()
+    }
+
     /// Opens the vault with the passphrase of any person. Slow on purpose.
     ///
     /// # Errors
