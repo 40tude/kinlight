@@ -76,8 +76,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: scenario 1 of 4 written in `e2e/`, added to the CI,
-   not yet run there (`docs/open/page_tests.md`).
+0. Automated tests of the page (#6), then run by the CI: scenario 1 of 4 written in `e2e/`, green in the CI
+   (`docs/open/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -647,6 +647,8 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: Page test green in the CI. Measured: Linux job 1 min 27 s; Windows job 6 min 22 s, of which 4 min to
+  install the browsers. `e2e/README.md` added.
 - 2026-12-22: First page test written (`e2e/`): Playwright works with the page in the four configurations. The output
   folder of the tests is not kept, because it can hold a typed passphrase.
 - 2026-12-22: Automated tests of the page discussed and decided, not coded (`docs/open/page_tests.md`).
