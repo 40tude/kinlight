@@ -102,7 +102,8 @@ is the beneficiary of Mary and of Paul and does not know which file is in front 
 - Rejected: reading the name from the file name (lost when the file is renamed, and phones do not always give it), the
   footer on every screen, a window to close at the start.
 - A link to an online user guide may come under the first screen. Not decided, see "Open decisions".
-- Checked in headless Chrome (360 px and computer): creation, save, lock, renamed file. Not tried by hand yet.
+- Checked in headless Chrome (360 px and computer): creation, save, lock, renamed file. Tried by hand on 2026-12-22 on a computer
+  and with the narrow screens of the developer tools (414 and 331 px), not on a phone.
 
 ## Decided on 2026-12-22 (vault and file)
 
