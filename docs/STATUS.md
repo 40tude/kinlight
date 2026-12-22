@@ -81,6 +81,18 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-22 (vault and file)
+
+Example: Bob receives Mary's file by mail. The interface said "vault", "file" or "page" for the same object, and he
+could not tell whether he had one thing or three.
+
+- **"vault" inside Kinlight, "file" outside.** Create, open, lock and save the vault; keep, send, delete and find the
+  file. "Keep this file: it is your vault" makes the link. The interface never says "page" for the object.
+- Rejected: "vault" everywhere ("Delete this vault" sounds like destroying Mary's data, and Bob sees a file in his
+  Downloads folder), "file" everywhere (the name of the product is lost, and "lock the file" means nothing), and
+  "vault file" (two words for one object). Replaces the proposal of `docs/open/add_beneficiary.md`.
+- Coded in `web/strings.en-US.json`. Left: the two messages "Close this page, open the file again".
+
 ## Decided on 2026-12-22 (no copy button for a password)
 
 Example: Bob opens the vault on his phone to sign in to the bank. The password has 20 characters. He presses "Show
@@ -422,7 +434,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Open decisions
 
-- Vocabulary for the file, the screens and the invitation: proposal in `docs/open/add_beneficiary.md`, to validate before the interface changes.
+- Vocabulary: what to say instead of "Close this page" in the two unexpected error messages ("vault" and "file" are decided).
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 - How an owner moves an existing vault to a newer page. Example: a bug is fixed; "Save" copies the page of the opened
   file, so the vault of Mary keeps the bug. Today the only way is to create a new vault and invite everybody again.
@@ -431,7 +443,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
-- 2026-12-22: No "Copy" button next to a password (spec E-05).
+- 2026-12-22: No "Copy" button next to a password (spec E-05). Interface says "vault" inside Kinlight and "file" outside.
 - 2026-12-21: Version names decided (see "Decided on 2026-12-21"). Old tags renamed to `v0.1.0-alpha.N`, `Cargo.toml` at `0.1.0-alpha.8`.
 - 2026-12-20: Full review before the beta (`docs/open/beta_readiness.md`). Decided: a lost passphrase is not recoverable; changes reach people only with a new file; iPhone settled for now.
 - 2026-12-20: Author confirms that `v0.1.0-alpha.3` was tested with real people. Next session: full review of what is left before the beta (features and tests).

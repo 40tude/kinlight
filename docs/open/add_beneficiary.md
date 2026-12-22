@@ -3,6 +3,7 @@
 Status: open
 
 ## History
+* 2026-12-22 : Vocabulary decided, and not as proposed below: "vault" inside Kinlight, "file" outside (see `docs/STATUS.md`). The section "Vocabulary" and the last section are older.
 * 2026-12-20 : Real tests: new lock screen and "Prove my identity" (see "Decisions of 2026-12-20"; the table and the diagrams above it are older).
 * 2026-12-18 : Added the five diagrams (section "The same story as diagrams").
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).

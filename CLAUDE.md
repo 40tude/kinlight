@@ -40,7 +40,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
   beneficiary) wraps the keys that person may read. Same file, different views.
 - Wrong passphrase gives **no hints** (no "close", no per-slot info). The page always adds the same
   two pieces of advice, whatever was typed: check that there is no space before or after the
-  passphrase (decided on 2026-12-16), and, if the owner has not sent the new vault yet, use "Prove
+  passphrase (decided on 2026-12-16), and, if the owner has not sent the new file yet, use "Prove
   my identity" (decided on 2026-12-20). The input is never trimmed. Reveal nothing else about the
   expected form.
 - Passphrases are imposed on everyone, owner included: 6 random words from the English BIP-39
@@ -97,6 +97,9 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 | Modèle | template | Template | entry model for a given service (later) |
 
 Never mix "passphrase" and "password" in UI text.
+
+UI text: "vault" for what is done inside Kinlight (create, open, lock, save), "file" for what is done
+outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-12-22).
 
 ## Conventions
 
