@@ -151,6 +151,8 @@ Example: a format change breaks how `xtask` reads a vault. The blank page still 
 
 A failed check warns and blocks nothing: no branch protection rule was decided.
 
+After the first run, which was slow: compiled dependencies and `cargo-audit` are cached with `actions/cache`.
+
 ## Decided on 2026-12-22 (update a vault to a newer page)
 
 Threats, screens and reasons: `docs/archive/update_vault.md`. Example: Mary's vault was made with a page that has a bug.

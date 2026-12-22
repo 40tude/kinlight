@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # Incremental files would only make the cache bigger.
+  CARGO_INCREMENTAL: 0
+
 jobs:
   latest:
     name: Latest (${{ matrix.os }})
@@ -30,6 +34,19 @@ jobs:
         run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
       - name: Select Rust
         run: rustup default stable
+      - name: Rust version
+        id: rust
+        shell: bash
+        run: echo "version=$(rustc -V | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: latest-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: latest-${{ runner.os }}-${{ steps.rust.outputs.version }}-
       # One command per step: on Windows, a script goes on after a command that fails.
       - name: Format
         run: cargo fmt --check
@@ -60,6 +77,19 @@ jobs:
         run: rustup toolchain install 1.89 --profile minimal --target wasm32-unknown-unknown
       - name: Select Rust
         run: rustup default 1.89
+      - name: Rust version
+        id: rust
+        shell: bash
+        run: echo "version=$(rustc -V | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: minimum-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: minimum-${{ runner.os }}-${{ steps.rust.outputs.version }}-
       - name: Rust tests
         run: cargo test --locked --workspace
       - name: Node.js decoder

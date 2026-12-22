@@ -477,7 +477,7 @@ Two workflows in `.github/workflows` run on a push to `main`, on a pull request 
 | `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page and the page with the sample vault. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
 | `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
 
-A red run warns and blocks nothing. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/STATUS.md`, "CI".
+A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/STATUS.md`, "CI".
 
 The minimum versions are written in three places, to change together: "Get started", `rust-version` in `Cargo.toml` and the "minimum" job of `checks.yml`.
 

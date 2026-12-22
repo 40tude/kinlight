@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Added the section "Web page of the project".
 * 2026-12-18 : Added the "Done" section, first idea: diagrams for new developers.
 * 2026-12-18 : Initial document
 
@@ -25,6 +26,22 @@ Status: open
 * Link to the user guide on the first screen of the vault?
     * Check: the vault works offline and lives for decades. Will the link still be alive?
 
+
+## Web page of the project
+
+Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
+
+* A web page dedicated to Kinlight, held in the repository?
+    * Yes: GitHub Pages, free for a public repository (`40tude.github.io/kinlight`).
+* Put the user guide and a Q&A there?
+    * Yes, a good use for it. Would answer issue #3.
+* A link to it on the first screen of `kinlight_creator.html`?
+    * Yes. The page still works offline, the link is only used when clicked. Old files keep the link for years: the address must never change.
+* A link to the latest release of `kinlight_creator.html`?
+    * Yes: `github.com/40tude/kinlight/releases/latest`. Caution: this link skips pre-releases, so alphas and betas marked as such.
+* Later, a link on the first screen to check whether a newer version exists?
+    * Yes, a link that the user clicks. It can carry the version (`?v=0.1.0`), and the web page answers "up to date" or "new version".
+    * No automatic check: the page forbids every network request.
 
 ## Tests
 * Markdown in note and process

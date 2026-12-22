@@ -26,7 +26,16 @@ jobs:
         run: rustup toolchain install stable --profile minimal
       - name: Select Rust
         run: rustup default stable
+      # The cache holds one version of the tool. When a new one is published, the
+      # key changes and "cargo install" builds it.
+      - name: Latest cargo-audit
+        id: tool
+        run: echo "version=$(cargo search cargo-audit --limit 1 | head -n 1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/cargo-audit
+          key: cargo-audit-${{ runner.os }}-${{ steps.tool.outputs.version }}
       - name: Install cargo-audit
-        run: cargo install cargo-audit --locked
+        run: cargo install cargo-audit --locked --version "${{ steps.tool.outputs.version }}" --root ~/cargo-audit
       - name: Audit
-        run: cargo audit
+        run: ~/cargo-audit/bin/cargo-audit audit
