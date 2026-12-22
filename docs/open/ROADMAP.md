@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-22 : Automated tests of the page moved to "Done so far".
 * 2026-12-22 : Ticking the steps of a procedure moved before the beta, later versions renumbered.
 * 2026-12-22 : CI workflows written.
 * 2026-12-22 : CI and automated tests of the page are two lines, CI first.
@@ -38,6 +39,7 @@ Status: open
 | Sample data in English | #1 |
 | Update a vault to a newer page, from the creator page | A-10 |
 | CI on GitHub: format, lints, Rust tests, Node.js decoder, page build, dependency audit | `docs/DEVELOPERS.md`, "Tests" |
+| Automated tests of the page, first four scenarios, run by the CI (the later ones stay in the issue) | #6 |
 
 ## Toward 0.1.0: alpha
 
@@ -45,7 +47,6 @@ Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
 | Feature | State | Source |
 |---|---|---|
-| Automated tests of the page, then run by the CI | in progress | #6 |
 | Tick the steps of a procedure and keep the progress | to decide: where progress is kept | F-21, F-31 |
 | "Save the file again" after a save, if a phone fails to download | to decide (check on a phone first) | A-04, F-42 |
 
