@@ -1,4 +1,4 @@
-# CLAUDE.md — Kinlight
+# CLAUDE.md: Kinlight
 
 Kinlight is a digital legacy vault: an owner stores passwords and step-by-step procedures
 that loved ones will need if something serious happens. Everything lives in **one
@@ -13,19 +13,16 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
    decisions are made in a separate planning space (claude.ai project) that reads these files from
    the public GitHub repo and keeps no copy of its own. If a task needs a product decision not
    recorded here or in the spec, ask the user and record the answer in `docs/STATUS.md`
-   under "Open decisions" — do not invent one.
+   in a "Decided on" section ("Open decisions" keeps the questions still open). Do not invent one.
 
 ## Key references
 
-- `docs/README.md` - map of `docs/` and filing rules: reference docs at the root; new working docs go in `docs/open/` (copy `docs/open/TEMPLATE.md`) or `docs/tests/`, settled ones in `docs/archive/`, binaries in `docs/assets/`.
-- Filing rule: reference docs (STATUS, DEVELOPERS, FORMAT-v1, spec) stay at the root of `docs/`. Every new document starts in `docs/open/` with a `Status:` line (`open`, `decided`, `abandoned`); when settled, record the decision in `STATUS.md` and `git mv` it to `docs/archive/`. Write new docs in US English.
-- `docs/STATUS.md` — progress, single source of truth.
-- `docs/DEVELOPERS.md` - guide for a developer new to the project; keep it true when the code moves.
-- `docs/SPECIFICATION.md` - full specification (US English, translated on 2026-12-18), the only version: edit it here. Sections 4.9 (views) and
+- `docs/README.md`: map of `docs/`. Filing rule: reference docs (STATUS, DEVELOPERS, FORMAT-v1, spec) stay at the root of `docs/`. Every new document starts in `docs/open/` (copy `docs/open/TEMPLATE.md`, `Status:` line `open`, `decided` or `abandoned`) or in `docs/tests/`; when settled, record the decision in `STATUS.md` and `git mv` it to `docs/archive/`. Binaries go in `docs/assets/`. Write new docs in US English.
+- `docs/DEVELOPERS.md`: guide for a developer new to the project; keep it true when the code moves.
+- `docs/SPECIFICATION.md`: full specification, the only version: edit it here. Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
-- `prototypes/v0/FORMAT.md` — the `kinlight-v0` format (proven mockup). V1 format
-  `kinlight-v1` is documented the same way in `docs/FORMAT-v1.md`.
-- `prototypes/v0/tools/` — working JS mockup (vanilla JS + WebCrypto + hash-wasm). Frozen: read it, do not extend it.
+- `docs/FORMAT-v1.md`: the V1 format `kinlight-v1`.
+- `prototypes/v0/`: frozen JS mockup and its format `kinlight-v0`: read it, do not extend it.
 
 ## Decisions already made (do not revisit without the user)
 
@@ -49,8 +46,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
 
 **People and views**
-- Owner (*Titulaire*) edits; beneficiaries (*Bénéficiaires*) read only.
-- Beneficiary requires NOM + Prénom. Cap `MAX_BENEFICIARIES = 999`; warn above 10.
+- Owner edits; beneficiaries read only.
+- Beneficiary requires a last name and a first name. Cap `MAX_BENEFICIARIES = 999`; warn above 10.
 - A new beneficiary sees nothing by default; the owner ticks what each person sees.
 - Edit and delete beneficiaries are supported. A lost passphrase is lost for good (owner or beneficiary): the
   owner removes the person and invites them again.
@@ -70,8 +67,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
   and visual style (spec I-09).
 
 **V1 architecture**
-- `crates/kinlight-core`: pure Rust, no I/O — format `kinlight-v1`, crypto, invitation.
-  RustCrypto crates (`argon2`, `aes-gcm`) + `x25519-dalek`.
+- `crates/kinlight-core`: pure Rust, no I/O: format `kinlight-v1`, crypto, invitation.
+  RustCrypto crates (`argon2`, `aes-gcm`) + `hpke` (over X25519).
 - `crates/kinlight-wasm`: wasm-bindgen wrapper used by the browser UI.
 - `crates/kinlight-cli`: native independent decoder built from the same core.
 - `web/`: UI in plain HTML/CSS/JS (no framework). `xtask` inlines the WASM (base64) and
@@ -82,20 +79,20 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 ## Vocabulary
 
-| FR (spec, V0) | EN (code) | UI (en-US) | Meaning |
-|---|---|---|---|
-| Titulaire | owner | Owner | person who builds the vault |
-| Bénéficiaire | beneficiary | Beneficiary | person who may read part of it |
-| Coffre | vault | Vault | the HTML file |
-| Fiche | entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
-| Procédure | procedure | Procedure | checklist inside a entry |
-| phrase de passe | passphrase | Passphrase | secret that **opens the vault** |
-| mot de passe | password | Password | secret **stored inside a entry** |
-| code d'invitation | invitation code | Invitation code | code a future beneficiary sends to the owner; not a secret |
-| mots de contrôle | control words | Control words | 4 words read aloud to check the invitation code; not a secret |
-| Vue | view | View | what one person sees when opening the vault |
-| Copie | copy | Copy | one copy of the vault file, given to a beneficiary or a third party |
-| Modèle | template | Template | entry model for a given service (later) |
+| Term (code) | UI (en-US) | Meaning |
+|---|---|---|
+| owner | Owner | person who builds the vault |
+| beneficiary | Beneficiary | person who may read part of it |
+| vault | Vault | the HTML file |
+| entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
+| procedure | Procedure | checklist inside an entry |
+| passphrase | Passphrase | secret that **opens the vault** |
+| password | Password | secret **stored inside an entry** |
+| invitation code | Invitation code | code a future beneficiary sends to the owner; not a secret |
+| control words | Control words | 4 words read aloud to check the invitation code; not a secret |
+| view | View | what one person sees when opening the vault |
+| copy | Copy | one copy of the vault file, given to a beneficiary or a third party |
+| template | Template | entry model for a given service (later) |
 
 Never mix "passphrase" and "password" in UI text.
 
@@ -104,31 +101,34 @@ outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-1
 
 ## Conventions
 
-- Since 2026-12-16, every message and every user interface (web, CLI, errors) is in US English.
-  This replaces the earlier rule "UI text in French". French labels still quoted in this file, in the
-  spec and in `docs/STATUS.md` are history. Do not write new French UI text.
+- Every message and every user interface (web, CLI, errors) is in US English. French still quoted in the
+  spec is history.
 - Web UI strings are looked up by dotted keys (`area.name`, e.g. `unlock.wrong_passphrase`); the real
   text lives only in the strings file.
 - Code comments, identifiers, commit messages and docs for developers in US English.
-- Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`).
+- Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`, `ci: …`).
 - Platform: Windows 11, PowerShell 7 (give PowerShell commands, not bash). Repo lives in OneDrive.
 - Build output must stay **outside OneDrive**: `.cargo/config.toml` (git-ignored, see
   `.cargo/config.toml.example`) sets `target-dir`. `-C target-cpu=native` is scoped to
-  `x86_64-pc-windows-msvc` only — never for wasm32 or binaries shipped to others.
+  `x86_64-pc-windows-msvc` only, never for wasm32 or binaries shipped to others.
 
 ## Safety rules (public repo)
 
 - **Never commit a real vault.** `kinlight_vault_*`, `kinlight_2*.html`, `coffre_2*.html` (V0) and
   `*.kinlight.html` are git-ignored; keep it so.
-- Fake data only, and only in `prototypes/` and `test-vectors/` (GitGuardian excludes them).
+- Fake data only, in samples, tests and docs. GitGuardian excludes `prototypes/` and `test-vectors/` only.
 - Never print, log or persist passphrases or decrypted content (including in tests' output).
 
 ## Commands
 
+Before each commit, `fmt`, `clippy`, `test` and `decode.mjs` must succeed. The CI runs them too.
+
 ```powershell
 cargo build --workspace
+cargo fmt --check
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
+node test-vectors/v1/decode.mjs                                # independent decoder
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 cargo run -p xtask -- dist test-vectors/v1/family.vault.json   # one HTML file, path printed
 cargo run -p xtask -- dist                                     # kinlight_creator.html, creates a vault
