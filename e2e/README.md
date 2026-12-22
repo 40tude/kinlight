@@ -58,7 +58,7 @@ You do not have to build the page first: the tests do it, with `xtask`. One thin
 | Read | To learn |
 |---|---|
 | [DEVELOPERS.md, "Tests"](../docs/DEVELOPERS.md#tests) | How the tests of the project are run, the Rust ones included |
-| [page_tests.md](../docs/open/page_tests.md) | What a page test is, and why these choices (start with "The notions") |
+| [page_tests.md](../docs/archive/page_tests.md) | What a page test is, and why these choices (start with "The notions") |
 | [issue #6](https://github.com/40tude/kinlight/issues/6) | The scenarios: what is written and what is left |
 | [web/README.md](../web/README.md) | The files of the page that is tested |
 | [Playwright, "Writing tests"](https://playwright.dev/docs/writing-tests) | The tool itself |

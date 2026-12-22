@@ -1,9 +1,10 @@
 # Automated tests of the page
 
-Status: open
+Status: decided
 
 ## History
 
+* 2026-12-22 : Archived: the first four scenarios run, also in the CI. The later ones are listed in issue #6.
 * 2026-12-22 : Scenario 4 written: the first four scenarios run.
 * 2026-12-22 : Scenario 3 written, as two tests with the same start: the entries that nobody else would see go to Han, or to nobody and the save is refused.
 * 2026-12-22 : Scenario 2 written: saved files are caught and opened in the four configurations.
@@ -61,7 +62,7 @@ WebKit is the engine of Safari, not Safari: a try on a real Mac is still needed.
 
 ## Decision
 
-Settled so far, also in `docs/STATUS.md`:
+Also in `docs/STATUS.md`:
 
 * **End to end tests only** (2026-12-22): a real browser on the file built by `xtask`, unchanged. Example: Mary adds Bob, saves, and Bob opens the new file. Price: slower than a unit test, and a browser must be installed. Rejected: JavaScript unit tests (`app.js` would have to be split, so the delivered page would change), a simulated page (it can say that all is well when the real browser blocks the Web Worker), and screenshot comparison (too many failures for nothing).
 * **Playwright drives the browser** (2026-12-22): the beta criteria need Firefox and Safari, and it waits by itself. Rejected: Puppeteer (nothing for Safari), Selenium (more code for the same test), Rust crates limited to Chrome (`chromiumoxide`, `headless_chrome`).
@@ -84,7 +85,7 @@ Settled so far, also in `docs/STATUS.md`:
 
   **Emulation** makes the browser behave as a phone: narrow screen, a finger instead of a mouse. The page makes the difference (`onComputer` in `web/app.js`). An emulated phone is not a phone: finding a saved file or opening an attachment is still tried by hand. Rejected: WebKit as a phone (it would simulate an iPhone, not supported in V1, C-03), Firefox as a phone (not really emulated), the installed Chrome and Edge (versions differ), and Chromium alone.
 * **Folder `e2e/`, one command** (2026-12-22): the test command first builds the two pages with `xtask`. Example: `web/app.js` is changed, `xtask` is forgotten, and the tests would pass on the old file. Price: a short compilation at each run. Rejected: building by hand before, and a PowerShell script around (not the same on Linux). The commands are in `docs/DEVELOPERS.md`, "Tests".
-* **CI** (2026-12-22): the page tests are the last steps of the two "latest" jobs of `checks.yml`, Windows and Linux, in the four configurations. Example: a stranger proposes a change of `web/app.js` that breaks "Edit", and it shows before the merge. Playwright and the browsers are installed by commands, without a third-party action. No report is kept, because it would hold copies of the built page: read the log, then reproduce at home. The added time is not known yet: measure it at the first run. Rejected: Linux only, the "minimum" job, a separate workflow, and caching the browsers (advised against by Playwright).
+* **CI** (2026-12-22): the page tests are the last steps of the two "latest" jobs of `checks.yml`, Windows and Linux, in the four configurations. Example: a stranger proposes a change of `web/app.js` that breaks "Edit", and it shows before the merge. Playwright and the browsers are installed by commands, without a third-party action. No report is kept, because it would hold copies of the built page: read the log, then reproduce at home. Measured at the first run: Linux job 1 min 27 s, Windows job 6 min 22 s, of which 4 min to install the browsers. Rejected: Linux only, the "minimum" job, a separate workflow, and caching the browsers (advised against by Playwright).
 * **Flaky tests** (2026-12-22): a flaky test passes most of the time and fails now and then without any change. Example: Mary saves, locks, and the test types at once. It may be the test that is too quick, or the page that loses what is typed too early, which Bob could meet. No automatic retry. Reproduce with `--repeat-each=20`, fix the cause, never add a fixed pause: wait for something visible. A test that cannot be fixed at once is set aside with `test.fixme` and a GitHub issue, so that it still shows as not run. Price: a red run now and then that must be looked at. Rejected: retries, removing the test, and longer timeouts everywhere.
 * **No passphrase in the output** (2026-12-22), even a fake one. Example: the passphrase field is not found, and the error of Playwright quotes what it was about to type, up to the public log of the CI. Passphrases are typed by one function only:
 

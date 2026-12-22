@@ -477,7 +477,7 @@ node test-vectors/v1/decode.mjs
 
 ### The page
 
-**Today** four scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, and HTML pasted in every field stays text. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](open/page_tests.md).
+**Today** four scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, and HTML pasted in every field stays text. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 

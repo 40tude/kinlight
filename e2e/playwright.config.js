@@ -1,4 +1,4 @@
-// Decisions and rejected options: docs/open/page_tests.md.
+// Decisions and rejected options: docs/archive/page_tests.md.
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";

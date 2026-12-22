@@ -47,7 +47,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 - Editing and saving were checked the same way on 2026-12-16: add, edit, delete, several saves in a row,
   "Visible to" and a refused entry, the view of each beneficiary, a damaged entry, unsaved changes, a
   device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
-  the page, in `kinlight-cli` and in `decode.mjs`. First automated test of the page on 2026-12-22 (`e2e/`).
+  the page, in `kinlight-cli` and in `decode.mjs`. Automated tests of the page since 2026-12-22 (`e2e/`).
 - The invitation was checked the same way on 2026-12-17: the whole story from the creation to the guest who
   opens the new file, a guest who closes the page and comes back, a wrong word typed back, a damaged code,
   a code of another vault, a name already used, a code used twice, a second guest, 11 beneficiaries, a refused
@@ -76,8 +76,8 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: the first 4 scenarios are written in `e2e/`
-   (`docs/open/page_tests.md`).
+0. Automated tests of the page (#6), then run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
+   (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
@@ -88,7 +88,7 @@ update it (and commit) at the end. Keep it short: move old details to the log.
 
 ## Decided on 2026-12-22 (tests of the page: end to end)
 
-Details: `docs/open/page_tests.md` (#6). Example: "Edit" on a beneficiary did nothing from 5 entries, and no test ran
+Details: `docs/archive/page_tests.md` (#6). Example: "Edit" on a beneficiary did nothing from 5 entries, and no test ran
 the page.
 
 - **The page is tested end to end only:** a real browser on the file built by `xtask`, unchanged.
@@ -142,8 +142,8 @@ the page.
   the delivered page. The version of Playwright, and so of its browsers, is raised by hand before the beta, then at each
   version.
 - Rejected: `npm audit` in the CI, and automatic version updates.
-- **`docs/open/page_tests.md` stays open.** To see again when the four scenarios run. Rejected for now: archiving it
-  before Playwright was tried on the page.
+- **The document is archived** (`docs/archive/page_tests.md`), now that the four scenarios run. The later scenarios are
+  followed in issue #6. Rejected: keeping it open until they are written, no question is left in it.
 
 ## Decided on 2026-12-22 (tickable procedures before the beta)
 
@@ -647,6 +647,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-22: The first four page tests run. `page_tests.md` archived.
 - 2026-12-22: Fourth page test written: HTML pasted in every field stays text (F-47). Seen to fail with the page
   broken on purpose. No flaw found.
 - 2026-12-22: Third page test written: with 5 entries, edit then removal of a beneficiary (V-03, S-08). Seen to fail
@@ -655,7 +656,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
   install the browsers. `e2e/README.md` added.
 - 2026-12-22: First page test written (`e2e/`): Playwright works with the page in the four configurations. The output
   folder of the tests is not kept, because it can hold a typed passphrase.
-- 2026-12-22: Automated tests of the page discussed and decided, not coded (`docs/open/page_tests.md`).
+- 2026-12-22: Automated tests of the page discussed and decided, not coded (`docs/archive/page_tests.md`).
 - 2026-12-22: Tickable procedures placed before the beta in the roadmap. Roadmap path and sample data language fixed in the docs.
 - 2026-12-22: CI decided and written (checks on Windows, Linux and the minimum versions; `cargo audit`). Minimum Rust
   is 1.89, not 1.88. Green on GitHub, then dependencies cached between runs.
