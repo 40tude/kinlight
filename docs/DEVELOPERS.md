@@ -53,7 +53,7 @@ An owner writes down what their loved ones will need one day: accounts, password
 
 ## What exists today
 
-The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, add, edit and remove beneficiaries, search the entries, and save a new file. A lost passphrase cannot be recovered or replaced, by design: the owner removes the person and invites them again.
+The engine and a command-line decoder are written and tested. The browser interface can create an empty vault and open a vault. The owner can also edit the entries, choose who sees them, invite, edit and remove beneficiaries, search the entries, save a new file, and update the vault of an older file to a newer page. A lost passphrase cannot be recovered or replaced, by design: the owner removes the person and invites them again.
 
 | Part | Role | State |
 |---|---|---|
@@ -63,6 +63,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
 | `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
+| `e2e` | Tests of the page in real browsers | Four scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
 `docs/STATUS.md` says what is done and what comes next. It is always more recent than this table.
@@ -358,7 +359,7 @@ If a file is stolen but no passphrase is, there is no emergency, but the file ca
 
 ## One file, nothing else
 
-The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. The page holds no npm package and no third-party JavaScript: npm is only for the automated tests of the page, not written yet. The engine has few direct dependencies, listed in the diagram.
+The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. The page holds no npm package and no third-party JavaScript: npm is only for the automated tests of the page, in `e2e/`. The engine has few direct dependencies, listed in the diagram.
 
 <img src="assets/flow_07_source_to_file.webp" alt="From the source code to one HTML file: compile, assemble, dependencies and decoders" width="100%">
 
@@ -656,9 +657,15 @@ On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `
 
 ## Common tasks
 
-**Add a field to an entry.** Edit the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and its `new` function. Increase `FORMAT_REVISION` in `lib.rs`, never remove a field, then update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the example that creates the sample vault, and the tests.
+**Add a field to an entry.** Never remove a field, and go through every step:
 
-**Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`.
+1. `crates/kinlight-core`: add it to the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and to its `new` function. Increase `FORMAT_REVISION` in `lib.rs`.
+2. `crates/kinlight-wasm/src/entry.rs`: add its getter and setter.
+3. `web/engine.js`: add it to the list of fields in `putEntry`, and to `readEntry`. **A field forgotten here is erased when the owner edits an entry in the page.**
+4. `web`: add it to `ENTRY_FIELDS` and `entryCard` in `app.js`, to the form in `index.html`, and its label to `strings.en-US.json`.
+5. Update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the Node.js decoder if it has to know the field, the example that creates the sample vault, and the tests.
+
+**Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`, then an operation in `web/engine.js` that calls it, and in `app.js` the screen that sends the request with `askEngine`.
 
 **Show a text in the page.** Add it to `web/strings.en-US.json` under a key such as `unlock.open`. Then use `data-text="unlock.open"` in the HTML or `text("unlock.open")` in JavaScript. A text may mark words in bold with two asterisks on each side, such as `**secret**`: the page builds the bold element itself, never HTML. `data-placeholder="key"` fills the hint of a field. Never write a visible text anywhere else. The build fails when a key is missing or no longer used.
 
@@ -666,19 +673,20 @@ On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `
 
 ## Rules that protect users
 
-- Never commit a real vault. Use fake data only, and only in `prototypes/` and `test-vectors/`.
+- Never commit a real vault. Use fake data only, in samples (`test-vectors/`, `prototypes/`), tests (`e2e/` and the Rust tests) and docs.
 - Never print or log a passphrase or decrypted content, even in a test. One exception: a failed test may show the titles and texts of the sample data, which are public in this repository. Never a passphrase.
 - Do not write your own cryptography. If `crypto.rs` is not enough, discuss it first.
 - A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
 - The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule.
 - Put decrypted content in the page as text, never as HTML.
-- Product decisions are recorded in `docs/STATUS.md`. If one is missing, ask instead of guessing.
+- Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions.md`. If one is missing, ask instead of guessing.
 
 ## Other documents
 
 | Document | Read it to |
 |---|---|
 | [STATUS.md](STATUS.md) | Know what is done, decided and next |
+| [decisions.md](archive/decisions.md) | Know why a past decision was taken, and what was rejected |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the file, or write a decoder |
 | [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
 | [README.md](README.md) | Find a document and know where to file a new one |

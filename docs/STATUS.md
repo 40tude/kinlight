@@ -153,6 +153,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: Developer guide checked against the code: six gaps fixed, above all the steps to add a field to an entry.
 - 2026-12-23: Past decisions moved to `docs/archive/decisions.md`, one line each kept here.
 - 2026-12-23: README rewritten for a visitor of the repository. Stale notes of this file fixed.
 - 2026-12-23: Table of contents in the developer guide. Guiding principles: own document, draft in `docs/open/`, none validated yet.
