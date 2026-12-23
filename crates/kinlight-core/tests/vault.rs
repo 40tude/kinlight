@@ -157,7 +157,17 @@ fn passphrase_ignores_case_but_nothing_else() {
 
 #[test]
 fn nothing_readable_leaks_in_the_file() {
-    let json = family().vault.to_json();
+    let mut file: Value = serde_json::from_str(&family().vault.to_json()).unwrap();
+    // Random Base64 spells a short word such as "Bob" now and then: look at all the rest.
+    file["kdf"]["salt"] = Value::Null;
+    for (list, fields) in [("slots", ["enc", "ct"]), ("entries", ["iv", "ct"])] {
+        for item in file[list].as_array_mut().unwrap() {
+            for field in fields {
+                item[field] = Value::Null;
+            }
+        }
+    }
+    let json = file.to_string();
     for secret in [
         "Bob",
         "Solo",

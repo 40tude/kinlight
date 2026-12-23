@@ -177,6 +177,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: CI failed at random on the leak test ("Bob" spelled by the Base64 of a ciphertext). The test now ignores the ciphertexts.
 - 2026-12-23: The screen that compares the control words and the spec now say that the owner calls, at a known number.
 - 2026-12-23: Who calls to compare the control words decided and documented. `back_to_crypto.md` translated and archived.
 - 2026-12-23: "Use it with care" added to `docs/WHY_TRUST.md`.
