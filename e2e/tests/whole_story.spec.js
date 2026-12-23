@@ -1,7 +1,8 @@
 // Scenario 2: from the blank page to the new file that Bob opens. One page plays both people, who
 // only share files and an invitation code.
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { button, openVault, savedFile, writeDownPassphrase } from "./kinlight.js";
+import { button, openVault, savedFile, STRINGS, writeDownPassphrase } from "./kinlight.js";
 
 const ENTRY = "Bank (SAMPLE)";
 
@@ -49,6 +50,13 @@ test("Mary creates a vault, invites Bob, and Bob opens the new file", async ({ p
     await page.getByRole("checkbox", { name: ENTRY }).check();
     await button(page, "person.add_this").click();
     maryFile = await savedFile(page, () => button(page, "vault.save").click());
+
+    // If the download failed, the same file comes again, and the message still says whom to send it to.
+    const first = readFileSync(new URL(maryFile));
+    const again = await savedFile(page, () => button(page, "vault.save_again").click());
+    expect(again).toBe(maryFile);
+    expect(readFileSync(new URL(again)).equals(first)).toBe(true);
+    await expect(page.locator(".save-status")).toContainText(STRINGS["vault.saved_send"]);
   });
 
   await test.step("Bob opens the new file and reads the entry", async () => {

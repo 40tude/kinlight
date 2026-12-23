@@ -135,6 +135,17 @@ Example: Bob follows the procedure of the bank. Three days later, Mary sends a n
   steps with empty boxes (the paper can hold secrets and goes out of date); only postponing them after `0.1.0` (a later
   version would meet the same problem).
 
+## Decided on 2026-12-23 (save the file again)
+
+Example: Mary adds Bob and presses "Save", but her phone downloads nothing. She presses "Save" again: she gets a file,
+and the message no longer says to send it to Bob.
+
+- **"Save the file again" under the message of a save**, also after the update of a vault. It downloads the same file,
+  with the same name, and the message stays. The end of the creation already had this button.
+- Rejected: counting on "Save" (the list of the people to send the file to disappears); dropping the line of the
+  roadmap (the need is real if a download fails).
+- No need to see a download fail on a phone first: the button is cheap.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -191,6 +202,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: "Save the file again" under the message of a save and of an update, with a check in the second page test. Tried by hand after a save; not after an update.
 - 2026-12-23: A beneficiary writes nothing: ticking the steps (F-21) and private notes (F-30, F-31) are not planned. Docs updated, diagrams checked, no change.
 - 2026-12-23: CI failed at random on the leak test ("Bob" spelled by the Base64 of a ciphertext). The test now ignores the ciphertexts.
 - 2026-12-23: The screen that compares the control words and the spec now say that the owner calls, at a known number.

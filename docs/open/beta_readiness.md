@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-23 : "Save the file again" coded, see `docs/STATUS.md`.
 * 2026-12-23 : Decision 4 closed: no ticking of the steps and no private note of a beneficiary (F-21, F-30, F-31).
 * 2026-12-22 : Decision 2 closed: see `docs/archive/update_vault.md`.
 * 2026-12-22 : E-05 closed: no "Copy" button next to a password. Decision 6 (version and notice in the page) closed, see
@@ -143,7 +144,7 @@ decision first and touches several layers.
 
 | Feature | Scenario | Effort | Risk |
 |---|---|---|---|
-| "Save the file again" after a save | On a phone, the download fails silently. The unsaved banner is already gone | S | Low. First check on a phone whether it happens |
+| "Save the file again" after a save | On a phone, the download fails silently. The unsaved banner is already gone | S | Low. Coded on 2026-12-23 |
 
 ### After the beta
 

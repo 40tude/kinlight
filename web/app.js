@@ -837,7 +837,7 @@ async function saveVault() {
   if (replaced) {
     updatedFile = file.name;
     session.sent = fingerprints(session.view);
-    showSaveStatus(false, ...updatedParts(file.name, replaced, beneficiaries, saved.clockBehind));
+    showSaveStatus(false, ...updatedParts(file.name, replaced, beneficiaries, saved.clockBehind), saveAgain(file));
     download(file);
     return;
   }
@@ -861,8 +861,16 @@ async function saveVault() {
   tellToSend(beneficiaries.filter(({ id }) => before.has(id) && before.get(id) !== session.sent.get(id)),
     text("vault.saved_send_changed"), text("vault.saved_send_changed_why"));
   if (saved.clockBehind) parts.push(el("p", { className: "warning" }, text("vault.clock_behind")));
-  showSaveStatus(false, ...parts);
+  showSaveStatus(false, ...parts, saveAgain(file));
   download(file);
+}
+
+/**
+ * For a download that failed without a word. A second "Save" would write another file, and its
+ * message would no longer name the people to send it to.
+ */
+function saveAgain(file) {
+  return el("div", { className: "actions" }, button(text("vault.save_again"), () => download(file)));
 }
 
 /**
