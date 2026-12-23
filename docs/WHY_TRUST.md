@@ -31,3 +31,14 @@ Kinlight is in alpha: use fake data only for now.
   page.
 - A future quantum computer: AES-256 is expected to resist, X25519, which gives each person their access, is not.
   Somebody who has both the file and the invitation code of a person could one day open what this person sees.
+
+## Use it with care
+
+A vault holds the keys to a life. Think of it as part of your estate, not as a file to share.
+
+- **Choose few people.** Your partner, your children: 3 to 5 is usually enough. Each copy is one more to look after.
+- **Give each person only what they need.** A friend who knows computers can receive the cloud account and nothing else.
+- **Keep it true.** An outdated vault misleads the people who count on it. Update it after each important change.
+- **When trust ends, act at the source.** After a divorce, change the passwords at the bank and elsewhere first. Then
+  update the vault, remove the person, save and send it to the others. The old copy still opens, with old passwords.
+- **It is not a will.** Knowing a password does not give the right to use it.

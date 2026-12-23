@@ -98,6 +98,14 @@ Example: somebody proposes to send the file through a small server, and the answ
 - Rejected: a section of `docs/DEVELOPERS.md`, of the specification, of `CLAUDE.md` or of `README.md`, and "Warn rather
   than block" as a principle, it is a way of guiding the owner, case by case.
 
+## Decided on 2026-12-23 (use it with care)
+
+Example: after a divorce, Mary removes her former partner, whose old copy still opens.
+
+- **The advice on how to use a vault is written now**, without waiting for the guide: `docs/WHY_TRUST.md`, "Use it with
+  care". **3 to 5 beneficiaries** is usually enough (was "about 5" in the backlog). The warning above 10 does not change.
+- Rejected: waiting for the user guide.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -139,8 +147,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Backlog
 
-- For the user guide (author, 2026-12-18): insist that, given what the tool is, about 5 beneficiaries is the number to
-  aim for.
+- For the user guide (#3): take over "Use it with care" of `docs/WHY_TRUST.md`, with 3 to 5 beneficiaries.
 - Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
   which file to keep.
 - Test on Firefox (desktop + mobile) and Safari (macOS).
@@ -156,6 +163,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: "Use it with care" added to `docs/WHY_TRUST.md`.
 - 2026-12-23: The pitch moved to `docs/WHY_TRUST.md`, reviewed and linked from `README.md`.
 - 2026-12-23: Seven guiding principles validated, `docs/PRINCIPLES.md`.
 - 2026-12-23: Developer guide checked against the code: six gaps fixed, above all the steps to add a field to an entry.

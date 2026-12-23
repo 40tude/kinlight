@@ -10,7 +10,7 @@ Android phone opens it directly; an iPhone or iPad needs a
 - No server, no account, no subscription. Copies live wherever you want (USB key, email, cloud, notary).
 - Standard cryptography only (Argon2id, AES-256-GCM, X25519), documented open format.
 
-[Why you can trust it, and what it cannot do](docs/WHY_TRUST.md).
+[Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
 > **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
 > not open with a later version. There is nothing to download yet: you build the file yourself (see "Try it").
