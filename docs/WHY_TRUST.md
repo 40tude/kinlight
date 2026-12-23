@@ -37,6 +37,8 @@ Kinlight is in alpha: use fake data only for now.
 A vault holds the keys to a life. Think of it as part of your estate, not as a file to share.
 
 - **Choose few people.** Your partner, your children: 3 to 5 is usually enough. Each copy is one more to look after.
+- **Make the call yourself.** To compare the control words, call the person at a number you already had. The words
+  cannot tell you who is calling you.
 - **Give each person only what they need.** A friend who knows computers can receive the cloud account and nothing else.
 - **Keep it true.** An outdated vault misleads the people who count on it. Update it after each important change.
 - **When trust ends, act at the source.** After a divorce, change the passwords at the bank and elsewhere first. Then

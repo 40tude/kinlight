@@ -191,7 +191,7 @@
   "person.foreign_code": "This code was made with another vault. Send your own file to the person, and ask them to press \"Send my invitation code\" in that file.",
   "person.passphrase_in_use": "The passphrase behind this code already opens your vault. If this person is already one of your beneficiaries, there is nothing to add: send them your last file. Otherwise, ask them to open your file, press \"Send my invitation code\" and draw a new passphrase.",
   "person.compare_title": "Compare the control words",
-  "person.compare_intro": "Call the person and ask them to read their 4 control words aloud. This shows that nobody replaced the code on its way. Do not compare them by message, and never ask for the passphrase.",
+  "person.compare_intro": "Call the person yourself, at a number you already had, and ask them to read their 4 control words aloud. This shows that nobody replaced the code on its way. Do not compare them by message, and never ask for the passphrase.",
   "person.compare_same_room": "If the person is in the same room as you, there is no need to compare.",
   "person.words_same": "The words are the same",
   "person.same_room": "We are in the same room",

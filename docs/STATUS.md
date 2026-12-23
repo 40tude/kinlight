@@ -76,7 +76,7 @@ update it (and commit) at the end.
 
 ## Next (V1)
 
-0. Automated tests of the page (#6), then run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
+0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
@@ -105,6 +105,20 @@ Example: after a divorce, Mary removes her former partner, whose old copy still 
 - **The advice on how to use a vault is written now**, without waiting for the guide: `docs/WHY_TRUST.md`, "Use it with
   care". **3 to 5 beneficiaries** is usually enough (was "about 5" in the backlog). The warning above 10 does not change.
 - Rejected: waiting for the user guide.
+
+## Decided on 2026-12-23 (who calls to compare the control words)
+
+Example: a hacker sends Mary their own invitation code in the name of Bob, then calls her. The 4 control words match.
+
+- **The owner makes the call, at a number that they had before the invitation**, never one given in the message.
+- Written in `docs/DEVELOPERS.md`, "Who calls whom" (with the table of attacks) and in `docs/WHY_TRUST.md`, "Use it
+  with care". The reasons for each algorithm are added to `docs/DEVELOPERS.md`.
+- The source, `docs/archive/back_to_crypto.md`, is translated, shortened and archived.
+- Rejected: a new document with the whole translation, it would double `docs/DEVELOPERS.md`; archiving it without
+  taking anything over, the rule would be lost.
+- **The screen says it**: `person.compare_intro` starts with "Call the person yourself, at a number you already had".
+  Spec 4.10 (step 4) and I-04 say the same. Rejected: a warning box, more to read; a box to tick, ticked without
+  thinking.
 
 ## Decisions
 
@@ -163,6 +177,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: The screen that compares the control words and the spec now say that the owner calls, at a known number.
+- 2026-12-23: Who calls to compare the control words decided and documented. `back_to_crypto.md` translated and archived.
 - 2026-12-23: "Use it with care" added to `docs/WHY_TRUST.md`.
 - 2026-12-23: The pitch moved to `docs/WHY_TRUST.md`, reviewed and linked from `README.md`.
 - 2026-12-23: Seven guiding principles validated, `docs/PRINCIPLES.md`.

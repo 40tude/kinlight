@@ -14,6 +14,7 @@ This guide is for a developer who discovers the project. It assumes that you can
 - [The words used in the code](#the-words-used-in-the-code)
 - [How a vault works](#how-a-vault-works)
   - [How a beneficiary is added](#how-a-beneficiary-is-added)
+  - [Who calls whom](#who-calls-whom)
   - [Choices made in the invitation screens](#choices-made-in-the-invitation-screens)
   - [Why a version is not always the real time](#why-a-version-is-not-always-the-real-time)
 - [How the encryption protects a vault](#how-the-encryption-protects-a-vault)
@@ -196,7 +197,7 @@ The numbers are those of the diagram above.
 4. The page turns his passphrase into a pair of keys, one secret and one public.
 5. The page shows an **invitation code**, which carries the public key. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
 6. Mary opens her vault, chooses **Add a beneficiary** and pastes the code.
-7. Her page shows **4 control words**, and they compare them by phone. Bob opens the file, presses **Prove my identity** and types his 6 words: he finds his control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives other words. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
+7. Her page shows **4 control words**, and they compare them by phone: Mary calls Bob, at a number that she already had (see [Who calls whom](#who-calls-whom)). Bob opens the file, presses **Prove my identity** and types his 6 words: he finds his control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives other words. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
 8. Mary types the name of Bob, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
 9. Mary sends this **new file** to Bob.
 10. Bob opens it with his 6 words.
@@ -221,6 +222,24 @@ Three traps for a developer:
 - **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
 
 All the decisions are in [decisions.md](archive/decisions.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
+
+### Who calls whom
+
+The control words show that the code was not replaced on the way. They do not show who made it. A hacker sends Mary their own code in the name of Bob, then calls her: the 4 words match, because it really is their code.
+
+So the rule is: **the owner makes the call, at a number that they had before the invitation.** Never a number given in the message, and never a call that they receive. Mary knows the number of her daughter and calls it. In the same room, she sees who holds the device, and there is nothing to compare (button **We are in the same room**).
+
+| What an attacker tries | What happens | What protects Mary |
+|---|---|---|
+| Reads the message of Bob and copies the code | Nothing useful: the code locks a slot for Bob, it opens nothing | The code is not a secret |
+| Replaces the code of Bob with their own | Without a check, Mary would fill a slot for the attacker | The words that Bob reads are not those that Mary sees |
+| Poses as Bob: sends their own code, then calls Mary | **The 4 words match** | Only Mary: she hangs up and calls Bob at his usual number |
+| Imitates the voice of Bob | Mary may be fooled | Calling the known number, asking something that only Bob knows, or meeting |
+| Steals the phone of Bob before the call | They can make the invitation in his place and answer the call | The voice of Bob, a question, or meeting |
+
+If Mary is fooled, the attacker can open what she ticked for this false Bob, and nothing else, once they have a copy of the new file. A file that was sent cannot be taken back: she removes this person, changes the passwords that they could see, saves and sends the new file.
+
+The screen of the owner says it (`person.compare_intro`): "Call the person yourself, at a number you already had". A separate warning box and a box to tick ("I called a known number") were rejected: more to read, and a box is ticked without thinking.
 
 ### Choices made in the invitation screens
 
@@ -301,6 +320,13 @@ Mary types her 6 words. The page then does this, on her device only:
 | 2 | The seed becomes a pair of keys, one secret and one public | X25519 | Lets Mary lock a slot for Bob without knowing his passphrase |
 | 3 | The secret key opens the slot of this person | HPKE, with AES-256-GCM | One file, a different view for each person |
 | 4 | The keys found in the slot open the entries | AES-256-GCM, one random key per entry | Bob cannot open an entry that is not shared with him |
+
+Why these algorithms and not others:
+
+- **Argon2id rather than PBKDF2.** PBKDF2 is older and needs almost no memory, so graphics cards try passphrases much faster against it.
+- **X25519 rather than RSA.** Any 32-byte seed gives a key pair, so the same passphrase gives the same keys on every device without storing them. With RSA, searching for the two primes from a seed has no common standard procedure. The keys are also much shorter, which keeps the invitation code short.
+- **AES-256-GCM rather than AES-CBC.** CBC alone does not detect that the content was changed.
+- **HPKE rather than our own assembly.** It is a standard recipe to encrypt for a public key, so nothing has to be invented.
 
 A **salt** is a random value stored in clear in the file. It is different for each vault, so a table of guesses computed for one vault is useless against another.
 
