@@ -4,7 +4,8 @@
   "type": "module",
   "description": "End to end tests of the Kinlight page. npm is used here only.",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "shots": "playwright test -c playwright.guide.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"

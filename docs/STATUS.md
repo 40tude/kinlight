@@ -32,6 +32,11 @@ update it (and commit) at the end.
 
 ## In progress
 
+- User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, 9 screenshots taken by a script, one diagram,
+  publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
+  holds on one sheet). Not published, not tried with people.
+  To do: GitHub repository settings, Pages, source "GitHub Actions"; the link "How to use Kinlight" under the first
+  screen (not coded).
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
   (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
@@ -96,6 +101,145 @@ pick "HTML Viewer" or "Docs", which do not run the page.
 - For the user guide. Nothing to code: `app.no_script` already says to open the file in a web browser.
 - Rejected: another file manager that hands the file to Firefox (an app to install); hosting the page (no server).
 
+## Decided on 2026-12-23 (a preliminary user guide before the beta)
+
+Example: a friend of a friend creates a vault, adds their sister, saves, then sends her the old file. She types her 6
+words and reads "Wrong passphrase". Nobody is there to help.
+
+- **No beta without a preliminary user guide:** one page for the owner, one for the beneficiary, limited to the main
+  path and the known traps. The complete guide stays for `0.1.0`. This makes "the user guide exists" (2026-12-17) precise.
+- **It has images, because people do not read.** Each image is tagged with the Kinlight version it was taken from.
+- **Minimal first, built to grow:** what is set up now is enriched later, not replaced.
+- Rejected: a beta without a guide; the complete guide before the beta (rewritten each time a screen moves); text only.
+
+## Decided on 2026-12-23 (the user guide is a Jekyll site)
+
+Example: a beneficiary looks for help on their phone. A Markdown file read on github.com shows them folders, code and
+"Fork" buttons, and they close it.
+
+- **The guide is a small website built by Jekyll and published by GitHub Pages**, written in Markdown in this
+  repository, in its own folder `guide/`, apart from the developer documents. A Q&A and other pages may come later.
+- The words of the interface are copied by hand from `web/strings.en-US.json` and checked before each publication.
+- Rejected: Markdown read on github.com; HTML written by hand; a generator of our own in `xtask`, which would check the
+  words but is one more tool to write and maintain.
+
+## Decided on 2026-12-23 (one link to the guide, under the first screen)
+
+Example: Bob receives the file of Mary by mail. Mary explained nothing and did not send a link. Only the file arrived.
+
+- **One link, "How to use Kinlight", under the first screen only.** It leads to the home of the site, which offers
+  "I own this vault" and "Someone sent me this file". The page of the beneficiary fits on one printed sheet.
+- The vault still opens offline: the network is used only when somebody clicks.
+- To code, with a new text in `web/strings.en-US.json`.
+- A file keeps its address for good. Acceptable during the beta (fake data). The product name and a final address must
+  be chosen before `0.1.0`.
+- Rejected: a link on each screen (more to read, more frozen links); the guide inside the file (its mistakes would stay
+  in every copy, and the images would make the file bigger); the owner sends the link (they will forget).
+
+## Decided on 2026-12-23 (images of the user guide)
+
+Example: a button is renamed in the next version. The guide still shows the old one, and a beneficiary looks for it on
+their screen.
+
+- **A script takes the screenshots again with one command**, with the browser tool of the page tests (Playwright),
+  phone size, sample data. Each image has a caption with the Kinlight version.
+- **No image shows the 6 words.** The script replaces them with `WORD-WORD-WORD-WORD-WORD-WORD`.
+- Two folders: `guide/images/auto/` (written by the script, never edited by hand) and `guide/images/manual/` (what the
+  script cannot photograph). A Jekyll include, `shot.html`, shows an image with its version.
+- One new, very simple diagram on the home page, who sends what to whom. It would also answer issue #2.
+- Rejected: screenshots by hand (forgotten, of different sizes); diagrams only (the reader does not recognize their
+  screen); one image per screen (too long).
+
+## Decided on 2026-12-23 (plan of the preliminary user guide)
+
+Example: years after their invitation, a beneficiary takes out the printed sheet, in shock. They must find what to do in
+the first three lines.
+
+```text
+index.md         How to use Kinlight, test notice, "I own this vault", "Someone sent me this file", diagram
+beneficiary.md   A. The day you need it (first line: "First time? Go to B.")
+                 B. The first time: invitation code, 6 words on paper, 4 control words, new file, delete the old one
+                 C. If something goes wrong
+owner.md         Before you start, create, entries, add a beneficiary, save, over time,
+                 If something goes wrong, What Kinlight cannot do
+qa.md            Two sections: Owner, Beneficiary
+```
+
+- **The beneficiary page starts with the day it is needed**, not with the invitation.
+- **A Q&A page from the start**, with the two sections, even if empty.
+- The beneficiary page aims at one printed sheet with its 4 images. If it cannot be read, come back to two pages.
+- Rejected: the chronological order (the whole procedure to read on the worst day); no Q&A page, the "If something goes
+  wrong" parts standing in for it.
+
+## Decided on 2026-12-23 (Q&A: a beneficiary who lost the file)
+
+Example: the owner has died and a beneficiary only has their 6 words. A copy of another beneficiary opens with them,
+if it was saved after they were added.
+
+Texts for `guide/qa.md`:
+
+> **I lost the file, but I still have my 6 words. What can I do?**
+> Look for it first: your messages, your downloads, a USB stick. Its name starts with `kinlight_vault_`, then the name
+> of the owner.
+> If the owner is alive, ask them to send you their latest file. Your 6 words open it. You do not need a new invitation.
+
+> **I lost the file, and the owner has died. What can I do?**
+> Your 6 words open any copy that was saved after the owner added you.
+> - Ask the family and close friends of the owner. Their file is the same as yours: your 6 words open it.
+> - Look for a USB stick or a printed note among the things of the owner, and ask the notary.
+> - If you find several files, take the one with the latest date in its name.
+>
+> Ask for the file only. Never give your 6 words to anybody.
+> If no copy exists, the content is lost. Nobody can rebuild it, not even Kinlight.
+
+- `owner.md` advises: "Tell the people you trust who else has your file." The beneficiaries then know each other.
+- Rejected: advising to search the mail or the accounts of the dead person (a legal question, still open in the
+  roadmap, "To place"); keeping the list of who has a copy to the owner alone.
+
+## Decided on 2026-12-23 (Q&A: no categories for the entries)
+
+Example: an owner has 60 entries and wants one beneficiary to see all the bank ones.
+
+Text for `guide/qa.md`:
+
+> **There are no categories. How do I sort my entries?**
+> Kinlight has no categories, by design: no list of categories suits everybody. Your titles make your own.
+> Start each title with the same word: first the family, then the name.
+> - Bank - Main account
+> - Bank - Savings
+> - Health - Insurance
+>
+> Entries are sorted by title, so a family stays together.
+> To let a person see a whole family, edit this person, type "Bank" in "Search a title", then press "Tick all". The
+> button ticks only the entries found.
+
+- The answer says that the lack of categories is a choice.
+- Rejected: real categories (decided on 2026-12-18, no list on which everybody agrees); promising them for later.
+
+## Decided on 2026-12-23 (Q&A: never call a number you did not already have)
+
+Example: the owner receives a message in the name of Bob, with a code and the number of a hotel. The voice that answers
+is made by an AI.
+
+Text for `guide/qa.md`:
+
+> **Can I call them at their hotel to compare the control words?**
+> **NO. Absolutely not.** Call only a number you already had, such as their mobile phone.
+> In the whole chain, the weakest link is not the encryption. It is the human being.
+>
+> Example: you receive a message: "It's Bob. My phone is broken, call me at my hotel, here is the number. And here is
+> my code." You call. You hear the voice of Bob, friendly and in a hurry. It is not Bob: an AI copies their voice. The
+> 4 words match, because they are the words of the code of the thief. You have just given a stranger everything you
+> chose for Bob.
+>
+> **The safest way: do it together, in the same room**, and press "We are in the same room". Look away while they write
+> down their 6 words.
+> You cannot reach them and cannot meet? Wait. Nothing is lost.
+
+- The tone is strict on purpose: no "better not".
+- Rejected: allowing the hotel when the owner recognizes the voice (it asks the owner to judge the risk, and a voice can
+  be copied).
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -103,6 +247,14 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-23 | Q&A: never call a number you did not already have | Strict tone, AI voice example, the same room is safest |
+| 2026-12-23 | Q&A: no categories for the entries | By design; titles that start with the same word |
+| 2026-12-23 | Q&A: a beneficiary who lost the file | Ask the owner, or any other copy; tell who else has the file |
+| 2026-12-23 | plan of the preliminary user guide | Home, beneficiary, owner and Q&A pages; the day it is needed first |
+| 2026-12-23 | images of the user guide | Taken by a script, never the 6 words, `auto/` and `manual/` |
+| 2026-12-23 | one link to the guide, under the first screen | "How to use Kinlight"; final address before `0.1.0` |
+| 2026-12-23 | the user guide is a Jekyll site | Markdown in `guide/`, published by GitHub Pages |
+| 2026-12-23 | a preliminary user guide before the beta | One page per role, images tagged with the version, built to grow |
 | 2026-12-23 | Android: Chrome or Edge | Firefox for Android cannot open a local file, not supported |
 | 2026-12-23 | save the file again | A button under the message of a save downloads the same file |
 | 2026-12-23 | a beneficiary writes nothing: no ticks, no notes | No ticked steps, no private note (F-21, F-30, F-31) |
@@ -143,22 +295,19 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Backlog
 
-- For the user guide (#3): take over "Use it with care" of `docs/WHY_TRUST.md`, with 3 to 5 beneficiaries.
-- Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
-  which file to keep.
+- Complete user guide for `0.1.0` (#3), after the tests with people.
 - Test on Safari (macOS). Firefox on a computer tried on 2026-12-23.
-- For the user guide: on Android, open the file with Chrome or Edge.
 
 ## Open decisions
 
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-- Beta without a preliminary user guide?
-- Link to an online user guide: whether the guide is online at all. Proposal: one link, under the first screen only, no
-  link per screen (an old file keeps its links for years).
 - What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
 
 ## Log
 
+- 2026-12-23: Preliminary user guide written on branch `docs/user-guide`: `guide/`, screenshot script, diagram, Pages workflow. Not published.
+- 2026-12-23: User guide: Jekyll site in `guide/`, one link under the first screen, images by script, plan with a Q&A page. Nothing written yet.
+- 2026-12-23: User guide: a preliminary one before the beta, one page per role, with images tagged with the version. Not written yet.
 - 2026-12-23: Firefox for Android does not offer to open a local file: not supported, Chrome or Edge on Android.
 - 2026-12-23: Firefox tried by hand (Windows 11 Sandbox): create and open a vault, add an entry, save and save the file again, lock and reopen, invite a beneficiary. All worked.
 - 2026-12-23: Tag `v0.1.0-alpha.10`: "Save the file again" after a save, the owner is told to call a known number. Decisions moved to the archive.

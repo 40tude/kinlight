@@ -101,6 +101,7 @@ crates/kinlight-cli    native command-line tool (independent decoder)
 xtask/                 build helper: wasm + web/ -> one self-contained HTML
 web/                   browser UI source (plain HTML/CSS/JS)
 e2e/                   tests of the page in real browsers (Playwright)
+guide/                 user guide, a Jekyll site
 docs/                  specification, file format, developer guide, status
 test-vectors/          sample vault and Node.js decoder (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)

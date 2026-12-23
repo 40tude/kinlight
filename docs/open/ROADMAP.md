@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-23 : Preliminary user guide decided and written.
 * 2026-12-23 : Browser and people tests already done moved to "Done so far".
 * 2026-12-23 : "Save the file again" decided, coded and moved to "Done so far".
 * 2026-12-23 : Ticking the steps and the private note of a beneficiary are not planned, later versions renumbered.
@@ -59,7 +60,8 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 | Feature | State | Source |
 |---|---|---|
-| Preliminary user guide, one page for the owner and one for the beneficiary | to decide: is a beta possible without it? | #3 |
+| Preliminary user guide: owner, beneficiary and Q&A pages, published online | in progress: written, to publish and to try with people | #3 |
+| The link "How to use Kinlight" under the first screen | planned | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | planned | |
 | Tests on Safari on a Mac, Chrome and Edge, several phones | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
@@ -72,7 +74,7 @@ Real data is allowed (decided on 2026-12-21).
 |---|---|---|
 | The format `kinlight-v1` is frozen | to decide: what it covers | `docs/STATUS.md`, "Open decisions" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
-| A link to the online user guide under the first screen | to decide: is the guide online? | `docs/STATUS.md`, "Open decisions" |
+| A final address for the user guide, once the product name is chosen | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
 
@@ -151,7 +153,7 @@ A promise, not a date. Proposed criteria, to complete:
 
 ## Open questions
 
-1. Is a beta possible without a user guide? A short guide is cheap.
+1. Beta without a user guide: no, a preliminary one is required (decided on 2026-12-23).
 2. What does the freeze of the format at `0.1.0` cover?
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?

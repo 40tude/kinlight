@@ -75,6 +75,7 @@ Read them in this order.
 | `tests/html_is_text.spec.js` | The fourth one: HTML pasted in every field, names included, stays text, also in the saved file |
 | `tests/kinlight.js` | What scenarios share: texts and buttons of the page, people of the sample vault, typing and writing down a passphrase, opening and saving a file |
 | `playwright.config.js` | The four configurations: Chromium on a computer and as a phone, Firefox, WebKit |
+| `guide/shots.spec.js` | Not a test: it takes the screenshots of the user guide, with `npm run shots` |
 | `build-pages.js` | Builds the two pages before the tests |
 | `package.json` | The only place of the project that uses npm packages |
 

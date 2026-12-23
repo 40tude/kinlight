@@ -1,0 +1,11 @@
+# User guide of Kinlight, built by Jekyll and published by GitHub Pages (.github/workflows/pages.yml).
+# Words of the interface are copied by hand from web/strings.en-US.json: check them before publishing.
+title: How to use Kinlight
+lang: en-US
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

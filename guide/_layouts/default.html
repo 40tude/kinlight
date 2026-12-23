@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body{% if page.sheet %} class="sheet"{% endif %}>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="owner.html">Owner</a>
+    <a href="beneficiary.html">Beneficiary</a>
+    <a href="qa.html">Questions</a>
+  </nav>
+  <main>
+    <p class="notice">Test version of Kinlight. Do not store real passwords.</p>
+    {{ content }}
+  </main>
+</body>
+</html>

@@ -37,6 +37,7 @@ This guide is for a developer who discovers the project. It assumes that you can
   - [What is still tried by hand](#what-is-still-tried-by-hand)
   - [What GitHub checks](#what-github-checks)
   - [When a sample vault test fails](#when-a-sample-vault-test-fails)
+- [The user guide](#the-user-guide)
 - [Versioning](#versioning)
   - [Three numbers, not to be mixed](#three-numbers-not-to-be-mixed)
   - [The scheme](#the-scheme)
@@ -628,6 +629,16 @@ cargo run -p kinlight-core --example make_test_vectors -- test-vectors/v1
 ```
 
 From release `0.1.0`, the `kinlight-v1` format must not change any more (see "Versioning").
+
+## The user guide
+
+For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub Pages
+(`.github/workflows/pages.yml`). Files, images and local preview: [guide/README.md](../guide/README.md).
+
+- The words of the interface are copied by hand: after a change in `web/strings.en-US.json`, search the guide.
+- After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
+  `guide/shots.spec.js` and writes `guide/images/auto/`. It is not a test, and `npx playwright test` leaves it out.
+- The diagram of the home page is `docs/assets/guide_who_sends_what.drawio`, exported by `export_diagrams.ps1`.
 
 ## Versioning
 

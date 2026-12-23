@@ -1,4 +1,5 @@
-# Export every page of encryption_flow.drawio to docs/assets/flow_NN_<name>.webp
+# Export every page of encryption_flow.drawio to docs/assets/flow_NN_<name>.webp,
+# and the diagram of the user guide (guide_who_sends_what.drawio) to guide/images/manual/.
 # Usage (from anywhere): pwsh -File docs/assets/export_diagrams.ps1
 # The .drawio file is the source of truth: edit it in draw.io, then run this script.
 # Page numbers start at 1 (draw.io 27.0.2 and later; older versions start at 0).
@@ -33,12 +34,17 @@ foreach ($page in $pages) {
     Write-Host "$name <- page $n"
 }
 
+# The diagram of the home page of the user guide.
+$png = Join-Path $tmp "who_sends_what.png"
+& $drawio -x -f png -s 2 -b 20 --theme light -o $png (Join-Path $PSScriptRoot "guide_who_sends_what.drawio") 2>$null | Out-Null
+
 uv run --no-project --with pillow python -c @"
 import pathlib, sys
 from PIL import Image
 src, dst = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-for p in sorted(src.glob('flow_*.png')):
-    out = dst / (p.stem + '.webp')
+for p in sorted(src.glob('*.png')):
+    folder = dst if p.stem.startswith('flow_') else dst.parents[1] / 'guide' / 'images' / 'manual'
+    out = folder / (p.stem + '.webp')
     Image.open(p).save(out, 'WEBP', quality=90, method=6)
     print(out.name, out.stat().st_size // 1024, 'KB')
 "@ $tmp $PSScriptRoot

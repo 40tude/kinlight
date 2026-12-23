@@ -1,0 +1,31 @@
+/* Readable on a phone, printable. No external font or script. */
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1c1c1c; background: #fff; }
+nav, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: .75rem; }
+a { color: #0b57a4; }
+h1 { font-size: 1.7rem; line-height: 1.2; }
+h2 { font-size: 1.3rem; margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem; }
+h3 { font-size: 1.1rem; }
+.notice { color: #666; font-size: .85rem; }
+.warning { border-left: .35rem solid #b00020; padding: .1rem .75rem; background: #fdf0f2; }
+.choices a { display: block; margin: .75rem 0; padding: .9rem; border: 2px solid #0b57a4; border-radius: .5rem; text-align: center; font-weight: 600; text-decoration: none; }
+.shot { margin: 1rem auto; max-width: 18rem; }
+.shot img { width: 100%; border: 1px solid #bbb; border-radius: .5rem; }
+.shot figcaption { font-size: .75rem; color: #666; text-align: center; }
+.diagram { width: 100%; }
+.strip { display: none; }
+
+@media print {
+  nav { display: none; }
+  body { font-size: 10pt; line-height: 1.35; }
+  nav, main { max-width: none; padding: 0; }
+  h1 { margin: 0 0 .3rem; font-size: 1.3rem; }
+  h2 { margin-top: .6rem; padding-top: .3rem; font-size: 1.1rem; break-after: avoid; }
+  p, ul, ol { margin: .3rem 0; }
+  .shot { break-inside: avoid; max-width: 4.2cm; }
+  /* A page meant to hold on one sheet: its screens go in one row at the end. */
+  .sheet .shot { display: none; }
+  .sheet .strip { display: flex; gap: .4cm; margin-top: .5rem; break-inside: avoid; }
+  .sheet .strip .shot { display: block; width: 3.1cm; margin: 0; }
+  .sheet .strip figcaption { font-size: 6pt; }
+}
