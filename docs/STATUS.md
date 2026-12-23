@@ -1,7 +1,7 @@
 # Kinlight — Status
 
 Single source of truth for progress. Read it at the start of every work session,
-update it (and commit) at the end. Keep it short: move old details to the log.
+update it (and commit) at the end.
 
 **Last update:** 2026-12-23
 **Current phase:** V1 alpha (last tag `v0.1.0-alpha.9`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
@@ -336,7 +336,8 @@ Written in `docs/DEVELOPERS.md`, "Versioning". Example: the page shows `0.1.0-be
   the start, then sends the new file. Rejected: "replace the passphrase" of a beneficiary. Spec I-05, V-08.
 - **A change reaches people only with a new file.** After a new entry, a changed password or a fixed bug, the owner
   redistributes the vault; a beneficiary who did not receive it stays on the previous version. By design. Spec A-09.
-  This does not say how an owner gets a fixed page into an existing vault: see "Open decisions".
+  How an owner gets a fixed page
+  into an existing vault: see "Decided on 2026-12-22 (update a vault to a newer page)".
 - **iPhone and iPad: settled for now.** The file says to use a computer (PC or Mac) or an Android phone. A vault
   received as an attachment is expected to open on a Mac; not tried yet.
 
@@ -466,11 +467,11 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - The code screen is one chronological list: send, close but keep the file, come back at the call, open the new vault
   and delete the first one. The 4 words are shown at the first visit too.
 - The lock screen, the return button and the place of the control words changed on 2026-12-20, see above.
-- Done 2026-12-17: the 5 screens are written in the interface, checked in headless Chrome on 360 px (first visit, return visit, wrong word, hint, no overflow, owner unlock). Left: settle the vocabulary (vault, file, page), see "Open decisions".
+- Done 2026-12-17: the 5 screens are written in the interface, checked in headless Chrome on 360 px (first visit, return visit, wrong word, hint, no overflow, owner unlock). The vocabulary was settled on 2026-12-22, see "vault and file".
 
 ## Decided on 2026-12-17 (text only)
 
-- **Entries hold plain text only.** Notes, procedures and every other field: no image, no link, no equation (LaTeX, MathJax), no diagram (Mermaid), no Markdown, no HTML. Example: a note with `<img src="x">` or `https://bank.example` shows exactly these characters, and the address cannot be clicked. The page already works this way (`textContent`, no rendering library, and a policy that forbids every network request). Written as spec F-47. Left: an automated test in headless Chrome that pastes such content in every field and checks that no `img`, `a`, `script` or `iframe` appears. Links stay out of V1, so the question of their security does not arise.
+- **Entries hold plain text only.** Notes, procedures and every other field: no image, no link, no equation (LaTeX, MathJax), no diagram (Mermaid), no Markdown, no HTML. Example: a note with `<img src="x">` or `https://bank.example` shows exactly these characters, and the address cannot be clicked. The page already works this way (`textContent`, no rendering library, and a policy that forbids every network request). Written as spec F-47. Checked by an automated test of the page since 2026-12-22 (`e2e/`). Links stay out of V1, so the question of their security does not arise.
 
 ## Decided on 2026-12-17 (web address)
 
@@ -656,6 +657,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-23: README rewritten for a visitor of the repository. Stale notes of this file fixed.
 - 2026-12-23: Table of contents in the developer guide. Guiding principles: own document, draft in `docs/open/`, none validated yet.
 - 2026-12-22: The first four page tests run. `page_tests.md` archived.
 - 2026-12-22: Fourth page test written: HTML pasted in every field stays text (F-47). Seen to fail with the page
