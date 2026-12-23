@@ -78,7 +78,7 @@ update it (and commit) at the end.
 
 0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
-1. `web/` UI + `xtask` producing one self-contained HTML. Left: tickable procedures. To try on a phone: the update of a vault
+1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
 2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
    check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
@@ -120,6 +120,21 @@ Example: a hacker sends Mary their own invitation code in the name of Bob, then 
   Spec 4.10 (step 4) and I-04 say the same. Rejected: a warning box, more to read; a box to tick, ticked without
   thinking.
 
+## Decided on 2026-12-23 (a beneficiary writes nothing: no ticks, no notes)
+
+Example: Bob follows the procedure of the bank. Three days later, Mary sends a new file where step 2 has changed.
+
+- **No ticking of the steps (spec F-21): not planned.** A procedure is a text of the owner, shown as a numbered list.
+- **No private note of a beneficiary (spec F-30, F-31): not planned.** The "Procedure" and "Notes" fields of an entry
+  stay: the owner writes there what to do and what to know.
+- Why: a beneficiary cannot write in the vault. Anything kept elsewhere is lost, or no longer matches, when the owner
+  sends a new file. Asking a beneficiary to export and reload it at each new file is too much.
+- This replaces "tickable procedures before the beta" (2026-12-22) and removes that criterion of the beta.
+- Rejected: ticks or notes that last until the page is closed (they look as if they were kept); the storage of the
+  browser (unreliable for a local file, lost with another device); a file to export and reload; a button that prints the
+  steps with empty boxes (the paper can hold secrets and goes out of date); only postponing them after `0.1.0` (a later
+  version would meet the same problem).
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -128,7 +143,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 | Date | Topic | In short |
 |---|---|---|
 | 2026-12-22 | tests of the page: end to end | Playwright on the built file, four configurations, no passphrase in the output |
-| 2026-12-22 | tickable procedures before the beta | Ticking the steps comes before the beta |
+| 2026-12-22 | tickable procedures before the beta | Replaced on 2026-12-23: no ticking |
 | 2026-12-22 | CI: when it runs | Push to `main`, pull requests, by hand; Windows, Linux, minimum versions; weekly `cargo audit` |
 | 2026-12-22 | update a vault to a newer page | The new creator file reads the old vault; owner only |
 | 2026-12-22 | sample data in English | Sample data, tests and examples in English |
@@ -168,7 +183,6 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-- Where the progress of a procedure is kept (F-31), needed before the beta.
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
 - Beta without a preliminary user guide?
 - Link to an online user guide: whether the guide is online at all. Proposal: one link, under the first screen only, no
@@ -177,6 +191,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: A beneficiary writes nothing: ticking the steps (F-21) and private notes (F-30, F-31) are not planned. Docs updated, diagrams checked, no change.
 - 2026-12-23: CI failed at random on the leak test ("Bob" spelled by the Base64 of a ciphertext). The test now ignores the ciphertexts.
 - 2026-12-23: The screen that compares the control words and the spec now say that the owner calls, at a known number.
 - 2026-12-23: Who calls to compare the control words decided and documented. `back_to_crypto.md` translated and archived.

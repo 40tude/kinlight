@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-23 : Decision 4 closed: no ticking of the steps and no private note of a beneficiary (F-21, F-30, F-31).
 * 2026-12-22 : Decision 2 closed: see `docs/archive/update_vault.md`.
 * 2026-12-22 : E-05 closed: no "Copy" button next to a password. Decision 6 (version and notice in the page) closed, see
   `docs/STATUS.md`, "under the first screen"; the download from a release is still open.
@@ -25,7 +26,7 @@ reviewed by reading its code, not by running it.
 
 * The main story works: create, fill in, invite, open, edit, rename, remove, save. This matches "alpha++".
 * The lists asked for people and entries are done.
-* Of the four known gaps, rename and remove are done. Replacing a lost passphrase was dropped (by design); tickable procedures are absent.
+* Of the four known gaps, rename and remove are done. Replacing a lost passphrase was dropped (by design); tickable procedures are not planned (2026-12-23).
 * Gaps that `STATUS.md` does not mention: no way for an owner to move a vault to a newer page, the owner cannot change their
   passphrase, the page shows no application version and no "test version" warning, nothing is published to
   download, and many "M" requirements of the spec are absent without a recorded decision.
@@ -45,10 +46,10 @@ reviewed by reading its code, not by running it.
 | F-10, F-11 | M | Absent | No dependency field, no cycle warning |
 | F-12 | C | Absent | |
 | F-20 | M | Partial | Numbered list of steps. A step cannot cite an entry. `stepList` in `app.js` |
-| F-21 | M | Absent | No checkbox on steps |
+| F-21 | M | Not planned | Decided on 2026-12-23 |
 | F-22 | M | Absent | No "start here". Entries are sorted by title |
 | F-23, F-24 | S, C | Absent | |
-| F-30, F-31 | M | Absent | No beneficiary note. Storage still undecided (spec section 10). Not mentioned in `STATUS.md` |
+| F-30, F-31 | M | Not planned | Decided on 2026-12-23 |
 | F-32 | M | Done | Views, see V |
 | F-40, F-41 | M | Done | Add, edit, delete with a question |
 | F-42 | M | Done | File name, unsaved banner, warning before loss, names of people to send to |
@@ -103,7 +104,7 @@ reviewed by reading its code, not by running it.
 | The three tests succeed without help | **Not met on the current screens.** Run on `alpha.3`; testers were stuck on the lock screen, which changed in `alpha.6` and `alpha.7` | Modify: run them again on the beta candidate and write the results |
 | Rename and remove | Met | Keep |
 | Replace a lost passphrase | Dropped on 2026-12-20 | Removed from `STATUS.md` |
-| Tickable procedures | Not met | Remove from the beta criteria (decision 4) |
+| Tickable procedures | Dropped on 2026-12-23 | Removed from `STATUS.md` |
 | Firefox and Safari on macOS | Not met | Keep. Safari needs access to a Mac |
 | User guide (#3) | Not met | Keep, after the vocabulary |
 | Format ready to be frozen | Not met, and not defined | Modify: frozen at the release `0.1.0` (decided on 2026-12-21), see the checklist below |
@@ -148,12 +149,11 @@ decision first and touches several layers.
 
 | Feature | Note |
 |---|---|
-| Tickable procedures (F-21) | Decision 4. No impact on the vault format if ticks stay out of the vault |
 | Change the owner passphrase (S-11) | Decision 5. No format change |
 | "Start here" (E-02, F-22) | Workaround for the guide: an entry titled "0 - Start here" sorts first |
 | Preview "as" a beneficiary (V-07) | The core is ready |
 | Copy button for the control words (#4), diagram (#2), phone shortcut (#5) | #5 goes in the guide |
-| Beneficiary notes, criticality, templates, dependencies, 2FA and devices, assistants, CSV import, printout | Decide first whether any belongs to `0.1.0` (decision 1) |
+| Criticality, templates, dependencies, 2FA and devices, assistants, CSV import, printout | Decide first whether any belongs to `0.1.0` (decision 1) |
 | Automatic lock after idle time | Not in the spec. Today an open vault stays open |
 
 ## D. Tests before the beta
@@ -217,10 +217,10 @@ Each one is a proposal. Nothing here is decided.
 
 ### 1. Which "M" requirements belong to `0.1.0`?
 
-Example: Mary reads the spec and expects a "Where to start" page and a note per entry. The page has neither.
+Example: Mary reads the spec and expects a "Where to start" page. The page has none.
 
-Proposed rule: `0.1.0` is what works today plus sections C "Must have" and "Should have". F-10, F-11, F-21,
-F-22, F-30, F-31, E-02 and B-01 to B-04 are moved after `0.1.0` in the spec.
+Proposed rule: `0.1.0` is what works today plus sections C "Must have" and "Should have". F-10, F-11,
+F-22, E-02 and B-01 to B-04 are moved after `0.1.0` in the spec.
 
 Rejected: building them all before the beta (months of screens before any feedback). Leaving the spec as it
 is (nobody can say when `0.1.0` is complete).
@@ -256,16 +256,9 @@ and `xtask dist` reads JSON only today). No update at all (every fix would mean 
 
 Lost for good, by design. The owner removes the person and invites them again. Spec I-05.
 
-### 4. Tickable procedures: before the beta?
+### 4. Tickable procedures (decided on 2026-12-23)
 
-Example: Bob does step 3 of "Close the bank account", closes the page and comes back the next day.
-
-Proposed rule: not before the beta. Later, decide F-21 and F-31 together, because both need a place to keep
-what a beneficiary writes.
-
-Rejected for the beta: checkboxes that are lost on closing (cheap, but they look as if they were kept).
-Browser storage (unreliable for a local file, lost when the file or the device changes). Writing in the vault
-(a beneficiary cannot, by design).
+Not planned, and no private note of a beneficiary either. See `docs/STATUS.md`, "a beneficiary writes nothing".
 
 ### 5. Owner passphrase change (S-11)
 

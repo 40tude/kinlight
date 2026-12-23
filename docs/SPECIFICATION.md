@@ -90,7 +90,7 @@ These seven terms are validated and apply everywhere. The French term of the ori
 | Beneficiary (*Bénéficiaire*) | Beneficiary | A person chosen by the owner to receive the vault, identified by LAST NAME and First name. No technical skills assumed. | Spouse, child, trusted third party |
 | Vault (*Coffre*) | Vault | The self-contained encrypted HTML file that holds all of an owner's entries, with a version number. Each copy of the file is the whole vault. | "kinlight\_vault\_Mary\_POPPINS\_20261216\_150350.html" |
 | Entry (*Fiche*) | Entry | One element of the vault. In V0: title, URL, identifier, password, procedure and notes, typed by hand in the editor. Later, richer entries (2FA, recovery codes) and a CSV import. | Microsoft account, Samsung phone, life insurance contract, Ledger recovery phrase |
-| Procedure (*Procédure*) | Procedure | A text checklist with boxes to tick, stored in an entry, that describes the operations to carry out on that element. A procedure that concerns several elements (e.g. the emergency procedure) lives in a dedicated entry that cites the others. | Renew Microsoft 365 to keep 30 years of photos; rebuild the phone |
+| Procedure (*Procédure*) | Procedure | A text written by the owner in an entry, shown as a numbered list of steps, that describes the operations to carry out on that element. A procedure that concerns several elements (e.g. the emergency procedure) lives in a dedicated entry that cites the others. | Renew Microsoft 365 to keep 30 years of photos; rebuild the phone |
 | Passphrase (*Phrase de passe*) | Passphrase | The personal key that opens the vault: one per person (owner, each beneficiary), 6 words drawn at random by the page (S-04). It is stored nowhere. Never shorten it to "phrase", and never call it "password". | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
 | Password (*Mot de passe*) | Password | A secret stored in an entry, which opens an account. It never opens the vault. | The password of the Microsoft account |
 
@@ -124,7 +124,7 @@ Additional glossary:
 Two actors, one backup third party.
 
 - **Owner**: creates, edits and versions the vault; designates the beneficiaries; saves the vault file and distributes copies; adds beneficiaries through the invitation procedure (4.10).
-- **Beneficiary**: chosen by the owner. Receives from the page a randomly drawn passphrase, which the owner never knows. Read-only access to the content they are entitled to; ticks the steps of procedures; takes private notes per entry.
+- **Beneficiary**: chosen by the owner. Receives from the page a randomly drawn passphrase, which the owner never knows. Read-only access to the content they are entitled to; writes nothing in the vault.
 - **Backup third party**: notary or bank safe, who keeps a copy of the vault file (USB stick) and possibly the vital secrets on paper in case the beneficiaries lose theirs.
 
 **Typical profiles (personas)**
@@ -153,7 +153,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 
 1. Open the received file (double-click, attachment, cloud) and type their passphrase.
 2. See the entries (and their procedures) that are open to them, and only those. Later: vital entries at the top of the list.
-3. Follow a procedure, tick the steps done, add a personal note, resume later where they stopped (saving ticks and notes: not in V0).
+3. Follow a procedure, step by step. Nothing is ticked nor written (decided on December 23, 2026).
 4. Check that their copy is up to date: the displayed version (date) is compared with that of the last copy sent by the owner.
 5. To be added: click "Send my invitation code" in the received file and follow the invitation procedure (4.10).
 
@@ -169,13 +169,13 @@ The core of the tool is:
 
 - One vault
 - One or more entries
-- Each entry includes (or not) a procedure, in plain text only (F-47): one step per line, each step becomes a checkbox.
-- The beneficiary can add their own notes, in plain text only (F-47).
+- Each entry includes (or not) a procedure, in plain text only (F-47): one step per line, shown as a numbered list.
+- The beneficiary only reads (F-21, F-30).
 - Priorities: **M** = essential in v0, **S** = should have, **C** = later.
 
 ### 4.1 Entry types
 
-In V0, a single entry type, typed by hand in the editor: title, URL, identifier, password, procedure (one step per line, each step becomes a checkbox) and notes. The point of V0 was the form factor and multi-beneficiary handling; it is validated. The types below will come next.
+In V0, a single entry type, typed by hand in the editor: title, URL, identifier, password, procedure (one step per line, each step was a checkbox in V0; V1 shows a numbered list) and notes. The point of V0 was the form factor and multi-beneficiary handling; it is validated. The types below will come next.
 
 | Type | Main fields | Priority |
 | --- | --- | --- |
@@ -210,15 +210,14 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 ### 4.4 Procedures
 
 - **F-20 (M)** A procedure is an ordered list of steps; each step can cite an entry (the secret is displayed in one click).
-- **F-21 (M)** The beneficiary can tick the steps; progress is kept (not yet in V0: ticks are lost on closing).
+- **F-21** Not planned, decided on December 23, 2026: the beneficiary does not tick the steps. A beneficiary cannot write in the vault, and progress kept elsewhere is lost, or no longer matches, when the owner sends a new file. The V0 mockup had boxes, lost on closing.
 - **F-22 (M)** The owner marks priority procedures ("start here").
 - **F-23 (S)** Library of standard procedures: rebuild the phone, access bank accounts, report the death to the life insurer, keep Microsoft 365 for the photos, restore a Ledger, close or memorialize an account.
 - **F-24 (C)** Dated steps (e.g. "renew before March 15").
 
-### 4.5 Beneficiary private notes
+### 4.5 Beneficiary views and notes
 
-- **F-30 (M)** The beneficiary can add one note per entry, invisible to the other beneficiaries and to the owner.
-- F-31 (M) ??? Storage to decide. The beneficiary does not modify the vault file, so their notes cannot be written into it. Lead: browser local storage + an "export my notes" button producing a file encrypted with their passphrase. Risk: notes lost if the browser is cleared or the device changes.
+- **F-30, F-31** Not planned, decided on December 23, 2026: the beneficiary has no private note, so there is no storage to choose. Same reason as F-21. Rejected: browser local storage and an "export my notes" file, too much to ask at each new file.
 - **F-32 (M)** Per-beneficiary views (single source, different views): see 4.9.
 
 ### 4.6 Entry and import
@@ -466,7 +465,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 ## 9. Comparison of existing tools
 
-No verified tool combines the four key needs: tickable procedures, per-service templates with detection of gaps, self-contained offline export, and a beneficiary with no skills. Building is therefore justified, provided standard building blocks are reused and the official mechanisms of the big services are relied on rather than replaced.
+No verified tool combines the four key needs: step-by-step procedures, per-service templates with detection of gaps, self-contained offline export, and a beneficiary with no skills. Building is therefore justified, provided standard building blocks are reused and the official mechanisms of the big services are relied on rather than replaced.
 
 | Tool | Cost | What the beneficiary receives | Procedures | Offline, longevity | Main limit |
 | --- | --- | --- | --- | --- | --- |
@@ -493,12 +492,12 @@ Research done on December 10, 2026.
 
 ## 10. Open points (???)
 
-The five prototype blockers are lifted, except the storage of beneficiary notes. The other decisions and the V0 backlog follow.
+The five prototype blockers are lifted. The other decisions and the V0 backlog follow.
 
 **Prototype blockers**
 
 - [x] Owner input: in the same file, edit mode opened by their passphrase (F-40).
-- [ ] Storage of the beneficiary's private notes (F-31).
+- [x] Storage of the beneficiary's private notes (F-31): no private notes.
 - [x] Lost beneficiary passphrase: not recoverable; the owner removes the person and invites them again (I-05).
 - [x] Container format: in-house, documented, checked by an independent decoder (L-01, L-05).
 - [x] Parameters: Argon2id 64 MiB / 3 passes, AES-256-GCM, retained and frozen for V1 (S-01, S-02).
@@ -541,7 +540,6 @@ The five prototype blockers are lifted, except the storage of beneficiary notes.
 - [x] Edit a beneficiary, lists and search for many entries, check of the invitation code (V-11, I-10, F-46).
 - [x] "Create my vault" screen at first launch (F-43).
 - [ ] Criticality field Red / Orange / Green in the entry (K-01).
-- [ ] Save the beneficiary's ticked steps and notes (F-21, F-31).
 - [ ] Test Firefox, and Safari on macOS (C-03).
 - [ ] Later: CSV import (F-45), embedded Git and online page (abandoned for now).
 

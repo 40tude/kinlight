@@ -73,6 +73,8 @@ the page.
 
 ## Decided on 2026-12-22 (tickable procedures before the beta)
 
+Replaced on 2026-12-23: no ticking, see `docs/STATUS.md`, "a beneficiary writes nothing".
+
 Example: Bob follows the procedure of the bank, stops at step 3 and comes back the next day.
 
 - **Ticking the steps of a procedure comes before the beta** (spec F-21), as the beta criteria of 2026-12-17 already
@@ -426,7 +428,7 @@ same 4 control words, so no page needs to stay open. The aim of every change: le
 - **Fake data only.** The format is not frozen before `0.1.0`. Example: a vault filled today with real passwords
   might not open with a later version. Real data waits for `0.1.0` (decided on 2026-12-21; it was `1.0.0`).
 - **Beta, for people whom nobody helps, starts when:** the three tests above succeed without help; renaming and
-  removing a beneficiary and tickable procedures are done (replacing a lost passphrase was dropped on 2026-12-20); Firefox and Safari on
+  removing a beneficiary and tickable procedures are done (replacing a lost passphrase was dropped on 2026-12-20, tickable procedures on 2026-12-23); Firefox and Safari on
   macOS are tested; the user guide exists (https://github.com/40tude/kinlight/issues/3); the format is ready to
   be frozen.
 

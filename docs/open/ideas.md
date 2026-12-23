@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-23 : Notes of a beneficiary moved to "Rejected".
 * 2026-12-22 : Added the section "Web page of the project".
 * 2026-12-18 : Added the "Done" section, first idea: diagrams for new developers.
 * 2026-12-18 : Initial document
@@ -52,8 +53,6 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 * Do we need the button "We are in the same room?" 
     * We should simplify the process if both person are in the same room
 * Edit/View button over Note
-* Should we say "Note" or "My notes"? Just to make sure user understand he can type his own notes?
-    * What happen if a beneficiary receive a new vault? Does he loose his notes? 
 * Favicon missing?
 * Don't make me think principles? 
 * Nudge: congratulate, encourage the user after the 6 words are copied correctly.
@@ -104,4 +103,4 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 
 ## Rejected
 
-Nothing yet.
+* Notes typed by a beneficiary, shown as "My notes" (2026-12-23): they would be lost at each new file. See `docs/STATUS.md`, "a beneficiary writes nothing".

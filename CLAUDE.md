@@ -48,7 +48,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 - Owner passphrase lost = everything lost (like a hardware wallet seed). State it in the UI.
 
 **People and views**
-- Owner edits; beneficiaries read only.
+- Owner edits; beneficiaries read only: no ticked steps, no private notes (decided on 2026-12-23).
 - Beneficiary requires a last name and a first name. Cap `MAX_BENEFICIARIES = 999`; warn above 10.
 - A new beneficiary sees nothing by default; the owner ticks what each person sees.
 - Edit and delete beneficiaries are supported. A lost passphrase is lost for good (owner or beneficiary): the
@@ -87,7 +87,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 | beneficiary | Beneficiary | person who may read part of it |
 | vault | Vault | the HTML file |
 | entry | Entry (plural: Entries) | one element (URL, id, password, notes, optional procedure) |
-| procedure | Procedure | checklist inside an entry |
+| procedure | Procedure | steps written by the owner in an entry, one per line |
 | passphrase | Passphrase | secret that **opens the vault** |
 | password | Password | secret **stored inside an entry** |
 | invitation code | Invitation code | code a future beneficiary sends to the owner; not a secret |
