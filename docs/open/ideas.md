@@ -75,12 +75,33 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 * Max size of notes and procedures. What about a buffer overflow?
     * To check: classic overflow unlikely (Rust, JS). Real question: does a huge text freeze or crash the page? See "Maximum file size" in the spec.
 
-## Rejected
-
-Nothing yet.
 
 ## Done
 
+### Guides
+
+* In DEVELOPERS.md, explain how the content of the vault is made "invisible". What makes it "visible" and how solid/secure is this option. What would it take to a hacker having the vault in its hands to crack it and make it visible?
 * Developer onboarding: a `.drawio` about technologies and languages used (Rust, JS, CSS, HTML...), exported as `.webp` images. Who does what, where, how, why?
     * Look first at what exists in `docs/assets/`, and how images are used in `docs/DEVELOPERS.md` and `docs/open/add_beneficiary.md`.
     * Done on 2026-12-18: three pages added to `docs/assets/encryption_flow.drawio` (8 pages in all): which code runs what, from source to one file, life of a vault. Shown in `docs/DEVELOPERS.md`.
+
+### Web page of the project
+
+### Tests
+
+### Interface
+
+### Product
+
+### Technical
+
+
+
+
+
+
+
+
+## Rejected
+
+Nothing yet.
