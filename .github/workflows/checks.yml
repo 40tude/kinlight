@@ -1,6 +1,6 @@
 name: Checks
 
-# Decisions and rejected options: docs/STATUS.md, "CI".
+# Decisions and rejected options: docs/archive/decisions.md, "CI".
 on:
   push:
     branches: [main]

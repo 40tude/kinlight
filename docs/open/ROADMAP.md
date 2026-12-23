@@ -34,7 +34,7 @@ Status: open
 | Plain text only, web address warning, damaged entries, late clock | F-47, F-48, S-14, A-04 |
 | iPhone and iPad: the file says to use a computer or an Android phone | C-03 |
 | No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
-| One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/STATUS.md`, "vault and file" |
+| One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/archive/decisions.md`, "vault and file" |
 | Under the first screen: program version, test notice, name of the owner | F-49 |
 | Sample data in English | #1 |
 | Update a vault to a newer page, from the creator page | A-10 |

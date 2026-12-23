@@ -10,18 +10,26 @@ Android phone (not on iPhone or iPad).
 - Standard cryptography only (Argon2id, AES-256-GCM, X25519), documented open format.
 
 > **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
-> not open with a later version. There is nothing to download yet, you build the file yourself (see "Try it").
+> not open with a later version. There is nothing to download yet: you build the file yourself (see "Try it").
 
 ## How it works
 
 1. The **owner** creates a vault, writes down a passphrase of 6 words drawn by Kinlight, and adds entries: accounts,
    passwords, procedures.
-2. A **beneficiary** opens the file, gets their own 6 words and sends the owner an invitation code, which is not a
-   secret. Both compare 4 control words by phone.
-3. The owner adds them, ticks what they may see, saves and sends them the new file.
+2. A **beneficiary** opens the file received from the owner, gets their own 6 words and sends the owner an invitation
+   code, which is not a secret. Both compare 4 control words by phone.
+3. The owner adds the beneficiary, ticks what they may see, saves and sends them the new file.
 4. When the day comes, the beneficiary opens the file with their 6 words and reads what was shared with them.
 
-A lost passphrase cannot be recovered. If the owner loses theirs, the vault is lost.
+A lost passphrase cannot be recovered. If the owner loses theirs, the vault is lost. If a beneficiary loses theirs, the
+owner removes them and invites them again, then sends them the new file.
+
+## Day to day
+
+**A vault is just one encrypted file that each person opens with their own passphrase.**
+
+Every change, to the entries or to the people, makes a new version of the file. Send it to those concerned: Kinlight
+names them after each save. Until they receive it, they see the old content.
 
 ## What works today, and what does not
 
@@ -37,8 +45,7 @@ The order of what comes next is in the [roadmap](docs/open/ROADMAP.md).
 
 ## Limits to know
 
-- A file that was sent cannot be taken back: a removed beneficiary can still open the copy they have.
-- A change reaches people only when they receive the new file.
+- A file that was sent **cannot be taken back**: a removed beneficiary can still open the copy they have.
 - Kinlight cannot protect against an infected device, a fake page, or a passphrase kept with the file.
 
 More in the [developer guide](docs/DEVELOPERS.md#what-the-encryption-does-not-protect-against).

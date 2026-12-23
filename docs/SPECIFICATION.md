@@ -453,7 +453,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 - **E-02 (M)** "Where to start" home page: the 3 to 5 priority procedures, in order.
 - **E-03 (M)** Non-technical vocabulary; no term such as WASM, Argon2, JSON, hash.
 - **E-04 (M)** Readable on phone, tablet and computer; big buttons, high contrast.
-- **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `STATUS.md`).
+- **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `archive/decisions.md`).
 - **E-06 (S)** Personal welcome message from the owner.
 - ??? User tests: have a real relative open the prototype without help, and time it.
 
@@ -461,7 +461,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 - **C-01 (M)** Free for the owner and the beneficiaries.
 - **C-02 (M)** No native app to install.
-- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `STATUS.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox and Safari not tested. ??? Minimum version to set.
+- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `archive/decisions.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox and Safari not tested. ??? Minimum version to set.
 - **C-04 (S)** Open source. ??? License to choose (MIT, Apache-2.0, GPL).
 
 ## 9. Comparison of existing tools

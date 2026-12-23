@@ -3,13 +3,13 @@
 Status: open
 
 ## History
-* 2026-12-22 : Vocabulary decided, and not as proposed below: "vault" inside Kinlight, "file" outside (see `docs/STATUS.md`). The section "Vocabulary" and the last section are older.
+* 2026-12-22 : Vocabulary decided, and not as proposed below: "vault" inside Kinlight, "file" outside (see `docs/archive/decisions.md`). The section "Vocabulary" and the last section are older.
 * 2026-12-20 : Real tests: new lock screen and "Prove my identity" (see "Decisions of 2026-12-20"; the table and the diagrams above it are older).
 * 2026-12-18 : Added the five diagrams (section "The same story as diagrams").
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
 * 2026-12-17 : Initial document 
 
-Working document, written on 2026-12-17 to agree on the steps before simplifying them. It describes what the page does today (`v0.1.0-alpha.1` plus the unpublished screen changes), not what it should do. Mary is the owner, Bob is the guest. The reasons for each choice are in `docs/STATUS.md` ("invitation screens") and `docs/DEVELOPERS.md`.
+Working document, written on 2026-12-17 to agree on the steps before simplifying them. It describes what the page does today (`v0.1.0-alpha.1` plus the unpublished screen changes), not what it should do. Mary is the owner, Bob is the guest. The reasons for each choice are in `docs/archive/decisions.md` ("invitation screens") and `docs/DEVELOPERS.md`.
 
 The table below describes today. What was decided on 2026-12-17 about the guest's screens is in "Decisions", after the table. The slides with the ideas and the current screens, side by side, are in `docs/assets/invitations.pptx`. The questions at the end say which ones are answered.
 

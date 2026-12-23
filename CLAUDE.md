@@ -13,7 +13,8 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
    decisions are made in a separate planning space (claude.ai project) that reads these files from
    the public GitHub repo and keeps no copy of its own. If a task needs a product decision not
    recorded here or in the spec, ask the user and record the answer in `docs/STATUS.md`
-   in a "Decided on" section ("Open decisions" keeps the questions still open). Do not invent one.
+   in a "Decided on" section ("Open decisions" keeps the questions still open). Do not invent one. Past decisions are in
+   `docs/archive/decisions.md`: check it before asking.
 
 ## Key references
 

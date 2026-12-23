@@ -55,7 +55,7 @@ nothing to this, as long as Mary starts from her own file.
 
 ## Decision
 
-Decided on 2026-12-22. The same text is summed up in `docs/STATUS.md`.
+Decided on 2026-12-22. The same text is summed up in `docs/archive/decisions.md`.
 
 ### 1. Where the update starts
 

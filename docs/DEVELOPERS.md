@@ -219,7 +219,7 @@ Three traps for a developer:
 - **The page of Bob saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
 - **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
 
-All the decisions are in [STATUS.md](STATUS.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
+All the decisions are in [decisions.md](archive/decisions.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ### Choices made in the invitation screens
 
@@ -588,7 +588,7 @@ Two workflows in `.github/workflows` run on a push to `main`, on a pull request 
 | `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
 | `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
 
-A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/STATUS.md`, "CI".
+A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/archive/decisions.md`, "CI".
 
 The minimum versions are written in three places, to change together: "Get started", `rust-version` in `Cargo.toml` and the "minimum" job of `checks.yml`.
 
