@@ -259,7 +259,7 @@ Lost for good, by design. The owner removes the person and invites them again. S
 
 ### 4. Tickable procedures (decided on 2026-12-23)
 
-Not planned, and no private note of a beneficiary either. See `docs/STATUS.md`, "a beneficiary writes nothing".
+Not planned, and no private note of a beneficiary either. See `docs/archive/decisions.md`, "a beneficiary writes nothing".
 
 ### 5. Owner passphrase change (S-11)
 

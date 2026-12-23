@@ -118,7 +118,7 @@ prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 
 ## Versions
 
-Kinlight follows Semantic Versioning, and milestones are git tags, such as `v0.1.0-alpha.9`. Real data waits for
+Kinlight follows Semantic Versioning, and milestones are git tags, such as `v0.1.0-alpha.10`. Real data waits for
 release `0.1.0`. The vault file format has its own identifier (`kinlight-v1`), stored in every vault.
 
 ## License

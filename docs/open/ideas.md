@@ -103,4 +103,4 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 
 ## Rejected
 
-* Notes typed by a beneficiary, shown as "My notes" (2026-12-23): they would be lost at each new file. See `docs/STATUS.md`, "a beneficiary writes nothing".
+* Notes typed by a beneficiary, shown as "My notes" (2026-12-23): they would be lost at each new file. See `docs/archive/decisions.md`, "a beneficiary writes nothing".

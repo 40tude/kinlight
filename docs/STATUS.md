@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-23
-**Current phase:** V1 alpha (last tag `v0.1.0-alpha.9`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (last tag `v0.1.0-alpha.10`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -86,66 +86,6 @@ update it (and commit) at the end.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
-## Decided on 2026-12-22 (guiding principles: a separate document)
-
-Example: somebody proposes to send the file through a small server, and the answer should take one line.
-
-- **The guiding principles have their own document**, `docs/PRINCIPLES.md`, linked from `README.md`,
-  `docs/DEVELOPERS.md` and `CLAUDE.md`.
-- **Seven principles** (validated on 2026-12-23): one file; built for decades, assuming that a browser still opens an
-  HTML file with JavaScript; no homemade cryptography; made for the worst day; the owner decides; the page does not
-  spread secrets; be honest about the limits.
-- Rejected: a section of `docs/DEVELOPERS.md`, of the specification, of `CLAUDE.md` or of `README.md`, and "Warn rather
-  than block" as a principle, it is a way of guiding the owner, case by case.
-
-## Decided on 2026-12-23 (use it with care)
-
-Example: after a divorce, Mary removes her former partner, whose old copy still opens.
-
-- **The advice on how to use a vault is written now**, without waiting for the guide: `docs/WHY_TRUST.md`, "Use it with
-  care". **3 to 5 beneficiaries** is usually enough (was "about 5" in the backlog). The warning above 10 does not change.
-- Rejected: waiting for the user guide.
-
-## Decided on 2026-12-23 (who calls to compare the control words)
-
-Example: a hacker sends Mary their own invitation code in the name of Bob, then calls her. The 4 control words match.
-
-- **The owner makes the call, at a number that they had before the invitation**, never one given in the message.
-- Written in `docs/DEVELOPERS.md`, "Who calls whom" (with the table of attacks) and in `docs/WHY_TRUST.md`, "Use it
-  with care". The reasons for each algorithm are added to `docs/DEVELOPERS.md`.
-- The source, `docs/archive/back_to_crypto.md`, is translated, shortened and archived.
-- Rejected: a new document with the whole translation, it would double `docs/DEVELOPERS.md`; archiving it without
-  taking anything over, the rule would be lost.
-- **The screen says it**: `person.compare_intro` starts with "Call the person yourself, at a number you already had".
-  Spec 4.10 (step 4) and I-04 say the same. Rejected: a warning box, more to read; a box to tick, ticked without
-  thinking.
-
-## Decided on 2026-12-23 (a beneficiary writes nothing: no ticks, no notes)
-
-Example: Bob follows the procedure of the bank. Three days later, Mary sends a new file where step 2 has changed.
-
-- **No ticking of the steps (spec F-21): not planned.** A procedure is a text of the owner, shown as a numbered list.
-- **No private note of a beneficiary (spec F-30, F-31): not planned.** The "Procedure" and "Notes" fields of an entry
-  stay: the owner writes there what to do and what to know.
-- Why: a beneficiary cannot write in the vault. Anything kept elsewhere is lost, or no longer matches, when the owner
-  sends a new file. Asking a beneficiary to export and reload it at each new file is too much.
-- This replaces "tickable procedures before the beta" (2026-12-22) and removes that criterion of the beta.
-- Rejected: ticks or notes that last until the page is closed (they look as if they were kept); the storage of the
-  browser (unreliable for a local file, lost with another device); a file to export and reload; a button that prints the
-  steps with empty boxes (the paper can hold secrets and goes out of date); only postponing them after `0.1.0` (a later
-  version would meet the same problem).
-
-## Decided on 2026-12-23 (save the file again)
-
-Example: Mary adds Bob and presses "Save", but her phone downloads nothing. She presses "Save" again: she gets a file,
-and the message no longer says to send it to Bob.
-
-- **"Save the file again" under the message of a save**, also after the update of a vault. It downloads the same file,
-  with the same name, and the message stays. The end of the creation already had this button.
-- Rejected: counting on "Save" (the list of the people to send the file to disappears); dropping the line of the
-  roadmap (the need is real if a download fails).
-- No need to see a download fail on a phone first: the button is cheap.
-
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -153,6 +93,11 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-23 | save the file again | A button under the message of a save downloads the same file |
+| 2026-12-23 | a beneficiary writes nothing: no ticks, no notes | No ticked steps, no private note (F-21, F-30, F-31) |
+| 2026-12-23 | who calls to compare the control words | The owner calls, at a number they already had |
+| 2026-12-23 | use it with care | Advice written now; 3 to 5 beneficiaries |
+| 2026-12-22 | guiding principles: a separate document | `docs/PRINCIPLES.md`, seven principles |
 | 2026-12-22 | tests of the page: end to end | Playwright on the built file, four configurations, no passphrase in the output |
 | 2026-12-22 | tickable procedures before the beta | Replaced on 2026-12-23: no ticking |
 | 2026-12-22 | CI: when it runs | Push to `main`, pull requests, by hand; Windows, Linux, minimum versions; weekly `cargo audit` |
@@ -202,6 +147,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: Tag `v0.1.0-alpha.10`: "Save the file again" after a save, the owner is told to call a known number. Decisions moved to the archive.
 - 2026-12-23: "Save the file again" under the message of a save and of an update, with a check in the second page test. Tried by hand after a save; not after an update.
 - 2026-12-23: A beneficiary writes nothing: ticking the steps (F-21) and private notes (F-30, F-31) are not planned. Docs updated, diagrams checked, no change.
 - 2026-12-23: CI failed at random on the leak test ("Bob" spelled by the Base64 of a ciphertext). The test now ignores the ciphertexts.
