@@ -86,6 +86,16 @@ update it (and commit) at the end.
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-23 (Android: Chrome or Edge)
+
+Example: Bob has only Firefox on his phone. He receives the file of Mary and does not see Firefox in "Open with". He may
+pick "HTML Viewer" or "Docs", which do not run the page.
+
+- **On Android, Kinlight opens with Chrome or Edge. Firefox for Android is not supported.** It does not offer to open a
+  local file (tried on 2026-12-23). Firefox on a computer is supported.
+- For the user guide. Nothing to code: `app.no_script` already says to open the file in a web browser.
+- Rejected: another file manager that hands the file to Firefox (an app to install); hosting the page (no server).
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -93,6 +103,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-23 | Android: Chrome or Edge | Firefox for Android cannot open a local file, not supported |
 | 2026-12-23 | save the file again | A button under the message of a save downloads the same file |
 | 2026-12-23 | a beneficiary writes nothing: no ticks, no notes | No ticked steps, no private note (F-21, F-30, F-31) |
 | 2026-12-23 | who calls to compare the control words | The owner calls, at a number they already had |
@@ -135,7 +146,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 - For the user guide (#3): take over "Use it with care" of `docs/WHY_TRUST.md`, with 3 to 5 beneficiaries.
 - Written guide for owners and beneficiaries: list every account, invite people, when to send an update,
   which file to keep.
-- Test on Firefox (desktop + mobile) and Safari (macOS).
+- Test on Safari (macOS). Firefox on a computer tried on 2026-12-23.
+- For the user guide: on Android, open the file with Chrome or Edge.
 
 ## Open decisions
 
@@ -147,6 +159,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: Firefox for Android does not offer to open a local file: not supported, Chrome or Edge on Android.
+- 2026-12-23: Firefox tried by hand (Windows 11 Sandbox): create and open a vault, add an entry, save and save the file again, lock and reopen, invite a beneficiary. All worked.
 - 2026-12-23: Tag `v0.1.0-alpha.10`: "Save the file again" after a save, the owner is told to call a known number. Decisions moved to the archive.
 - 2026-12-23: "Save the file again" under the message of a save and of an update, with a check in the second page test. Tried by hand after a save; not after an update.
 - 2026-12-23: A beneficiary writes nothing: ticking the steps (F-21) and private notes (F-30, F-31) are not planned. Docs updated, diagrams checked, no change.

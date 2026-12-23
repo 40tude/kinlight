@@ -95,7 +95,7 @@ reviewed by reading its code, not by running it.
 | E-05 | S | Done | Password hidden by default. No "Copy" button, by design (2026-12-22) |
 | E-06 | S | Absent | No welcome message |
 | C-01, C-02 | M | Done | |
-| C-03 | M | Partial | Chrome and Edge tried. Firefox and Safari on macOS not tried. No minimum version |
+| C-03 | M | Partial | Chrome and Edge tried, Firefox on Windows 11 on 2026-12-23. Safari on macOS not tried. No minimum version |
 | C-04 | S | Done | MIT `LICENSE` in the repository |
 
 ## B. Beta criteria ("Decided on 2026-12-17 (alpha)")
@@ -106,7 +106,7 @@ reviewed by reading its code, not by running it.
 | Rename and remove | Met | Keep |
 | Replace a lost passphrase | Dropped on 2026-12-20 | Removed from `STATUS.md` |
 | Tickable procedures | Dropped on 2026-12-23 | Removed from `STATUS.md` |
-| Firefox and Safari on macOS | Not met | Keep. Safari needs access to a Mac |
+| Firefox and Safari on macOS | Firefox on a computer met (2026-12-23), Safari not | Keep. Safari needs access to a Mac |
 | User guide (#3) | Not met | Keep, after the vocabulary |
 | Format ready to be frozen | Not met, and not defined | Modify: frozen at the release `0.1.0` (decided on 2026-12-21), see the checklist below |
 
@@ -183,7 +183,7 @@ No passphrase appears in the output of any test.
 | PC: Chrome, Edge, Firefox | Full story, with a new vault from `dist` | No blocker, no unreadable screen |
 | PC: Chrome with a password manager, a translator and a dark mode extension | Save, then compare the file with one saved without extensions | Nothing added by an extension is in the saved file. The page copies itself, so this is a real doubt |
 | Mac: Safari and Chrome | Open, edit, save, open again | Same |
-| Android S25: Chrome, Edge, Firefox | Open from mail and from Downloads, save as owner from both | The new file is found and opens. A failed download is noticed |
+| Android S25: Chrome, Edge | Open from mail and from Downloads, save as owner from both | The new file is found and opens. A failed download is noticed |
 | Old Galaxy (4 GB) | Latest screens | Opening under 3 seconds, no crash |
 | Phone | Leave a changed vault in the background for 10 minutes | Note whether the changes survive |
 | Large vault: 200 entries, 20 beneficiaries | Search, "Tick all", save, open | No freeze longer than 2 seconds |

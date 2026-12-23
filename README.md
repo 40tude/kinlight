@@ -40,7 +40,7 @@ names them after each save. Until they receive it, they see the old content.
 |---|---|
 | Create a vault, edit entries, choose who sees them, save | User guide ([#3](https://github.com/40tude/kinlight/issues/3)) |
 | Invite, edit and remove beneficiaries | Download of a release with its checksum |
-| Lists and search for many entries and people | Tries by hand on Firefox and on Safari |
+| Lists and search for many entries and people | Tries by hand on Safari |
 | Update an old vault to a newer page | Independent security audit |
 | Command-line and Node.js decoders | |
 

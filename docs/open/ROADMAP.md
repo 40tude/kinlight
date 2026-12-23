@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-23 : Browser and people tests already done moved to "Done so far".
 * 2026-12-23 : "Save the file again" decided, coded and moved to "Done so far".
 * 2026-12-23 : Ticking the steps and the private note of a beneficiary are not planned, later versions renumbered.
 * 2026-12-22 : Automated tests of the page moved to "Done so far".
@@ -43,6 +44,8 @@ Status: open
 | CI on GitHub: format, lints, Rust tests, Node.js decoder, page build, dependency audit | `docs/DEVELOPERS.md`, "Tests" |
 | Automated tests of the page, first four scenarios, run by the CI (the later ones stay in the issue) | #6 |
 | "Save the file again" under the message of a save | F-42 |
+| Firefox tried by hand on a computer; on Android, Chrome or Edge | C-03 |
+| First tries with real people (`alpha.3`), then simpler screens | I-08 |
 
 ## Toward 0.1.0: alpha
 
@@ -58,8 +61,8 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 |---|---|---|
 | Preliminary user guide, one page for the owner and one for the beneficiary | to decide: is a beta possible without it? | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | planned | |
-| Tests on Firefox, Safari on a Mac, Chrome and Edge, several phones | planned | C-03 |
-| Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | planned | I-08 |
+| Tests on Safari on a Mac, Chrome and Edge, several phones | planned | C-03 |
+| Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
 
 ## 0.1.0: first release
 
@@ -131,6 +134,7 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 
 | Feature | Why | Source |
 |---|---|---|
+| Firefox for Android | It does not offer to open a local file (decided on 2026-12-23) | C-03 |
 | Tick the steps of a procedure | A beneficiary cannot write in the vault, and progress kept elsewhere does not survive a new file (decided on 2026-12-23) | F-21 |
 | A private note of a beneficiary | Same reason | F-30, F-31 |
 

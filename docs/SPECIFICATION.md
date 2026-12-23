@@ -384,7 +384,7 @@ The owner opens the file with their passphrase, edits it, then saves: the page d
 - ??? How does the owner find their most recent reference copy (several files in Downloads, on OneDrive)? Is a filing instruction needed?
 - ??? Saving from a phone: downloading and reopening remain to be checked.
 - ??? File size limit (attachments would blow it up; some webmails refuse above 20 to 25 MB).
-- ??? Firefox, and Safari on macOS: not tested (secure context required by WebCrypto, 64 MB of memory for Argon2id on an old phone). iPhone and iPad are not supported in V1 (C-03).
+- ??? Safari on macOS: not tested (Firefox on Windows 11 tried by hand on December 23, 2026) (secure context required by WebCrypto, 64 MB of memory for Argon2id on an old phone). iPhone and iPad are not supported in V1 (C-03).
 
 ## 7. Security and cryptography
 
@@ -460,7 +460,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 - **C-01 (M)** Free for the owner and the beneficiaries.
 - **C-02 (M)** No native app to install.
-- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `archive/decisions.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox and Safari not tested. ??? Minimum version to set.
+- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `archive/decisions.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox on Windows 11 tried by hand on 2026-12-23. Safari not tested. On Android, Chrome or Edge: Firefox for Android does not offer to open a local file and is not supported (decided on 2026-12-23). ??? Minimum version to set.
 - **C-04 (S)** Open source. ??? License to choose (MIT, Apache-2.0, GPL).
 
 ## 9. Comparison of existing tools
@@ -540,7 +540,7 @@ The five prototype blockers are lifted. The other decisions and the V0 backlog f
 - [x] Edit a beneficiary, lists and search for many entries, check of the invitation code (V-11, I-10, F-46).
 - [x] "Create my vault" screen at first launch (F-43).
 - [ ] Criticality field Red / Orange / Green in the entry (K-01).
-- [ ] Test Firefox, and Safari on macOS (C-03).
+- [ ] Test Safari on macOS (C-03). Firefox on a computer done; not supported on Android.
 - [ ] Later: CSV import (F-45), embedded Git and online page (abandoned for now).
 
 ## 11. Product name (???)
