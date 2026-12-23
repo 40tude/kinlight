@@ -2,6 +2,51 @@
 
 This guide is for a developer who discovers the project. It assumes that you can read basic Rust. It does not assume that you know cryptography.
 
+## Table of contents
+
+- [What Kinlight does](#what-kinlight-does)
+- [What exists today](#what-exists-today)
+- [Get started](#get-started)
+  - [See a vault open](#see-a-vault-open)
+  - [See it in a browser](#see-it-in-a-browser)
+  - [Create a vault](#create-a-vault)
+  - [Build the command-line decoder](#build-the-command-line-decoder)
+- [The words used in the code](#the-words-used-in-the-code)
+- [How a vault works](#how-a-vault-works)
+  - [How a beneficiary is added](#how-a-beneficiary-is-added)
+  - [Choices made in the invitation screens](#choices-made-in-the-invitation-screens)
+  - [Why a version is not always the real time](#why-a-version-is-not-always-the-real-time)
+- [How the encryption protects a vault](#how-the-encryption-protects-a-vault)
+  - [The page is not hidden, its content is](#the-page-is-not-hidden-its-content-is)
+  - [From the passphrase to an entry](#from-the-passphrase-to-an-entry)
+  - [Why it can be trusted](#why-it-can-be-trusted)
+  - [How long to open a stolen file](#how-long-to-open-a-stolen-file)
+  - [What the encryption does not protect against](#what-the-encryption-does-not-protect-against)
+- [One file, nothing else](#one-file-nothing-else)
+- [Use the engine from Rust](#use-the-engine-from-rust)
+- [Where to read the code](#where-to-read-the-code)
+  - [How the owner edits](#how-the-owner-edits)
+  - [How one screen serves the owner and the guest](#how-one-screen-serves-the-owner-and-the-guest)
+  - [Why the page reopens the last saved vault](#why-the-page-reopens-the-last-saved-vault)
+  - [How a vault gets a newer page](#how-a-vault-gets-a-newer-page)
+  - [How a file is written](#how-a-file-is-written)
+- [Tests](#tests)
+  - [Rust and decoder](#rust-and-decoder)
+  - [The page](#the-page)
+  - [What is still tried by hand](#what-is-still-tried-by-hand)
+  - [What GitHub checks](#what-github-checks)
+  - [When a sample vault test fails](#when-a-sample-vault-test-fails)
+- [Versioning](#versioning)
+  - [Three numbers, not to be mixed](#three-numbers-not-to-be-mixed)
+  - [The scheme](#the-scheme)
+  - [Rules](#rules)
+  - [Example](#example)
+  - [Rejected](#rejected)
+  - [Old tags](#old-tags)
+- [Common tasks](#common-tasks)
+- [Rules that protect users](#rules-that-protect-users)
+- [Other documents](#other-documents)
+
 ## What Kinlight does
 
 An owner writes down what their loved ones will need one day: accounts, passwords, step-by-step procedures. Everything is stored in one encrypted HTML file, the **vault**. Each person opens the same file with their own passphrase and sees only what the owner shared with them. There is no server and no account.

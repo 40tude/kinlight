@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end. Keep it short: move old details to the log.
 
-**Last update:** 2026-12-22
+**Last update:** 2026-12-23
 **Current phase:** V1 alpha (last tag `v0.1.0-alpha.9`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -85,6 +85,15 @@ update it (and commit) at the end. Keep it short: move old details to the log.
    that nobody confuses the control words with the passphrase (spec I-09).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-22 (guiding principles: a separate document)
+
+Example: somebody proposes to send the file through a small server, and the answer should take one line.
+
+- **The guiding principles get their own document.** Draft in `docs/open/guiding_principles.md`; once validated, it
+  becomes `docs/PRINCIPLES.md`, linked from `README.md`, `docs/DEVELOPERS.md` and `CLAUDE.md`. The principles
+  themselves are not decided yet.
+- Rejected: a section of `docs/DEVELOPERS.md`, of the specification, of `CLAUDE.md` or of `README.md`.
 
 ## Decided on 2026-12-22 (tests of the page: end to end)
 
@@ -647,6 +656,7 @@ The reasons, with examples, are in `docs/DEVELOPERS.md`: "Why a version is not a
 
 ## Log
 
+- 2026-12-23: Table of contents in the developer guide. Guiding principles: own document, draft in `docs/open/`, none validated yet.
 - 2026-12-22: The first four page tests run. `page_tests.md` archived.
 - 2026-12-22: Fourth page test written: HTML pasted in every field stays text (F-47). Seen to fail with the page
   broken on purpose. No flaw found.
