@@ -1,13 +1,16 @@
 # Kinlight
 
 **Digital legacy vault**: your passwords and the procedures your loved ones will need,
-in **one self-contained encrypted HTML file** that opens offline, for decades, in a web browser on a computer or an
-Android phone (not on iPhone or iPad).
+in **one self-contained encrypted HTML file** that opens offline, for decades, in a web browser. A computer or an
+Android phone opens it directly; an iPhone or iPad needs a
+[detour that is not simple yet](docs/archive/decisions.md#iphone-findings-of-2026-12-20).
 
 - One file, many views: each beneficiary opens the same file with their own passphrase
   and only sees what the owner shared with them.
 - No server, no account, no subscription. Copies live wherever you want (USB key, email, cloud, notary).
 - Standard cryptography only (Argon2id, AES-256-GCM, X25519), documented open format.
+
+[Why you can trust it, and what it cannot do](docs/WHY_TRUST.md).
 
 > **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
 > not open with a later version. There is nothing to download yet: you build the file yourself (see "Try it").
@@ -107,6 +110,7 @@ prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 
 | Document | Read it to |
 |---|---|
+| [PRINCIPLES.md](docs/PRINCIPLES.md) | Know the rules that guide the project |
 | [STATUS.md](docs/STATUS.md) | Know what is done, decided and next |
 | [DEVELOPERS.md](docs/DEVELOPERS.md) | Get started as a developer |
 | [FORMAT-v1.md](docs/FORMAT-v1.md) | Understand the file, or write a decoder |

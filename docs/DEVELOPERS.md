@@ -685,6 +685,7 @@ On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `
 
 | Document | Read it to |
 |---|---|
+| [PRINCIPLES.md](PRINCIPLES.md) | Know the rules that guide the project |
 | [STATUS.md](STATUS.md) | Know what is done, decided and next |
 | [decisions.md](archive/decisions.md) | Know why a past decision was taken, and what was rejected |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the file, or write a decoder |

@@ -90,10 +90,13 @@ update it (and commit) at the end.
 
 Example: somebody proposes to send the file through a small server, and the answer should take one line.
 
-- **The guiding principles get their own document.** Draft in `docs/open/guiding_principles.md`; once validated, it
-  becomes `docs/PRINCIPLES.md`, linked from `README.md`, `docs/DEVELOPERS.md` and `CLAUDE.md`. The principles
-  themselves are not decided yet.
-- Rejected: a section of `docs/DEVELOPERS.md`, of the specification, of `CLAUDE.md` or of `README.md`.
+- **The guiding principles have their own document**, `docs/PRINCIPLES.md`, linked from `README.md`,
+  `docs/DEVELOPERS.md` and `CLAUDE.md`.
+- **Seven principles** (validated on 2026-12-23): one file; built for decades, assuming that a browser still opens an
+  HTML file with JavaScript; no homemade cryptography; made for the worst day; the owner decides; the page does not
+  spread secrets; be honest about the limits.
+- Rejected: a section of `docs/DEVELOPERS.md`, of the specification, of `CLAUDE.md` or of `README.md`, and "Warn rather
+  than block" as a principle, it is a way of guiding the owner, case by case.
 
 ## Decisions
 
@@ -153,6 +156,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: The pitch moved to `docs/WHY_TRUST.md`, reviewed and linked from `README.md`.
+- 2026-12-23: Seven guiding principles validated, `docs/PRINCIPLES.md`.
 - 2026-12-23: Developer guide checked against the code: six gaps fixed, above all the steps to add a field to an entry.
 - 2026-12-23: Past decisions moved to `docs/archive/decisions.md`, one line each kept here.
 - 2026-12-23: README rewritten for a visitor of the repository. Stale notes of this file fixed.

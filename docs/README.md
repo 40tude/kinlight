@@ -7,6 +7,8 @@ True today, kept up to date. Code and other files link to them, so they never mo
 | Document | Read it to |
 |---|---|
 | [STATUS.md](STATUS.md) | Know what is done, decided and next. Single source of truth |
+| [PRINCIPLES.md](PRINCIPLES.md) | Judge a new idea |
+| [WHY_TRUST.md](WHY_TRUST.md) | Explain to somebody why they can trust Kinlight |
 | [DEVELOPERS.md](DEVELOPERS.md) | Get started as a developer |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the vault file |
 | [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
@@ -15,7 +17,7 @@ True today, kept up to date. Code and other files link to them, so they never mo
 
 | Folder | Holds | Example |
 |---|---|---|
-| `open/` | Anything being worked on: questions, proposals, drafts, texts for outsiders | `product_naming.md`, `why_you_can_use_kinlight.md`, `TEMPLATE.md` |
+| `open/` | Anything being worked on: questions, proposals, drafts, texts for outsiders | `product_naming.md`, `ideas.md`, `TEMPLATE.md` |
 | `tests/` | Test plans and their results | `20261217_test_alpha_v3.md` |
 | `archive/` | Settled or abandoned topics, kept for history | |
 | `assets/` | Images, slides, any non-text file | `invitations.pptx` |
@@ -28,5 +30,5 @@ True today, kept up to date. Code and other files link to them, so they never mo
 4. A document that becomes permanent truth (for example a stable guide) is promoted to the root, and this table is updated.
 5. Binary files go in `assets/` and are linked from the text. Never put them next to a document.
 6. Links between documents use the full path from the repository root, such as `docs/open/add_beneficiary.md`.
-7. File names: lowercase with underscores, English. No date in the name, the history carries dates, except in `tests/`: there each file starts with the test day as `YYYYMMDD_` (example `20261217_test_alpha_v3.md`), so the folder sorts by date. The four reference files keep their current names.
+7. File names: lowercase with underscores, English. No date in the name, the history carries dates, except in `tests/`: there each file starts with the test day as `YYYYMMDD_` (example `20261217_test_alpha_v3.md`), so the folder sorts by date. The reference files keep their current names.
 8. Write in US English. New documents are never written in French. `product_naming.md` and `20261217_test_alpha_v3.md` still have French parts, to translate.
