@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Preliminary user guide published and its link tagged, moved to "Done so far". Added: know about a newer version.
 * 2026-12-23 : Preliminary user guide decided and written.
 * 2026-12-23 : Browser and people tests already done moved to "Done so far".
 * 2026-12-23 : "Save the file again" decided, coded and moved to "Done so far".
@@ -47,6 +48,8 @@ Status: open
 | "Save the file again" under the message of a save | F-42 |
 | Firefox tried by hand on a computer; on Android, Chrome or Edge | C-03 |
 | First tries with real people (`alpha.3`), then simpler screens | I-08 |
+| Preliminary user guide: owner, beneficiary and Q&A pages, illustrated, published online | #3 |
+| The link "How to use Kinlight" under the first screen (`alpha.11`) | #3 |
 
 ## Toward 0.1.0: alpha
 
@@ -60,10 +63,9 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 | Feature | State | Source |
 |---|---|---|
-| Preliminary user guide: owner, beneficiary and Q&A pages, published online | in progress: written, to publish and to try with people | #3 |
-| The link "How to use Kinlight" under the first screen | done, not tagged | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | planned | |
-| Tests on Safari on a Mac, Chrome and Edge, several phones | planned | C-03 |
+| Once that release exists: a way to know, from the first screen, whether there is a newer version | to decide: a link to open, or a check by the file itself, which would need the network | A-10 |
+| Tests on Safari on a Mac, Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
 
 ## 0.1.0: first release

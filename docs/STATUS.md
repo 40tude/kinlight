@@ -157,6 +157,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Tests with people in the evening: the main feedback is that the user guide was "a bit frightening"; it went rather well with the author's spouse. Two or three possible remote alpha testers. No iPad owner found yet.
 - 2026-12-24: Shortcuts detour of the Questions page tried on an iPhone by the author: it works, to read a vault.
 - 2026-12-24: Tag `v0.1.0-alpha.11`: link "How to use Kinlight" under the first screen, illustrated user guide. Decisions moved to the archive.
 - 2026-12-24: Feedback from testers: passphrases and warnings intimidate them. The guide must reassure; decided: start with one made-up entry, then "What's next".
