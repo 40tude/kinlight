@@ -12,6 +12,138 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-24 (size of Notes and Procedure)
+
+Example: Mary pastes by mistake the terms of her bank, 1 million characters, into "Notes". Without a limit, adding the
+entry and editing it again each take about 20 seconds on a slow phone.
+
+**Rule** (done, `v0.1.0-alpha.14`):
+
+- "Notes" holds at most **10,000 characters**, and "Procedure" at most **10,000** too. A line break counts as one.
+- Each limit has **its own named constant**, even while the two values are equal. Example: Procedure may later go down
+  to 2,000 while Notes stays at 10,000, by changing one line.
+- **The same for every limit that we set** (as `MAX_BENEFICIARIES` already does): one named constant, in one place,
+  in `kinlight-core`. The page gets the value from the engine and never writes the number again, in code or in a text.
+- Above the limit, the entry is refused with a message that gives the count and the limit. The text is never cut. The
+  count shows only when the text gets close to the limit.
+- The limit applies when an entry is written, not when a vault is read. It is not part of the format `kinlight-v1`: it
+  can change later. After a lower limit, a longer text stays readable, and must be shortened the next time its entry is
+  changed. One exception, older than this decision: the reader also refuses more than 999 beneficiaries.
+- The limits are in `crates/kinlight-core/src/limits.rs`. The count shows from 90% of a limit.
+
+Measured on 2026-12-24, in headless Chromium on a PC with the processor slowed down 4 times (not a real phone), with
+the same number of characters in both fields and lines of 80 characters:
+
+| Characters per field | Add the entry | Open it again and type |
+|---|---|---|
+| 10,000 | 0.1 s | 0.1 s |
+| 100,000 | 0.5 s | 0.5 s |
+| 1,000,000 | 19 s | 24 s |
+
+With lines of 10 characters, 100,000 characters per field already take 12 s and 14 s.
+
+**Rejected:**
+
+- No limit: one accidental paste makes an entry painful to change.
+- Cutting the text at the limit (`maxlength`): the end of a procedure disappears without a word.
+- 100,000 characters: far more than needed, and slow with short lines.
+- One constant for both fields: lowering one would need a code change in several places.
+
+## Decided on 2026-12-24 (size of the other fields)
+
+Example: Mary pastes the text of a long e-mail into "Title". The list of the entries can no longer be read.
+
+**Rule** (done, `v0.1.0-alpha.14`), in characters:
+
+| Field | Limit | Why |
+|---|---|---|
+| Title | 200 | a few lines on a phone |
+| Web address | 2,000 | some sign-in addresses are very long |
+| Login | 200 | an e-mail address fits easily |
+| Password | 1,000 | room for a recovery phrase |
+| First name, last name | 100 each | owner and beneficiaries |
+
+Everything else is as for "Notes" and "Procedure" (see above): one named constant per limit in `kinlight-core`, so
+that each one can change alone (the first name and the last name have their own too), the page gets the values from
+the engine, a text is refused and never cut, and the limit applies when a text is written, not when a vault is read.
+
+**Rejected:**
+
+- No limit on these fields: the same accident remains possible.
+- 10,000 everywhere: it does not protect the display of a title or of a name.
+
+## Decided on 2026-12-24 (number of entries: 999)
+
+Example: one day Mary imports 600 passwords from her browser. A faulty import could create 50,000.
+
+**Rule** (done, `v0.1.0-alpha.14`): a vault holds at most **999 entries** (`MAX_ENTRIES`), as for the
+beneficiaries. "Add an entry" then says so and opens nothing. Reading a vault refuses nothing, and there is no warning
+before the limit.
+
+Measured as above, with entries of about 1,000 characters and no beneficiary:
+
+| Entries | File | Save | Open | Add an entry |
+|---|---|---|---|---|
+| 100 | 1.4 MB | 0.4 s | 0.8 s | 0.2 s |
+| 300 | 2.0 MB | 0.5 s | 0.8 s | 0.2 s |
+| 1,000 | 4.1 MB | 1.1 s | 1.2 s | 0.4 s |
+
+**Rejected:**
+
+- No limit: nothing then prevents a file too large to send or to update.
+- 200 or 300: too tight for an import of passwords.
+- 5,000: not measured, and nobody needs it.
+
+## Decided on 2026-12-24 (a very large file cannot be updated: accepted)
+
+Example: Mary has 999 entries and 999 beneficiaries, and ticks everything for everybody. A year later a new version of
+Kinlight is out and she uses "Update a vault": the page refuses to read her old file, which is too large.
+
+Why it is so large: each person has in the file their own box of keys (the slot), with one key per entry that they may
+read.
+
+| Beneficiaries who see the 999 entries | Keys in the file | Room taken by the keys, about |
+|---|---|---|
+| 5 | 5,000 | 0.5 MB |
+| 999 | 1,000,000 | 90 MB |
+
+The entries come on top (from 4 MB to about 30 MB when they are full). The file then probably passes 100 MiB, above
+which the update refuses to read it. These are calculations, not measured. The file still opens with its own page: only
+the move to a newer version is blocked.
+
+**Rule:** accepted, nothing changes. 3 to 5 beneficiaries are advised, and a file of this size does not go by e-mail
+anyway.
+
+**Rejected:** raising the 100 MiB (one line, `MAX_FILE_BYTES` in `web/app.js`, if it is ever needed).
+
+## Decided on 2026-12-24 (name: Kinlight)
+
+Example: a beneficiary reads "Kinlight" in the file, in the guide and in the address of the guide, and it will stay so.
+
+**Rule:** the product is named **Kinlight**, written with one capital letter. The address of the user guide written in
+the vault file, `40tude.github.io/kinlight/`, is final. The trademark and the domain are still to check.
+
+**Rejected:** Sillage, KinVault and Heirloom. A LinkedIn poll of 22 votes did not settle it
+(`docs/archive/product_naming.md`).
+
+## Decided on 2026-12-24 (bottom of the first screen: the vault and the program)
+
+Example: under the first screen of `v0.1.0-alpha.13`, five lines mix the vault and Kinlight: the guide link sits between
+the name of the owner and the file version, and the newer version link is under both versions.
+
+**Rule** (done, `v0.1.0-alpha.14`):
+
+- On the left, the vault: test notice, name of the owner, file version.
+- On the right, the program: "How to use Kinlight", program version, "Is there a newer version of Kinlight?".
+- On a narrow screen, the program goes under the vault, aligned on the left.
+
+This replaces "just under the line of the versions" of the text of the link (same day).
+
+**Rejected:**
+
+- The five lines in one column: the vault and the program are mixed.
+- Two columns on a phone too: they do not fit in 360 px.
+
 ## Decided on 2026-12-24 (icon: images written in the file are allowed)
 
 Example: Mary opens her vault. The icon is written in the file, but Chromium and Firefox refuse it, because the page

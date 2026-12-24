@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : `alpha.14`: size limits and 999 entries tagged.
 * 2026-12-24 : Size limits and 999 entries decided and coded (F-50), moved to "Done so far".
 * 2026-12-24 : The product is named Kinlight; "Done so far" split into alphas, betas and releases; the name and the address of the user guide are in betas.
 * 2026-12-24 : `alpha.13`: newer version link and icon moved to "Done so far".
@@ -59,7 +60,7 @@ Status: open
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem (`alpha.12`) | `docs/DEVELOPERS.md`, "Releases" |
 | "Is there a newer version of Kinlight?": a link under the first screen to a page of the guide (`alpha.13`) | A-10 |
 | An icon in the browser tab: vault, creator file and user guide (`alpha.13`) | `docs/archive/decisions.md`, "icon" |
-| Size limits: every field of an entry, the names, 999 entries (coded on 2026-12-24, no tag) | F-50 |
+| Size limits: every field of an entry, the names, 999 entries (`alpha.14`) | F-50 |
 
 ## Done so far (betas)
 
