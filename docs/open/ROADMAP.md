@@ -68,7 +68,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 | Feature | State | Source |
 |---|---|---|
 | A way to know, from the first screen, whether there is a newer version | in progress: a link to a page of the guide, coded on 2026-12-24, not published (`docs/STATUS.md`) | A-10 |
-| Tests on Safari on a Mac, Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
+| Tests on Safari on a Mac (with the icon in the tab), Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
 
 ## 0.1.0: first release

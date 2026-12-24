@@ -297,7 +297,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 ## Backlog
 
 - Complete user guide for `0.1.0` (#3), after the tests with people.
-- Test on Safari (macOS). Firefox on a computer tried on 2026-12-23.
+- Test on Safari (macOS), including the icon in the tab, on the vault file and the user guide (an older Safari may not
+  show an SVG icon). Firefox on a computer tried on 2026-12-23.
 
 ## Open decisions
 
