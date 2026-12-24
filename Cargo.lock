@@ -440,7 +440,7 @@ dependencies = [
 
 [[package]]
 name = "kinlight-cli"
-version = "0.1.0-alpha.10"
+version = "0.1.0-alpha.11"
 dependencies = [
  "anyhow",
  "kinlight-core",
@@ -451,7 +451,7 @@ dependencies = [
 
 [[package]]
 name = "kinlight-core"
-version = "0.1.0-alpha.10"
+version = "0.1.0-alpha.11"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -468,7 +468,7 @@ dependencies = [
 
 [[package]]
 name = "kinlight-wasm"
-version = "0.1.0-alpha.10"
+version = "0.1.0-alpha.11"
 dependencies = [
  "getrandom",
  "js-sys",
@@ -916,7 +916,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0-alpha.10"
+version = "0.1.0-alpha.11"
 dependencies = [
  "anyhow",
  "base64ct",
