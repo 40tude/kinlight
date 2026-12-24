@@ -71,9 +71,6 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 
 ## Technical
 
-* Max size of notes and procedures. What about a buffer overflow?
-    * To check: classic overflow unlikely (Rust, JS). Real question: does a huge text freeze or crash the page? See "Maximum file size" in the spec.
-
 
 ## Done
 
@@ -97,6 +94,8 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 
 ### Technical
 
+* Max size of notes and procedures. What about a buffer overflow?
+    * Done on 2026-12-24: no overflow to fear, a huge text only makes the page slow. 10,000 characters each, coded. See `docs/STATUS.md`, "size of Notes and Procedure".
 
 
 

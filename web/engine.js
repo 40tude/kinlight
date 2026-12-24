@@ -15,6 +15,15 @@ function startEngine(wasm) {
   }
 
   return {
+    /** Returns the limits on the content of a vault. The page never writes their values itself. */
+    limits() {
+      const limits = wasm_bindgen.limits();
+      try {
+        const { entries, title, url, login, password, procedure, notes, firstName, lastName } = limits;
+        return { entries, title, url, login, password, procedure, notes, firstName, lastName };
+      } finally { limits.free(); }
+    },
+
     /** Opens a vault and copies what the person may read. An owner can then use the edit operations. */
     unlock({ json, passphrase }) {
       lock();

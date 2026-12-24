@@ -92,6 +92,88 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-24 (size of Notes and Procedure)
+
+Example: Mary pastes by mistake the terms of her bank, 1 million characters, into "Notes". Without a limit, adding the
+entry and editing it again each take about 20 seconds on a slow phone.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- "Notes" holds at most **10,000 characters**, and "Procedure" at most **10,000** too. A line break counts as one.
+- Each limit has **its own named constant**, even while the two values are equal. Example: Procedure may later go down
+  to 2,000 while Notes stays at 10,000, by changing one line.
+- **The same for every limit that we set** (as `MAX_BENEFICIARIES` already does): one named constant, in one place,
+  in `kinlight-core`. The page gets the value from the engine and never writes the number again, in code or in a text.
+- Above the limit, the entry is refused with a message that gives the count and the limit. The text is never cut. The
+  count shows only when the text gets close to the limit.
+- The limit applies when an entry is written, not when a vault is read. It is not part of the format `kinlight-v1`: it
+  can change later. After a lower limit, a longer text stays readable, and must be shortened the next time its entry is
+  changed. One exception, older than this decision: the reader also refuses more than 999 beneficiaries.
+- The limits are in `crates/kinlight-core/src/limits.rs`. The count shows from 90% of a limit.
+
+Measured on 2026-12-24, in headless Chromium on a PC with the processor slowed down 4 times (not a real phone), with
+the same number of characters in both fields and lines of 80 characters:
+
+| Characters per field | Add the entry | Open it again and type |
+|---|---|---|
+| 10,000 | 0.1 s | 0.1 s |
+| 100,000 | 0.5 s | 0.5 s |
+| 1,000,000 | 19 s | 24 s |
+
+With lines of 10 characters, 100,000 characters per field already take 12 s and 14 s.
+
+**Rejected:**
+
+- No limit: one accidental paste makes an entry painful to change.
+- Cutting the text at the limit (`maxlength`): the end of a procedure disappears without a word.
+- 100,000 characters: far more than needed, and slow with short lines.
+- One constant for both fields: lowering one would need a code change in several places.
+
+## Decided on 2026-12-24 (size of the other fields)
+
+Example: Mary pastes the text of a long e-mail into "Title". The list of the entries can no longer be read.
+
+**Rule** (coded on 2026-12-24, not published), in characters:
+
+| Field | Limit | Why |
+|---|---|---|
+| Title | 200 | a few lines on a phone |
+| Web address | 2,000 | some sign-in addresses are very long |
+| Login | 200 | an e-mail address fits easily |
+| Password | 1,000 | room for a recovery phrase |
+| First name, last name | 100 each | owner and beneficiaries |
+
+Everything else is as for "Notes" and "Procedure" (see above): one named constant per limit in `kinlight-core`, so
+that each one can change alone (the first name and the last name have their own too), the page gets the values from
+the engine, a text is refused and never cut, and the limit applies when a text is written, not when a vault is read.
+
+**Rejected:**
+
+- No limit on these fields: the same accident remains possible.
+- 10,000 everywhere: it does not protect the display of a title or of a name.
+
+## Decided on 2026-12-24 (number of entries: 999)
+
+Example: one day Mary imports 600 passwords from her browser. A faulty import could create 50,000.
+
+**Rule** (coded on 2026-12-24, not published): a vault holds at most **999 entries** (`MAX_ENTRIES`), as for the
+beneficiaries. "Add an entry" then says so and opens nothing. Reading a vault refuses nothing, and there is no warning
+before the limit.
+
+Measured as above, with entries of about 1,000 characters and no beneficiary:
+
+| Entries | File | Save | Open | Add an entry |
+|---|---|---|---|---|
+| 100 | 1.4 MB | 0.4 s | 0.8 s | 0.2 s |
+| 300 | 2.0 MB | 0.5 s | 0.8 s | 0.2 s |
+| 1,000 | 4.1 MB | 1.1 s | 1.2 s | 0.4 s |
+
+**Rejected:**
+
+- No limit: nothing then prevents a file too large to send or to update.
+- 200 or 300: too tight for an import of passwords.
+- 5,000: not measured, and nobody needs it.
+
 ## Decided on 2026-12-24 (name: Kinlight)
 
 Example: a beneficiary reads "Kinlight" in the file, in the guide and in the address of the guide, and it will stay so.
@@ -127,6 +209,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | number of entries: 999 | As for the beneficiaries |
+| 2026-12-24 | size of Notes and Procedure | 10,000 characters each, one constant per limit |
+| 2026-12-24 | size of the other fields | Title and login 200, web address 2,000, password 1,000, names 100 |
 | 2026-12-24 | name: Kinlight | Final name, and final address of the guide; trademark and domain still to check |
 | 2026-12-24 | bottom of the first screen | Vault on the left, program on the right, one above the other on a phone |
 | 2026-12-24 | icon: images written in the file | The page allows `img-src data:`, still no network |
@@ -195,10 +280,15 @@ first written here in a "Decided on" section, and moves there at the next tag.
 ## Open decisions
 
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
+- A file for an update is refused above 100 MiB. By calculation, not measured, 999 beneficiaries who all see 999
+  entries would pass it. Raise this size, or leave it: far from the 3 to 5 beneficiaries advised.
 - What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
 
 ## Log
 
+- 2026-12-24: Number of entries limited to 999. All the limits coded (`limits.rs`, counts and messages in the page), with Rust tests and a fifth page test. Format, lints, tests, decoder and the 24 page tests green. Not tried by hand, not on a phone. No tag.
+- 2026-12-24: Limits of the other fields: title and login 200, web address 2,000, password 1,000, first and last name 100. Spec F-50 and roadmap updated. Not coded.
+- 2026-12-24: "Notes" and "Procedure" limited to 10,000 characters each, one named constant per limit. Spec F-50, roadmap and ideas updated. Not coded.
 - 2026-12-24: The product is named Kinlight. Roadmap (now with "Done so far" for betas and releases), spec and `product_naming.md` (archived) updated.
 - 2026-12-24: `alpha.13` published by the author, `releases/latest` checked. Bottom of the first screen in two columns, coded, tried by the author in Edge with several screen sizes. No tag.
 - 2026-12-24: Tag `v0.1.0-alpha.13`: icon of Kinlight, link "Is there a newer version of Kinlight?", guide screenshots retaken. Draft release, not published yet. Decisions moved to the archive.

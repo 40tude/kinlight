@@ -55,9 +55,9 @@
     <form id="name-step" autocomplete="off" hidden>
       <p data-text="create.intro"></p>
       <label for="first-name" data-text="create.first_name"></label>
-      <input id="first-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-status">
+      <input id="first-name" data-limit="firstName" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-status">
       <label for="last-name" data-text="create.last_name"></label>
-      <input id="last-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-status">
+      <input id="last-name" data-limit="lastName" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-status">
       <p id="name-status" class="status" role="status"></p>
       <button type="submit" data-text="create.continue"></button>
     </form>
@@ -154,18 +154,18 @@
     <div id="entry-top" class="card top"></div>
     <form id="entry-form" class="card" autocomplete="off">
       <label for="entry-title" data-text="entry.title"></label>
-      <input id="entry-title" type="text" autocomplete="off" spellcheck="false" aria-describedby="entry-status">
+      <input id="entry-title" data-limit="title" type="text" autocomplete="off" spellcheck="false" aria-describedby="entry-status">
       <label for="entry-url" data-text="entry.url"></label>
-      <input id="entry-url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="entry-url-status">
+      <input id="entry-url" data-limit="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="entry-url-status">
       <p id="entry-url-status" class="warning" role="status" hidden></p>
       <label for="entry-login" data-text="entry.login"></label>
-      <input id="entry-login" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input id="entry-login" data-limit="login" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <label for="entry-password" data-text="entry.password"></label>
-      <input id="entry-password" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input id="entry-password" data-limit="password" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <label for="entry-procedure" data-text="entry.procedure_label"></label>
-      <textarea id="entry-procedure" rows="5" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="entry-procedure" data-limit="procedure" rows="5" autocomplete="off" spellcheck="false"></textarea>
       <label for="entry-notes" data-text="entry.notes"></label>
-      <textarea id="entry-notes" rows="4" autocomplete="off" spellcheck="false"></textarea>
+      <textarea id="entry-notes" data-limit="notes" rows="4" autocomplete="off" spellcheck="false"></textarea>
       <div id="entry-visible"></div>
       <p id="entry-status" class="status" role="status"></p>
       <p class="muted" data-text="entry.not_saved_yet"></p>
@@ -223,9 +223,9 @@
       <form id="details-step" autocomplete="off" hidden>
         <h2 tabindex="-1" data-text="person.details_title"></h2>
         <label for="person-first-name" data-text="person.first_name"></label>
-        <input id="person-first-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
+        <input id="person-first-name" data-limit="firstName" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
         <label for="person-last-name" data-text="person.last_name"></label>
-        <input id="person-last-name" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
+        <input id="person-last-name" data-limit="lastName" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="details-status">
         <div id="person-entries"></div>
         <div id="person-unseen"></div>
         <p id="details-status" class="status" role="status"></p>

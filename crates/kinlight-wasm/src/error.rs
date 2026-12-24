@@ -27,6 +27,8 @@ impl Error {
             (error.is_invalid_name(), "invalid_name"),
             (error.is_duplicate_name(), "duplicate_name"),
             (error.is_too_many_beneficiaries(), "too_many_beneficiaries"),
+            (error.is_too_many_entries(), "too_many_entries"),
+            (error.is_too_long(), "too_long"),
             (error.is_missing_title(), "missing_title"),
             (error.is_not_found(), "not_found"),
             (error.is_invalid_code(), "invalid_code"),

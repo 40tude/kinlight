@@ -31,6 +31,8 @@ pub(crate) enum Kind {
     InvalidName,
     DuplicateName,
     TooManyBeneficiaries,
+    TooManyEntries,
+    TooLong,
     MissingTitle,
     UnknownEntry,
     UnknownBeneficiary,
@@ -89,6 +91,19 @@ impl Error {
     #[must_use]
     pub fn is_too_many_beneficiaries(&self) -> bool {
         matches!(self.kind, Kind::TooManyBeneficiaries)
+    }
+
+    /// The vault already holds [`MAX_ENTRIES`](crate::MAX_ENTRIES) entries.
+    #[must_use]
+    pub fn is_too_many_entries(&self) -> bool {
+        matches!(self.kind, Kind::TooManyEntries)
+    }
+
+    /// A text of an entry or a name is longer than its limit, such as
+    /// [`MAX_NOTES_CHARS`](crate::MAX_NOTES_CHARS).
+    #[must_use]
+    pub fn is_too_long(&self) -> bool {
+        matches!(self.kind, Kind::TooLong)
     }
 
     /// An entry has no title.
@@ -166,6 +181,8 @@ impl Display for Error {
             Kind::InvalidName => f.write_str("first name and last name are both required"),
             Kind::DuplicateName => f.write_str("a beneficiary with this name already exists"),
             Kind::TooManyBeneficiaries => f.write_str("the vault has too many beneficiaries"),
+            Kind::TooManyEntries => f.write_str("the vault has too many entries"),
+            Kind::TooLong => f.write_str("a text is longer than its limit"),
             Kind::MissingTitle => f.write_str("an entry needs a title"),
             Kind::UnknownEntry => f.write_str("no such entry in this vault"),
             Kind::UnknownBeneficiary => f.write_str("no such beneficiary in this vault"),

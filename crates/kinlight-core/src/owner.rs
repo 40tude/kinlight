@@ -8,10 +8,11 @@ use zeroize::Zeroizing;
 
 use crate::crypto::{Identity, Kdf, PublicKey, SealedBody, pad, random};
 use crate::error::{Kind, Result};
+use crate::limits::{MAX_BENEFICIARIES, MAX_ENTRIES};
 use crate::slot::{BeneficiaryRecord, KeyRing, SlotBody, decode_array, encode, encode_key};
 use crate::{
-    BeneficiaryId, CodeHolder, Entry, EntryId, FORMAT_REVISION, MAX_BENEFICIARIES, Passphrase,
-    PersonName, Vault, Version,
+    BeneficiaryId, CodeHolder, Entry, EntryId, FORMAT_REVISION, Passphrase, PersonName, Vault,
+    Version,
 };
 
 /// How many seconds a clock may be behind before the owner is told.
@@ -87,8 +88,9 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the passphrase does not come from [`Passphrase::generate`].
+    /// Fails when the passphrase does not come from [`Passphrase::generate`], or a name is too long.
     pub fn create(name: PersonName, passphrase: &Passphrase) -> Result<Self> {
+        name.check()?;
         passphrase.check_drawn()?;
         let kdf = Kdf::generate()?;
         Ok(Self {
@@ -199,8 +201,12 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the title is blank.
+    /// Fails when the title is blank, a text is too long, or the vault has
+    /// [`MAX_ENTRIES`](crate::MAX_ENTRIES).
     pub fn add_entry(&mut self, entry: Entry) -> Result<EntryId> {
+        if self.entries.len() >= MAX_ENTRIES {
+            return Err(Kind::TooManyEntries.into());
+        }
         entry.check()?;
         let id = EntryId::generate()?;
         self.entries.push(Record {
@@ -215,7 +221,7 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when the title is blank or the entry does not exist.
+    /// Fails when the title is blank, a text is too long, or the entry does not exist.
     pub fn update_entry(&mut self, id: &EntryId, entry: Entry) -> Result<()> {
         entry.check()?;
         self.record_mut(id)?.entry = entry;
@@ -244,6 +250,7 @@ impl OwnerVault {
         if self.beneficiaries.len() >= MAX_BENEFICIARIES {
             return Err(Kind::TooManyBeneficiaries.into());
         }
+        name.check()?;
         self.check_name_free(&name, None)?;
         self.check_key_free(key, None)?;
         let id = BeneficiaryId::generate()?;
@@ -267,8 +274,9 @@ impl OwnerVault {
     ///
     /// # Errors
     ///
-    /// Fails when another beneficiary has this name or the person does not exist.
+    /// Fails when the name is too long, another beneficiary has it, or the person does not exist.
     pub fn rename_beneficiary(&mut self, id: &BeneficiaryId, name: PersonName) -> Result<()> {
+        name.check()?;
         self.check_name_free(&name, Some(id))?;
         self.beneficiary_mut(id)?.name = name;
         sort_by_name(&mut self.beneficiaries);
@@ -539,4 +547,28 @@ fn shuffle<T>(items: Vec<T>) -> Result<Vec<T>> {
         .collect::<Result<Vec<_>>>()?;
     drawn.sort_by_key(|(rank, _)| *rank);
     Ok(drawn.into_iter().map(|(_, item)| item).collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{MAX_NOTES_CHARS, Unlocked};
+
+    /// A limit lowered later must not close an older vault: only writing checks it.
+    #[test]
+    fn a_text_above_its_limit_is_still_saved_and_read() {
+        let passphrase = Passphrase::new("CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER");
+        let name = PersonName::new("Fake", "Person").unwrap();
+        let mut owner = OwnerVault::create(name, &passphrase).unwrap();
+        let id = owner.add_entry(Entry::new("Fake")).unwrap();
+        let long = "n".repeat(MAX_NOTES_CHARS + 1);
+        owner.record_mut(&id).unwrap().entry.notes.clone_from(&long);
+        let vault = owner.save("20261224_100000".parse().unwrap()).unwrap();
+
+        let Unlocked::Owner(reopened) = vault.unlock(&passphrase).unwrap() else {
+            panic!("this is the passphrase of the owner");
+        };
+        let (_, entry) = reopened.entries().next().unwrap();
+        assert!(entry.notes == long);
+    }
 }

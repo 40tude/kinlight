@@ -36,6 +36,7 @@ button:disabled { opacity: .55; cursor: wait; }
 /* Titles only take the focus so that screen readers announce a new screen. */
 h1:focus, h2:focus, p:focus, div:focus, form:focus { outline: none; }
 .status { min-height: 1.5em; margin: .75rem 0; }
+.count { font-size: .9rem; margin: .25rem 0 0; text-align: right; }
 #invite-status:empty, #passphrase-hint:empty { min-height: 0; margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 #about p { margin: 0; overflow-wrap: anywhere; }

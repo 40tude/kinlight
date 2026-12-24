@@ -10,6 +10,7 @@ mod entry;
 mod error;
 mod id;
 mod invitation;
+mod limits;
 mod owner;
 mod passphrase;
 mod slot;
@@ -25,6 +26,11 @@ pub use id::{BeneficiaryId, EntryId, Version};
 #[doc(inline)]
 pub use invitation::{CodeHolder, ControlWords, Invitation, InvitationCode};
 #[doc(inline)]
+pub use limits::{
+    MAX_BENEFICIARIES, MAX_ENTRIES, MAX_FIRST_NAME_CHARS, MAX_LAST_NAME_CHARS, MAX_LOGIN_CHARS,
+    MAX_NOTES_CHARS, MAX_PASSWORD_CHARS, MAX_PROCEDURE_CHARS, MAX_TITLE_CHARS, MAX_URL_CHARS,
+};
+#[doc(inline)]
 pub use owner::{Beneficiary, OwnerVault};
 #[doc(inline)]
 pub use passphrase::Passphrase;
@@ -39,8 +45,3 @@ pub const FORMAT_ID: &str = "kinlight-v1";
 /// Increase it when a field is added. A reader ignores the fields it does not know, so saving a
 /// file of a higher revision would drop them: see [`Vault::is_newer`].
 pub const FORMAT_REVISION: u32 = 1;
-
-/// Most beneficiaries a vault can have.
-///
-/// A product limit, also used to refuse absurd files: opening a vault tries every slot in turn.
-pub const MAX_BENEFICIARIES: usize = 999;

@@ -444,6 +444,7 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 |---|---|
 | `lib.rs` | The list of public types |
 | `entry.rs` | An entry and the name of a person |
+| `limits.rs` | Every size limit, one constant each |
 | `passphrase.rs` | Drawing and reading a passphrase |
 | `owner.rs` | Everything the owner can do, and `save` |
 | `vault.rs` | Reading and writing the JSON, and `unlock` |
@@ -554,7 +555,7 @@ node test-vectors/v1/decode.mjs
 
 ### The page
 
-**Today** four scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, and HTML pasted in every field stays text. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
+**Today** five scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, and a text above its limit is refused without being cut. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 
@@ -820,9 +821,13 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 
 ## Common tasks
 
+**Change a limit.** Change its constant in `crates/kinlight-core/src/limits.rs`, then the spec (F-50) and `docs/STATUS.md`. The page gets the value from the engine (`limits` in `engine.js`) and no text holds a number. The Rust tests follow the constants; `e2e/tests/limits.spec.js` writes the values of the first name and of the notes. A limit applies to what is written, so an older vault stays readable, except `MAX_BENEFICIARIES`, which a reader also checks: never lower it.
+
+**Add a limit.** Add its constant to `limits.rs`, check it where the value is written (never where a vault is read), add it to `crates/kinlight-wasm/src/limits.rs` and to `limits` in `engine.js`. For a text field, `data-limit="name"` on the field gives its count.
+
 **Add a field to an entry.** Never remove a field, and go through every step:
 
-1. `crates/kinlight-core`: add it to the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and to its `new` function. Increase `FORMAT_REVISION` in `lib.rs`.
+1. `crates/kinlight-core`: add it to the `Entry` struct in `entry.rs`, with `#[serde(default)]` so that older vaults still open, and to its `new` function. Give it a limit (see above). Increase `FORMAT_REVISION` in `lib.rs`.
 2. `crates/kinlight-wasm/src/entry.rs`: add its getter and setter.
 3. `web/engine.js`: add it to the list of fields in `putEntry`, and to `readEntry`. **A field forgotten here is erased when the owner edits an entry in the page.**
 4. `web`: add it to `ENTRY_FIELDS` and `entryCard` in `app.js`, to the form in `index.html`, and its label to `strings.en-US.json`.

@@ -87,6 +87,68 @@ function startWorker(code, wasm) {
 const engine = loadEngine();
 engine.catch(() => {}); // Reported when the person sends a form.
 
+// ---------- limits ----------
+
+/** Share of a limit from which the count of a field is shown. */
+const COUNT_SHOWN_FROM = 0.9;
+
+/** The limits of the engine on what can be written, by name. Undefined until it answers. */
+let limits;
+const limitsKnown = engine.then(async (call) => {
+  limits = await call("limits");
+});
+limitsKnown.catch(() => {});
+
+/** The length that the engine counts: characters, and for a name without the spaces around it. */
+function lengthOf(input) {
+  const name = input.dataset.limit === "firstName" || input.dataset.limit === "lastName";
+  return [...(name ? input.value.trim().normalize("NFC") : input.value)].length;
+}
+
+/**
+ * Shows the count under a field that gets close to its limit, named by `data-limit`. Nothing is ever
+ * cut: no `maxlength`, which would drop the end of a pasted text without a word. Returns whether the
+ * field holds too much.
+ */
+function showCount(input) {
+  const max = limits?.[input.dataset.limit];
+  if (!max) return false;
+  const count = lengthOf(input);
+  let note = input.nextElementSibling;
+  if (!note?.classList.contains("count")) {
+    note = el("p", { className: "count muted", id: `${input.id}-count` });
+    input.after(note);
+    const described = input.getAttribute("aria-describedby");
+    input.setAttribute("aria-describedby", described ? `${described} ${note.id}` : note.id);
+  }
+  const over = count > max;
+  note.hidden = count < max * COUNT_SHOWN_FROM;
+  note.classList.toggle("error", over);
+  note.classList.toggle("muted", !over);
+  const values = { count: count.toLocaleString("en-US"), max: max.toLocaleString("en-US") };
+  note.textContent = text(over ? "limit.over" : "limit.count", values);
+  input.setAttribute("aria-invalid", String(over));
+  return over;
+}
+
+/** Shows the counts of the limited fields of `area`, and returns the first one that holds too much. */
+const tooLongIn = (area) => [...area.querySelectorAll("[data-limit]")].filter(showCount)[0];
+
+/** Tells why `area` cannot be sent, on its status line. Returns whether it cannot. */
+function refusedForLength(area, status) {
+  const field = tooLongIn(area);
+  if (!field) return false;
+  status.textContent = text("limit.refused");
+  status.classList.add("error");
+  status.classList.remove("muted");
+  field.focus();
+  return true;
+}
+
+document.addEventListener("input", ({ target }) => {
+  if (target.dataset.limit) showCount(target);
+});
+
 /** Sends a request to the engine. The controls of `area` are disabled meanwhile, to send it only once. */
 async function askEngine(area, operation, argument) {
   const controls = [...area.querySelectorAll("button, input, textarea")];
@@ -388,6 +450,8 @@ async function submitName(event) {
     return;
   }
   try {
+    await limitsKnown;
+    if (refusedForLength($("name-step"), $("name-status"))) return;
     if (!drawnPassphrase) {
       setStatus("name-status", text("create.draw_wait"));
       drawnPassphrase = await askEngine($("name-step"), "drawPassphrase");
@@ -626,7 +690,7 @@ function showVault() {
   if (view.damagedCount > 0) parts.push(damagedCard(view));
   if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...beneficiaryList(view.beneficiaries));
   if (view.entries.length > 0) parts.push(el("h2", {}, text("entry.list")));
-  if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), () => editEntry())));
+  if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), addEntry)));
   if (view.entries.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
@@ -1013,6 +1077,7 @@ function askEdit(person, show) {
   const field = (id, key, value) => {
     const input = el("input", { id, type: "text", value, autocomplete: "off", spellcheck: false });
     input.setAttribute("autocapitalize", "words");
+    input.dataset.limit = key === "person.first_name" ? "firstName" : "lastName";
     return [el("label", { htmlFor: id }, text(key)), input];
   };
   // One form at a time, so that the identifiers of its fields stay unique.
@@ -1037,6 +1102,7 @@ function askEdit(person, show) {
     el("div", { className: "actions" }, el("button", { type: "submit" }, text("entry.apply")), cancel));
   if (choice) warn();
   const restore = show(form);
+  tooLongIn(form);
   const close = () => {
     session.editing = undefined;
     restore();
@@ -1047,11 +1113,12 @@ function askEdit(person, show) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!changed()) return close();
+    if (refusedForLength(form, status)) return;
     const argument = { id: person.id, firstName: first.value, lastName: last.value, entries: ticked() };
     try {
       session.view = await askEngine(form, "editBeneficiary", argument);
     } catch ({ message }) {
-      const known = message === "duplicate_name" || message === "invalid_name";
+      const known = ["duplicate_name", "invalid_name", "too_long"].includes(message);
       status.textContent = text(known ? PERSON_ERRORS[message][0] : "vault.unexpected");
       return;
     }
@@ -1294,6 +1361,7 @@ const PERSON_ERRORS = {
   invalid_name: ["person.missing_name", "details"],
   duplicate_name: ["person.duplicate_name", "details"],
   too_many_beneficiaries: ["person.too_many", "details"],
+  too_long: ["limit.refused", "details"],
 };
 
 const personFormStarted = () => !$("person-screen").hidden && $("received-code").value.trim() !== "";
@@ -1302,6 +1370,7 @@ function clearPersonForm() {
   clearTimeout(codeTimer);
   for (const id of ["received-code", "person-first-name", "person-last-name"]) $(id).value = "";
   for (const id of ["person-top", "owner-words", "person-entries", "person-unseen"]) $(id).replaceChildren();
+  tooLongIn($("details-step")); // Hides the counts of the emptied fields.
 }
 
 function addPerson() {
@@ -1448,6 +1517,7 @@ async function submitReceivedCode(event) {
 
 async function submitPerson(event) {
   event.preventDefault();
+  if (refusedForLength($("details-step"), $("details-status"))) return;
   setStatus("details-status", text("person.add_wait"));
   let result;
   try {
@@ -1570,7 +1640,17 @@ function clearEntryForm() {
   $("entry-visible").replaceChildren();
   $("entry-top").replaceChildren();
   setStatus("entry-status", "");
+  tooLongIn($("entry-form")); // Hides the counts of the emptied fields.
   checkAddress();
+}
+
+/** Opens the form of a new entry, unless the vault is full. */
+function addEntry() {
+  if (limits && session.view.entries.length >= limits.entries) {
+    showSaveStatus(true, text("entry.too_many", { max: limits.entries.toLocaleString("en-US") }));
+    return;
+  }
+  editEntry();
 }
 
 /** Shows the form of an entry, or an empty form. The vault screen is hidden, with its Save button. */
@@ -1580,6 +1660,7 @@ function editEntry(entry) {
   editedId = entry?.id;
   for (const field of ENTRY_FIELDS) $(`entry-${field}`).value = entry?.[field] ?? "";
   $("entry-visible").replaceChildren(...visibleTo(entry?.visibleTo ?? []));
+  tooLongIn($("entry-form")); // A vault saved with a higher limit.
   const title = el("h1", { tabIndex: -1 }, entry ? text("entry.edit_title") : text("entry.add_title"));
   $("entry-top").replaceChildren(title, button(text("vault.lock"), askToLock));
   $("entry-apply").textContent = entry ? text("entry.apply") : text("entry.add_this");
@@ -1604,12 +1685,14 @@ function closeEntryForm(id = editedId, { open = true } = {}) {
 async function submitEntry(event) {
   event.preventDefault();
   if (!entryFormChanged() && editedId) return closeEntryForm();
+  if (refusedForLength($("entry-form"), $("entry-status"))) return;
   let result;
   try {
     result = await askEngine($("entry-screen"), "putEntry", { id: editedId, ...readEntryForm() });
   } catch ({ message }) {
     const untitled = message === "missing_title";
-    setStatus("entry-status", untitled ? text("entry.missing_title") : text("vault.unexpected"), true);
+    const known = { missing_title: "entry.missing_title", too_long: "limit.refused" };
+    setStatus("entry-status", text(known[message] ?? "vault.unexpected"), true);
     if (untitled) $("entry-title").focus();
     return;
   }

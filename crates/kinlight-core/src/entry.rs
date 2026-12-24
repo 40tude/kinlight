@@ -8,6 +8,10 @@ use unicode_normalization::UnicodeNormalization;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
 use crate::error::{Kind, Result};
+use crate::limits::{
+    MAX_FIRST_NAME_CHARS, MAX_LAST_NAME_CHARS, MAX_LOGIN_CHARS, MAX_NOTES_CHARS,
+    MAX_PASSWORD_CHARS, MAX_PROCEDURE_CHARS, MAX_TITLE_CHARS, MAX_URL_CHARS, check_length,
+};
 
 /// One element of the vault: an account, a device, a contract and its procedure.
 ///
@@ -60,7 +64,12 @@ impl Entry {
         if self.title.trim().is_empty() {
             return Err(Kind::MissingTitle.into());
         }
-        Ok(())
+        check_length(&self.title, MAX_TITLE_CHARS)?;
+        check_length(&self.url, MAX_URL_CHARS)?;
+        check_length(&self.login, MAX_LOGIN_CHARS)?;
+        check_length(&self.password, MAX_PASSWORD_CHARS)?;
+        check_length(&self.procedure, MAX_PROCEDURE_CHARS)?;
+        check_length(&self.notes, MAX_NOTES_CHARS)
     }
 
     /// Key giving entries a stable order, because the file stores them shuffled.
@@ -97,6 +106,12 @@ impl PersonName {
             return Err(Kind::InvalidName.into());
         }
         Ok(Self { first, last })
+    }
+
+    /// Refuses a name too long to be written. A name read from a vault is not checked.
+    pub(crate) fn check(&self) -> Result<()> {
+        check_length(&self.first, MAX_FIRST_NAME_CHARS)?;
+        check_length(&self.last, MAX_LAST_NAME_CHARS)
     }
 
     /// Returns the first name.

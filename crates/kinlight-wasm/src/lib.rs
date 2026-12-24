@@ -35,6 +35,7 @@
 mod entry;
 mod error;
 mod invitation;
+mod limits;
 mod owner;
 mod vault;
 
@@ -46,6 +47,8 @@ pub use entry::Entry;
 pub use error::Error;
 #[doc(inline)]
 pub use invitation::{Invitation, generate_passphrase};
+#[doc(inline)]
+pub use limits::{Limits, limits};
 #[doc(inline)]
 pub use owner::{Beneficiary, CodeCheck, OwnerVault};
 #[doc(inline)]
