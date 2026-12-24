@@ -61,7 +61,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 | Feature | State | Source |
 |---|---|---|
 | Preliminary user guide: owner, beneficiary and Q&A pages, published online | in progress: written, to publish and to try with people | #3 |
-| The link "How to use Kinlight" under the first screen | planned | #3 |
+| The link "How to use Kinlight" under the first screen | done, not tagged | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | planned | |
 | Tests on Safari on a Mac, Chrome and Edge, several phones | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |

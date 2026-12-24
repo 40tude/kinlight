@@ -68,6 +68,7 @@
   "invite.next_close": "Close, but keep this file.",
   "invite.next_again": "When the owner calls, open this file and press \"Prove my identity\".",
   "footer.test_version": "Test version. Do not store real passwords.",
+  "footer.guide": "How to use Kinlight",
   "footer.vault_of": "Vault of {name}",
   "footer.program": "Kinlight {version}",
   "vault.create": "Create my vault",

@@ -640,6 +640,28 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
   `guide/shots.spec.js` and writes `guide/images/auto/`. It is not a test, and `npx playwright test` leaves it out.
 - The diagram of the home page is `docs/assets/guide_who_sends_what.drawio`, exported by `export_diagrams.ps1`.
 
+### Which address is written in the vault
+
+**One site, two addresses:**
+
+- `https://www.40tude.fr/kinlight/`: the domain of the author;
+- `https://40tude.github.io/kinlight/`: the address given by GitHub. Today it forwards to the first one, as mail is
+  forwarded to a new home.
+
+**The only question is which one is written in the vault file.** Once a file is sent, it cannot be changed.
+
+Example: in 5 years the author stops paying for `40tude.fr` and removes it from the GitHub settings. A beneficiary
+opens their old vault and clicks the link.
+
+| Written in the file | What the beneficiary sees |
+|---|---|
+| `www.40tude.fr/kinlight/` | an error, or the site of somebody else |
+| `40tude.github.io/kinlight/` | the guide |
+
+So the file holds `https://40tude.github.io/kinlight/`, in `web/index.html`, under the first screen. **Do not replace
+it with the address that the browser shows.** It still depends on the names of the GitHub account and of the
+repository: settle them before `0.1.0`.
+
 ## Versioning
 
 Decided on 2026-12-21. Kinlight follows [Semantic Versioning](https://semver.org), with a 0.x phase before `1.0.0`.

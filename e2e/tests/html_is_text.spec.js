@@ -26,7 +26,7 @@ const withValue = (key, name) => STRINGS[key].replace("{name}", () => name);
 
 /** States that nothing pasted became an element of the page, or ran. */
 async function expectNothingInterpreted(page) {
-  await expect(page.locator("img, a, b, i")).toHaveCount(0);
+  await expect(page.locator("img, a:not(#guide-link), b, i")).toHaveCount(0);
   expect(await page.evaluate(() => window.injected)).toBeUndefined();
 }
 

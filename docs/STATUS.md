@@ -34,9 +34,8 @@ update it (and commit) at the end.
 
 - User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, 9 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
-  holds on one sheet). Not published, not tried with people.
-  To do: GitHub repository settings, Pages, source "GitHub Actions"; the link "How to use Kinlight" under the first
-  screen (not coded).
+  holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/, not tried with people.
+  The link "How to use Kinlight" is under the first screen (coded on 2026-12-23, no tag).
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
   (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
@@ -240,6 +239,30 @@ Text for `guide/qa.md`:
 - Rejected: allowing the hotel when the owner recognizes the voice (it asks the owner to judge the risk, and a voice can
   be copied).
 
+## Decided on 2026-12-23 (the address written in the vault file)
+
+**One site, two addresses:**
+
+- `https://www.40tude.fr/kinlight/`: the domain of the author;
+- `https://40tude.github.io/kinlight/`: the address given by GitHub. Today it forwards to the first one, as mail is
+  forwarded to a new home.
+
+**The only question is which one is written in the vault file.** Once a file is sent, it cannot be changed.
+
+Example: in 5 years the author stops paying for `40tude.fr` and removes it from the GitHub settings. A beneficiary
+opens their old vault and clicks the link.
+
+| Written in the file | What the beneficiary sees |
+|---|---|
+| `www.40tude.fr/kinlight/` | an error, or the site of somebody else |
+| `40tude.github.io/kinlight/` | the guide |
+
+- **The file holds `https://40tude.github.io/kinlight/`.** Nothing changes today: the reader arrives on
+  `www.40tude.fr`. The day the domain disappears, the link still works.
+- Still true only while the GitHub account and the repository keep their names: settle them before `0.1.0`, with the
+  product name.
+- Rejected: `www.40tude.fr/kinlight/`, a nicer address that dies with the domain.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -247,6 +270,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-23 | the address written in the vault file | `40tude.github.io/kinlight/`, not the personal domain |
 | 2026-12-23 | Q&A: never call a number you did not already have | Strict tone, AI voice example, the same room is safest |
 | 2026-12-23 | Q&A: no categories for the entries | By design; titles that start with the same word |
 | 2026-12-23 | Q&A: a beneficiary who lost the file | Ask the owner, or any other copy; tell who else has the file |
@@ -305,6 +329,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-23: Link to the user guide under the first screen, to `40tude.github.io/kinlight/`; choice documented in the developer guide.
+- 2026-12-23: User guide merged and published by GitHub Pages at https://www.40tude.fr/kinlight/. All workflows green.
 - 2026-12-23: Preliminary user guide written on branch `docs/user-guide`: `guide/`, screenshot script, diagram, Pages workflow. Not published.
 - 2026-12-23: User guide: Jekyll site in `guide/`, one link under the first screen, images by script, plan with a Q&A page. Nothing written yet.
 - 2026-12-23: User guide: a preliminary one before the beta, one page per role, with images tagged with the version. Not written yet.
