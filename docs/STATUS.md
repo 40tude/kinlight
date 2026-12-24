@@ -175,6 +175,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Release `v0.1.0-alpha.14` published by the author.
 - 2026-12-24: Tag `v0.1.0-alpha.14`: size limits of every field, 999 entries, bottom of the first screen in two columns, name Kinlight. Guide screenshots retaken. Decisions moved to the archive.
 - 2026-12-24: Size limits tried by hand by the author on a PC (counts below and above the limits in a new entry): all good, and a too long text is refused. Not tried on a phone yet.
 - 2026-12-24: Accepted that a file above 100 MiB cannot be updated (999 entries and 999 beneficiaries, by calculation).
