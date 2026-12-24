@@ -8,6 +8,6 @@ export default defineConfig({
   // The story is played on each device; images stay light enough for a web page.
   projects: [
     { name: "phone", use: { ...devices["Galaxy S8"], deviceScaleFactor: 2 } },
-    { name: "computer", use: { ...devices["Desktop Chrome"], viewport: { width: 720, height: 650 }, deviceScaleFactor: 1.5 } },
+    { name: "computer", use: { ...devices["Desktop Chrome"], viewport: { width: 720, height: 690 }, deviceScaleFactor: 1.5 } },
   ],
 });

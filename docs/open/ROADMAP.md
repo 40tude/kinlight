@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : `alpha.13`: newer version link and icon moved to "Done so far".
 * 2026-12-24 : Newer version: a link to a page of the guide, decided and coded, not published.
 * 2026-12-24 : First release published (`alpha.12`), moved to "Done so far".
 * 2026-12-24 : Release to download decided and written (workflow, guide), first release on `alpha.12`.
@@ -54,6 +55,8 @@ Status: open
 | Preliminary user guide: owner, beneficiary and Q&A pages, illustrated, published online | #3 |
 | The link "How to use Kinlight" under the first screen (`alpha.11`) | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem (`alpha.12`) | `docs/DEVELOPERS.md`, "Releases" |
+| "Is there a newer version of Kinlight?": a link under the first screen to a page of the guide (`alpha.13`) | A-10 |
+| An icon in the browser tab: vault, creator file and user guide (`alpha.13`) | `docs/archive/decisions.md`, "icon" |
 
 ## Toward 0.1.0: alpha
 
@@ -67,7 +70,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 | Feature | State | Source |
 |---|---|---|
-| A way to know, from the first screen, whether there is a newer version | in progress: a link to a page of the guide, coded on 2026-12-24, not published (`docs/STATUS.md`) | A-10 |
 | Tests on Safari on a Mac (with the icon in the tab), Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
 

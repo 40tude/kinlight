@@ -12,6 +12,144 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-24 (icon: images written in the file are allowed)
+
+Example: Mary opens her vault. The icon is written in the file, but Chromium and Firefox refuse it, because the page
+forbids every load (checked on 2026-12-24).
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The security policy of the page also allows `img-src data:`, images written in the file itself.
+- Every network access stays forbidden: nothing can be loaded or sent.
+
+**Rejected:**
+
+- No change: no icon on the vault file, only on the guide.
+- An image file next to the vault: a vault is one file.
+- Also allowing images from the internet: a way to send secrets out.
+
+## Decided on 2026-12-24 (icon: the same everywhere)
+
+Example: Mary reads the user guide in one tab and fills in her vault in another.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The same icon on the vault file, the creator file and the online user guide.
+- A file already sent does not change: it gets the icon when the owner updates the vault to a newer page.
+
+**Rejected:**
+
+- The vault and creator files only: less work, but the guide does not look like Kinlight in the tabs.
+- Another color for the creator file: a second drawing to explain, and the titles of the tabs can tell them apart.
+
+## Decided on 2026-12-24 (icon: the drawing)
+
+Example: Mary has 12 tabs open and looks for her vault. The tab shows little more than the icon, 16 px wide.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The icon of Kinlight is a keyhole full of light, which also reads as a person: yellow (`#f5c842`) on a night blue
+  (`#183b56`) rounded square, two colors of the drawings of the user guide.
+- The drawing:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#183b56"/>
+  <path d="M24 35A16 16 0 1 1 40 35L48 59H16Z" fill="#f5c842"/>
+</svg>
+```
+
+**Rejected:**
+
+- The vault file with a padlock, as in the guide: the closest link with the guide, but blurred at 16 px.
+- A house with a lit door: warm, but reads as "home page" and says nothing about the secret.
+- A letter "K": the product name is not final.
+
+## Decided on 2026-12-24 (newer version: the text of the link and of the web page)
+
+Example: Bob sees "File version: 20261224_1500" and, next to it, "Check for a newer version". He thinks that the link
+tells whether his vault is the latest one. No web page can know that.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The link reads **"Is there a newer version of Kinlight?"**, just under the line of the versions, on the screens that
+  show it. Everybody sees it: before the passphrase, the file does not know who reads it.
+- The web page says, in plain words:
+  - this is about the program, not the content of your vault: "Kinlight is the program. Your vault is what you put in
+    it.";
+  - a beneficiary has nothing to do, and asks the owner if they have a question;
+  - an owner compares the numbers, downloads, then uses "Update a vault I already have";
+  - Kinlight never sends an update.
+
+**Rejected:**
+
+- "Check for a newer version": read as the version of the vault.
+- The word "Kinlight Engine" for the program: not a plain word, it suggests a part to replace by itself, it is a third
+  word next to "vault" and "file", and `engine.js` already names something else in the code.
+- A link shown to the owner only, after opening: the roadmap asks for the first screen, and a vault that no longer
+  opens would not show it.
+- Only an answer in the Questions page, without a link of its own: the person has to search.
+
+## Decided on 2026-12-24 (newer version: the address carries the program version)
+
+Example: Mary clicks and is asked to compare her number with the latest one. Later, a serious flaw is found in one
+version: the web page must be able to warn the people who run it.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The address is `https://40tude.github.io/kinlight/version/?v=<program version>`, such as `?v=0.1.0-alpha.12`.
+- The web page shows that number. It does not claim "up to date".
+- Nothing else is sent: no name, no vault version, no content.
+
+It had to be decided now: a file already sent cannot add the number later.
+
+**Rejected:**
+
+- No number: the web page could never adapt to the version of the person.
+- The web page answers "up to date" or "new version": the latest number to keep at each release, and a forgotten update
+  would mislead.
+- Also sending the vault version or the name of the owner: useless here, and private.
+
+## Decided on 2026-12-24 (newer version: the link leads to a page of the guide)
+
+Example: in 3 years Mary clicks the link of her old file. The address written in the file never changes, but what she
+finds there may need to change.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The link leads to a page of the guide, `https://40tude.github.io/kinlight/version/`.
+- That page says in plain words, not technical ones, what to do, and links to
+  `https://github.com/40tude/kinlight/releases/latest`. It holds no version number, so a release changes nothing in it.
+
+**Limit.** If the repository is renamed, GitHub redirects `github.com` links but not the `github.io` site. The link to
+the guide has the same limit: settle the names before `0.1.0`.
+
+**Rejected:**
+
+- A direct link to `releases/latest`: no page to write and it survives a rename, but the file is then bound to that
+  GitHub page for good, and there is no room to explain what to do.
+- A page that shows the latest number: to update at each release, and a forgotten update would say "up to date" wrongly.
+
+## Decided on 2026-12-24 (newer version: a link, no check by the file)
+
+Example: Mary creates her vault with `v0.1.0-alpha.12`. Six months later a bug is fixed. Her file cannot know it, and she
+does not think of looking on GitHub.
+
+**Rule** (done, `v0.1.0-alpha.13`):
+
+- The first screen shows a link, next to the program version, to know whether there is a newer version.
+- The file contacts nothing by itself: the person clicks, and the browser opens a web page. The page keeps forbidding
+  every network request.
+
+**Limit.** The link warns nobody: who does not click knows nothing.
+
+**Rejected:**
+
+- A check at each opening: the page would need the network, GitHub would see the IP address at each opening, and a flaw
+  in the page would have a way out to send secrets.
+- A "Check" button with the answer shown in the file: same network access, same risk.
+- Only a sentence in the user guide: no code, but nobody reads it at the right time.
+
 ## Decided on 2026-12-24 (who builds the release)
 
 Example: the author changes a line of `web/app.js` to try an idea, without committing it. An hour later, they build
