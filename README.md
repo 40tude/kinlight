@@ -10,6 +10,10 @@ Android phone opens it directly; an iPhone or iPad needs a
 - No server, no account, no subscription. Copies live wherever you want (USB key, email, cloud, notary).
 - Standard cryptography only (Argon2id, AES-256-GCM, X25519), documented open format.
 
+**Take a quick tour** in the [user guide](https://40tude.github.io/kinlight/):
+[I own a vault](https://40tude.github.io/kinlight/owner.html) or
+[I am a beneficiary](https://40tude.github.io/kinlight/beneficiary.html).
+
 [Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
 > **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
