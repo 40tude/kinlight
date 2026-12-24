@@ -637,8 +637,9 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
 
 - The words of the interface are copied by hand: after a change in `web/strings.en-US.json`, search the guide.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
-  `guide/shots.spec.js` and writes `guide/images/auto/`. It is not a test, and `npx playwright test` leaves it out.
-- The diagram of the home page is `docs/assets/guide_who_sends_what.drawio`, exported by `export_diagrams.ps1`.
+  `guide/shots.spec.js` and writes `guide/images/auto/`. The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.
+- The drawings come from `docs/assets/guide_art.mjs` (`node docs/assets/guide_art.mjs`), which writes
+  `guide/images/art/`. They are original: never take an image from the web.
 
 ### Which address is written in the vault
 

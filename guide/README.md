@@ -7,7 +7,8 @@ Decisions: `docs/STATUS.md`.
 |---|---|
 | `index.md`, `beneficiary.md`, `owner.md`, `qa.md` | The pages |
 | `images/auto/` | Screenshots written by a script. Never edit them by hand |
-| `images/manual/` | Your own images, and the diagram of the home page |
+| `images/art/` | The drawings, written by `docs/assets/guide_art.mjs`. Edit the script, not the files |
+| `images/manual/` | Your own images |
 | `_data/version.yml` | Version of the screenshots, written by the script |
 
 - **Words of the interface:** copy them exactly from `web/strings.en-US.json`, and check them before publishing.

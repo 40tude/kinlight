@@ -1,6 +1,7 @@
 {%- comment -%}
 An image with the Kinlight version it shows. `version` is only given for a manual image.
+`wide` marks a picture taken on a computer.
 The figure stays on one line, so that it can be indented inside a list item without breaking the list.
 {%- endcomment -%}
 {%- assign version = include.version | default: site.data.version.kinlight -%}
-<figure class="shot"><img src="images/{{ include.file }}" alt="{{ include.alt }}"><figcaption>{{ include.alt }} (Kinlight {{ version }})</figcaption></figure>
+<figure class="shot{% if include.wide %} wide{% endif %}"><img src="images/{{ include.file }}" alt="{{ include.alt }}"><figcaption>{{ include.alt }} (Kinlight {{ version }})</figcaption></figure>

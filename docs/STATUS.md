@@ -263,6 +263,28 @@ opens their old vault and clicks the link.
   product name.
 - Rejected: `www.40tude.fr/kinlight/`, a nicer address that dies with the domain.
 
+## Decided on 2026-12-24 (an illustrated guide)
+
+Example: somebody who has never heard of Kinlight opens the guide and meets a diagram of who sends which code. They
+wanted to know what it is and what it is for.
+
+- **The guide says what and why before how**, takes the reader by the hand, with much drawing and little text.
+- **One step: a big number, a drawing, one short sentence.** A screenshot only when a button must be found.
+- Colors: deep blue, yellow, warm white, green for success.
+- Drawings are original, made by a script (`docs/assets/guide_art.mjs`). Styles seen elsewhere are ideas only.
+- Home page: a family drawing, three drawn steps, then Owner, Beneficiary and Questions. The technical diagram of
+  2026-12-23 is removed.
+- One page at a time, the home page first, on the branch `docs/illustrated-guide`.
+- Screenshots mix computer and phone. The owner page says that a computer is best and that an Android phone works.
+- The owner page starts small: a practice vault with one made-up entry, one invitation, then "What's next" (delete it,
+  add real entries and people, send the new file). A new drawing opens the page.
+- The beneficiary page follows the same style: "Need it today?" first, then reassurance and five drawn steps, computer
+  and phone screens. On paper the drawings are hidden.
+- The Questions page: two tiles, Owner and Beneficiary, and folded answers.
+- The Questions page explains the Shortcuts detour for iPhone and iPad, to read only; the owner page links to it. This
+  replaces "not for users" of 2026-12-20. iPhone and iPad stay unsupported.
+- Rejected: a progress bar and previous and next buttons (more clicks and code); 8 to 10 pages.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -270,6 +292,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | an illustrated guide | What and why first; one step, one drawing; original drawings |
 | 2026-12-23 | the address written in the vault file | `40tude.github.io/kinlight/`, not the personal domain |
 | 2026-12-23 | Q&A: never call a number you did not already have | Strict tone, AI voice example, the same room is safest |
 | 2026-12-23 | Q&A: no categories for the entries | By design; titles that start with the same word |
@@ -329,6 +352,10 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Feedback from testers: passphrases and warnings intimidate them. The guide must reassure; decided: start with one made-up entry, then "What's next".
+- 2026-12-24: Link to the guide merged into `main`, not pushed. Branch `docs/illustrated-guide`: illustrated home page.
+- 2026-12-24: Illustrated owner page: six drawn steps, the button to find circled in yellow. To be reviewed.
+- 2026-12-24: Guide screenshots mix computer and phone; the owner page says a computer is best, an Android phone works.
 - 2026-12-23: Link to the user guide under the first screen, to `40tude.github.io/kinlight/`; choice documented in the developer guide.
 - 2026-12-23: User guide merged and published by GitHub Pages at https://www.40tude.fr/kinlight/. All workflows green.
 - 2026-12-23: Preliminary user guide written on branch `docs/user-guide`: `guide/`, screenshot script, diagram, Pages workflow. Not published.

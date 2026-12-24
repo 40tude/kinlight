@@ -5,60 +5,126 @@ sheet: true
 
 # Someone sent me this file
 
-**First time? Go to [B. The first time](#b-the-first-time).**
+<div class="today" markdown="1">
 
-## A. The day you need it
+**You need to open the vault today?** Take the **newest** file you received from the owner. Open it, type your 6 words in "Passphrase", press **Open**.
 
-1. Find the **most recent** file. Its name starts with `kinlight_vault_` and holds a date.
-2. Open it on a computer, or on an Android phone with Chrome or Edge. An iPhone or iPad cannot open it.
-3. Type your 6 words in "Passphrase", with the hyphens and without any space. Press **Open**.
+No 6 words yet? Start at step 1, while the owner can still answer you.
 
-{% include shot.html file="auto/beneficiary-4-vault.png" alt="The vault, opened" %}
+</div>
 
-## B. The first time
+<div class="promise" markdown="1">
 
-1. Open the file. Press **Send my invitation code**.
+**Relax. You cannot break anything:** you can only read. A mistake? Close the file and open it again.
 
-   {% include shot.html file="auto/beneficiary-1-start.png" alt="The first screen" %}
+</div>
 
-2. Write your 6 words **on paper**, exactly as shown. Press **I have written it down**, type them, then press
-   **Show my invitation code**.
-3. Press **Copy the code** and send it to the owner. The code is not a secret.
+<img class="art" src="images/art/devices.svg" alt="">
 
-   {% include shot.html file="auto/beneficiary-2-code.png" alt="Your invitation code" %}
+**A computer is best.** An Android phone works too, with Chrome or Edge. Kinlight does not open [easily](qa.html#iphone) on an iPhone or iPad.
 
-4. Keep the file. When the owner calls you, open it, press **Prove my identity** and type your 6 words. Read the
-   **4 control words** aloud.
+## Open the file you received
+{: .step}
 
-   {% include shot.html file="auto/beneficiary-3-words.png" alt="The 4 control words" %}
+<img class="art" src="images/art/send.svg" alt="">
 
-5. The owner sends you a **new file**. Open it with your 6 words, then delete the first one: it never opens with your
-   passphrase.
+Its name starts with `kinlight_vault_`. Open it and press **Send my invitation code**.
+
+{% include shot.html file="auto/owner-3a-send-invite.png" wide=true alt="Send my invitation code" %}
+
+## Write your 6 words
+{: .step}
+
+<img class="art" src="images/art/words.svg" alt="">
+
+Write them **on paper**, exactly as shown, then press **I have written it down**.
+
+{% include shot.html file="auto/beneficiary-1-words.png" alt="Your 6 words, hidden in this picture" %}
+
+Type them, then press **Show my invitation code**.
 
 <div class="warning" markdown="1">
 
 **Your 6 words are secret.** Never read them aloud and never send them, not even to the owner. If you lose them,
-nobody can recover them. The 4 control words are different: they open nothing, and you read them aloud.
+nobody can recover them.
 
 </div>
 
-Keep the messages of the owner. Each time a new file arrives, keep the new one.
+## Send your code to the owner
+{: .step}
 
-## C. If something goes wrong
+<img class="art" src="images/art/entries.svg" alt="">
 
-- **"Wrong passphrase".** Check that there is no space before or after it. Is it the newest file? The first file never
-  opens.
-- **You closed the page before the owner called.** Open the same file and press **Prove my identity**. To see your code
-  again, press **Show my invitation code**.
-- **The control words are different.** Check the 6 words on your paper, without reading them aloud. Press
-  **Prove my identity** and type them again.
-- **You lost your 6 words.** Tell the owner. They remove you and invite you again.
-- **You lost the file.** See [Questions and answers](qa.html).
+Press **Copy the code** and paste it in an email or a message. The code is not a secret. Keep the file.
+
+{% include shot.html file="auto/beneficiary-2-code.png" wide=true alt="Copy the code" %}
+
+## Read 4 words on the phone
+{: .step}
+
+<img class="art" src="images/art/invite.svg" alt="">
+
+The owner calls you. Open the same file and press **Prove my identity**.
+
+{% include shot.html file="auto/beneficiary-2a-prove.png" alt="Prove my identity" %}
+
+Type your 6 words. You get **4 control words**: read them aloud. They open nothing.
+
+{% include shot.html file="auto/beneficiary-3-words.png" alt="The 4 control words" %}
+
+## Open the new file
+{: .step}
+
+<img class="art" src="images/art/open.svg" alt="">
+
+The owner sends you a **new file**. Open it with your 6 words. Then delete the first one: it never opens with your
+words.
+
+{% include shot.html file="auto/beneficiary-4-vault.png" wide=true alt="The vault, opened" %}
+
+Each time a new file arrives, keep the new one.
+
+## If something goes wrong
+
+<details markdown="1">
+<summary>"Wrong passphrase"</summary>
+
+Check that there is no space before or after it. Is it the newest file? The first file never opens.
+
+</details>
+
+<details markdown="1">
+<summary>I closed the page before the owner called</summary>
+
+Open the same file and press **Prove my identity**. To see your code again, press **Show my invitation code**.
+
+</details>
+
+<details markdown="1">
+<summary>The control words are different</summary>
+
+Check the 6 words on your paper, without reading them aloud. Press **Prove my identity** and type them again.
+
+</details>
+
+<details markdown="1">
+<summary>I lost my 6 words</summary>
+
+Tell the owner. They remove you and invite you again.
+
+</details>
+
+<details markdown="1">
+<summary>I lost the file</summary>
+
+See [Questions and answers](qa.html#beneficiary).
+
+</details>
 
 <!-- On paper only: the screens in one row, in order. -->
 <div class="strip">
-{% include shot.html file="auto/beneficiary-1-start.png" alt="The first screen" %}
-{% include shot.html file="auto/beneficiary-2-code.png" alt="Your invitation code" %}
+{% include shot.html file="auto/owner-3a-send-invite.png" alt="Send my invitation code" %}
+{% include shot.html file="auto/beneficiary-2-code.png" alt="Copy the code" %}
 {% include shot.html file="auto/beneficiary-3-words.png" alt="The 4 control words" %}
 {% include shot.html file="auto/beneficiary-4-vault.png" alt="The vault, opened" %}
 </div>

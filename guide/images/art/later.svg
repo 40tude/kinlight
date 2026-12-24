@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img"><title>A calendar: come back once a year</title>
+<rect x="0" y="0" width="400" height="260" rx="24" fill="#f5f2e9"/>
+<rect x="110" y="50" width="180" height="170" rx="14" fill="#ffffff" stroke="#183b56" stroke-width="6"/>
+<path d="M110 92 H290" fill="none" stroke="#183b56" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 34 v32 M250 34 v32" fill="none" stroke="#183b56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M166 158 a34 34 0 0 1 62 -18 M234 152 a34 34 0 0 1 -62 18" fill="none" stroke="#6f9b86" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 120 v24 h-24 M168 190 v-24 h24" fill="none" stroke="#6f9b86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

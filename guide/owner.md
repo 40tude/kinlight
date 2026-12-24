@@ -4,83 +4,174 @@ title: I own this vault
 
 # I own this vault
 
-## Before you start
+Four steps. There is no rush.
 
-List every account that matters: bank, phone, email, insurance, computer. Then fill in your vault.
+<img class="art" src="images/art/start.svg" alt="">
 
-## 1. Create your vault
+<div class="promise" markdown="1">
 
-1. Open the file `kinlight_creator.html`, on a computer or on an Android phone with Chrome or Edge.
-2. Type your first name and your last name. They cannot be changed later.
-3. Write the 6 words **on paper**, exactly as shown, then type them.
-4. Press **Create my vault**. A new file is saved. Open it to check your passphrase.
-
-{% include shot.html file="auto/owner-1-start.png" alt="Create your vault" %}
-{% include shot.html file="auto/owner-2-passphrase.png" alt="Your passphrase, hidden in this picture" %}
-
-<div class="warning" markdown="1">
-
-**If you lose your passphrase, you lose your vault.** Nobody can recover it for you, and you cannot change it.
+**Start small: your first vault is for practice.** Put one made-up entry in it and try everything. Nothing serious can
+happen. A mistake, or your words lost? Just start again.
 
 </div>
 
-## 2. Add your entries
+<img class="art" src="images/art/devices.svg" alt="">
 
-Press **Add an entry**. Only the title is required. In "Procedure", write one step per line.
+**A computer is best.** An Android phone works too, with Chrome or Edge. Kinlight does not open [easily](qa.html#iphone) on an iPhone or iPad.
 
-- Start titles with the same word: "Bank - Main account", "Bank - Savings".
-- An entry titled "0 - Start here" is shown first.
+## Create your vault
+{: .step}
 
-{% include shot.html file="auto/owner-3-entry.png" alt="A new entry" %}
+<img class="art" src="images/art/words.svg" alt="">
 
-## 3. Add a beneficiary
+Open `kinlight_creator.html`. Type your name. It cannot be changed later. Press **Continue**.
 
-Choose few people: 3 to 5 is usually enough.
+{% include shot.html file="auto/owner-1-start.png" wide=true alt="Type your name, then Continue" %}
 
-1. Send your latest file to the person.
-2. They open it, press **Send my invitation code**, and send you the code.
-3. Press **Add a beneficiary**, paste the code, press **Continue**.
-4. **Call the person yourself, at a number you already had.** They read their 4 control words. Press
-   **The words are the same**. In the same room? Press **We are in the same room**.
-5. Type their name, tick what they can see, press **Add this beneficiary**, then **Save**.
+Write your **6 words on paper**, exactly as shown, then press **I have written it down**.
 
-{% include shot.html file="auto/owner-4-beneficiary.png" alt="Compare the control words" %}
+{% include shot.html file="auto/owner-2-passphrase.png" alt="Your 6 words, hidden in this picture" %}
 
-Give each person only what they need. Never ask for their passphrase.
+Type your 6 words again, then press **Create my vault**.
 
-## 4. Save: which file counts
+{% include shot.html file="auto/owner-2a-check.png" wide=true alt="Type your 6 words, then Create my vault" %}
 
-Nothing changes in your file until you press **Save**. Each save writes a **new file**.
+Your vault is saved as a new file. Open it with your 6 words. Keep `kinlight_creator.html`: you can start again with it.
 
-- From now on, use the new file. Open it once, then delete the older ones.
-- Read the message after the save. It names the people you must **send the new file to**.
-- No new file on your device? Press **Save the file again**.
-- Keep a copy in a second place, such as a USB stick.
+<img class="art" src="images/art/secret.svg" alt="">
 
-{% include shot.html file="auto/owner-5-saved.png" alt="After Save" %}
+<div class="warning" markdown="1">
 
-**Tell the people you trust who else has your file.** If theirs is lost, another copy opens with their own 6 words.
+**Never send your 6 words. Lose them and you lose your vault.** Nobody can recover them. While you practice, that is
+no big deal.
 
-## 5. Over time
+</div>
 
-- **Update your vault** after each important change (bank, phone, email) and about once a year. Then save and send.
-- **You remove a person** (Beneficiaries, **Remove**): the copy they already have still opens. When trust ends, for
-  example after a divorce, change the passwords at the bank and elsewhere **first**. Then update the vault, save and
-  send.
-- **A new version of Kinlight:** open the new `kinlight_creator.html`, press **Update a vault I already have** and
-  choose your latest file. Kinlight never sends you an update by mail. A beneficiary has nothing to download.
+## Add one practice entry
+{: .step}
+
+<img class="art" src="images/art/entries.svg" alt="">
+
+Press **Add an entry**.
+
+{% include shot.html file="auto/owner-3-entry.png" wide=true alt="Add an entry" %}
+
+Make one up, for example:
+
+<dl class="example">
+<dt>Title</dt>
+<dd>Wi-Fi at home</dd>
+<dt>Password</dt>
+<dd>blue-teapot-42</dd>
+<dt>Procedure, one step per line</dt>
+<dd>Look under the router.<br>Choose the network "Home".</dd>
+<dt>Notes</dt>
+<dd>The router is in the hall.</dd>
+</dl>
+
+Then press **Add this entry**.
+
+## Invite someone
+{: .step}
+
+<img class="art" src="images/art/invite.svg" alt="">
+
+Start with one person you trust. It can be someone next to you.
+
+Send them your latest file, for example by email.
+
+They open it, press **Send my invitation code**, and send you the code.
+
+{% include shot.html file="auto/owner-3a-send-invite.png" wide=true alt="What they see: Send my invitation code" %}
+
+When you receive the code, press **Add a beneficiary** and paste it.
+
+{% include shot.html file="auto/owner-4-add.png" wide=true alt="Add a beneficiary" %}
+
+**Call them yourself, at a number you already had.** They read you 4 words.
+
+{% include shot.html file="auto/owner-4-beneficiary.png" alt="The words are the same" %}
+
+In the same room? Press **We are in the same room**. Then type their name and tick what they can see.
+
+## Save and send
+{: .step}
+
+<img class="art" src="images/art/save.svg" alt="">
+
+Press **Save**. You get a **new file**. Send it to the people named on the screen.
+
+{% include shot.html file="auto/owner-5-saved.png" wide=true alt="Send the new file to these people" %}
+
+Open the new file once, then delete the old ones. Keep a copy on a USB stick.
+
+**Tell the people you trust who else has your file.**
+
+## What's next
+
+<img class="art" src="images/art/list.svg" alt="">
+
+You know how it works. Now make it yours, at your own pace.
+
+1. Delete the practice entry: press **Delete** on it.
+2. Add some of your passwords, procedures and notes: bank, phone, email, insurance, computer. To sort them, start their
+   titles with the same word: "Bank - Savings", "Bank - Switzerland".
+3. Invite one or two more people. At least 2 people in all; usually, 5 are enough.
+4. Press **Save**, then send the new file to your beneficiaries by email.
+
+<img class="art" src="images/art/later.svg" alt="">
+
+Come back after each big change, and about once a year. Save, then send.
 
 ## If something goes wrong
 
-- **"Wrong passphrase".** Check that there is no space before or after it.
-- **The old content shows up.** You opened an old file. Look for the latest date in the name.
-- **The control words are different.** Press **The words are different** and follow the steps. If they stay different,
-  do not add this person with this code.
-- **A beneficiary lost their passphrase.** Remove them, then invite them again.
+<details markdown="1">
+<summary>"Wrong passphrase"</summary>
+
+Check that there is no space before or after it.
+
+</details>
+
+<details markdown="1">
+<summary>I see old content</summary>
+
+You opened an old file. Take the one with the latest date in its name.
+
+</details>
+
+<details markdown="1">
+<summary>The 4 words are different</summary>
+
+Press **The words are different** and follow the steps. If they stay different, do not add this person with this code.
+
+</details>
+
+<details markdown="1">
+<summary>Someone lost their 6 words</summary>
+
+Press **Remove**, then invite them again.
+
+</details>
+
+<details markdown="1">
+<summary>I want to remove someone</summary>
+
+The copy they already have still opens. After a divorce, change your passwords at the bank and elsewhere **first**.
+Then update your vault, remove them, save and send.
+
+</details>
+
+<details markdown="1">
+<summary>There is a new version of Kinlight</summary>
+
+Open the new `kinlight_creator.html`, press **Update a vault I already have**, and choose your latest file. Kinlight
+never sends you an update by mail.
+
+</details>
 
 ## What Kinlight cannot do
 
 - Take back a file that was sent.
 - Recover a lost passphrase.
-- Protect a passphrase kept with the file, or typed on an infected device or in a fake page.
+- Protect a passphrase kept with the file, or typed on an infected device or a fake page.
 - Replace a will. Knowing a password does not give the right to use it.

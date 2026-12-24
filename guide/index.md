@@ -1,20 +1,24 @@
 ---
 ---
 
-# How to use Kinlight
+<img class="hero" src="images/art/family.svg" alt="A family around a table, looking at a laptop">
 
-Kinlight keeps passwords and instructions in **one file**, for the people you love, for the day something serious
-happens. Nobody can read it without a passphrase of 6 words.
+# For the people you love
+
+Kinlight keeps your passwords, procedures and instructions for the day something serious happens.
+
+<ol class="story">
+  <li><img src="images/art/write.svg" alt=""><p><span><b>You write</b> what they will need.</span></p></li>
+  <li><img src="images/art/send.svg" alt=""><p><span><b>You send</b> them one file.</span></p></li>
+  <li><img src="images/art/open.svg" alt=""><p><span><b>The day it matters,</b> they open it.</span></p></li>
+</ol>
+
+<p class="promise">No account. No server. Each person opens the file with their own passphrase and sees only what is meant for them.</p>
+
+## Who are you?
 
 <div class="choices">
-  <a href="owner.html">I own this vault</a>
-  <a href="beneficiary.html">Someone sent me this file</a>
+  <a href="owner.html"><b>Owner</b><span>I want to create my vault</span></a>
+  <a href="beneficiary.html"><b>Beneficiary</b><span>Someone sent me a file</span></a>
+  <a href="qa.html"><b>Questions</b><span>I am looking for an answer</span></a>
 </div>
-
-## Who sends what to whom
-
-<img class="diagram" src="images/manual/who_sends_what.webp" alt="The owner sends the file. The beneficiary sends back an invitation code. They compare 4 control words by phone. The owner sends a new file.">
-
-The 6 words of a passphrase are never sent and never read aloud.
-
-[Questions and answers](qa.html)

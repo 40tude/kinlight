@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img"><title>A new file replaces the old one</title>
+<rect x="0" y="0" width="400" height="260" rx="24" fill="#f5f2e9"/>
+<g transform="translate(100 130) scale(1.35)"><path d="M-34 -46 H16 L34 -28 V46 H-34 Z" fill="#ffffff" stroke="#183b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 -46 V-28 H34" fill="none" stroke="#183b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 6 v-10 a12 12 0 0 1 24 0 v10" fill="none" stroke="#183b56" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-19" y="2" width="38" height="30" rx="6" fill="#f5c842"/><circle cx="0" cy="15" r="5" fill="#183b56"/><rect x="-2.5" y="15" width="5" height="10" rx="2" fill="#183b56"/></g>
+<path d="M52 190 L148 70" fill="none" stroke="#c9c4b8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 130 H228" fill="none" stroke="#6f9b86" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 112 L248 130 L222 148 Z" fill="#6f9b86" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(310 130) scale(1.55)"><path d="M-34 -46 H16 L34 -28 V46 H-34 Z" fill="#ffffff" stroke="#183b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 -46 V-28 H34" fill="none" stroke="#183b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12 6 v-10 a12 12 0 0 1 24 0 v10" fill="none" stroke="#183b56" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-19" y="2" width="38" height="30" rx="6" fill="#f5c842"/><circle cx="0" cy="15" r="5" fill="#183b56"/><rect x="-2.5" y="15" width="5" height="10" rx="2" fill="#183b56"/></g>
+<circle cx="362" cy="62" r="24" fill="#f5c842"/>
+<path d="M362 49 v26 M349 62 h26" fill="none" stroke="#183b56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img"><title>A person tries with one made-up entry</title>
+<rect x="0" y="0" width="400" height="260" rx="24" fill="#f5f2e9"/>
+<g transform="translate(112 140) scale(0.95)"><path d="M-78 130 C-78 40 -50 10 0 10 C50 10 78 40 78 130 Z" fill="#183b56" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="-12" width="26" height="32" rx="12" fill="#f2c9a5"/><circle cx="0" cy="-46" r="44" fill="#f2c9a5"/><path d="M-45 -50 C-56 -108 30 -120 46 -78 C50 -68 46 -56 44 -50 C38 -74 20 -78 0 -78 C-22 -78 -36 -72 -45 -50 Z" fill="#33261f" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-10" cy="-44" r="4.5" fill="#272727"/><circle cx="20" cy="-44" r="4.5" fill="#272727"/><circle cx="-22" cy="-29" r="7" fill="#d9795d" opacity=".35"/><circle cx="30" cy="-29" r="7" fill="#d9795d" opacity=".35"/><path d="M-7 -26 q12 11 24 0" fill="none" stroke="#272727" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="216" y="66" width="156" height="128" rx="14" fill="#ffffff" stroke="#f5c842" stroke-width="6"/>
+<path d="M264 106 q30 -28 60 0 M276 119 q18 -17 36 0" fill="none" stroke="#183b56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="294" cy="133" r="6" fill="#183b56"/>
+<circle cx="258" cy="166" r="6" fill="#183b56"/>
+<circle cx="276" cy="166" r="6" fill="#183b56"/>
+<circle cx="294" cy="166" r="6" fill="#183b56"/>
+<circle cx="312" cy="166" r="6" fill="#183b56"/>
+<circle cx="330" cy="166" r="6" fill="#183b56"/>
+<circle cx="214" cy="180" r="13" fill="#f2c9a5"/>
+<circle cx="360" cy="58" r="30" fill="#6f9b86"/>
+<path d="M346 58 a14 14 0 1 0 5 -11 M350 36 v12 h12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
