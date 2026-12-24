@@ -174,6 +174,28 @@ Measured as above, with entries of about 1,000 characters and no beneficiary:
 - 200 or 300: too tight for an import of passwords.
 - 5,000: not measured, and nobody needs it.
 
+## Decided on 2026-12-24 (a very large file cannot be updated: accepted)
+
+Example: Mary has 999 entries and 999 beneficiaries, and ticks everything for everybody. A year later a new version of
+Kinlight is out and she uses "Update a vault": the page refuses to read her old file, which is too large.
+
+Why it is so large: each person has in the file their own box of keys (the slot), with one key per entry that they may
+read.
+
+| Beneficiaries who see the 999 entries | Keys in the file | Room taken by the keys, about |
+|---|---|---|
+| 5 | 5,000 | 0.5 MB |
+| 999 | 1,000,000 | 90 MB |
+
+The entries come on top (from 4 MB to about 30 MB when they are full). The file then probably passes 100 MiB, above
+which the update refuses to read it. These are calculations, not measured. The file still opens with its own page: only
+the move to a newer version is blocked.
+
+**Rule:** accepted, nothing changes. 3 to 5 beneficiaries are advised, and a file of this size does not go by e-mail
+anyway.
+
+**Rejected:** raising the 100 MiB (one line, `MAX_FILE_BYTES` in `web/app.js`, if it is ever needed).
+
 ## Decided on 2026-12-24 (name: Kinlight)
 
 Example: a beneficiary reads "Kinlight" in the file, in the guide and in the address of the guide, and it will stay so.
@@ -209,6 +231,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | a very large file cannot be updated | Accepted: only with hundreds of beneficiaries who see everything |
 | 2026-12-24 | number of entries: 999 | As for the beneficiaries |
 | 2026-12-24 | size of Notes and Procedure | 10,000 characters each, one constant per limit |
 | 2026-12-24 | size of the other fields | Title and login 200, web address 2,000, password 1,000, names 100 |
@@ -280,12 +303,11 @@ first written here in a "Decided on" section, and moves there at the next tag.
 ## Open decisions
 
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-- A file for an update is refused above 100 MiB. By calculation, not measured, 999 beneficiaries who all see 999
-  entries would pass it. Raise this size, or leave it: far from the 3 to 5 beneficiaries advised.
 - What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
 
 ## Log
 
+- 2026-12-24: Accepted that a file above 100 MiB cannot be updated (999 entries and 999 beneficiaries, by calculation).
 - 2026-12-24: Number of entries limited to 999. All the limits coded (`limits.rs`, counts and messages in the page), with Rust tests and a fifth page test. Format, lints, tests, decoder and the 24 page tests green. Not tried by hand, not on a phone. No tag.
 - 2026-12-24: Limits of the other fields: title and login 200, web address 2,000, password 1,000, first and last name 100. Spec F-50 and roadmap updated. Not coded.
 - 2026-12-24: "Notes" and "Procedure" limited to 10,000 characters each, one named constant per limit. Spec F-50, roadmap and ideas updated. Not coded.
