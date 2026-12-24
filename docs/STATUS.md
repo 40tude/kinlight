@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-24
-**Current phase:** V1 alpha (last tag `v0.1.0-alpha.11`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 alpha (last tag `v0.1.0-alpha.12`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -80,13 +80,7 @@ update it (and commit) at the end.
 
 ## Next (V1)
 
-First release, `v0.1.0-alpha.12` (steps: `docs/DEVELOPERS.md`, "Releases"):
-
-- `kinlight.help@gmail.com` is created and forwarded; a test message was received and answered from it (2026-12-24).
-- First commit and push: everything except `guide/owner.md`, `guide/qa.md` and `README.md`. Wait for green checks.
-- Tag, try the draft release, publish it.
-- Second commit and push: `guide/owner.md`, `guide/qa.md`, `README.md` (they link to the release).
-- Try the second way to report a problem, a GitHub issue (the e-mail way is tried).
+Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
 0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
@@ -98,166 +92,6 @@ First release, `v0.1.0-alpha.12` (steps: `docs/DEVELOPERS.md`, "Releases"):
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
-## Decided on 2026-12-24 (who builds the release)
-
-Example: the author changes a line of `web/app.js` to try an idea, without committing it. An hour later, they build
-`kinlight_creator.html` on their PC and attach it to a release. People download a file that matches no commit, and
-nobody can see it.
-
-**Rule** (written, not run on GitHub yet):
-
-1. The author pushes a tag `v*`. A tag means that this version matters.
-2. A new workflow, `release.yml`, builds `kinlight_creator.html` from the tagged commit (`--locked`), computes the
-   checksum and checks that the tag matches the version in `Cargo.toml`.
-3. It creates the release as a **draft**, that only the author sees.
-4. The author downloads the file, tries it, then presses "Publish". The file tried is exactly the file that people get.
-
-Each tag has its own release. A new one does not replace the older ones.
-
-**Why the CI and not the author's PC.** The file is built from a clean copy of one commit, and the build log is public.
-Nothing left on the PC can slip into the file, and there is no build command to remember.
-
-**Why a draft.** A tag can be pushed while the built file does not work. With a draft, the author opens it before
-anybody else. The price is one click.
-
-**The write permission, `contents: write`.** To run a workflow, GitHub starts a machine of its own and gives it a
-temporary key to the repository, destroyed at the end. With `contents: read`, the machine can only read the code. With
-`contents: write`, it can also change things: create a release, but also change the code or the tags. Creating a
-release needs the second key, and GitHub has no key for releases only. So:
-
-- `release.yml` is the only workflow with `contents: write`. It is an exception to "read-only token in every
-  workflow" (2026-12-22, "CI").
-- It runs on a tag push only, never on a pull request, so a stranger cannot start it.
-- It uses the official GitHub actions and the `gh` command only.
-
-**Limit.** This does not protect against somebody who takes over the GitHub account: they can replace the file,
-whatever the method. No method considered here protects against that.
-
-**Rejected:**
-
-- Building by hand on the author's PC: no write permission to give, but the example above stays possible.
-- Publishing at once, without a draft: simpler, but a stranger can download a broken file before the author notices.
-- Building on both and comparing the checksums: the two files are not expected to be identical (the Rust version is
-  not pinned; not tested).
-
-## Decided on 2026-12-24 (checksum of the release)
-
-A checksum is a fingerprint of 64 characters computed from the content of a file. If one byte changes, the checksum
-changes.
-
-Example: Paul gets `kinlight_creator.html` from a friend, on a USB stick. Is it the file of the author? He computes its
-checksum and compares it with the one of the release:
-
-```powershell
-Get-FileHash .\kinlight_creator.html
-```
-
-**Rule** (written, not run on GitHub yet):
-
-- **SHA-256**, the default of `Get-FileHash`.
-- `release.yml` writes it at the end of the release text. GitHub also shows one next to the file.
-- The user guide asks nobody to verify it. It only says to download from the official page.
-
-**Why.** Spec S-15 asks for one official download place with a checksum. It costs a few lines in the workflow and asks
-nothing from the people who download.
-
-**Limits.** Almost nobody will check: only somebody technical, or the author. Android has no tool for it built in. It
-applies to the creator file as downloaded, not to a vault saved later, whose content is different. Somebody who can
-replace the file on GitHub can also replace the checksum.
-
-**Rejected:**
-
-- A `.sha256` file next to the download: a second file that people can click by mistake.
-- Only what GitHub shows next to the file: no work, but the checksum is then not part of our release, and its display
-  does not depend on us.
-- Signing the file: stronger, but a secret key to keep for years.
-
-## Decided on 2026-12-24 (how to report a problem)
-
-Example: Paule downloads the file, opens it on a phone and is stuck on a screen. She has no GitHub account and does not
-know what an "issue" is. With no simple way to say it, she gives up and the author never knows.
-
-**Rule** (written, not published; the address is `kinlight.help@gmail.com`):
-
-- **Two ways: an e-mail** to an address for Kinlight only, for everybody, **and GitHub Issues** for people who have an
-  account.
-- Both are in the release text and in the user guide, with the same warning: **never send your vault or your 6 words**,
-  and take care with screenshots. An issue is public.
-- We ask for little: what the person was doing, what they saw, their device, and the version under the first screen.
-
-**Why.** Most people have no GitHub account. The address is written in the release and the guide, not in the Kinlight
-file, so it can be changed later, for example if it gets too much spam.
-
-**To do before relying on it:** the author tries both ways. If one does not work well, look for something else.
-
-**Rejected:**
-
-- GitHub only: Paule cannot report anything.
-- A Google or Microsoft form: no address shown, but one more third party that keeps the answers.
-- A send button in Kinlight: the page does not use the network, and it is one more screen to write and test.
-
-## Decided on 2026-12-24 (what people see of a release)
-
-Example: Paule follows the guide, which says "Open `kinlight_creator.html`" and never says where to find it. On GitHub
-she sees three files: the right one, plus "Source code (zip)" and "Source code (tar.gz)", which GitHub always adds. She
-clicks on the zip and gets code.
-
-**Rule** (written, not published):
-
-1. **The release text** is short:
-
-   ```text
-   Test version. Do not store real passwords.
-
-   To try Kinlight, download kinlight_creator.html below and open it on a computer (best)
-   or an Android phone (Chrome or Edge). Ignore the "Source code" files.
-
-   User guide: https://40tude.github.io/kinlight/
-
-   Something does not work? Write to <address>, or open an issue on GitHub (public).
-   Say what you were doing, what you saw, your device, and the version shown under the first screen.
-   Never send your vault or your 6 words. Check your screenshots before sending them.
-
-   SHA-256: <checksum>
-   ```
-
-2. **In the user guide:** a link "Download Kinlight" on the owner page, just before "Open `kinlight_creator.html`", and
-   an entry "Something does not work" in the questions.
-3. **The link** is `https://github.com/40tude/kinlight/releases/latest`, which always leads to the last published
-   release.
-4. So **alphas and betas are not marked "Pre-release"** on GitHub, because this link skips them. "Test version" stays in
-   the release text and in the file.
-
-The link in the guide is pushed only after the first release exists. Until then it leads to nothing.
-
-**Why.** One address that never changes, and the person reads the warning and how to report a problem before they
-download. The same address could later serve to know whether there is a newer version, which is not decided.
-
-**Rejected:**
-
-- Marking "Pre-release": more exact for GitHub, but people would have to choose in the list of all releases.
-- A link that downloads the file at once: one click less, but nobody sees the warning nor how to report a problem.
-- A link to one precise version in the guide: to change at every tag.
-
-## Decided on 2026-12-24 (first release on a new tag, `v0.1.0-alpha.12`)
-
-Example: once `release.yml` exists, the author wants to publish `v0.1.0-alpha.11`. Nothing happens: GitHub runs the
-workflow as it is **in the tagged commit**, and the commit of `alpha.11` does not hold it.
-
-**Rule:**
-
-- The first release is a **new tag, `v0.1.0-alpha.12`**, set once the workflow is written and the CI is green.
-- It stays an **alpha**: the criteria of the beta (2026-12-17) are not met, for example Safari is not tested and the
-  format is not ready to be frozen.
-- `alpha.11` stays a plain tag, without a release.
-- Each later tag gives a draft release. The author publishes only the ones they want.
-
-**Rejected:**
-
-- A release on `alpha.11`: it needs a second trigger by hand in the workflow, or a build on the author's PC.
-- Moving the `alpha.11` tag: one name would mean two contents.
-- `v0.1.0-beta.1`: it would claim a maturity that our own criteria do not give yet.
-
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -265,6 +99,11 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | first release on a new tag | `v0.1.0-alpha.12`, still an alpha |
+| 2026-12-24 | what people see of a release | Short text, link `releases/latest`, not marked "Pre-release" |
+| 2026-12-24 | how to report a problem | An e-mail for Kinlight and GitHub Issues |
+| 2026-12-24 | checksum of the release | SHA-256 in the release text |
+| 2026-12-24 | who builds the release | The CI on a tag, as a draft that the author publishes |
 | 2026-12-24 | an illustrated guide | What and why first; one step, one drawing; original drawings |
 | 2026-12-23 | the address written in the vault file | `40tude.github.io/kinlight/`, not the personal domain |
 | 2026-12-23 | Q&A: never call a number you did not already have | Strict tone, AI voice example, the same room is safest |
@@ -325,6 +164,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Release `v0.1.0-alpha.12` published after tries by the author. Download link in the guide and `README.md`. Decisions moved to the archive.
+- 2026-12-24: Tag `v0.1.0-alpha.12` on `363fcde`: first run of `release.yml`, green; draft release created, not published yet.
 - 2026-12-24: `kinlight.help@gmail.com` created, forwarded and tried by the author on a PC and a Galaxy S25. Release workflow committed and pushed; no tag yet.
 - 2026-12-24: Release for the beta, first decision: The CI builds the file on a tag and creates a draft release, published by the author. Not coded.
 - 2026-12-24: Release for the beta: the other decisions taken (checksum, reporting a problem, release page, tag `alpha.12`), then `release.yml`, release text, guide and docs written. `Cargo.toml` at `0.1.0-alpha.12`. Workflow checked with `actionlint` only, not run on GitHub. No commit, no tag.

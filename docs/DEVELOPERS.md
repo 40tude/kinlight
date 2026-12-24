@@ -743,6 +743,8 @@ The release text is `.github/release-notes.md`. The workflow adds the checksum a
 Get-FileHash .\kinlight_creator.html
 ```
 
+The release text also gives the commands for macOS and Linux. It gives none for phones: Android has no tool built in, and Kinlight does not work on an iPhone or iPad.
+
 ### The address for problem reports
 
 The address is `kinlight.help@gmail.com`, created on 2026-12-24. This checklist creates such an address and forwards it to your own mailbox, `<you>@gmail.com` here. **Never write your own address in the repository:** it is public. Screen names may change.
@@ -786,7 +788,7 @@ With Outlook instead of Gmail, create the address at [signup.live.com](https://s
 
 ### Why it is done this way
 
-Decided on 2026-12-24. The full text, with examples and rejected options, is in `docs/STATUS.md` until the next tag, then in [decisions.md](archive/decisions.md).
+Decided on 2026-12-24. The full text, with examples and rejected options, is in [decisions.md](archive/decisions.md).
 
 - **GitHub builds the file, not your PC.** It is built from a clean copy of one commit. A change that you did not commit cannot slip into it, and there is no build command to remember.
 - **A draft first.** The file that you try is exactly the file that people get.

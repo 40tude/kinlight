@@ -13,7 +13,9 @@ Android phone opens it directly; an iPhone or iPad needs a
 [Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
 > **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
-> not open with a later version. There is nothing to download yet: you build the file yourself (see "Try it").
+> not open with a later version.
+
+**[Download Kinlight](https://github.com/40tude/kinlight/releases/latest)**: take `kinlight_creator.html`.
 
 ## How it works
 
@@ -39,10 +41,11 @@ names them after each save. Until they receive it, they see the old content.
 | Works | Not yet |
 |---|---|
 | Create a vault, edit entries, choose who sees them, save | User guide ([#3](https://github.com/40tude/kinlight/issues/3)) |
-| Invite, edit and remove beneficiaries | Download of a release with its checksum |
-| Lists and search for many entries and people | Tries by hand on Safari |
-| Update an old vault to a newer page | Independent security audit |
+| Invite, edit and remove beneficiaries | Tries by hand on Safari |
+| Lists and search for many entries and people | Independent security audit |
+| Update an old vault to a newer page | |
 | Command-line and Node.js decoders | |
+| Download the file, with its checksum, from a release | |
 
 The order of what comes next is in the [roadmap](docs/open/ROADMAP.md).
 
@@ -119,7 +122,7 @@ prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 
 ## Versions
 
-Kinlight follows Semantic Versioning, and milestones are git tags, such as `v0.1.0-alpha.11`. Real data waits for
+Kinlight follows Semantic Versioning, and milestones are git tags, such as `v0.1.0-alpha.12`. Real data waits for
 release `0.1.0`. The vault file format has its own identifier (`kinlight-v1`), stored in every vault.
 
 ## License

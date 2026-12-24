@@ -76,6 +76,19 @@ If no copy exists, the content is lost. Nobody can rebuild it, not even Kinlight
 
 </details>
 
+## A problem
+
+<details markdown="1">
+<summary>Something does not work. Whom can I tell?</summary>
+
+Write to kinlight.help@gmail.com, or [open an issue on GitHub](https://github.com/40tude/kinlight/issues). An issue is public and needs a GitHub account.
+
+Say what you were doing, what you saw, your device, and the version shown under the first screen.
+
+**Never send your vault or your 6 words.** Check your screenshots before sending them.
+
+</details>
+
 ## iPhone and iPad
 
 <details markdown="1">

@@ -24,6 +24,8 @@ happen. A mistake, or your words lost? Just start again.
 
 <img class="art" src="images/art/words.svg" alt="">
 
+[Download Kinlight](https://github.com/40tude/kinlight/releases/latest): take the file `kinlight_creator.html`.
+
 Open `kinlight_creator.html`. Type your name. It cannot be changed later. Press **Continue**.
 
 {% include shot.html file="auto/owner-1-start.png" wide=true alt="Type your name, then Continue" %}
