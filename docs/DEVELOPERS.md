@@ -667,6 +667,28 @@ So the file holds `https://40tude.github.io/kinlight/`, in `web/index.html`, und
 it with the address that the browser shows.** It still depends on the names of the GitHub account and of the
 repository: settle them before `0.1.0`.
 
+### Is there a newer version?
+
+Decided on 2026-12-24. Example: Mary creates her vault with `0.1.0-alpha.12`. Six months later a bug is fixed. Her file
+cannot know it, and she does not think of looking on GitHub.
+
+- Under the versions of the first screen, the link "Is there a newer version of Kinlight?" leads to
+  `https://40tude.github.io/kinlight/version/?v=<program version>`.
+- **The file checks nothing by itself.** The person clicks. The rule that forbids every network request stays.
+- **A page of the guide in the middle** (`guide/version.md`), not a direct link to the releases: the address in a sent
+  file never changes, but this page can. It says in plain words what to do, then links to `releases/latest`.
+- **The program version is in the address.** The page shows it, so nobody has to go back to read it. One day the page
+  can warn the people who run a version with a serious flaw. It had to be there from the start: a sent file cannot add
+  it. GitHub learns this number, nothing else about the vault.
+- **The page holds no latest number** and never says "up to date": a forgotten update would mislead.
+- **Publish the page before a release that holds the link**, or the link leads to an error.
+- Like the guide link, it depends on the names of the account and of the repository: GitHub redirects `github.com` links
+  after a rename, not `github.io` sites.
+
+Rejected: a check by the file, at opening or with a button (needs the network, and a flaw would have a way out); a
+direct link to the releases; a page that shows the latest number; "Check for a newer version" (read as the version of
+the vault); the word "Kinlight Engine" (not a plain word, a third word next to "vault" and "file").
+
 ## Versioning
 
 Decided on 2026-12-21. Kinlight follows [Semantic Versioning](https://semver.org), with a 0.x phase before `1.0.0`.

@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Newer version: a link to a page of the guide, decided and coded, not published.
 * 2026-12-24 : First release published (`alpha.12`), moved to "Done so far".
 * 2026-12-24 : Release to download decided and written (workflow, guide), first release on `alpha.12`.
 * 2026-12-24 : Preliminary user guide published and its link tagged, moved to "Done so far". Added: know about a newer version.
@@ -66,7 +67,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 | Feature | State | Source |
 |---|---|---|
-| A way to know, from the first screen, whether there is a newer version | to decide: a link to open, or a check by the file itself, which would need the network | A-10 |
+| A way to know, from the first screen, whether there is a newer version | in progress: a link to a page of the guide, coded on 2026-12-24, not published (`docs/STATUS.md`) | A-10 |
 | Tests on Safari on a Mac, Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
 

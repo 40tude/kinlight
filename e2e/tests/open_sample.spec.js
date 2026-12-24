@@ -6,6 +6,13 @@ test("Bob opens the sample vault and sees only his entries", async ({ page }) =>
   // Set up: the built file, on its lock screen.
   await page.goto(process.env.KINLIGHT_SAMPLE_PAGE);
 
+  // The link to a newer version carries the version of the program, and nothing else.
+  const version = await page.locator("#about").getAttribute("data-version");
+  await expect(page.getByRole("link", { name: STRINGS["footer.newer"] })).toHaveAttribute(
+    "href",
+    `https://40tude.github.io/kinlight/version/?v=${version}`,
+  );
+
   // Act: Bob types his passphrase and opens.
   await typePassphrase(page.locator("#passphrase"), samplePerson("Bob").passphrase);
   await page.getByRole("button", { name: STRINGS["unlock.open"], exact: true }).click();

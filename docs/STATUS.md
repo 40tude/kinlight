@@ -92,6 +92,91 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-24 (newer version: a link, no check by the file)
+
+Example: Mary creates her vault with `v0.1.0-alpha.12`. Six months later a bug is fixed. Her file cannot know it, and she
+does not think of looking on GitHub.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- The first screen shows a link, next to the program version, to know whether there is a newer version.
+- The file contacts nothing by itself: the person clicks, and the browser opens a web page. The page keeps forbidding
+  every network request.
+
+**Limit.** The link warns nobody: who does not click knows nothing.
+
+**Rejected:**
+
+- A check at each opening: the page would need the network, GitHub would see the IP address at each opening, and a flaw
+  in the page would have a way out to send secrets.
+- A "Check" button with the answer shown in the file: same network access, same risk.
+- Only a sentence in the user guide: no code, but nobody reads it at the right time.
+
+## Decided on 2026-12-24 (newer version: the link leads to a page of the guide)
+
+Example: in 3 years Mary clicks the link of her old file. The address written in the file never changes, but what she
+finds there may need to change.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- The link leads to a page of the guide, `https://40tude.github.io/kinlight/version/`.
+- That page says in plain words, not technical ones, what to do, and links to
+  `https://github.com/40tude/kinlight/releases/latest`. It holds no version number, so a release changes nothing in it.
+
+**Limit.** If the repository is renamed, GitHub redirects `github.com` links but not the `github.io` site. The link to
+the guide has the same limit: settle the names before `0.1.0`.
+
+**Rejected:**
+
+- A direct link to `releases/latest`: no page to write and it survives a rename, but the file is then bound to that
+  GitHub page for good, and there is no room to explain what to do.
+- A page that shows the latest number: to update at each release, and a forgotten update would say "up to date" wrongly.
+
+## Decided on 2026-12-24 (newer version: the address carries the program version)
+
+Example: Mary clicks and is asked to compare her number with the latest one. Later, a serious flaw is found in one
+version: the web page must be able to warn the people who run it.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- The address is `https://40tude.github.io/kinlight/version/?v=<program version>`, such as `?v=0.1.0-alpha.12`.
+- The web page shows that number. It does not claim "up to date".
+- Nothing else is sent: no name, no vault version, no content.
+
+It had to be decided now: a file already sent cannot add the number later.
+
+**Rejected:**
+
+- No number: the web page could never adapt to the version of the person.
+- The web page answers "up to date" or "new version": the latest number to keep at each release, and a forgotten update
+  would mislead.
+- Also sending the vault version or the name of the owner: useless here, and private.
+
+## Decided on 2026-12-24 (newer version: the text of the link and of the web page)
+
+Example: Bob sees "File version: 20261224_1500" and, next to it, "Check for a newer version". He thinks that the link
+tells whether his vault is the latest one. No web page can know that.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- The link reads **"Is there a newer version of Kinlight?"**, just under the line of the versions, on the screens that
+  show it. Everybody sees it: before the passphrase, the file does not know who reads it.
+- The web page says, in plain words:
+  - this is about the program, not the content of your vault: "Kinlight is the program. Your vault is what you put in
+    it.";
+  - a beneficiary has nothing to do, and asks the owner if they have a question;
+  - an owner compares the numbers, downloads, then uses "Update a vault I already have";
+  - Kinlight never sends an update.
+
+**Rejected:**
+
+- "Check for a newer version": read as the version of the vault.
+- The word "Kinlight Engine" for the program: not a plain word, it suggests a part to replace by itself, it is a third
+  word next to "vault" and "file", and `engine.js` already names something else in the code.
+- A link shown to the owner only, after opening: the roadmap asks for the first screen, and a vault that no longer
+  opens would not show it.
+- Only an answer in the Questions page, without a link of its own: the person has to search.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -99,6 +184,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | is there a newer version | A link with the program version to a page of the guide; no check by the file |
 | 2026-12-24 | first release on a new tag | `v0.1.0-alpha.12`, still an alpha |
 | 2026-12-24 | what people see of a release | Short text, link `releases/latest`, not marked "Pre-release" |
 | 2026-12-24 | how to report a problem | An e-mail for Kinlight and GitHub Issues |
@@ -164,6 +250,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: "Is there a newer version of Kinlight?": four decisions taken (link, page of the guide, version in the address, texts), then coded. Format, lints, tests, decoder and the 20 page tests green; guide built with Docker. No commit, no tag.
 - 2026-12-24: Release `v0.1.0-alpha.12` published after tries by the author. Download link in the guide and `README.md`. Decisions moved to the archive.
 - 2026-12-24: Tag `v0.1.0-alpha.12` on `363fcde`: first run of `release.yml`, green; draft release created, not published yet.
 - 2026-12-24: `kinlight.help@gmail.com` created, forwarded and tried by the author on a PC and a Galaxy S25. Release workflow committed and pushed; no tag yet.

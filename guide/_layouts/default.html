@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="{{ page.root }}assets/style.css">
 </head>
 <body{% if page.sheet %} class="sheet"{% endif %}>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="owner.html">Owner</a>
-    <a href="beneficiary.html">Beneficiary</a>
-    <a href="qa.html">Questions</a>
+    <a href="{{ page.root }}index.html">Home</a>
+    <a href="{{ page.root }}owner.html">Owner</a>
+    <a href="{{ page.root }}beneficiary.html">Beneficiary</a>
+    <a href="{{ page.root }}qa.html">Questions</a>
   </nav>
   <main>
     <p class="notice">Test version of Kinlight. Do not store real passwords.</p>

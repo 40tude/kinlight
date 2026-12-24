@@ -6,6 +6,7 @@ Decisions: `docs/STATUS.md`.
 | Path | What it is |
 |---|---|
 | `index.md`, `beneficiary.md`, `owner.md`, `qa.md` | The pages |
+| `version.md` | Where the vault sends "Is there a newer version of Kinlight?". Its address must never change |
 | `images/auto/` | Screenshots written by a script. Never edit them by hand |
 | `images/art/` | The drawings, written by `docs/assets/guide_art.mjs`. Edit the script, not the files |
 | `images/manual/` | Your own images |
