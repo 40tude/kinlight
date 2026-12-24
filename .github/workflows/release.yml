@@ -1,0 +1,77 @@
+name: Release
+
+# A tag "v*" builds the creator file and puts it in a draft release. The author
+# tries the file, then publishes the draft by hand.
+# How to release and why: docs/DEVELOPERS.md, "Releases".
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  # Runs cargo, so the code of the dependencies: it gets a read-only token.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tag and version of Cargo.toml agree
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "xtask") | .version')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but Cargo.toml says $version."
+            exit 1
+          fi
+      - name: The release text is complete
+        run: |
+          if grep -n REPORT_ADDRESS .github/release-notes.md; then
+            echo "::error::Write the e-mail address in .github/release-notes.md."
+            exit 1
+          fi
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - name: Select Rust
+        run: rustup default stable
+      # No cache: a release is built from nothing but the tagged commit.
+      - name: Blank page
+        run: |
+          page=$(cargo run --locked -p xtask -- dist)
+          mkdir release
+          cp "$page" release/
+          cp .github/release-notes.md release/notes.md
+          sum=$(sha256sum release/kinlight_creator.html | cut -d' ' -f1)
+          printf '\nSHA-256: %s\n' "$sum" >> release/notes.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+
+  # The only job of the repository that may write. It runs no code of the project.
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+      # Not marked as a pre-release, so that "releases/latest" leads to it once published.
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" release/kinlight_creator.html
+          --draft --verify-tag
+          --title "Kinlight ${GITHUB_REF_NAME#v}"
+          --notes-file release/notes.md

@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Release to download decided and written (workflow, guide), first release on `alpha.12`.
 * 2026-12-24 : Preliminary user guide published and its link tagged, moved to "Done so far". Added: know about a newer version.
 * 2026-12-23 : Preliminary user guide decided and written.
 * 2026-12-23 : Browser and people tests already done moved to "Done so far".
@@ -63,7 +64,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 | Feature | State | Source |
 |---|---|---|
-| A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | planned | |
+| A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem | in progress: written, first release on `alpha.12` | `docs/DEVELOPERS.md`, "Releases" |
 | Once that release exists: a way to know, from the first screen, whether there is a newer version | to decide: a link to open, or a check by the file itself, which would need the network | A-10 |
 | Tests on Safari on a Mac, Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |

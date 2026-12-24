@@ -45,6 +45,10 @@ This guide is for a developer who discovers the project. It assumes that you can
   - [Example](#example)
   - [Rejected](#rejected)
   - [Old tags](#old-tags)
+- [Releases](#releases)
+  - [How to release](#how-to-release)
+  - [The address for problem reports](#the-address-for-problem-reports)
+  - [Why it is done this way](#why-it-is-done-this-way)
 - [Common tasks](#common-tasks)
 - [Rules that protect users](#rules-that-protect-users)
 - [Other documents](#other-documents)
@@ -609,14 +613,14 @@ No test says whether a screen is understood or pleasant, or whether a saved file
 
 ### What GitHub checks
 
-Two workflows in `.github/workflows` run on a push to `main`, on a pull request and by hand.
+Two workflows in `.github/workflows` check the code. They run on a push to `main`, on a pull request and by hand.
 
 | Workflow | What it does |
 |---|---|
 | `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
 | `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
 
-A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token. The reasons are in `docs/archive/decisions.md`, "CI".
+A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token, except for `release.yml` (see "Releases"). The reasons are in `docs/archive/decisions.md`, "CI".
 
 The minimum versions are written in three places, to change together: "Get started", `rust-version` in `Cargo.toml` and the "minimum" job of `checks.yml`.
 
@@ -697,9 +701,11 @@ A suffix says which release the program leads to: `0.1.0-alpha.8` is an alpha of
 - Each tag has a line in the log of `docs/STATUS.md`.
 
 ```powershell
-git tag -a v0.1.0-alpha.8 -m "alpha.8: what changed in one line"
-git push origin v0.1.0-alpha.8
+git tag -a v0.1.0-alpha.12 -m "alpha.12: what changed in one line"
+git push origin v0.1.0-alpha.12
 ```
+
+Pushing a tag prepares a release, see "Releases".
 
 ### Example
 
@@ -714,6 +720,79 @@ Mary's friend asks which Kinlight he has. The page shows `0.1.0-beta.2`: a beta 
 ### Old tags
 
 On 2026-12-21, `v1.0.0-alpha.1` to `v1.0.0-alpha.7` became `v0.1.0-alpha.1` to `v0.1.0-alpha.7`, on the same commits. They were named for the first release when the project did not have this scheme. `proto-v-1` and `proto-v0` stay as they are: they are prototypes, not releases.
+
+## Releases
+
+People download `kinlight_creator.html` from the [releases](https://github.com/40tude/kinlight/releases) of GitHub. It is the only official place (spec S-15).
+
+### How to release
+
+1. In `Cargo.toml`, set the version. Run `cargo build --workspace`, commit, push `main` and wait for the checks to be green.
+2. Tag and push the tag (see "Versioning", "Rules"). `release.yml` starts.
+3. On GitHub, under "Releases", a **draft** appears after a few minutes. Only you see it.
+4. Download `kinlight_creator.html` from the draft. Open it on a PC and on a phone, and create a test vault.
+5. Press the pencil of the draft, then **Publish release**. Leave "Set as a pre-release" unticked.
+
+A draft that you do not want to publish can stay a draft, or be deleted.
+
+**If the workflow fails,** nothing is published. It refuses a tag that does not match the version of `Cargo.toml`, and a release text that still holds `REPORT_ADDRESS` instead of the e-mail address. Fix on `main`, then tag the next number: a pushed tag is not moved.
+
+The release text is `.github/release-notes.md`. The workflow adds the checksum at the end. To compare a downloaded file with it:
+
+```powershell
+Get-FileHash .\kinlight_creator.html
+```
+
+### The address for problem reports
+
+The address is `kinlight.help@gmail.com`, created on 2026-12-24. This checklist creates such an address and forwards it to your own mailbox, `<you>@gmail.com` here. **Never write your own address in the repository:** it is public. Screen names may change.
+
+**Create the account, through Gmail**
+
+Go through **Gmail** (the Gmail app on the phone, or [gmail.com](https://www.google.com/gmail/about/) in a private window), not through the sign-up page of a Google account. That page can create an account **without** a mailbox.
+
+- [ ] Start "Create an account", for personal use.
+- [ ] First name: `Kinlight`, no last name. People see this name when you answer.
+- [ ] Date of birth.
+- [ ] On the screen that creates a Gmail address, choose to create your own, and type the name. This screen is also the only way to know whether the name is free: "That username is taken" means no. A Gmail name is never given again, even after its account is deleted, and dots do not count (`kin.light` is `kinlight`).
+- [ ] Finish the form, with a strong password kept in your password manager.
+
+**Wrong path, close the window:** a screen asks for an e-mail address or a phone number that you already own, or shows an identifier ending in `@id.gle`.
+
+With Outlook instead of Gmail, create the address at [signup.live.com](https://signup.live.com).
+
+**Protect the account**
+
+- [ ] Turn on two-step verification.
+- [ ] As a recovery address, give `<you>@gmail.com` (it is not shown to the people who write).
+
+**Forward, for a Gmail address** ([help](https://support.google.com/mail/answer/10957?hl=en)), signed in as the **new** account, on a computer:
+
+- [ ] Settings, "See all settings", "Forwarding and POP/IMAP", "Add a forwarding address": `<you>@gmail.com`.
+- [ ] In your own mailbox, open the message from Google and confirm.
+- [ ] Back in the new account, reload the page, choose "Forward a copy of incoming mail to", keep the Gmail copy, "Save Changes".
+
+**Forward, for an Outlook address** ([help](https://support.microsoft.com/en-us/outlook/turn-on-or-off-automatic-forwarding-in-outlook-com)), signed in as the **new** account:
+
+- [ ] Settings, "Mail", "Forwarding": enable it, enter `<you>@gmail.com`, tick the option that keeps a copy, save.
+
+**Check**
+
+- [ ] From a third address, send a message to the new address. It arrives in your mailbox. Look in the spam folder too.
+- [ ] **Answer from the new account, not from your own mailbox:** an answer sent from your mailbox shows your own address. On a phone with both accounts in the Gmail app, the message is in both: open the one in the Kinlight mailbox and check the "From" field.
+- [ ] Gmail does not forward spam: look at the spam folder of the new account from time to time.
+- [ ] Sign in to the new account at least once a year. Google and Microsoft may delete an account unused for two years.
+- [ ] If the address changes, change it in `.github/release-notes.md`, `guide/qa.md` and here.
+
+### Why it is done this way
+
+Decided on 2026-12-24. The full text, with examples and rejected options, is in `docs/STATUS.md` until the next tag, then in [decisions.md](archive/decisions.md).
+
+- **GitHub builds the file, not your PC.** It is built from a clean copy of one commit. A change that you did not commit cannot slip into it, and there is no build command to remember.
+- **A draft first.** The file that you try is exactly the file that people get.
+- **`contents: write`.** A workflow runs on a machine of GitHub, which gets a temporary key to the repository. `read` lets it read the code. `write` also lets it change things: create a release, but also change code or tags. GitHub has no key for releases only. So only one job has it, the one that creates the draft. It starts on a tag only, never on a pull request, and runs no code of the project: the file is built by another job, which can only read.
+- **SHA-256 in the release text.** A fingerprint of the file. Few people check it. It does not protect against somebody who takes over the GitHub account.
+- **Not marked "Pre-release".** The link `releases/latest`, used by the guide and the README, skips pre-releases.
 
 ## Common tasks
 
