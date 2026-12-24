@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Beta: hand tries of `alpha.14` added.
 * 2026-12-24 : `alpha.14`: size limits and 999 entries tagged.
 * 2026-12-24 : Size limits and 999 entries decided and coded (F-50), moved to "Done so far".
 * 2026-12-24 : The product is named Kinlight; "Done so far" split into alphas, betas and releases; the name and the address of the user guide are in betas.
@@ -87,6 +88,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 |---|---|---|
 | Tests on Safari on a Mac (with the icon in the tab), Chrome and Edge, several phones. On an iPad: the file shows the sentence that says to open it on a computer | planned | C-03 |
 | Tests with real people: spouse in the same room, a person by phone, an owner who starts alone | in progress | I-08 |
+| Hand tries of `alpha.14`: on a phone, and renaming a beneficiary with a first name that is too long | planned | F-50 |
 
 ## 0.1.0: first release
 

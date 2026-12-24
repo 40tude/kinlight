@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Added: invisible right-to-left characters.
 * 2026-12-24 : Favicon moved to "Done".
 * 2026-12-23 : Notes of a beneficiary moved to "Rejected".
 * 2026-12-22 : Added the section "Web page of the project".
@@ -71,6 +72,7 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 
 ## Technical
 
+* Invisible right-to-left characters (Unicode bidi controls): pasted into a text, they can change the order in which it is displayed. Nothing runs. The CLI escapes them, the page does not. Nothing decided.
 
 ## Done
 
