@@ -1,16 +1,22 @@
 # À propos du nom KinLight
 
-Status: open
+Status: decided
 
 
 ## History
+* 2026-12-24 : Decided: the product is named Kinlight.
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template). Body still in French, to translate.
 * 2026-12-18 : Poll added to LinkedIn (15 days) - ChaGPT vote for Sillage.
 * 2026-12-17 : Initial document
 
 
-## TODO
-* Vérifier et décider comment on l'écrit :  Kinlight, kinlight, KinLight, KINLIGHT
+## Decision (2026-12-24)
+
+The product is named **Kinlight**, written with one capital letter.
+
+The LinkedIn poll did not settle it. After 6 days, with 22 votes and a little more than a week left: Kinlight 27%, Sillage 27%, KinVault 27%, Heirloom 18%.
+
+Still to check: the trademark and the domain (`docs/SPECIFICATION.md`, section 11).
 
 ## Ce qui fonctionne bien avec KinLight
 

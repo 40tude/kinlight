@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : The product is named Kinlight; "Done so far" split into alphas, betas and releases; the name and the address of the user guide are in betas.
 * 2026-12-24 : `alpha.13`: newer version link and icon moved to "Done so far".
 * 2026-12-24 : Newer version: a link to a page of the guide, decided and coded, not published.
 * 2026-12-24 : First release published (`alpha.12`), moved to "Done so far".
@@ -58,11 +59,22 @@ Status: open
 | "Is there a newer version of Kinlight?": a link under the first screen to a page of the guide (`alpha.13`) | A-10 |
 | An icon in the browser tab: vault, creator file and user guide (`alpha.13`) | `docs/archive/decisions.md`, "icon" |
 
+## Done so far (betas)
+
+| Feature | Source |
+|---|---|
+| The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
+| A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
+
+## Done so far (releases)
+
+Nothing yet.
+
 ## Toward 0.1.0: alpha
 
 Fake data only. Tag `0.1.0-alpha.N` when a feature is finished and tried.
 
-No feature left: see "Done so far".
+No feature left: see "Done so far (alphas)".
 
 ## Toward 0.1.0: beta
 
@@ -81,7 +93,6 @@ Real data is allowed (decided on 2026-12-21).
 |---|---|---|
 | The format `kinlight-v1` is frozen | to decide: what it covers | `docs/STATUS.md`, "Open decisions" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
-| A final address for the user guide, once the product name is chosen | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
 
@@ -130,7 +141,7 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 
 | Item | Source | Note |
 |---|---|---|
-| Choose the product name, then check trademark, domain and repository name | section 11, `docs/open/product_naming.md` | Before any public release |
+| Check the trademark and the domain of the name Kinlight | section 11, `docs/archive/product_naming.md` | The name is chosen (2026-12-24), these checks are not done |
 | Legal warning about signing in to the account of a deceased person | 5.2, 10 | Written in the guide, or shown by the page |
 | Write the threat model | section 7 | Also a criterion of `1.0.0` |
 | Emergency procedure for countries other than France | 4.8 | The text is valid for France only |

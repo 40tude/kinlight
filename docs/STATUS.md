@@ -92,6 +92,16 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-24 (name: Kinlight)
+
+Example: a beneficiary reads "Kinlight" in the file, in the guide and in the address of the guide, and it will stay so.
+
+**Rule:** the product is named **Kinlight**, written with one capital letter. The address of the user guide written in
+the vault file, `40tude.github.io/kinlight/`, is final. The trademark and the domain are still to check.
+
+**Rejected:** Sillage, KinVault and Heirloom. A LinkedIn poll of 22 votes did not settle it
+(`docs/archive/product_naming.md`).
+
 ## Decided on 2026-12-24 (bottom of the first screen: the vault and the program)
 
 Example: under the first screen of `v0.1.0-alpha.13`, five lines mix the vault and Kinlight: the guide link sits between
@@ -117,6 +127,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | name: Kinlight | Final name, and final address of the guide; trademark and domain still to check |
 | 2026-12-24 | bottom of the first screen | Vault on the left, program on the right, one above the other on a phone |
 | 2026-12-24 | icon: images written in the file | The page allows `img-src data:`, still no network |
 | 2026-12-24 | icon: the same everywhere | Vault file, creator file and user guide |
@@ -188,6 +199,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: The product is named Kinlight. Roadmap (now with "Done so far" for betas and releases), spec and `product_naming.md` (archived) updated.
 - 2026-12-24: `alpha.13` published by the author, `releases/latest` checked. Bottom of the first screen in two columns, coded, tried by the author in Edge with several screen sizes. No tag.
 - 2026-12-24: Tag `v0.1.0-alpha.13`: icon of Kinlight, link "Is there a newer version of Kinlight?", guide screenshots retaken. Draft release, not published yet. Decisions moved to the archive.
 - 2026-12-24: Icon: keyhole moved 2 units down (of 64), it sat too high.

@@ -522,7 +522,7 @@ The five prototype blockers are lifted. The other decisions and the V0 backlog f
 - [x] Removing a beneficiary: the owner is told and advised to change passwords, nothing is forced (S-08).
 - [ ] Legal warning (signing in to a deceased person's account).
 - [ ] Template format, license, minimum browsers. The language is decided (F-44).
-- [ ] Kinlight: check trademark, domain and repository name (section 11).
+- [ ] Kinlight: check trademark and domain (section 11).
 - [ ] Channel for the "I don't know yet" reminders without a server (W-03).
 - [ ] Keeping the mobile line after death: real carrier rules (section 4.8).
 - [ ] Emergency procedure for countries other than France.
@@ -543,7 +543,7 @@ The five prototype blockers are lifted. The other decisions and the V0 backlog f
 - [ ] Test Safari on macOS (C-03). Firefox on a computer done; not supported on Android.
 - [ ] Later: CSV import (F-45), embedded Git and online page (abandoned for now).
 
-## 11. Product name (???)
+## 11. Product name: Kinlight
 
 The name must be pronounced without hesitation in US English, evoke handing over rather than death, and remain free. Four candidates, checked only by a quick web search on December 10, 2026 (no trademark search nor domain name search).
 
@@ -556,4 +556,4 @@ The name must be pronounced without hesitation in US English, evoke handing over
 
 Ruled out after research: Passdown ([Final Pass Down](https://apps.apple.com/cd/app/final-pass-down/id6745409619) exists), KinVault ([KinVault Locklight](https://apps.apple.com/app/id6743123622) exists), Afterkey (close to [Afterpass](https://play.google.com/store/apps/details?id=com.afterpass.app), already on the Play Store).
 
-Chosen name: **Kinlight**, pronounceable by an American as well as by a French speaker. ??? Check the trademark (USPTO, EUIPO, INPI), the .com or .app domain and the GitHub repository name.
+The product is named **Kinlight** (decided on 2026-12-24), pronounceable by an American as well as by a French speaker. Still to check: the trademark (USPTO, EUIPO, INPI) and the .com or .app domain.
