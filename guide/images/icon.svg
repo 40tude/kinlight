@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- Same drawing as the icon in web/index.html. -->
   <rect width="64" height="64" rx="14" fill="#183b56"/>
-  <path d="M24 33A16 16 0 1 1 40 33L48 57H16Z" fill="#f5c842"/>
+  <path d="M24 35A16 16 0 1 1 40 35L48 59H16Z" fill="#f5c842"/>
 </svg>

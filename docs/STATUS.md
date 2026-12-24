@@ -190,7 +190,7 @@ Example: Mary has 12 tabs open and looks for her vault. The tab shows little mor
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#183b56"/>
-  <path d="M24 33A16 16 0 1 1 40 33L48 57H16Z" fill="#f5c842"/>
+  <path d="M24 35A16 16 0 1 1 40 35L48 59H16Z" fill="#f5c842"/>
 </svg>
 ```
 
@@ -306,6 +306,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Icon: keyhole moved 2 units down (of 64), it sat too high.
 - 2026-12-24: Icon of Kinlight (a keyhole of light): drawing, places and `img-src data:` decided, then coded. Format, lints, tests, decoder and the 20 page tests green; nothing blocked on the built files in headed Chromium and Firefox. Guide not built before the push; not seen on a phone or Safari. No tag.
 - 2026-12-24: "Is there a newer version of Kinlight?": four decisions taken (link, page of the guide, version in the address, texts), then coded. Format, lints, tests, decoder and the 20 page tests green; guide built with Docker. No commit, no tag.
 - 2026-12-24: Release `v0.1.0-alpha.12` published after tries by the author. Download link in the guide and `README.md`. Decisions moved to the archive.
