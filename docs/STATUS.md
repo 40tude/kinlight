@@ -92,6 +92,24 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
    next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-24 (bottom of the first screen: the vault and the program)
+
+Example: under the first screen of `v0.1.0-alpha.13`, five lines mix the vault and Kinlight: the guide link sits between
+the name of the owner and the file version, and the newer version link is under both versions.
+
+**Rule** (coded on 2026-12-24, not published):
+
+- On the left, the vault: test notice, name of the owner, file version.
+- On the right, the program: "How to use Kinlight", program version, "Is there a newer version of Kinlight?".
+- On a narrow screen, the program goes under the vault, aligned on the left.
+
+This replaces "just under the line of the versions" of the text of the link (same day).
+
+**Rejected:**
+
+- The five lines in one column: the vault and the program are mixed.
+- Two columns on a phone too: they do not fit in 360 px.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -99,6 +117,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | bottom of the first screen | Vault on the left, program on the right, one above the other on a phone |
 | 2026-12-24 | icon: images written in the file | The page allows `img-src data:`, still no network |
 | 2026-12-24 | icon: the same everywhere | Vault file, creator file and user guide |
 | 2026-12-24 | icon: the drawing | A keyhole of light, yellow on night blue |
@@ -169,6 +188,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: `alpha.13` published by the author, `releases/latest` checked. Bottom of the first screen in two columns, coded, tried by the author in Edge with several screen sizes. No tag.
 - 2026-12-24: Tag `v0.1.0-alpha.13`: icon of Kinlight, link "Is there a newer version of Kinlight?", guide screenshots retaken. Draft release, not published yet. Decisions moved to the archive.
 - 2026-12-24: Icon: keyhole moved 2 units down (of 64), it sat too high.
 - 2026-12-24: Icon of Kinlight (a keyhole of light): drawing, places and `img-src data:` decided, then coded. Format, lints, tests, decoder and the 20 page tests green; nothing blocked on the built files in headed Chromium and Firefox. Guide not built before the push; not seen on a phone or Safari. No tag.

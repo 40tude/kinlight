@@ -672,7 +672,7 @@ repository: settle them before `0.1.0`.
 Decided on 2026-12-24. Example: Mary creates her vault with `0.1.0-alpha.12`. Six months later a bug is fixed. Her file
 cannot know it, and she does not think of looking on GitHub.
 
-- Under the versions of the first screen, the link "Is there a newer version of Kinlight?" leads to
+- Under the version of the program, on the first screen, the link "Is there a newer version of Kinlight?" leads to
   `https://40tude.github.io/kinlight/version/?v=<program version>`.
 - **The file checks nothing by itself.** The person clicks. The rule that forbids every network request stays.
 - **A page of the guide in the middle** (`guide/version.md`), not a direct link to the releases: the address in a sent

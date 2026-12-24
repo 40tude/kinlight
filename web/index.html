@@ -239,13 +239,19 @@
 
   <!-- Under the first screen only: the lock screen, or the name of a new owner. -->
   <footer id="about" class="muted" data-version="{{version}}" hidden>
-    <p id="test-version"></p>
-    <p id="vault-owner"></p>
-    <!-- Written in every file for good: the github.io address outlives a personal domain (docs/DEVELOPERS.md). -->
-    <p><a id="guide-link" href="https://40tude.github.io/kinlight/" target="_blank" rel="noopener noreferrer" data-text="footer.guide"></a></p>
-    <p class="versions"><span id="file-version"></span><span id="program-version"></span></p>
-    <!-- Also written for good. xtask puts the program version, which the web page shows. -->
-    <p><a id="newer-link" href="https://40tude.github.io/kinlight/version/?v={{version}}" target="_blank" rel="noopener noreferrer" data-text="footer.newer"></a></p>
+    <!-- On the left the vault, on the right the program. One above the other on a phone. -->
+    <div>
+      <p id="test-version"></p>
+      <p id="vault-owner"></p>
+      <p id="file-version"></p>
+    </div>
+    <div class="about-program">
+      <!-- The two links are written in every file for good: the github.io address outlives a personal
+           domain (docs/DEVELOPERS.md). xtask puts the program version, which the web page shows. -->
+      <p><a id="guide-link" href="https://40tude.github.io/kinlight/" target="_blank" rel="noopener noreferrer" data-text="footer.guide"></a></p>
+      <p id="program-version"></p>
+      <p><a id="newer-link" href="https://40tude.github.io/kinlight/version/?v={{version}}" target="_blank" rel="noopener noreferrer" data-text="footer.newer"></a></p>
+    </div>
   </footer>
 </main>
 
