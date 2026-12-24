@@ -177,6 +177,59 @@ tells whether his vault is the latest one. No web page can know that.
   opens would not show it.
 - Only an answer in the Questions page, without a link of its own: the person has to search.
 
+## Decided on 2026-12-24 (icon: the drawing)
+
+Example: Mary has 12 tabs open and looks for her vault. The tab shows little more than the icon, 16 px wide.
+
+**Rule** (not coded):
+
+- The icon of Kinlight is a keyhole full of light, which also reads as a person: yellow (`#f5c842`) on a night blue
+  (`#183b56`) rounded square, two colors of the drawings of the user guide.
+- The drawing:
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#183b56"/>
+  <path d="M24 33A16 16 0 1 1 40 33L48 57H16Z" fill="#f5c842"/>
+</svg>
+```
+
+**Rejected:**
+
+- The vault file with a padlock, as in the guide: the closest link with the guide, but blurred at 16 px.
+- A house with a lit door: warm, but reads as "home page" and says nothing about the secret.
+- A letter "K": the product name is not final.
+
+## Decided on 2026-12-24 (icon: the same everywhere)
+
+Example: Mary reads the user guide in one tab and fills in her vault in another.
+
+**Rule** (not coded):
+
+- The same icon on the vault file, the creator file and the online user guide.
+- A file already sent does not change: it gets the icon when the owner updates the vault to a newer page.
+
+**Rejected:**
+
+- The vault and creator files only: less work, but the guide does not look like Kinlight in the tabs.
+- Another color for the creator file: a second drawing to explain, and the titles of the tabs can tell them apart.
+
+## Decided on 2026-12-24 (icon: images written in the file are allowed)
+
+Example: Mary opens her vault. The icon is written in the file, but Chromium and Firefox refuse it, because the page
+forbids every load (checked on 2026-12-24).
+
+**Rule** (coded on 2026-12-24, not published):
+
+- The security policy of the page also allows `img-src data:`, images written in the file itself.
+- Every network access stays forbidden: nothing can be loaded or sent.
+
+**Rejected:**
+
+- No change: no icon on the vault file, only on the guide.
+- An image file next to the vault: a vault is one file.
+- Also allowing images from the internet: a way to send secrets out.
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -184,6 +237,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-24 | icon: images written in the file | The page allows `img-src data:`, still no network |
+| 2026-12-24 | icon: the same everywhere | Vault file, creator file and user guide |
+| 2026-12-24 | icon: the drawing | A keyhole of light, yellow on night blue |
 | 2026-12-24 | is there a newer version | A link with the program version to a page of the guide; no check by the file |
 | 2026-12-24 | first release on a new tag | `v0.1.0-alpha.12`, still an alpha |
 | 2026-12-24 | what people see of a release | Short text, link `releases/latest`, not marked "Pre-release" |
@@ -250,6 +306,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-24: Icon of Kinlight (a keyhole of light): drawing, places and `img-src data:` decided, then coded. Format, lints, tests, decoder and the 20 page tests green; nothing blocked on the built files in headed Chromium and Firefox. Guide not built before the push; not seen on a phone or Safari. No tag.
 - 2026-12-24: "Is there a newer version of Kinlight?": four decisions taken (link, page of the guide, version in the address, texts), then coded. Format, lints, tests, decoder and the 20 page tests green; guide built with Docker. No commit, no tag.
 - 2026-12-24: Release `v0.1.0-alpha.12` published after tries by the author. Download link in the guide and `README.md`. Decisions moved to the archive.
 - 2026-12-24: Tag `v0.1.0-alpha.12` on `363fcde`: first run of `release.yml`, green; draft release created, not published yet.

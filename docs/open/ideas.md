@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-24 : Favicon moved to "Done".
 * 2026-12-23 : Notes of a beneficiary moved to "Rejected".
 * 2026-12-22 : Added the section "Web page of the project".
 * 2026-12-18 : Added the "Done" section, first idea: diagrams for new developers.
@@ -53,7 +54,6 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 * Do we need the button "We are in the same room?" 
     * We should simplify the process if both person are in the same room
 * Edit/View button over Note
-* Favicon missing?
 * Don't make me think principles? 
 * Nudge: congratulate, encourage the user after the 6 words are copied correctly.
 
@@ -89,6 +89,9 @@ Questions of 2026-12-22 and first answers. Kept in mind, nothing decided.
 ### Tests
 
 ### Interface
+
+* Favicon missing?
+    * Done on 2026-12-24: a keyhole of light on the vault file, the creator file and the user guide. See `docs/STATUS.md`, "icon".
 
 ### Product
 

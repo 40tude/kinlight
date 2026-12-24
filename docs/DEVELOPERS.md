@@ -840,7 +840,9 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 - Never print or log a passphrase or decrypted content, even in a test. One exception: a failed test may show the titles and texts of the sample data, which are public in this repository. Never a passphrase.
 - Do not write your own cryptography. If `crypto.rs` is not enough, discuss it first.
 - A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
-- The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule.
+- The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule. It allows images
+  written in the file itself (`img-src data:`), for the icon: nothing is fetched. The same drawing is in
+  `web/index.html` and in `guide/images/icon.svg`: change both.
 - Put decrypted content in the page as text, never as HTML.
 - Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions.md`. If one is missing, ask instead of guessing.
 
