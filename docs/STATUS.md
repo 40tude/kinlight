@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
-**Last update:** 2026-12-24
+**Last update:** 2026-12-25
 **Current phase:** V1 alpha (last tag `v0.1.0-alpha.14`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -175,6 +175,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-25: Competitive analysis written (`docs/open/competitive_analysis_20261225.md`), with proposed actions by priority. From search extracts, no tool tried. Nothing decided.
 - 2026-12-24: Release `v0.1.0-alpha.14` published by the author.
 - 2026-12-24: Tag `v0.1.0-alpha.14`: size limits of every field, 999 entries, bottom of the first screen in two columns, name Kinlight. Guide screenshots retaken. Decisions moved to the archive.
 - 2026-12-24: Size limits tried by hand by the author on a PC (counts below and above the limits in a new entry): all good, and a too long text is refused. Not tried on a phone yet.
