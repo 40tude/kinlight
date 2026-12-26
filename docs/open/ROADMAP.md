@@ -115,7 +115,17 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 * Import from CSV (a password manager) (F-45), designed in `docs/open/csv_import.md`
 * Create a roadmap page for the web site to let people know what "may" come next
-
+* Notes for the user guide, page "Prepare your CSV file" (`docs/open/csv_import.md`)
+    * How to save a file as CSV UTF-8 in Excel, LibreOffice and Numbers (menus still to check)
+    * UTF-8 only; separator `,`, `;` or tab, detected
+    * First line: the names of the columns. A title or a web address is required, other columns can go to "Notes"
+    * A spreadsheet can spoil a password when it opens a CSV file (Excel turns `0042` into `42`)
+    * Remove duplicates in the spreadsheet before the import
+    * Good practice: one import per person or per group of people
+    * Nothing is added before the preview is confirmed: it is the way to test a file
+    * Never use an online CSV checker: it receives every password
+    * The CSV file holds the passwords in clear: never send it by email, check that no cloud holds a copy
+    * Save the vault first, then delete the CSV file and empty the trash, also after an import that was given up
 
 ### Tests
 
