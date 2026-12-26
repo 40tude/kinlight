@@ -279,7 +279,7 @@ Confirmed on 2026-12-26. Example: the vault holds three `google.com` accounts, t
 * **A line that several entries hold gives the ticked people one of them only**: the one exactly the same, else the
   first. Rejected: all of them (Bob would see passwords that the file never held).
 
-## Choices made while coding, to confirm
+## Choices made while coding, confirmed on 2026-12-26
 
 * The title made from an address is its host as written: `www.` stays.
 * A line break inside a value is stored as `\n`, as when it is typed in the page.

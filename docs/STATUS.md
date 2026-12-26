@@ -113,6 +113,11 @@ Full text, with examples, screens and rejected options: `docs/open/csv_import.md
 - After the import: save, then delete the CSV file.
 - Entries imported with nobody ticked block "Save" like any entry without a reader (V-03): kept so. Watch the beta
   testers.
+- Texts added while coding the screens, kept: the warning when nobody is ticked, "N lines not imported." in the
+  summary, "Who else can see the entries of this file?" and "Finish the import" when there is no new entry, the singular
+  forms.
+- Choices made while coding the engine, kept: `www.` stays in a title made from the address, a line break in a value
+  is stored as when typed, both new lines with the same address and login are named.
 - Automated tests for every rule, then from the feedback; never the real file of a user.
 
 ## Decided on 2026-12-26, decoders
@@ -231,9 +236,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-CSV import (F-45), in `docs/open/csv_import.md`:
-
-- Choices and texts added while coding, to confirm.
+None.
 
 ## Log
 
