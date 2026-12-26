@@ -70,7 +70,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
 | `test-vectors` | Sample vault with fake data, and independent decoders in JavaScript and Rust | Working |
-| `e2e` | Tests of the page in real browsers | Four scenarios, more to come |
+| `e2e` | Tests of the page in real browsers | Six scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
 `docs/STATUS.md` says what is done and what comes next. It is always more recent than this table.
@@ -490,6 +490,14 @@ The engine keeps the opened `OwnerVault` in the worker, with the changes that ar
 
 In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry, of a new beneficiary or of an edited one (`session.editing`). Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning.
 
+### How a CSV file is imported
+
+The page reads the bytes of the file and gives them to the engine (`readCsv`), which keeps the table in the worker. The
+page receives the first two lines only, to show the columns. `previewCsv` asks what an import would do, without doing
+it. `importCsv` computes this again, then does it. `closeCsv`, and **Lock**, drop the table. Every rule is in
+`import.rs` of the core (`docs/open/csv_import.md`). The address of the guide page about CSV files is written in
+`app.js` and saved in every vault: never move that page.
+
 ### How one screen serves the owner and the guest
 
 Both get a passphrase, write it down and type it back, so they share the `setup-screen` of `index.html`. `FLOWS` in `app.js` gives the texts that differ, for three cases: `create` (the owner), `invite` (a guest) and `prove` (a returning guest, who gets the control words and can see the code again). In the last case the page did not draw the passphrase, so it cannot check it: a wrong word that is in the word list gives another code, without any error.
@@ -541,7 +549,7 @@ There are two families of tests:
 | Family | What it runs | State |
 |---|---|---|
 | Rust and decoder | The engine, the command-line decoder, the assembly of the file, the sample vault. No browser | Written |
-| Page (end to end) | The built HTML file, in real browsers | Four scenarios written, more to come |
+| Page (end to end) | The built HTML file, in real browsers | Six scenarios written, more to come |
 
 ### Rust and decoder
 
@@ -569,7 +577,7 @@ node test-vectors/v1/js/decode.mjs
 
 ### The page
 
-**Today** five scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, and a text above its limit is refused without being cut. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
+**Today** six scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, and Mary imports a CSV file. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 

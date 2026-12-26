@@ -78,7 +78,7 @@ function startWorker(code, wasm) {
       const { done, fail } = pending.get(data.id);
       pending.delete(data.id);
       if (data.error === undefined) done(data.result);
-      else fail(Object.assign(new Error(data.error), { entryIds: data.entryIds }));
+      else fail(Object.assign(new Error(data.error), { entryIds: data.entryIds, line: data.line }));
     };
     worker.postMessage({ wasm });
   });
@@ -576,6 +576,7 @@ function clearSetup() {
 
 function showLockScreen() {
   for (const id of ["setup-screen", "vault-screen", "entry-screen", "person-screen", "update-screen"]) $(id).hidden = true;
+  clearImport();
   // To update a file, one only opens it: its guests do not use this page.
   for (const id of ["or-line", "identity-card"]) $(id).hidden = Boolean(update);
   $("unlock-other").hidden = !update;
@@ -646,7 +647,8 @@ async function lock() {
  * What is open: `view` as given by the engine, `changed` when the vault differs from the last file,
  * `sent` what each beneficiary sees in the last file, by identifier, `saveStatus` the element that tells how
  * the last save went, `search` what is typed to filter the entries, `chosen` the entry shown under their list and `choose`
- * what shows another one (undefined with a few entries), `edited` whether the owner changed something since
+ * what shows another one (undefined with a few entries), `imported` the summary of an import not saved yet,
+ * `edited` whether the owner changed something since
  * the file, `update` the name of the older file while its update is not saved, `peopleOpen` whether the long list of
  * beneficiaries is unfolded, `editing` tells whether the open form of a person holds changes. Undefined
  * when the vault is locked.
@@ -688,9 +690,11 @@ function showVault() {
   const title = el("h1", { tabIndex: -1 }, text("vault.opened_as", { name: view.name }));
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
   if (view.damagedCount > 0) parts.push(damagedCard(view));
-  if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...beneficiaryList(view.beneficiaries));
+  if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...[session.imported].filter(Boolean), ...beneficiaryList(view.beneficiaries));
   if (view.entries.length > 0) parts.push(el("h2", {}, text("entry.list")));
-  if (view.isOwner) parts.push(el("p", {}, button(text("entry.add"), addEntry)));
+  if (view.isOwner) {
+    parts.push(el("div", { className: "actions entry-actions" }, button(text("entry.add"), addEntry), button(text("import.button"), chooseCsv)));
+  }
   if (view.entries.length === 0 && view.damagedCount === 0) {
     parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
   }
@@ -895,6 +899,7 @@ async function saveVault() {
   $("open-version").textContent = versionText();
   $("loss-accepted")?.remove(); // It spoke about this save.
   markChanged(false);
+  session.imported = undefined; // Its advice was to save.
   // A question such as "Lock and lose my changes" would stay on screen, and no longer be true.
   showVault();
   const { beneficiaries } = session.view;
@@ -1543,13 +1548,288 @@ function closePersonForm() {
   $("vault-screen").querySelector("h1").focus();
 }
 
+// ---------- import of a CSV file ----------
+
+/** The page of the user guide about CSV files. Written in every file for good, as the other links. */
+const CSV_GUIDE = "https://40tude.github.io/kinlight/prepare_csv.html";
+
+const IMPORT_ERRORS = {
+  csv_too_large: "import.too_large",
+  csv_not_utf8: "import.not_utf8",
+  csv_not_text: "import.not_text",
+  csv_unclosed_quote: "import.unclosed_quote",
+  csv_no_line: "import.no_line",
+};
+
+/** The fields a column can go to, with the key of their label. */
+const IMPORT_FIELDS = [
+  ["title", "import.field_title"], ["url", "entry.url"], ["login", "entry.login"], ["password", "entry.password"],
+  ["notes", "entry.notes"], ["procedure", "entry.procedure_label"],
+];
+
+/** The file being imported: its name, first two lines and the columns chosen. Undefined outside an import. */
+let csv;
+
+/** The texts that count something: the one for 1, then the one for the other numbers. */
+const COUNTED = {
+  lines: ["import.lines_one", "import.lines"],
+  toAdd: ["import.to_add_one", "import.to_add"],
+  leftOut: ["import.left_out_one", "import.left_out"],
+  who: ["import.who_one", "import.who"],
+  add: ["import.add_one", "import.add"],
+  added: ["import.added_one", "import.added"],
+  doneLeftOut: ["import.done_left_out_one", "import.done_left_out"],
+};
+
+const count = (kind, number) => text(COUNTED[kind][number === 1 ? 0 : 1], { count: number.toLocaleString("en-US") });
+
+/** The text of each reason why a line cannot be imported. */
+const LEFT_OUT = { too_many_values: "import.too_many_values", too_long: "import.too_long", no_title: "import.no_title" };
+
+const guideLink = () => el("p", {},
+  el("a", { href: CSV_GUIDE, target: "_blank", rel: "noopener noreferrer" }, text("import.how")));
+
+function chooseCsv() {
+  if (refusedForOpenForm()) return;
+  $("csv-file").click();
+}
+
+async function readCsv({ target }) {
+  const file = target.files[0];
+  target.value = ""; // Choosing the same file again must work.
+  if (!file || !session) return;
+  showSaveStatus(false, text("import.reading"));
+  let read;
+  try {
+    await limitsKnown;
+    // Refused before it is read: a huge file would freeze a phone.
+    if (file.size > limits.csvBytes) throw new Error("csv_too_large");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    read = await askEngine($("vault-screen"), "readCsv", bytes);
+  } catch ({ message, line }) {
+    if (!session) return;
+    const key = Object.hasOwn(IMPORT_ERRORS, message) ? IMPORT_ERRORS[message] : "vault.unexpected";
+    showSaveStatus(true, text(key, { line }), ...(key === "import.not_utf8" ? [guideLink()] : []));
+    return;
+  }
+  if (!session) return;
+  showSaveStatus(false);
+  csv = { name: file.name, ...read, columns: { noNamesLine: false, ...read.columns, extra: [] }, visibleTo: [] };
+  const top = el("h1", { tabIndex: -1 }, text("import.title"));
+  $("import-top").replaceChildren(top, button(text("vault.lock"), askToLock));
+  $("vault-screen").hidden = true;
+  $("import-screen").hidden = false;
+  showColumns();
+}
+
+function showImportStep(...parts) {
+  $("import-body").replaceChildren(...parts);
+  window.scrollTo(0, 0);
+  $("import-top").querySelector("h1").focus();
+}
+
+/** Leaves nothing of the CSV file in the page. */
+function clearImport() {
+  csv = undefined;
+  $("import-screen").hidden = true;
+  $("import-top").replaceChildren();
+  $("import-body").replaceChildren();
+}
+
+async function cancelImport() {
+  clearImport();
+  showVault();
+  $("vault-screen").querySelector("h1").focus();
+  try {
+    await (await engine)("closeCsv");
+  } catch {
+    // The engine stopped: its memory is already gone.
+  }
+}
+
+/** The first screen: which column goes to which field. */
+function showColumns() {
+  const { columns, first, second } = csv;
+  const sample = columns.noNamesLine ? first : second ?? [];
+  const nameOf = (index) => (!columns.noNamesLine && first[index]) || text("import.column", { number: index + 1 });
+  const value = (index, secret) => {
+    if (index === undefined) return "";
+    const found = sample[index] ?? "";
+    if (!found) return el("p", { className: "muted" }, `${text("import.first_value")} ${text("import.empty_value")}`);
+    return el("div", { className: "first-line" }, el("p", { className: "muted" }, text("import.first_value")),
+      secret ? passwordField(found) : el("p", { className: "value" }, found));
+  };
+
+  const fields = IMPORT_FIELDS.flatMap(([field, key]) => {
+    const select = el("select", { id: `import-${field}` },
+      el("option", { value: "" }, text("import.no_column")),
+      ...first.map((_, index) => el("option", { value: String(index) }, nameOf(index))));
+    select.value = columns[field] === undefined ? "" : String(columns[field]);
+    select.addEventListener("change", () => {
+      columns[field] = select.value === "" ? undefined : Number(select.value);
+      columns.extra = columns.extra.filter((index) => index !== columns[field]);
+      showColumns();
+      $(`import-${field}`).focus();
+    });
+    return [el("label", { htmlFor: select.id }, text(key)), select, value(columns[field], field === "password")];
+  });
+
+  const namesLine = el("input", { id: "import-names-line", type: "checkbox", checked: !columns.noNamesLine });
+  namesLine.addEventListener("change", () => {
+    columns.noNamesLine = !namesLine.checked;
+    showColumns();
+    $("import-names-line").focus();
+  });
+
+  const used = new Set(IMPORT_FIELDS.map(([field]) => columns[field]));
+  const others = first.map((_, index) => index).filter((index) => !used.has(index));
+  const otherBoxes = others.map((index) => {
+    const box = el("input", { type: "checkbox", checked: columns.extra.includes(index) });
+    box.addEventListener("change", () => {
+      columns.extra = columns.extra.filter((column) => column !== index).concat(box.checked ? index : []);
+      columns.extra.sort((a, b) => a - b);
+    });
+    return el("label", { className: "check" }, box, " ", el("span", {}, nameOf(index)));
+  });
+
+  const ready = columns.title !== undefined || columns.url !== undefined;
+  const preview = button(text("import.preview"), showPreview, "");
+  preview.disabled = !ready;
+  const status = el("p", { id: "import-status", className: "status muted" }, ready ? "" : text("import.preview_needs"));
+  status.setAttribute("role", "status");
+
+  showImportStep(
+    el("p", {}, text("import.file", { name: csv.name })), guideLink(),
+    el("label", { className: "check" }, namesLine, " ", el("span", {}, text("import.names_line"))),
+    el("p", {}, text("import.columns_intro")), ...fields,
+    ...(others.length ? [el("fieldset", {}, el("legend", {}, text("import.others")),
+      el("p", { className: "muted" }, text("import.others_hint")), ...otherBoxes)] : []),
+    status, el("div", { className: "actions" }, button(text("import.cancel"), cancelImport), preview));
+}
+
+/** The text of a line that cannot be imported. */
+function leftOutText({ line, reason, field, found, max }) {
+  const label = field && text(IMPORT_FIELDS.find(([name]) => name === field)[1]);
+  const values = { line, field: label, found: found.toLocaleString("en-US"), max: max.toLocaleString("en-US") };
+  return text(LEFT_OUT[reason], values);
+}
+
+/** One entry of the preview, its content built when it is opened: a password shown before is hidden again. */
+function previewRow(entry) {
+  const summary = [entry.title, entry.url, entry.login].filter(Boolean).join("  |  ");
+  const row = el("details", {}, el("summary", {}, summary));
+  row.addEventListener("toggle", () => {
+    while (row.children.length > 1) row.lastChild.remove();
+    if (row.open) row.append(...entryContent(entry));
+  });
+  return row;
+}
+
+/** The second screen: what the import would do. Nothing is added before "Add". */
+async function showPreview() {
+  let plan;
+  try {
+    plan = await askEngine($("import-screen"), "previewCsv", csv.columns);
+  } catch {
+    setStatus("import-status", text("vault.unexpected"), true);
+    return;
+  }
+  if (!csv) return;
+  const { beneficiaries } = session.view;
+  const { added, already, leftOut } = plan;
+  const list = (items) => el("ul", {}, ...items.map((item) => el("li", {}, item)));
+  const parts = [
+    el("h2", {}, text("import.preview_title")),
+    el("p", {}, count("lines", plan.linesRead), el("br", {}), count("toAdd", added.length), el("br", {}),
+      text(beneficiaries.length && already ? "import.already_seen" : "import.already", { count: already.toLocaleString("en-US") })),
+  ];
+  const twins = added.filter(({ hasTwin }) => hasTwin);
+  if (twins.length) parts.push(el("p", { className: "warning" }, text("import.twins")), list(twins.map(({ title }) => title)));
+  if (plan.columnsLeftOut.length) {
+    const names = plan.columnsLeftOut.map((index) =>
+      (!csv.columns.noNamesLine && csv.first[index]) || text("import.column", { number: index + 1 }));
+    parts.push(el("p", {}, text("import.columns_left_out", { names: names.join(", ") })));
+  }
+  if (leftOut.length) {
+    parts.push(el("p", { className: "warning" }, count("leftOut", leftOut.length)), list(leftOut.map(leftOutText)));
+  }
+
+  if (added.length) {
+    const rows = added.map((entry) => ({ name: searchable(entry.title), node: previewRow(entry) }));
+    const box = el("div", { className: "preview" }, ...rows.map(({ node }) => node));
+    parts.push(el("h3", {}, text("import.entries")));
+    if (rows.length >= ENTRY_SEARCH_FROM) {
+      parts.push(titleSearch("", (wanted) => {
+        for (const { name, node } of rows) node.hidden = !name.includes(wanted);
+      }));
+    }
+    parts.push(box);
+  }
+
+  const over = added.length > plan.freePlaces;
+  if (over) {
+    parts.push(el("p", { className: "error" },
+      text("import.over_limit", { count: added.length.toLocaleString("en-US"), free: plan.freePlaces })));
+  }
+
+  // Ticks only matter when there is an entry to give.
+  let choice;
+  if (beneficiaries.length && added.length + already > 0 && !over) {
+    const nobody = el("p", { className: "warning" }, text("import.who_nobody"));
+    const note = () => {
+      csv.visibleTo = choice.ticked();
+      nobody.hidden = csv.visibleTo.length > 0 || added.length === 0;
+    };
+    const legend = added.length ? count("who", added.length) : text("import.who_none_new");
+    choice = peopleChoice(legend, beneficiaries, csv.visibleTo, () => choice && note());
+    note();
+    parts.push(choice, el("p", { className: "muted" }, text("import.who_later")), nobody);
+  } else csv.visibleTo = [];
+
+  const add = button(added.length ? count("add", added.length) : text("import.finish"), () => addImported(plan), "");
+  add.disabled = over;
+  const status = el("p", { id: "import-status", className: "status" });
+  status.setAttribute("role", "status");
+  parts.push(el("p", {}, text("import.wrong")), status,
+    el("div", { className: "actions" }, button(text("import.back"), showColumns), button(text("import.cancel"), cancelImport), add));
+  showImportStep(...parts);
+}
+
+async function addImported({ linesRead, added, already, leftOut }) {
+  const { visibleTo } = csv;
+  setStatus("import-status", text("import.adding"));
+  try {
+    session.view = await askEngine($("import-screen"), "importCsv", { columns: csv.columns, visibleTo });
+  } catch {
+    setStatus("import-status", text("vault.unexpected"), true);
+    return;
+  }
+  clearImport();
+  const done = text("import.done", {
+    lines: count("lines", linesRead), added: count("added", added.length), already: already.toLocaleString("en-US"),
+  });
+  const parts = [el("p", {}, done)];
+  if (leftOut.length) parts.push(el("p", {}, count("doneLeftOut", leftOut.length)));
+  const twins = added.filter(({ hasTwin }) => hasTwin);
+  if (twins.length) {
+    parts.push(el("p", { className: "warning" }, text("import.twins")), el("ul", {}, ...twins.map(({ title }) => el("li", {}, title))));
+  }
+  parts.push(el("ol", {}, el("li", {}, text("import.then_save")), el("li", {}, text("import.then_delete"))));
+  // Stays until the next save, whatever else is said meanwhile.
+  session.imported = el("div", { id: "imported", className: "card save-status", tabIndex: -1 }, ...parts);
+  showVault();
+  if (added.length || (visibleTo.length && already)) markChanged();
+  session.imported.focus();
+  session.imported.scrollIntoView({ block: "center" });
+}
+
 // ---------- entries ----------
 
-function entryCard(entry) {
-  const card = el("details", { className: "card" }, el("summary", {}, entry.title));
-  card.dataset.id = entry.id;
+/** The fields of an entry that hold something, each under its label. */
+function entryContent(entry) {
+  const parts = [];
   const add = (key, value, content) => {
-    if (value.trim()) card.append(el("h3", {}, text(key)), content(value));
+    if (value.trim()) parts.push(el("h3", {}, text(key)), content(value));
   };
   const plain = (value) => el("p", { className: "value" }, value);
   add("entry.url", entry.url, plain);
@@ -1557,6 +1837,13 @@ function entryCard(entry) {
   add("entry.password", entry.password, passwordField);
   add("entry.procedure", entry.procedure, stepList);
   add("entry.notes", entry.notes, plain);
+  return parts;
+}
+
+function entryCard(entry) {
+  const card = el("details", { className: "card" }, el("summary", {}, entry.title));
+  card.dataset.id = entry.id;
+  card.append(...entryContent(entry));
   if (!session.view.isOwner) return card;
 
   card.append(...visibleTo(entry.visibleTo, (person, box) => changeVisibility(entry, person, box)));
@@ -1773,6 +2060,7 @@ for (const id of ["update-start", "unlock-other", "update-other"]) {
   $(id).addEventListener("click", () => $("update-file").click());
 }
 $("update-file").addEventListener("change", chooseOldFile);
+$("csv-file").addEventListener("change", readCsv);
 $("entry-form").addEventListener("submit", submitEntry);
 $("entry-url").addEventListener("change", checkAddress);
 clearOnceNamed($("entry-status"), text("entry.missing_title"), $("entry-title"));

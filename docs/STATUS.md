@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-26
-**Current phase:** V1 beta (last tag `v0.1.0-beta.1`), CSV import (F-45) to design, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 beta (last tag `v0.1.0-beta.1`), CSV import (F-45) coded, to try with real exports, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -84,7 +84,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-In the beta, before anything else: CSV import (F-45). Design first, then the test plan, then the code. Also listed
+In the beta, before anything else: try CSV import (F-45) by hand (H1 to H5 of `docs/open/csv_import.md`), with real
+exports made with fake accounts. It is coded but not released. Also listed
 for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
 0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
@@ -98,7 +99,7 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
 ## Decided on 2026-12-26, CSV import
 
-Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Engine coded, screens to do.
+Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Engine, screens and guide page coded, not released.
 
 - **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
 - "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
@@ -110,6 +111,8 @@ Full text, with examples, screens and rejected options: `docs/open/csv_import.md
   which also applies to the entries already there.
 - Above 999 entries, nothing is imported; a line too long, or without title and address, is left out and named.
 - After the import: save, then delete the CSV file.
+- Entries imported with nobody ticked block "Save" like any entry without a reader (V-03): kept so. Watch the beta
+  testers.
 - Automated tests for every rule, then from the feedback; never the real file of a user.
 
 ## Decided on 2026-12-26, decoders
@@ -228,11 +231,14 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-CSV import (F-45): choices made while coding the engine, to confirm (`docs/open/csv_import.md`). Then the screens in
-detail, the WASM bindings and the page.
+CSV import (F-45), in `docs/open/csv_import.md`:
+
+- Choices and texts added while coding, to confirm.
 
 ## Log
 
+- 2026-12-26: CSV import, screens and guide page "Prepare your CSV file" coded; `csv` added to two diagrams. Tried by
+  the page tests only.
 - 2026-12-26: Confirmed: a line held by several entries gives the ticked people one of them only.
 - 2026-12-26: CSV import engine coded in `kinlight-core` (`csv` crate added), 37 tests. Format, lints, tests and the
   Node.js decoder green on a PC. Not in the page yet.

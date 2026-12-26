@@ -14,8 +14,9 @@ How does an owner fill a vault from a CSV file (F-45), exported by a password ma
 
 ## Decision
 
-Decided on 2026-12-26. The engine is coded (`crates/kinlight-core/src/import.rs`, tests R in
-`crates/kinlight-core/tests/import.rs`); the WASM bindings, the screens and the user guide are not.
+Decided on 2026-12-26. Coded: the engine (`crates/kinlight-core/src/import.rs`, tests R in
+`crates/kinlight-core/tests/import.rs`), the screens (`web/`, tests P in `e2e/tests/import.spec.js`) and the page
+"Prepare your CSV file" of the user guide (`guide/prepare_csv.md`). Not released. The tests by hand (H) are left.
 
 ### Scope
 
@@ -194,7 +195,10 @@ unseen); every password shown.
 
 ### "Visible to"
 
-Example: Mary has two beneficiaries, Bob and Anna, and 243 entries arrive. A new entry is seen by nobody.
+Confirmed on 2026-12-26: with beneficiaries, a batch added with nobody ticked blocks "Save", as any entry without a
+reader does (V-03). The preview warns. Kept so, and watched with the beta testers. Rejected: everybody ticked at first
+(Bob would see passwords that Mary did not choose to give); "Add" disabled while nobody is ticked (no way to add first
+and share out later); saving entries without a reader (changes a rule of the whole vault).Example: Mary has two beneficiaries, Bob and Anna, and 243 entries arrive. A new entry is seen by nobody.
 
 ```text
 Who can see these 243 new entries?

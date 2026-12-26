@@ -34,6 +34,7 @@
 
 mod entry;
 mod error;
+mod import;
 mod invitation;
 mod limits;
 mod owner;
@@ -45,6 +46,8 @@ use wasm_bindgen::prelude::wasm_bindgen;
 pub use entry::Entry;
 #[doc(inline)]
 pub use error::Error;
+#[doc(inline)]
+pub use import::{Columns, CsvTable, ImportPlan, LeftOut, NewEntry};
 #[doc(inline)]
 pub use invitation::{Invitation, generate_passphrase};
 #[doc(inline)]

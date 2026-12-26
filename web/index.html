@@ -148,6 +148,13 @@
 
   <input id="update-file" type="file" accept=".html,.htm" hidden>
 
+  <!-- Shown instead of the vault while its owner imports a CSV file: the columns, then the preview. -->
+  <section id="import-screen" hidden>
+    <div id="import-top" class="card top"></div>
+    <div id="import-body" class="card"></div>
+  </section>
+  <input id="csv-file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+
   <!-- Shown instead of the vault while its owner adds or edits an entry. No spell check: some
        browsers send the text to a server. -->
   <section id="entry-screen" hidden>

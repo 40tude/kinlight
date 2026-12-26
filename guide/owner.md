@@ -120,6 +120,7 @@ You know how it works. Now make it yours, at your own pace.
 1. Delete the practice entry: press **Delete** on it.
 2. Add some of your passwords, procedures and notes: bank, phone, email, insurance, computer. To sort them, start their
    titles with the same word: "Bank - Savings", "Bank - Switzerland".
+   Already in a password manager or a spreadsheet? [Prepare your CSV file](prepare_csv.html), then import it.
 3. Invite one or two more people. At least 2 people in all; usually, 5 are enough.
 4. Press **Save**, then send the new file to your beneficiaries by email.
 

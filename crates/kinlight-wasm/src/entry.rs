@@ -114,6 +114,13 @@ impl Entry {
     }
 }
 
+impl Entry {
+    /// Wraps a content that has no identifier yet.
+    pub(crate) fn unsaved(content: kinlight_core::Entry) -> Self {
+        Self { id: None, content }
+    }
+}
+
 /// Copies the entries of the core, in the same order.
 pub(crate) fn copy_all<'a>(
     entries: impl Iterator<Item = (&'a EntryId, &'a kinlight_core::Entry)>,

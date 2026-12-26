@@ -9,7 +9,8 @@ use wasm_bindgen::JsValue;
 /// Why a call failed.
 ///
 /// JavaScript receives an `Error` whose `message` is [`code`](Self::code). The page turns this code
-/// into a text of its strings file. With `orphan_entries`, the error also has a `entryIds` array.
+/// into a text of its strings file. With `orphan_entries`, the error also has a `entryIds` array,
+/// with `csv_unclosed_quote` a `line` number.
 #[derive(Debug)]
 pub struct Error(kinlight_core::Error);
 
@@ -35,6 +36,11 @@ impl Error {
             (error.is_foreign_code(), "foreign_code"),
             (error.is_damaged_entries(), "damaged_entries"),
             (!error.orphan_entries().is_empty(), "orphan_entries"),
+            (error.is_csv_too_large(), "csv_too_large"),
+            (error.is_csv_not_utf8(), "csv_not_utf8"),
+            (error.is_csv_not_text(), "csv_not_text"),
+            (error.is_csv_unclosed_quote(), "csv_unclosed_quote"),
+            (error.is_csv_no_line(), "csv_no_line"),
         ];
         codes
             .into_iter()
@@ -75,6 +81,11 @@ impl From<Error> for JsValue {
         if !ids.is_empty() {
             let ids: Array = ids.into_iter().map(Self::from).collect();
             Reflect::set(&thrown, &"entryIds".into(), &ids)
+                .expect("a new error object accepts properties");
+        }
+        if let Some(line) = error.0.csv_line() {
+            let line = u32::try_from(line).unwrap_or(u32::MAX);
+            Reflect::set(&thrown, &"line".into(), &line.into())
                 .expect("a new error object accepts properties");
         }
         thrown.into()

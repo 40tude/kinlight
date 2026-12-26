@@ -8,10 +8,28 @@ function startEngine(wasm) {
   wasm_bindgen.initSync({ module: wasm });
   /** The vault opened by its owner, with the changes not saved yet. Freed by lock(). */
   let owner;
+  /** The CSV file being imported. Freed by closeCsv() and lock(). */
+  let csv;
+
+  function closeCsv() {
+    csv?.free();
+    csv = undefined;
+  }
 
   function lock() {
+    closeCsv();
     owner?.free();
     owner = undefined;
+  }
+
+  function planCsv({ noNamesLine, title, url, login, password, notes, procedure, extra }) {
+    const columns = new wasm_bindgen.Columns();
+    try {
+      columns.noNamesLine = noNamesLine;
+      Object.assign(columns, { title, url, login, password, notes, procedure });
+      columns.setExtra(new Uint32Array(extra));
+      return owner.planImport(csv, columns);
+    } finally { columns.free(); }
   }
 
   return {
@@ -19,8 +37,8 @@ function startEngine(wasm) {
     limits() {
       const limits = wasm_bindgen.limits();
       try {
-        const { entries, title, url, login, password, procedure, notes, firstName, lastName } = limits;
-        return { entries, title, url, login, password, procedure, notes, firstName, lastName };
+        const { entries, csvBytes, title, url, login, password, procedure, notes, firstName, lastName } = limits;
+        return { entries, csvBytes, title, url, login, password, procedure, notes, firstName, lastName };
       } finally { limits.free(); }
     },
 
@@ -83,6 +101,52 @@ function startEngine(wasm) {
     removeBeneficiary({ id, entries, heirs }) {
       owner.removeBeneficiary(id);
       for (const entry of entries) for (const heir of heirs) owner.setVisible(entry, heir, true);
+      return readOwner(owner);
+    },
+
+    /**
+     * Reads a CSV file and keeps it until closeCsv(). Returns its first two lines, which are the
+     * names of the columns and a sample, and the columns guessed from the names.
+     */
+    readCsv(bytes) {
+      closeCsv();
+      csv = new wasm_bindgen.CsvTable(bytes);
+      const columns = csv.guess();
+      try {
+        const { title, url, login, password, notes, procedure } = columns;
+        return { first: csv.row(0), second: csv.row(1), columns: { title, url, login, password, notes, procedure } };
+      } finally { columns.free(); }
+    },
+
+    closeCsv,
+
+    /** Says what an import of the opened CSV file would do. Changes nothing. */
+    previewCsv(columns) {
+      const plan = planCsv(columns);
+      try {
+        const added = plan.added().map((planned) => {
+          const { hasTwin } = planned;
+          const content = readEntry(planned.entry());
+          planned.free();
+          return { ...content, hasTwin };
+        });
+        const leftOut = plan.leftOut().map((left) => {
+          const { line, reason, field, found, max } = left;
+          left.free();
+          return { line, reason, field, found, max };
+        });
+        const { linesRead, already, freePlaces } = plan;
+        return { linesRead, already, freePlaces, added, leftOut, columnsLeftOut: [...plan.columnsLeftOut()] };
+      } finally { plan.free(); }
+    },
+
+    /**
+     * Adds what previewCsv showed, and lets the people of `visibleTo` see the whole file. Returns the
+     * new state of the vault.
+     */
+    importCsv({ columns, visibleTo }) {
+      owner.import(planCsv(columns), visibleTo); // Takes the plan: it must not be freed.
+      closeCsv();
       return readOwner(owner);
     },
 
@@ -219,8 +283,8 @@ if (typeof document === "undefined") {
         self.postMessage({ id: data.id, result: engine[data.operation](data.argument) });
       }
     } catch (error) {
-      // An error object would lose entryIds on its way to the page.
-      self.postMessage({ id: data.id, error: error.message, entryIds: error.entryIds });
+      // An error object would lose entryIds and line on its way to the page.
+      self.postMessage({ id: data.id, error: error.message, entryIds: error.entryIds, line: error.line });
     }
   };
 }

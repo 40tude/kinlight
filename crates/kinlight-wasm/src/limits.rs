@@ -9,6 +9,9 @@ use wasm_bindgen::prelude::wasm_bindgen;
 pub struct Limits {
     /// Most entries a vault can have.
     pub entries: usize,
+    /// Largest CSV file that is read, in bytes.
+    #[wasm_bindgen(js_name = csvBytes)]
+    pub csv_bytes: usize,
     /// Longest title of an entry.
     pub title: usize,
     /// Longest web address.
@@ -35,6 +38,7 @@ pub struct Limits {
 pub fn limits() -> Limits {
     Limits {
         entries: kinlight_core::MAX_ENTRIES,
+        csv_bytes: kinlight_core::MAX_CSV_BYTES,
         title: kinlight_core::MAX_TITLE_CHARS,
         url: kinlight_core::MAX_URL_CHARS,
         login: kinlight_core::MAX_LOGIN_CHARS,

@@ -228,6 +228,55 @@ const questions = svg(400, 260, "Two people with questions",
   ask(200, 76, 1.2), ask(188, 180, 0.7), ask(232, 144, 0.5),
 );
 
+// ---------- page about CSV files ----------
+
+/** A table: a sheet with a header and 3 columns of blank cells. (0, 0) is its middle. */
+const table = () => [
+  rect(-56, -68, 112, 136, C.white, 8, ` stroke="${C.blue}" stroke-width="5"`),
+  rect(-46, -58, 92, 16, C.yellow, 4),
+  ...[0, 1, 2, 3].flatMap((row) => [0, 1, 2].map((column) => rect(-46 + column * 32, -30 + row * 22, 28, 10, C.grey, 5))),
+].join("");
+
+const arrow = (x, y) => path(`M${x} ${y} h40`, "none", C.green, 10) + path(`M${x + 36} ${y - 18} L${x + 62} ${y} L${x + 36} ${y + 18} Z`, C.green);
+
+const table_in = svg(400, 260, "A table of accounts goes into the vault",
+  ...backdrop(400, 260),
+  group(106, 130, 1.1, table()),
+  arrow(184, 130),
+  group(312, 130, 1.55, file()),
+);
+
+const clear = svg(400, 260, "Anyone who opens the table can read it",
+  ...backdrop(400, 260),
+  group(286, 130, 1.25, table()),
+  group(100, 140, 0.92, person({ shirt: C.green, skin: C.skin2, hair: C.hair2, look: 1 })),
+  // What this stranger sees.
+  path("M150 84 L206 66 M154 104 L206 108 M150 124 L206 150", "none", "#b00020", 6, ' stroke-dasharray="1 14"'),
+);
+
+const check = svg(400, 260, "A person reads the preview before adding anything",
+  ...backdrop(400, 260),
+  group(84, 140, 0.9, person({ shirt: C.blue, look: 1 })),
+  rect(30, 218, 340, 16, C.hair2, 7),
+  rect(168, 40, 200, 160, C.blue, 12), rect(178, 50, 180, 140, C.paper, 6),
+  group(268, 120, 0.9, table()),
+  path("M150 218 H386 L378 204 H158 Z", C.grey),
+  // A magnifying glass.
+  circle(318, 140, 32, "none", ` stroke="${C.yellow}" stroke-width="10"`), path("M342 165 L372 196", "none", C.yellow, 14),
+  hand(166, 210),
+);
+
+const trash = svg(400, 260, "The table goes to the trash, and the trash is emptied",
+  ...backdrop(400, 260),
+  group(96, 120, 0.95, table()),
+  arrow(166, 130),
+  // The bin and its lid.
+  path("M262 96 H350 L338 214 H274 Z", C.coral),
+  rect(252, 80, 108, 14, C.blue, 6), rect(288, 66, 36, 14, "none", 5, ` stroke="${C.blue}" stroke-width="6"`),
+  path("M288 116 v76 M306 116 v76 M324 116 v76", "none", C.white, 6),
+  tick(352, 214),
+);
+
 const out = fileURLToPath(new URL("../../guide/images/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
-for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, save, later, devices, start, questions })) writeFileSync(`${out}${name}.svg`, content);
+for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, save, later, devices, start, questions, "table-in": table_in, clear, check, trash })) writeFileSync(`${out}${name}.svg`, content);
