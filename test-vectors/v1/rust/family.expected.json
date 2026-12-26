@@ -1,0 +1,110 @@
+{
+  "_warning": "FAKE DATA ONLY. These passphrases are public test values, never reuse them.",
+  "people": [
+    {
+      "entries": [
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Open the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\n",
+          "title": "Ledger wallet (HAN ONLY)",
+          "url": ""
+        },
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Shared entry: Bob AND Han must see it.",
+          "password": "Fake-Sun-Cookie-42",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "Microsoft account (SAMPLE)",
+          "url": "https://account.example"
+        },
+        {
+          "login": "",
+          "notes": "Marker word: ZEBRA-BOB.",
+          "password": "Fake-Cloud-Train-77",
+          "procedure": "",
+          "title": "Sample bank (BOB ONLY)",
+          "url": ""
+        }
+      ],
+      "firstName": "Mary",
+      "kind": "owner",
+      "lastName": "Poppins",
+      "passphrase": "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER"
+    },
+    {
+      "entries": [
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Shared entry: Bob AND Han must see it.",
+          "password": "Fake-Sun-Cookie-42",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "Microsoft account (SAMPLE)",
+          "url": "https://account.example"
+        },
+        {
+          "login": "",
+          "notes": "Marker word: ZEBRA-BOB.",
+          "password": "Fake-Cloud-Train-77",
+          "procedure": "",
+          "title": "Sample bank (BOB ONLY)",
+          "url": ""
+        }
+      ],
+      "firstName": "Bob",
+      "invitation": {
+        "code": "KL1-UT3F-XJ5E-GRXV-EN27-3J37-W3SZ-KPXG-SSRB-RQDN-5YL5-EJ73-4F3Y-WKQ7-CGWN-PWSL-J5I7",
+        "controlWords": [
+          "margin",
+          "oblige",
+          "flash",
+          "main"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Razowski",
+      "passphrase": "bicycle-cloud-toast-castle-giraffe-river"
+    },
+    {
+      "entries": [
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Open the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\n",
+          "title": "Ledger wallet (HAN ONLY)",
+          "url": ""
+        },
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Shared entry: Bob AND Han must see it.",
+          "password": "Fake-Sun-Cookie-42",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "Microsoft account (SAMPLE)",
+          "url": "https://account.example"
+        }
+      ],
+      "firstName": "Han",
+      "invitation": {
+        "code": "KL1-UT3F-XJ4O-3GVL-ICRM-XFMH-CTDU-PKON-SN7K-G2MU-AH5P-DH3X-DVQJ-EZEF-S74J-AVU3-6ABF",
+        "controlWords": [
+          "aisle",
+          "fun",
+          "mango",
+          "chimney"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Solo",
+      "passphrase": "SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW"
+    }
+  ],
+  "version": "20261216_112543",
+  "wrongPassphrases": [
+    "",
+    "BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER ",
+    "BICYCLE CLOUD TOAST CASTLE GIRAFFE RIVER",
+    "SAND-GUITAR-SNOW-FOREST-BANANA"
+  ]
+}

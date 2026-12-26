@@ -39,3 +39,5 @@ jobs:
         run: cargo install cargo-audit --locked --version "${{ steps.tool.outputs.version }}" --root ~/cargo-audit
       - name: Audit
         run: ~/cargo-audit/bin/cargo-audit audit
+      - name: Audit of the Rust decoder
+        run: ~/cargo-audit/bin/cargo-audit audit --file test-vectors/v1/rust/Cargo.lock

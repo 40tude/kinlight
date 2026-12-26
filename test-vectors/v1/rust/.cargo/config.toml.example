@@ -1,0 +1,6 @@
+# Optional. Copy to .cargo/config.toml (git-ignored) and adapt.
+# Useful on Windows when the folder lives in OneDrive: keep build output out of the synced folder.
+# Cargo reads this file only when it is run from this folder.
+
+[build]
+# target-dir = "C:/Users/<you>/git_dirs_NEVER_TOUCH/rust/030_kinlight/target/test-vectors/v1/rust"

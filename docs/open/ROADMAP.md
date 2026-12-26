@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : Beta: independent decoder in Rust done, the JavaScript one moved to its own folder.
 * 2026-12-26 : `beta.1`: the beta starts.
 * 2026-12-26 : Beta: Safari is tested during the beta, no longer before it.
 * 2026-12-26 : Beta: the freeze of the format moved to "Done so far (betas)".
@@ -79,6 +80,7 @@ Status: open
 | The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
+| A second independent decoder, in Rust; each decoder folder runs on its own | `docs/STATUS.md`, "Decided on 2026-12-26, decoders" |
 
 | # | Test done | Source |
 |---|---|---|
@@ -111,7 +113,6 @@ No feature left: see "Done so far (alphas)".
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 * Import from CSV (a password manager) (F-45)
-* In test-vectors/v1/rust, write a rust CLI see (test-vectors\v1\decode.mjs)
 * Create a roadmap page for the web site to let people know what "may" come next
 
 

@@ -45,7 +45,8 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             target
-          key: latest-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+            test-vectors/v1/rust/target
+          key: latest-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock', 'test-vectors/v1/rust/Cargo.lock') }}
           restore-keys: latest-${{ runner.os }}-${{ steps.rust.outputs.version }}-
       # One command per step: on Windows, a script goes on after a command that fails.
       - name: Format
@@ -55,7 +56,16 @@ jobs:
       - name: Rust tests
         run: cargo test --locked --workspace
       - name: Node.js decoder
-        run: node test-vectors/v1/decode.mjs
+        run: node test-vectors/v1/js/decode.mjs
+      - name: Rust decoder, format
+        working-directory: test-vectors/v1/rust
+        run: cargo fmt --check
+      - name: Rust decoder, lints
+        working-directory: test-vectors/v1/rust
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Rust decoder
+        working-directory: test-vectors/v1/rust
+        run: cargo run --locked
       - name: Blank page
         run: cargo run --locked -p xtask -- dist
       - name: Page with the sample vault
@@ -97,12 +107,16 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
             target
-          key: minimum-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+            test-vectors/v1/rust/target
+          key: minimum-${{ runner.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock', 'test-vectors/v1/rust/Cargo.lock') }}
           restore-keys: minimum-${{ runner.os }}-${{ steps.rust.outputs.version }}-
       - name: Rust tests
         run: cargo test --locked --workspace
       - name: Node.js decoder
-        run: node test-vectors/v1/decode.mjs
+        run: node test-vectors/v1/js/decode.mjs
+      - name: Rust decoder
+        working-directory: test-vectors/v1/rust
+        run: cargo run --locked
       - name: Blank page
         run: cargo run --locked -p xtask -- dist
       - name: Page with the sample vault

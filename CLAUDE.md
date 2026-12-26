@@ -73,6 +73,7 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
   RustCrypto crates (`argon2`, `aes-gcm`) + `hpke` (over X25519).
 - `crates/kinlight-wasm`: wasm-bindgen wrapper used by the browser UI.
 - `crates/kinlight-cli`: native independent decoder built from the same core.
+- `test-vectors/v1/js` and `test-vectors/v1/rust`: decoders that share no code with the core, written from the format.
 - `web/`: UI in plain HTML/CSS/JS (no framework). `xtask` inlines the WASM (base64) and
   the vault into **one** HTML file.
 - Versioning: milestones are git tags (`proto-v-1`, `proto-v0`, then `v0.1.0-alpha.8`, `v0.1.0-beta.1`, `v0.1.0`…, see
@@ -124,14 +125,15 @@ outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-1
 
 ## Commands
 
-Before each commit, `fmt`, `clippy`, `test` and `decode.mjs` must succeed. The CI runs them too.
+Before each commit, `fmt`, `clippy`, `test` and `js/decode.mjs` must succeed. The CI runs them too.
 
 ```powershell
 cargo build --workspace
 cargo fmt --check
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
-node test-vectors/v1/decode.mjs                                # independent decoder
+node test-vectors/v1/js/decode.mjs                             # independent decoder, Node.js
+cd test-vectors/v1/rust; cargo run; cd ../../..                # independent decoder, Rust
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 cargo run -p xtask -- dist test-vectors/v1/family.vault.json   # one HTML file, path printed
 cargo run -p xtask -- dist                                     # kinlight_creator.html, creates a vault

@@ -1,7 +1,10 @@
 // Rust guideline compliant 2026-11-30
 //! Writes the sample vault of `test-vectors/v1`. FAKE DATA ONLY.
 //!
-//! Keys and salt are random, so each run replaces both files. Run it again only when the format
+//! The same files are written in the folder itself, for the tests of Kinlight, and in the folder of
+//! each independent decoder (`js`, `rust`), which must run on its own.
+//!
+//! Keys and salt are random, so each run replaces every file. Run it again only when the format
 //! changes: the committed files prove that today's code still reads yesterday's vaults.
 //!
 //! ```powershell
@@ -14,6 +17,9 @@ use std::{env, fs};
 
 use kinlight_core::{Entry, OwnerVault, Passphrase, PersonName};
 use serde_json::{Value, json};
+
+/// The word list of the format, the same file as the one built into the core.
+const WORDS: &str = include_str!("../src/bip39_english.txt");
 
 const OWNER: &str = "CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER";
 /// Lowercase, as a person may type it.
@@ -101,10 +107,17 @@ fn main() -> Result<(), Box<dyn Error>> {
         ],
     });
 
-    fs::write(folder.join("family.vault.json"), vault.to_json() + "\n")?;
-    fs::write(
-        folder.join("family.expected.json"),
-        serde_json::to_string_pretty(&expected)? + "\n",
-    )?;
+    let vault = vault.to_json() + "\n";
+    let expected = serde_json::to_string_pretty(&expected)? + "\n";
+    // `None` is the folder itself. Each decoder also needs the word list, for the control words.
+    for decoder in [None, Some("js"), Some("rust")] {
+        let target = decoder.map_or_else(|| folder.clone(), |name| folder.join(name));
+        fs::create_dir_all(&target)?;
+        fs::write(target.join("family.vault.json"), &vault)?;
+        fs::write(target.join("family.expected.json"), &expected)?;
+        if decoder.is_some() {
+            fs::write(target.join("bip39_english.txt"), WORDS)?;
+        }
+    }
     Ok(())
 }

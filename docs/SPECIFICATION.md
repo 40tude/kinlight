@@ -54,7 +54,7 @@ Kinlight fits in **one single, self-contained, encrypted HTML file**: the data l
 
 **Next steps**
 
-1. V1 in progress (tracking: docs/STATUS.md in the repository). Done: Rust core (kinlight-core) and command-line decoder (kinlight-cli). Next: kinlight-wasm.
+1. V1 in progress (tracking: docs/STATUS.md in the repository). Done: Rust core (kinlight-core), command-line decoder (kinlight-cli) and WebAssembly bindings (kinlight-wasm).
 2. Measure the opening time in the browser on an entry-level phone, before the web interface: a prerequisite, because the Argon2id parameters are frozen (S-01).
 3. Web interface in US English, texts in a single file (F-44), invitation screens included.
 4. Test the invitation procedure (section 4.10) with real people: a spouse with no technical skills, in person; an elderly person at a distance, guided by phone. Also check the imposed passphrase (S-04) and the distinction from the control words (I-09).
@@ -444,7 +444,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 - L-02 (M) The file depends on no network, no external library, no service. Done in V0.
 - L-03 (S) A printable entry "How to open this vault if the file no longer works", describing the format for a future computer scientist.
 - L-04 (C) Paper printout readable without any tool for the vital secrets.
-- L-05 (M) An independent decoder, written from the specification alone and sharing no code with the page, reads the file. V0: tools/decrypt.mjs (Node.js, about sixty lines), successfully tested on December 16, 2026. Any language with Argon2id and AES-GCM can do the same.
+- L-05 (M) An independent decoder, written from the specification alone and sharing no code with the page, reads the file. V0: tools/decrypt.mjs (Node.js, about sixty lines), successfully tested on December 16, 2026. V1: two decoders, in JavaScript (test-vectors/v1/js) and in Rust (test-vectors/v1/rust), run by the CI. Any language with Argon2id and AES-GCM can do the same.
 - L-06 (M) Project autonomy: no dependency on a third-party tool that might disappear (StatiCrypt ruled out after V(-1)); only standard libraries, copied into the project with their license.
 
 **Beneficiary ergonomics**

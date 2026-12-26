@@ -7,7 +7,7 @@ pkg/
 
 # Local machine config
 .env
-.cargo/config.toml
+**/.cargo/config.toml
 .claude/settings.local.json
 
 # NEVER commit saved vaults (coffre_demo.html stays tracked)

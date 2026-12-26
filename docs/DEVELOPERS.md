@@ -11,6 +11,7 @@ This guide is for a developer who discovers the project. It assumes that you can
   - [See it in a browser](#see-it-in-a-browser)
   - [Create a vault](#create-a-vault)
   - [Build the command-line decoder](#build-the-command-line-decoder)
+  - [The independent decoders](#the-independent-decoders)
 - [The words used in the code](#the-words-used-in-the-code)
 - [How a vault works](#how-a-vault-works)
   - [How a beneficiary is added](#how-a-beneficiary-is-added)
@@ -68,7 +69,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
-| `test-vectors` | Sample vault with fake data, and a Node.js decoder | Working |
+| `test-vectors` | Sample vault with fake data, and independent decoders in JavaScript and Rust | Working |
 | `e2e` | Tests of the page in real browsers | Four scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
@@ -79,7 +80,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 You need:
 
 - Rust 1.89 or later, installed with [rustup](https://rustup.rs).
-- Node.js 24.7 or later, only for the independent decoder and the tests of the page.
+- Node.js 24.7 or later, only for the JavaScript decoder and the tests of the page.
 
 The commands below are for PowerShell. They also work in other shells.
 
@@ -128,7 +129,7 @@ Without a vault, the same command builds a blank page, `kinlight_creator.html`:
 cargo run -p xtask -- dist
 ```
 
-Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Mary_POPPINS_20261216_112543.html`. The name of the owner is in the file name and in the file, where the first screen reads it. No other name is readable. The new file opens in the browser, in the command-line decoder and in the Node.js decoder.
+Open it in a browser: it offers to create a vault, then saves it as a new file, such as `kinlight_vault_Mary_POPPINS_20261216_112543.html`. The name of the owner is in the file name and in the file, where the first screen reads it. No other name is readable. The new file opens in the browser, in the command-line decoder and in the independent decoders.
 
 ### Build the command-line decoder
 
@@ -139,6 +140,17 @@ cargo build --release -p kinlight-cli
 ```
 
 It prints passwords in clear on the screen: with a real vault, do not redirect the output to a file. If an entry is damaged, the others are still shown, with a warning. The exit code is 0 when the vault opens, 1 when it does not, and 2 when the command line is wrong.
+
+### The independent decoders
+
+`kinlight-cli` is built from the same core as the page. Two other decoders share no code with it: they were written from [FORMAT-v1.md](FORMAT-v1.md) only, and show that a vault can be opened without Kinlight.
+
+| Folder | Language | How to run it |
+|---|---|---|
+| `test-vectors/v1/js` | JavaScript, Node.js modules only | [README](../test-vectors/v1/js/README.md) |
+| `test-vectors/v1/rust` | Rust, HPKE written by hand | [README](../test-vectors/v1/rust/README.md) |
+
+The Rust one is a project of its own, outside the workspace: `cargo test --workspace`, `clippy` and `fmt` run at the root do not see it. Run `cargo` from its folder. If the repository is in OneDrive, copy its `.cargo/config.toml.example` too: Cargo reads a `.cargo/config.toml` according to the folder where it is run.
 
 ## The words used in the code
 
@@ -343,7 +355,7 @@ AES-256-GCM also detects changes. If one bit of an entry is modified, or if an e
 - **The secret is the passphrase, not the method.** The code and the format are public. A hacker who knows everything about Kinlight still has to find the 6 words.
 - **Nobody chooses a weak passphrase.** The page draws the 6 words at random.
 - **Nothing leaves the device.** There is no server to attack, and a rule in `index.html` forbids the page to use the network.
-- **It can be checked.** The tests compare our calls with published examples of Argon2id, AES-256-GCM and the X25519 key pair. A Node.js decoder that shares no code with the Rust crates opens the same sample vault.
+- **It can be checked.** The tests compare our calls with published examples of Argon2id, AES-256-GCM and the X25519 key pair. Two decoders that share no code with the Rust crates, in JavaScript and in Rust, open the same sample vault.
 
 What is missing, to say as clearly as the rest: **nobody independent has audited Kinlight yet**. A review comes after `0.1.0` and does not block it. About its libraries, [NCC Group reviewed](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/) an earlier version of `aes-gcm` in 2020, and Cloudflare reviewed version 0.8 of `hpke`, which [has had no formal audit](https://github.com/rozbb/rust-hpke). We use later versions of both.
 
@@ -540,7 +552,8 @@ There are two families of tests:
 | `cargo test -p kinlight-cli` | The command-line decoder, run on the sample vault |
 | `cargo test -p kinlight-wasm` | The classes given to JavaScript, run natively |
 | `cargo test -p xtask` | The assembly of the HTML file |
-| `node test-vectors/v1/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
+| `node test-vectors/v1/js/decode.mjs` | A decoder that shares no code with the Rust crates agrees with them |
+| `cargo run`, from `test-vectors/v1/rust` | The same, for a decoder in Rust that is a project of its own |
 
 To run one test, add part of its name: `cargo test -p kinlight-core --test vault removed`.
 
@@ -550,7 +563,7 @@ Before each commit, these four commands must succeed:
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-node test-vectors/v1/decode.mjs
+node test-vectors/v1/js/decode.mjs
 ```
 
 ### The page
@@ -618,8 +631,8 @@ Two workflows in `.github/workflows` check the code. They run on a push to `main
 
 | Workflow | What it does |
 |---|---|
-| `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, the decoder and both builds with the minimum versions |
-| `audit.yml` | `cargo audit`: known flaws in the dependencies. It also runs once a week |
+| `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, the Rust decoder (format, lints, run), then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, both decoders and both builds with the minimum versions |
+| `audit.yml` | `cargo audit`: known flaws in the dependencies, of the workspace and of the Rust decoder. It also runs once a week |
 
 A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token, except for `release.yml` (see "Releases"). The reasons are in `docs/archive/decisions.md`, "CI".
 
@@ -627,11 +640,15 @@ The minimum versions are written in three places, to change together: "Get start
 
 ### When a sample vault test fails
 
-It means that the file format changed, and that vaults already saved may no longer open. This is almost always a bug to fix in the code. If the change is intended, update `docs/FORMAT-v1.md` and the Node.js decoder, then create a new sample:
+It means that the file format changed, and that vaults already saved may no longer open. This is almost always a bug to fix in the code. If the change is intended, update `docs/FORMAT-v1.md` and both independent decoders, then create a new sample:
 
 ```powershell
 cargo run -p kinlight-core --example make_test_vectors -- test-vectors/v1
 ```
+
+One run writes the same sample in three places: `v1/` for the tests of Kinlight, `v1/js/` and `v1/rust/`
+so that each decoder runs on its own. A new format gets its own folder, such as `test-vectors/v2/`: `v1/`
+is then frozen, and the CI runs the decoders of the current format only.
 
 From release `0.1.0`, the `kinlight-v1` format must not change any more (see "Versioning").
 
@@ -831,7 +848,7 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 2. `crates/kinlight-wasm/src/entry.rs`: add its getter and setter.
 3. `web/engine.js`: add it to the list of fields in `putEntry`, and to `readEntry`. **A field forgotten here is erased when the owner edits an entry in the page.**
 4. `web`: add it to `ENTRY_FIELDS` and `entryCard` in `app.js`, to the form in `index.html`, and its label to `strings.en-US.json`.
-5. Update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the Node.js decoder if it has to know the field, the example that creates the sample vault, and the tests.
+5. Update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the two decoders of `test-vectors` if they have to know the field, the example that creates the sample vault, and the tests.
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`, then an operation in `web/engine.js` that calls it, and in `app.js` the screen that sends the request with `askEngine`.
 

@@ -1,8 +1,8 @@
 // Independent kinlight-v1 decoder, written from docs/FORMAT-v1.md only. It shares no code with
 // the Rust crates and uses nothing but the modules built into Node.js (24.7 or later, for Argon2).
 //
-//   node test-vectors/v1/decode.mjs                  checks the sample vault
-//   node test-vectors/v1/decode.mjs <vault file>     decrypts a vault (HTML or JSON), passphrase asked on stdin
+//   node test-vectors/v1/js/decode.mjs                checks the sample vault
+//   node test-vectors/v1/js/decode.mjs <vault file>  decrypts a vault (HTML or JSON), passphrase asked on stdin
 import assert from "node:assert/strict";
 import * as crypto from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -141,7 +141,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 function checkSample() {
   const vault = readJson(here("family.vault.json"));
   const expected = readJson(here("family.expected.json"));
-  const list = readFileSync(here("../../crates/kinlight-core/src/bip39_english.txt"), "utf8").trim().split(/\r?\n/);
+  const list = readFileSync(here("bip39_english.txt"), "utf8").trim().split(/\r?\n/);
   const byTitle = (a, b) => (a.title < b.title ? -1 : 1);
   for (const { passphrase, invitation: invited, ...view } of expected.people) {
     const opened = openVault(vault, passphrase);

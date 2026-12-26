@@ -1,0 +1,25 @@
+[package]
+name = "kinlight-decode"
+description = "Independent kinlight-v1 decoder, written from docs/FORMAT-v1.md only"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+# Empty on purpose: this folder is a project of its own, outside the workspace of the repository.
+[workspace]
+
+[dependencies]
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc"] }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc"] }
+base64ct = { version = "1.8.3", default-features = false, features = ["alloc"] }
+hmac = "0.13.0"
+rpassword = "7.5.5"
+serde_json = "1.0.145"
+sha2 = { version = "0.11.0", default-features = false }
+x25519-dalek = { version = "3.0.0", default-features = false }
+
+# Argon2id with 64 MiB takes several seconds per call when unoptimized.
+[profile.dev.package."*"]
+opt-level = 3

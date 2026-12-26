@@ -20,8 +20,8 @@ update it (and commit) at the end.
 - `kinlight-core`: key derivation, entry encryption, one slot per person, JSON container,
   owner edits, passphrase generator, invitation code and 4 control words. 60 tests, clippy clean.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
-- `test-vectors/v1`: sample vault, expected content, and a Node.js decoder that shares no code
-  with the Rust crates.
+- `test-vectors/v1`: sample vault, expected content, and two decoders that share no code with the Rust
+  crates, in JavaScript (`js/`) and in Rust (`rust/`, a project of its own, HPKE by hand).
 - `kinlight-cli`: `kinlight <FILE>` opens an HTML or JSON vault, asks for the passphrase without
   showing it, and prints what this person can see. Tested on `test-vectors/v1`. The hidden input
   itself has no automated test.
@@ -92,6 +92,32 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
    later), 14 (an owner alone with the user guide).
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-26, decoders
+
+Coded the same day.
+
+- **One folder per language.** `test-vectors/v1/decode.mjs` moves to `test-vectors/v1/js/`. It is moved, not copied.
+- **The sample is written in three places by the generator**, in one run: `v1/` (tests of Kinlight), `v1/js/` and
+  `v1/rust/`. Each decoder folder is self-contained. Nothing is copied by hand.
+- **The CI tests the decoders of the current format only.** When `v2` arrives, `v1/` is frozen and the CI moves to
+  `v2`. That the application still opens old files is checked by its own tests (witness vault of `0.1.0`).
+- **`cargo audit` also reads the `Cargo.lock` of the Rust decoder**: it opens real vaults with a real passphrase.
+- **The Rust decoder is self-contained.** Someone who copies only `test-vectors/v1/rust/` can run it and check the
+  sample vault. The folder holds its code, its Cargo files and its own copies of `family.vault.json`,
+  `family.expected.json` and `bip39_english.txt`. Rejected: shared data read from the parent folders (the folder alone
+  could not check anything); only the word list copied (the check of the sample would still need the parent folder).
+  Accepted cost: the copies must stay identical to the originals.
+- **HPKE is written by hand in the Rust decoder**, as in `decode.mjs`, following section 4 of `docs/FORMAT-v1.md`.
+  Argon2id, AES-256-GCM, X25519, SHA-256 and HMAC come from established libraries. Rejected: the `hpke` crate (the
+  one of the core, so a shared misuse would go unseen, and the steps would not show); other libraries than the core
+  for every primitive (more dependencies, sometimes a C compiler). The rule "no homemade crypto" is about the product.
+- **The Rust decoder hides the passphrase while it is typed** (`rpassword`, as `kinlight-cli`). Rejected: visible input
+  as in `decode.mjs` (the 6 words would stay on screen). `decode.mjs` does not change.
+- **`test-vectors/v1/rust/` and `test-vectors/v1/js/` each have a short README** that says how to run the decoder.
+  `test-vectors/README.md` is updated to match.
+- **A new format gets its own folder** (`test-vectors/v2/`), with its own samples and decoders.
+- **The CI runs both decoders**, JavaScript and Rust.
 
 ## Decisions
 
@@ -186,6 +212,8 @@ None.
 
 ## Log
 
+- 2026-12-26: Rust decoder written in `test-vectors/v1/rust/`, `decode.mjs` moved to `v1/js/`, generator, CI and
+  docs adapted. Format, lints, tests and both decoders green on a PC; CI not run yet. No tag.
 - 2026-12-26: Tag `v0.1.0-beta.1`: first beta. Message without scripts, user guide (home page, folder for the messages, few beneficiaries), screenshots retaken. Decisions moved to the archive.
 - 2026-12-26: Decided: Safari no longer blocks the beta. Tests 10 to 12 succeeded without help.
 - 2026-12-26: Decided: no field added before the freeze, a witness vault kept at `0.1.0`; the advice is 2 to 5 beneficiaries. User guide: keep few beneficiaries, one folder for the messages (beneficiary page checked on one A4 sheet).

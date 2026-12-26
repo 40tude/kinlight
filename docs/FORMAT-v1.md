@@ -1,6 +1,6 @@
 # Kinlight vault file format: `kinlight-v1`
 
-This page is enough to write a decoder without any Kinlight code. `test-vectors/v1/decode.mjs` is such a decoder, about 150 lines long, and `test-vectors/v1/` holds a sample vault with fake data.
+This page is enough to write a decoder without any Kinlight code. `test-vectors/v1/` holds two such decoders, in JavaScript (`js/`) and in Rust (`rust/`), each with a sample vault with fake data.
 
 The format is not frozen until release `0.1.0` (see `docs/DEVELOPERS.md`, "Versioning"). From then on, what this page describes does not change under the name `kinlight-v1`: fields may be added, none is removed, and another algorithm or structure takes a new name. The Argon2id parameters are read from the file, within the bounds below.
 

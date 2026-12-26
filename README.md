@@ -48,7 +48,7 @@ names them after each save. Until they receive it, they see the old content.
 | Invite, edit and remove beneficiaries | Tries by hand on Safari |
 | Lists and search for many entries and people | Independent security audit |
 | Update an old vault to a newer page | |
-| Command-line and Node.js decoders | |
+| Command-line, Node.js and standalone Rust decoders | |
 | Download the file, with its checksum, from a release | |
 
 The order of what comes next is in the [roadmap](docs/open/ROADMAP.md).
@@ -88,11 +88,12 @@ Start with the [developer guide](docs/DEVELOPERS.md).
 
 ```powershell
 cargo test --workspace
-node test-vectors/v1/decode.mjs
+node test-vectors/v1/js/decode.mjs
 cargo run -p kinlight-cli -- test-vectors/v1/family.vault.json
 ```
 
-The decoder needs Node.js 24.7 or later. The tests of the page, in real browsers, are explained in
+The JavaScript decoder needs Node.js 24.7 or later. A second one, in Rust, is in
+[test-vectors/v1/rust](test-vectors/v1/rust/README.md). The tests of the page, in real browsers, are explained in
 [e2e/README.md](e2e/README.md).
 
 On Windows with the repo inside OneDrive, copy `.cargo/config.toml.example` to
@@ -110,7 +111,7 @@ web/                   browser UI source (plain HTML/CSS/JS)
 e2e/                   tests of the page in real browsers (Playwright)
 guide/                 user guide, a Jekyll site
 docs/                  specification, file format, developer guide, status
-test-vectors/          sample vault and Node.js decoder (fake data only)
+test-vectors/          sample vault and independent decoders, JavaScript and Rust (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 ```
 
