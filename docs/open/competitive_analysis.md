@@ -40,7 +40,7 @@ State: `v0.1.0-alpha.14`, fake data only.
 | What | Limit | Advised |
 |---|---|---|
 | Entries | 999 | No advice given |
-| Beneficiaries | 999, warning above 10 | A few: "at least 2 people in all; usually, 5 are enough" in the guide, 3 to 5 in `docs/WHY_TRUST.md` |
+| Beneficiaries | 999, warning above 10 | A few: "at least 2 people in all; usually, 5 are enough" in the guide, 2 to 5 in `docs/WHY_TRUST.md` |
 | Notes, per entry | 10,000 characters | |
 | Procedure, per entry | 10,000 characters | |
 

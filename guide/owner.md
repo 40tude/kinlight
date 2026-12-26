@@ -109,6 +109,8 @@ Open the new file once, then delete the old ones. Keep a copy on a USB stick.
 
 **Tell the people you trust who else has your file.**
 
+**Keep few beneficiaries**, 2 to 5. Send them the file by email: they only have to keep your messages in one folder.
+
 ## What's next
 
 <img class="art" src="images/art/list.svg" alt="">

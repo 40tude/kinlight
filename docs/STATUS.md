@@ -103,6 +103,67 @@ Confirms points 8 and 9 of "update a vault to a newer page" (2026-12-22). Exampl
 - The format revision grows with each added field. An older page refuses to update a vault of a higher revision,
   because it would drop the field without saying so.
 
+## Decided on 2026-12-26 (no retype button on the guest screen)
+
+Closes the question of 2026-12-17. Example: Bob types one wrong word that is also in the word list, so Mary sees
+other control words. Mary's screen "The words are different" tells what to ask: check the 6 words on paper, press
+"Prove my identity", type them again, compare once more.
+
+- The current screens are kept: they work well.
+- Rejected: the advice back on Bob's screen (more to read for everybody, for a rare case).
+
+## Decided on 2026-12-26 (the core of the format is frozen at `0.1.0`)
+
+Example: Mary creates her vault with `0.1.0`. Fifteen years later Bob has this file, his 6 words and
+`docs/FORMAT-v1.md`: that must be enough to write a reader.
+
+- At `0.1.0`, the algorithms, the structure of the container, the word list, the invitation code and the control
+  words are frozen under the name `kinlight-v1`. Changing one of them gives a new name, `kinlight-v2`.
+- Every later version of Kinlight keeps reading `kinlight-v1`.
+- The strength of Argon2id is not frozen: it is written in each file. A later version may create stronger vaults; an
+  existing vault keeps its own, because changing it would mean inviting everybody again.
+- Rejected: freezing only "newer versions read older files" (a reader written from the documentation would break);
+  several algorithms to choose from (unused code, a forger could impose the weakest); protection against quantum
+  computers now (an invitation code of about 2,000 characters instead of 64).
+
+## Decided on 2026-12-26 (independent review after `0.1.0`)
+
+Example: after the release, a review finds a design flaw and the format becomes `kinlight-v2`.
+
+- The independent review of the cryptography and of the page comes after `0.1.0` and does not block it. The author
+  cannot pay for one: the risk is accepted. This closes the question of spec S-09. It stays a criterion of `1.0.0`.
+- A new version of Kinlight would be published and the owners would update their vault. Limits, known:
+  - Nobody is told: the file never calls the network. The owner learns it by "Is there a newer version of
+    Kinlight?", under the first screen, when online. The same holds for a bug of the engine.
+  - Copies made before keep the flaw. They have to be deleted, and a stolen copy is out of reach.
+  - If the new version changes how the 6 words become a key, the owner has to invite everybody again.
+
+## Decided on 2026-12-26 (no field added before the freeze)
+
+Example: Mary has 40 entries in `0.1.0`. "Start here", criticality, 2FA, other types of entries, dependencies,
+attachments and access by two people all come later as added fields or blocks.
+
+- The format gets no new field before `0.1.0`. Each one comes with its screen.
+- At `0.1.0`, a witness vault (fake data) is kept and never changed again. A test checks that every later version
+  opens it.
+- Rejected: adding the likely fields now (designed without screens, kept for ever); turning the procedure into a
+  list of steps now (code for a feature not designed yet).
+
+## Decided on 2026-12-26 (how many beneficiaries)
+
+The advice is "2 to 5" everywhere (was "3 to 5" in places): at least 2 people, and 5 are usually enough. The warning
+above 10 does not change.
+
+## Decided on 2026-12-26 (Safari no longer blocks the beta)
+
+Changes the criteria of the beta (2026-12-17). Example: no Mac is at hand, and everything else is ready.
+
+- Safari on macOS is no longer a condition to enter the beta. It is a test of the beta (tests 1 and 2 of the
+  roadmap), to pass before `0.1.0`. A tester on a Mac is told that Safari is not tried.
+- The other criteria are met: the three tries with relatives succeeded without help (tests 10 to 12), remove and
+  rename, Firefox, the user guide, the format ready to be frozen. Next: `v0.1.0-beta.1`.
+- Rejected: waiting for a Mac (the beta would wait for a device).
+
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -175,18 +236,24 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Backlog
 
+- User guide, good practice (written on 2026-12-26): few beneficiaries; send the vault by email; a
+  beneficiary files these messages in a folder, without having to read or open them. Keep it simple (decided on
+  2026-12-26): one folder per owner, every message about the vault goes there; only if room is needed, delete them all
+  but the latest. Rejected: delete the previous one at each new file (one more thing to think about).
 - Complete user guide for `0.1.0` (#3), after the tests with people.
 - Test on Safari (macOS), including the icon in the tab, on the vault file and the user guide (an older Safari may not
   show an SVG icon). Firefox on a computer tried on 2026-12-23.
 
 ## Open decisions
 
-- Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-- What freezing the format at `0.1.0` covers: the cryptography and the container, and what must be in the format before
-  the freeze. Adding fields later is settled (2026-12-26).
+None.
 
 ## Log
 
+- 2026-12-26: Decided: Safari no longer blocks the beta. Tests 10 to 12 succeeded without help.
+- 2026-12-26: Decided: no field added before the freeze, a witness vault kept at `0.1.0`; the advice is 2 to 5 beneficiaries. User guide: keep few beneficiaries, one folder for the messages (beneficiary page checked on one A4 sheet).
+- 2026-12-26: Decided: the core of `kinlight-v1` is frozen at `0.1.0`; the independent review comes after and does not block it.
+- 2026-12-26: Guest screen without "Type my passphrase again": the current screens are kept, question closed.
 - 2026-12-26: Confirmed that fields may be added after the freeze of the format. Stale lines of this file, of the roadmap and of `beta_readiness.md` fixed.
 - 2026-12-26: The message shown when scripts do not run now starts with "Kinlight". The user guide says what Kinlight is at the top of its home page. No tag.
 - 2026-12-26: Beta tests split into one line per test in the roadmap: 3 to 12 and 16 to 18 done. Left: 1 and 2 (Safari on a Mac), 13 to 15.

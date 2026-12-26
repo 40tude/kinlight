@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : Safari on macOS no longer blocks the beta, see `docs/STATUS.md`.
 * 2026-12-26 : Checklist of the format: unknown fields are settled, a later field is not a blocker.
 * 2026-12-23 : "Save the file again" coded, see `docs/STATUS.md`.
 * 2026-12-23 : Decision 4 closed: no ticking of the steps and no private note of a beneficiary (F-21, F-30, F-31).
@@ -107,7 +108,7 @@ reviewed by reading its code, not by running it.
 | Rename and remove | Met | Keep |
 | Replace a lost passphrase | Dropped on 2026-12-20 | Removed from `STATUS.md` |
 | Tickable procedures | Dropped on 2026-12-23 | Removed from `STATUS.md` |
-| Firefox and Safari on macOS | Firefox on a computer met (2026-12-23), Safari not | Keep. Safari needs access to a Mac |
+| Firefox and Safari on macOS | Firefox on a computer met (2026-12-23), Safari not | Safari is tested during the beta (decided on 2026-12-26) |
 | User guide (#3) | Not met | Keep, after the vocabulary |
 | Format ready to be frozen | Not met, and not defined | Modify: frozen at the release `0.1.0` (decided on 2026-12-21), see the checklist below |
 

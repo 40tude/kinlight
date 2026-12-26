@@ -3,6 +3,7 @@
 Status: open
 
 ## History
+* 2026-12-26 : The independent audit comes after `0.1.0`, not before a public launch.
 * 2026-12-18 : Aligned with docs/README.md (Status line, history order, template).
 * 2026-12-17 : Initial document
 
@@ -29,4 +30,4 @@ No website can "grade" a crypto app automatically. Here's what exists, by cost:
 
 Suggested order: 
 * set up the free tools now, 
-* then apply to NLnet before a public launch.
+* then apply to NLnet. This comes after `0.1.0` and does not block it (decided on 2026-12-26).

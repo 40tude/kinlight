@@ -82,7 +82,8 @@ words.
 
 {% include shot.html file="auto/beneficiary-4-vault.png" wide=true alt="The vault, opened" %}
 
-Each time a new file arrives, keep the new one.
+More files may arrive later. **Put every message about the vault in one folder**, for example "Vault from Mary". You do
+not need to open them. If one day you need room, delete them all except the latest.
 
 ## If something goes wrong
 

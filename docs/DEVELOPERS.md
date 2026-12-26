@@ -345,7 +345,7 @@ AES-256-GCM also detects changes. If one bit of an entry is modified, or if an e
 - **Nothing leaves the device.** There is no server to attack, and a rule in `index.html` forbids the page to use the network.
 - **It can be checked.** The tests compare our calls with published examples of Argon2id, AES-256-GCM and the X25519 key pair. A Node.js decoder that shares no code with the Rust crates opens the same sample vault.
 
-What is missing, to say as clearly as the rest: **nobody independent has audited Kinlight yet**. About its libraries, [NCC Group reviewed](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/) an earlier version of `aes-gcm` in 2020, and Cloudflare reviewed version 0.8 of `hpke`, which [has had no formal audit](https://github.com/rozbb/rust-hpke). We use later versions of both.
+What is missing, to say as clearly as the rest: **nobody independent has audited Kinlight yet**. A review comes after `0.1.0` and does not block it. About its libraries, [NCC Group reviewed](https://www.nccgroup.com/research/public-report-rustcrypto-aesgcm-and-chacha20pluspoly1305-implementation-review/) an earlier version of `aes-gcm` in 2020, and Cloudflare reviewed version 0.8 of `hpke`, which [has had no formal audit](https://github.com/rozbb/rust-hpke). We use later versions of both.
 
 ### How long to open a stolen file
 
@@ -608,7 +608,7 @@ No test says whether a screen is understood or pleasant, or whether a saved file
 - On a phone, open a vault received as an attachment, save it, and find the new file again.
 - Look at the screens that changed.
 
-**Before the beta:** Safari on a real Mac, a real Firefox, several phones, the message shown on an iPhone, and tries with real people.
+**Before the beta:** a real Firefox, several phones, the message shown on an iPhone, and tries with real people. **Before `0.1.0`:** Safari on a real Mac.
 
 **Every bug found by hand gets a test**, when a test can see it.
 
