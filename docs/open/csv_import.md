@@ -198,7 +198,9 @@ unseen); every password shown.
 Confirmed on 2026-12-26: with beneficiaries, a batch added with nobody ticked blocks "Save", as any entry without a
 reader does (V-03). The preview warns. Kept so, and watched with the beta testers. Rejected: everybody ticked at first
 (Bob would see passwords that Mary did not choose to give); "Add" disabled while nobody is ticked (no way to add first
-and share out later); saving entries without a reader (changes a rule of the whole vault).Example: Mary has two beneficiaries, Bob and Anna, and 243 entries arrive. A new entry is seen by nobody.
+and share out later); saving entries without a reader (changes a rule of the whole vault).
+
+Example: Mary has two beneficiaries, Bob and Anna, and 243 entries arrive. A new entry is seen by nobody.
 
 ```text
 Who can see these 243 new entries?
