@@ -110,7 +110,12 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-Tests:
+* Import from CSV (a password manager) (F-45)
+* In test-vectors/v1/rust, write a rust CLI see (test-vectors\v1\decode.mjs)
+* Create a roadmap page for the web site to let people know what "may" come next
+
+
+### Tests
 
 | # | Feature | State | Source |
 |---|---|---|---|
@@ -119,6 +124,8 @@ Tests:
 | 13 | The beneficiary, one week later: they open the vault with their paper and find one password | planned | I-08 |
 | 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | planned | I-08 |
 | 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | planned | I-08, F-42 |
+
+
 
 ## 0.1.0: first release
 
@@ -147,8 +154,7 @@ Proposed order.
 | 0.8.0 | Templates per service, and standard procedures | planned | F-01 to F-05, F-23 |
 | 0.9.0 | Built-in emergency procedure, owner deceased and phone destroyed | planned | 4.8 |
 | 0.10.0 | Printable page for the vital secrets, and "how to open this vault" | planned | A-06, L-03, L-04 |
-| 0.11.0 | Import from a password manager (CSV) | planned | F-45 |
-| 0.12.0 | Guided assistants for the owner | planned | W-01 to W-06 |
+| 0.11.0 | Guided assistants for the owner | planned | W-01 to W-06 |
 | later | Full text search and filters, welcome message, automatic lock after idle time, access that needs a second person, import from JSON or Markdown | ideas | F-46, E-06, `docs/open/ideas.md` |
 
 ## To place
