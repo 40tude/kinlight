@@ -223,7 +223,7 @@ the page.
 | # | Action | Why | Effort | Done when |
 |---|---|---|---|---|
 | 12 | Move templates and standard procedures earlier (now `0.8.0` and `0.9.0`) | The difference that is hardest to copy. 10,000 characters per procedure already leave the room | L | Roadmap reordered, first template: "rebuild the phone" |
-| 13 | Move CSV import earlier (now `0.11.0`) | 999 entries are possible, but nobody types 200 by hand | M | A browser export becomes entries, after a preview |
+| 13 | Move CSV import earlier (now `0.11.0`) | 999 entries are possible, but nobody types 200 by hand | M | A browser export becomes entries, after a preview. Taken on 2026-12-26: before `0.1.0` |
 | 14 | Yearly review reminder without a server: a calendar file to download | Old copies are the silent failure. OpenFirst already does something close | S | The owner can add the reminder after a save |
 | 15 | Study deferred access without a server, such as a sealed passphrase at a notary, or two people together | The feature most competitors have and Kinlight does not | L | A decision, even "not planned" |
 

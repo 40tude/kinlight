@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-26
-**Current phase:** V1 beta (last tag `v0.1.0-beta.1`), tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 beta (last tag `v0.1.0-beta.1`), CSV import (F-45) to design, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -84,6 +84,9 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
+In the beta, before anything else: CSV import (F-45). Design first, then the test plan, then the code. Also listed
+for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
+
 0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
@@ -92,6 +95,11 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
    later), 14 (an owner alone with the user guide).
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-26, CSV import before the first release
+
+- **CSV import (F-45) is done during the beta, before `0.1.0`.** It is too important to come after: several hundred
+  passwords are not typed by hand. Its priority in the spec goes from (C) to (M).
 
 ## Decided on 2026-12-26, decoders
 
@@ -208,10 +216,20 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-None.
+CSV import (F-45), taken one by one:
+
+1. Importing again: what is a duplicate, what happens to an entry that changed or is missing from the CSV.
+2. Which sources, and how the owner points at the columns.
+3. The preview before anything is added.
+4. More than 999 entries, and fields that are too long.
+5. "Visible to" for many new entries, and the CSV file left in clear on the disk.
+
+Then the screens and the test plan.
 
 ## Log
 
+- 2026-12-26: CSV import (F-45) moved before `0.1.0`; spec, roadmap and this file updated. Design not started:
+  5 open decisions. The Rust decoder commit passed `Audit`.
 - 2026-12-26: Rust decoder written in `test-vectors/v1/rust/`, `decode.mjs` moved to `v1/js/`, generator, CI and
   docs adapted. Format, lints, tests and both decoders green on a PC; CI not run yet. No tag.
 - 2026-12-26: Tag `v0.1.0-beta.1`: first beta. Message without scripts, user guide (home page, folder for the messages, few beneficiaries), screenshots retaken. Decisions moved to the archive.

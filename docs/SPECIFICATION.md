@@ -13,7 +13,7 @@ Kinlight fits in **one single, self-contained, encrypted HTML file**: the data l
 - The file IS the vault. No hosting (longevity, cost, subscription), no native app, no paper as the main medium.
 - Copies travel by email, USB stick, cloud (OneDrive, Google Drive) or are left with a notary.
 - No dependency on StatiCrypt or on any service: in-house code and format, standard libraries only.
-- Earlier leads (GitHub Pages, embedded Git, CSV import, entries as .md files, one export per beneficiary) are abandoned or moved to the backlog; each section concerned says so.
+- Earlier leads (GitHub Pages, embedded Git, CSV import, entries as .md files, one export per beneficiary) are abandoned or moved to the backlog; each section concerned says so. CSV import came back on December 26, 2026 (F-45).
 
 **Milestones reached**
 
@@ -89,7 +89,7 @@ These seven terms are validated and apply everywhere. The French term of the ori
 | Owner (*Titulaire*) | Owner | The person who fills in and maintains the vault. Only they can modify it. | A parent, a self-employed person, a retiree |
 | Beneficiary (*Bénéficiaire*) | Beneficiary | A person chosen by the owner to receive the vault, identified by LAST NAME and First name. No technical skills assumed. | Spouse, child, trusted third party |
 | Vault (*Coffre*) | Vault | The self-contained encrypted HTML file that holds all of an owner's entries, with a version number. Each copy of the file is the whole vault. | "kinlight\_vault\_Mary\_POPPINS\_20261216\_150350.html" |
-| Entry (*Fiche*) | Entry | One element of the vault. In V0: title, URL, identifier, password, procedure and notes, typed by hand in the editor. Later, richer entries (2FA, recovery codes) and a CSV import. | Microsoft account, Samsung phone, life insurance contract, Ledger recovery phrase |
+| Entry (*Fiche*) | Entry | One element of the vault. In V0: title, URL, identifier, password, procedure and notes, typed by hand in the editor. Before `0.1.0`, a CSV import (F-45); later, richer entries (2FA, recovery codes). | Microsoft account, Samsung phone, life insurance contract, Ledger recovery phrase |
 | Procedure (*Procédure*) | Procedure | A text written by the owner in an entry, shown as a numbered list of steps, that describes the operations to carry out on that element. A procedure that concerns several elements (e.g. the emergency procedure) lives in a dedicated entry that cites the others. | Renew Microsoft 365 to keep 30 years of photos; rebuild the phone |
 | Passphrase (*Phrase de passe*) | Passphrase | The personal key that opens the vault: one per person (owner, each beneficiary), 6 words drawn at random by the page (S-04). It is stored nowhere. Never shorten it to "phrase", and never call it "password". | BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER |
 | Password (*Mot de passe*) | Password | A secret stored in an entry, which opens an account. It never opens the vault. | The password of the Microsoft account |
@@ -142,7 +142,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 **Owner use cases**
 
 1. Create the vault: write down the owner passphrase drawn at random by the page. If lost, everything is lost, like a Ledger key.
-2. Create entries by hand in the editor (V0). CSV import (Chrome, Edge, Firefox, Bitwarden formats, with column choice and preview) is postponed.
+2. Create entries by hand in the editor (V0). CSV import (Chrome, Edge, Firefox, Bitwarden formats, with column choice and preview) is planned before `0.1.0` (F-45).
 3. Write a procedure in the entries that need one. To point to another entry: "See" followed by the entry name, e.g. "See Google personal". Each entry has a hidden internal identifier and a unique readable name; the tool refuses a duplicate name, flags a reference that cannot be found and updates references when an entry is renamed (not in V0).
 4. Consult the gaps table (not in V0): entries with no criticality, references not found, coverage rate by color; later, biometrics without a backup code, missing recovery codes, circular dependencies.
 5. Add a beneficiary, in person or by remote invitation (4.10), and tick the entries they see.
@@ -231,7 +231,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 - F-48 (M) Web address, decided on December 17, 2026. When the "Web address" field is not empty and badly formed, the page shows a warning under the field, without preventing saving. Well formed: optional http:// or https://, then a name with at least one dot, then optional port and path, no space. Example: "microsoft.com", "https://account.microsoft.com/login" and "http://192.168.1.1" pass; "microsoft", "https://" and "micro soft.com" warn. Reason: the field may hold something other than an address (an app name, "see the mail of March 3"), and saving a vault is never blocked for this. Rejected: refusing the entry (the person could no longer note what is not an address) and correcting it on its own (the page would change what was typed). No online check: the address is not contacted, and the vault must work offline. Done in V1.
 - F-50 (M) Size limits, decided on December 24, 2026. "Notes" and "Procedure" hold at most 10,000 characters each, the title and the login 200, the web address 2,000, the password 1,000, the first name and the last name (owner and beneficiaries) 100 each; a vault holds at most 999 entries and 999 beneficiaries. Each limit has its own named constant in one place (`kinlight-core`), so that it can change alone, for example Procedure to 2,000; every other limit follows the same rule. Above a limit, the entry is refused with a message, and the text is never cut. The limit applies when an entry is written, not when a vault is read (except the number of beneficiaries, which a reader also checks). Reason: a huge text pasted by mistake makes the page slow (about 20 seconds at 1,000,000 characters per field on a slow phone, simulated). Rejected: no limit, cutting the text, 100,000 characters. Done in V1; tested in `crates/kinlight-core/tests/limits.rs` and `e2e/tests/limits.spec.js`.
 - F-49 (M) The first screen (lock screen, or the name of a new owner) shows, in grey: the version of the program; "Vault of" and the name of the owner, when the file says it; the version of the file; and, while the program version has a suffix (alpha, beta), "Test version. Do not store real passwords." (decided on 2026-12-22). It also shows one link, "How to use Kinlight", to the user guide at `https://40tude.github.io/kinlight/`, opened only when clicked (decided on 2026-12-23). A second link, under the version of the program, "Is there a newer version of Kinlight?", leads to `https://40tude.github.io/kinlight/version/?v=<program version>`. That web page shows the number and says in plain words what to do; it does not claim "up to date". The file itself checks nothing and sends nothing else (decided on 2026-12-24). The vault is on the left (test notice, owner, file version), the program on the right (guide, program version, newer version); on a narrow screen the program goes under the vault (decided on 2026-12-24).
-- F-45 (C) CSV import of passwords exported from browsers (Chrome, Edge, Firefox, Bitwarden), often several hundred, with column choice and preview.
+- F-45 (M) CSV import of passwords exported from browsers (Chrome, Edge, Firefox, Bitwarden), often several hundred, with column choice and preview. Needed before `0.1.0` (decided on December 26, 2026).
 - F-46 (S) Full-text search and filters (criticality, entry type). From 5 entries, the vault screen has a search field on the titles, ignoring case and accents, for the owner and for a beneficiary (decided on December 18, 2026). Every title search, here and in V-11, looks for the typed text anywhere in the title, as it is: no wildcard and no regular expression ("b*" finds only a title that holds these two characters). On the vault screen, an entry that the search leaves out is not shown below the list (decided on December 20, 2026). The rest remains to be done.
 
 ### 4.7 Guided assistants for the owner
@@ -542,7 +542,8 @@ The five prototype blockers are lifted. The other decisions and the V0 backlog f
 - [x] "Create my vault" screen at first launch (F-43).
 - [ ] Criticality field Red / Orange / Green in the entry (K-01).
 - [ ] Test Safari on macOS (C-03). Firefox on a computer done; not supported on Android.
-- [ ] Later: CSV import (F-45), embedded Git and online page (abandoned for now).
+- [ ] Before `0.1.0`: CSV import (F-45).
+- [ ] Later: embedded Git and online page (abandoned for now).
 
 ## 11. Product name: Kinlight
 

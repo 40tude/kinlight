@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : CSV import (F-45) moved before `0.1.0`, into the beta.
 * 2026-12-26 : Beta: independent decoder in Rust done, the JavaScript one moved to its own folder.
 * 2026-12-26 : `beta.1`: the beta starts.
 * 2026-12-26 : Beta: Safari is tested during the beta, no longer before it.

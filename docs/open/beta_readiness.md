@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : CSV import (F-45) belongs to `0.1.0`, see `docs/STATUS.md`.
 * 2026-12-26 : Safari on macOS no longer blocks the beta, see `docs/STATUS.md`.
 * 2026-12-26 : Checklist of the format: unknown fields are settled, a later field is not a blocker.
 * 2026-12-23 : "Save the file again" coded, see `docs/STATUS.md`.
@@ -157,7 +158,7 @@ decision first and touches several layers.
 | "Start here" (E-02, F-22) | Workaround for the guide: an entry titled "0 - Start here" sorts first |
 | Preview "as" a beneficiary (V-07) | The core is ready |
 | Copy button for the control words (#4), diagram (#2), phone shortcut (#5) | #5 goes in the guide |
-| Criticality, templates, dependencies, 2FA and devices, assistants, CSV import, printout | Decide first whether any belongs to `0.1.0` (decision 1) |
+| Criticality, templates, dependencies, 2FA and devices, assistants, printout | Decide first whether any belongs to `0.1.0` (decision 1) |
 | Automatic lock after idle time | Not in the spec. Today an open vault stays open |
 
 ## D. Tests before the beta
