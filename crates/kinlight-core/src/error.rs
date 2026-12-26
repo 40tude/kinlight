@@ -40,6 +40,11 @@ pub(crate) enum Kind {
     DamagedEntries,
     InvalidCode,
     ForeignCode,
+    CsvTooLarge,
+    CsvNotUtf8,
+    CsvNotText,
+    CsvUnclosedQuote(usize),
+    CsvNoLine,
     Randomness,
     Encryption,
 }
@@ -136,6 +141,45 @@ impl Error {
         matches!(self.kind, Kind::DamagedEntries)
     }
 
+    /// The CSV file is above [`MAX_CSV_BYTES`](crate::MAX_CSV_BYTES).
+    #[must_use]
+    pub fn is_csv_too_large(&self) -> bool {
+        matches!(self.kind, Kind::CsvTooLarge)
+    }
+
+    /// The CSV file is not in UTF-8.
+    #[must_use]
+    pub fn is_csv_not_utf8(&self) -> bool {
+        matches!(self.kind, Kind::CsvNotUtf8)
+    }
+
+    /// The CSV file holds bytes that no text holds.
+    #[must_use]
+    pub fn is_csv_not_text(&self) -> bool {
+        matches!(self.kind, Kind::CsvNotText)
+    }
+
+    /// The CSV file opens a quote and never closes it, see [`csv_line`](Self::csv_line).
+    #[must_use]
+    pub fn is_csv_unclosed_quote(&self) -> bool {
+        matches!(self.kind, Kind::CsvUnclosedQuote(_))
+    }
+
+    /// The CSV file has no line with a value.
+    #[must_use]
+    pub fn is_csv_no_line(&self) -> bool {
+        matches!(self.kind, Kind::CsvNoLine)
+    }
+
+    /// The line of the CSV file where the problem starts, counted from 1.
+    #[must_use]
+    pub fn csv_line(&self) -> Option<usize> {
+        match self.kind {
+            Kind::CsvUnclosedQuote(line) => Some(line),
+            _ => None,
+        }
+    }
+
     /// Entries that no beneficiary can see, when they are the reason a save was refused.
     #[must_use]
     pub fn orphan_entries(&self) -> &[EntryId] {
@@ -192,6 +236,11 @@ impl Display for Error {
             Kind::DamagedEntries => f.write_str("saving would erase damaged entries"),
             Kind::InvalidCode => f.write_str("the invitation code is mistyped or incomplete"),
             Kind::ForeignCode => f.write_str("the invitation code belongs to another vault"),
+            Kind::CsvTooLarge => f.write_str("the CSV file is too large"),
+            Kind::CsvNotUtf8 => f.write_str("the CSV file is not in UTF-8"),
+            Kind::CsvNotText => f.write_str("the CSV file is not text"),
+            Kind::CsvUnclosedQuote(line) => write!(f, "a quote opened line {line} is not closed"),
+            Kind::CsvNoLine => f.write_str("the CSV file has no line to import"),
             Kind::Randomness => f.write_str("the system random number generator failed"),
             Kind::Encryption => f.write_str("encryption failed"),
         }?;

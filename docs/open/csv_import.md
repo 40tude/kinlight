@@ -14,7 +14,8 @@ How does an owner fill a vault from a CSV file (F-45), exported by a password ma
 
 ## Decision
 
-Decided on 2026-12-26. Nothing is coded.
+Decided on 2026-12-26. The engine is coded (`crates/kinlight-core/src/import.rs`, tests R in
+`crates/kinlight-core/tests/import.rs`); the WASM bindings, the screens and the user guide are not.
 
 ### Scope
 
@@ -263,6 +264,22 @@ Rejected: a box "I have deleted the file" (the page can check nothing, people ti
 - **Every rule of the import has automated tests**, with made up CSV files.
 - **Tests are added from the feedback** of the beta testers, then of the users. A reported file is rebuilt with made up
   data: the real CSV holds passwords in clear, and is never asked for nor kept.
+
+## Decided while coding
+
+Confirmed on 2026-12-26. Example: the vault holds three `google.com` accounts, the CSV file has a line with
+`google.com` and no login, and Mary ticks Bob.
+
+* **A line that several entries hold gives the ticked people one of them only**: the one exactly the same, else the
+  first. Rejected: all of them (Bob would see passwords that the file never held).
+
+## Choices made while coding, to confirm
+
+* The title made from an address is its host as written: `www.` stays.
+* A line break inside a value is stored as `\n`, as when it is typed in the page.
+* When two new lines have the same web address and login, both are named in "Check these entries".
+
+R30 is checked with the engine only: the two independent decoders read the sample vaults, not an imported one.
 
 ## To check
 

@@ -9,6 +9,7 @@ mod crypto;
 mod entry;
 mod error;
 mod id;
+mod import;
 mod invitation;
 mod limits;
 mod owner;
@@ -24,11 +25,14 @@ pub use error::{Error, Result};
 #[doc(inline)]
 pub use id::{BeneficiaryId, EntryId, Version};
 #[doc(inline)]
+pub use import::{Columns, CsvTable, Field, ImportPlan, LeftOut, NewEntry, Reason};
+#[doc(inline)]
 pub use invitation::{CodeHolder, ControlWords, Invitation, InvitationCode};
 #[doc(inline)]
 pub use limits::{
-    MAX_BENEFICIARIES, MAX_ENTRIES, MAX_FIRST_NAME_CHARS, MAX_LAST_NAME_CHARS, MAX_LOGIN_CHARS,
-    MAX_NOTES_CHARS, MAX_PASSWORD_CHARS, MAX_PROCEDURE_CHARS, MAX_TITLE_CHARS, MAX_URL_CHARS,
+    MAX_BENEFICIARIES, MAX_CSV_BYTES, MAX_ENTRIES, MAX_FIRST_NAME_CHARS, MAX_LAST_NAME_CHARS,
+    MAX_LOGIN_CHARS, MAX_NOTES_CHARS, MAX_PASSWORD_CHARS, MAX_PROCEDURE_CHARS, MAX_TITLE_CHARS,
+    MAX_URL_CHARS,
 };
 #[doc(inline)]
 pub use owner::{Beneficiary, OwnerVault};

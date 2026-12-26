@@ -12,6 +12,7 @@ aes-gcm = { workspace = true, features = ["aes", "alloc", "zeroize"] }
 argon2 = { workspace = true, features = ["alloc", "zeroize"] }
 base32ct = { workspace = true, features = ["alloc"] }
 base64ct = { workspace = true, features = ["alloc"] }
+csv.workspace = true
 getrandom.workspace = true
 hpke = { workspace = true, features = ["aes", "alloc", "getrandom", "x25519"] }
 serde = { workspace = true, features = ["derive", "std"] }

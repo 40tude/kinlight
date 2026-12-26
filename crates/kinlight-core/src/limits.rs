@@ -23,6 +23,12 @@ pub const MAX_ENTRIES: usize = 999;
 /// close the vaults that hold more people.
 pub const MAX_BENEFICIARIES: usize = 999;
 
+/// Largest CSV file that is read, in bytes.
+///
+/// Several hundred passwords weigh far less than 1 MB: a file above this is a mistake, and reading
+/// it would freeze a phone. The page must check it before reading the file.
+pub const MAX_CSV_BYTES: usize = 10_000_000;
+
 /// Longest title of an entry: a few lines on a phone.
 pub const MAX_TITLE_CHARS: usize = 200;
 

@@ -459,6 +459,7 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 | `limits.rs` | Every size limit, one constant each |
 | `passphrase.rs` | Drawing and reading a passphrase |
 | `owner.rs` | Everything the owner can do, and `save` |
+| `import.rs` | Import of a CSV file: read it, say what an import would do, do it (`docs/open/csv_import.md`) |
 | `vault.rs` | Reading and writing the JSON, and `unlock` |
 | `invitation.rs` | Invitation code and control words |
 | `slot.rs` | The content of a slot once decrypted |

@@ -98,13 +98,14 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
 ## Decided on 2026-12-26, CSV import
 
-Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Not coded.
+Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Engine coded, screens to do.
 
 - **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
 - "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
 - UTF-8 only, separator detected. Columns guessed and correctable; home made files work, extra columns go to "Notes" if
   ticked. Only "Title" or "Web address" is required.
 - **An import only adds.** A line is skipped only when everything it brings is already in an entry.
+- A line that several entries hold gives the ticked people one of them only.
 - **The preview is mandatory**, with "Cancel" until the end and no checkbox per line. One "Visible to" for the batch,
   which also applies to the entries already there.
 - Above 999 entries, nothing is imported; a line too long, or without title and address, is left out and named.
@@ -227,10 +228,14 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-None. CSV import (F-45): what is left is the screens in detail, then the code (`docs/open/csv_import.md`).
+CSV import (F-45): choices made while coding the engine, to confirm (`docs/open/csv_import.md`). Then the screens in
+detail, the WASM bindings and the page.
 
 ## Log
 
+- 2026-12-26: Confirmed: a line held by several entries gives the ticked people one of them only.
+- 2026-12-26: CSV import engine coded in `kinlight-core` (`csv` crate added), 37 tests. Format, lints, tests and the
+  Node.js decoder green on a PC. Not in the page yet.
 - 2026-12-26: CSV import, lines with too many values left out, short lines accepted. No open decision left.
 - 2026-12-26: CSV import, empty lines ignored, a file with no line refused. 1 point to decide.
 - 2026-12-26: CSV import, test plan written. 2 points to decide.
