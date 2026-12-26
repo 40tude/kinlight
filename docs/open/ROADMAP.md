@@ -113,7 +113,7 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* Import from CSV (a password manager) (F-45)
+* Import from CSV (a password manager) (F-45), designed in `docs/open/csv_import.md`
 * Create a roadmap page for the web site to let people know what "may" come next
 
 

@@ -96,10 +96,20 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
 
-## Decided on 2026-12-26, CSV import before the first release
+## Decided on 2026-12-26, CSV import
 
-- **CSV import (F-45) is done during the beta, before `0.1.0`.** It is too important to come after: several hundred
-  passwords are not typed by hand. Its priority in the spec goes from (C) to (M).
+Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Not coded.
+
+- **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
+- "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
+- UTF-8 only, separator detected. Columns guessed and correctable; home made files work, extra columns go to "Notes" if
+  ticked. Only "Title" or "Web address" is required.
+- **An import only adds.** A line is skipped only when everything it brings is already in an entry.
+- **The preview is mandatory**, with "Cancel" until the end and no checkbox per line. One "Visible to" for the batch,
+  which also applies to the entries already there.
+- Above 999 entries, nothing is imported; a line too long, or without title and address, is left out and named.
+- After the import: save, then delete the CSV file.
+- Automated tests for every rule, then from the feedback; never the real file of a user.
 
 ## Decided on 2026-12-26, decoders
 
@@ -206,6 +216,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Backlog
 
+- User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
 - User guide, good practice (written on 2026-12-26): few beneficiaries; send the vault by email; a
   beneficiary files these messages in a folder, without having to read or open them. Keep it simple (decided on
   2026-12-26): one folder per owner, every message about the vault goes there; only if room is needed, delete them all
@@ -216,18 +227,22 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-CSV import (F-45), taken one by one:
-
-1. Importing again: what is a duplicate, what happens to an entry that changed or is missing from the CSV.
-2. Which sources, and how the owner points at the columns.
-3. The preview before anything is added.
-4. More than 999 entries, and fields that are too long.
-5. "Visible to" for many new entries, and the CSV file left in clear on the disk.
-
-Then the screens and the test plan.
+None. CSV import (F-45): what is left is the screens in detail, the test plan, then the code (`docs/open/csv_import.md`).
 
 ## Log
 
+- 2026-12-26: CSV import designed and moved to `docs/open/csv_import.md`. Entry point of the screens decided.
+- 2026-12-26: CSV import, decision 5c taken (save, then delete the CSV file). No open decision left.
+- 2026-12-26: CSV import, decision 5b taken (the people ticked also see what is already there).
+- 2026-12-26: CSV import, decision 5a taken (one "Visible to" for the batch).
+- 2026-12-26: CSV import, decision 4 taken (999 entries, lines left out, 10 MB). 1 open decision.
+- 2026-12-26: CSV import, decision 3 taken (preview screen, no checkbox). 2 open decisions.
+- 2026-12-26: CSV import, one rule (an import only adds), summary always shown, preview mandatory.
+- 2026-12-26: CSV import, decision 2d taken (letter for letter, no report of duplicates).
+- 2026-12-26: CSV import, decision 2c taken (reading the file: UTF-8 only, separator detected).
+- 2026-12-26: CSV import, decision 2b taken (more or fewer columns); tests required, then fed by feedback.
+- 2026-12-26: CSV import, decision 2 taken (one screen, guessed columns). Home made files must work too.
+- 2026-12-26: CSV import, decision 1 taken (importing again). 4 open decisions.
 - 2026-12-26: CSV import (F-45) moved before `0.1.0`; spec, roadmap and this file updated. Design not started:
   5 open decisions. The Rust decoder commit passed `Audit`.
 - 2026-12-26: Rust decoder written in `test-vectors/v1/rust/`, `decode.mjs` moved to `v1/js/`, generator, CI and
