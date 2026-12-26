@@ -3,7 +3,7 @@
 **Digital legacy vault**: your passwords and the procedures your loved ones will need,
 in **one self-contained encrypted HTML file** that opens offline, for decades, in a web browser. A computer or an
 Android phone opens it directly; an iPhone or iPad needs a
-[detour that is not simple yet](docs/archive/decisions.md#iphone-findings-of-2026-12-20).
+[detour that is not simple yet](https://40tude.github.io/kinlight/qa.html#iphone-and-ipad).
 
 - One file, many views: each beneficiary opens the same file with their own passphrase
   and only sees what the owner shared with them.
