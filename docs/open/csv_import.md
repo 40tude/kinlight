@@ -4,7 +4,8 @@ Status: open
 
 ## History
 
-* 2026-12-26 : Initial document: every product decision taken; test plan and code to do.
+* 2026-12-26 : Initial document: every product decision taken; code to do.
+  Test plan written the same day.
 
 ## Question
 
@@ -65,6 +66,31 @@ choose the encoding or the separator; accepting only `,`; importing the readable
 slide into the wrong field).
 
 The export menus are still to check on real programs, above all Numbers.
+
+### Empty lines, and a file with no line
+
+Example: Mary's spreadsheet adds 40 lines `,,,,,` at the end of her CSV file.
+
+- **A line whose values are all empty** is ignored without a word, and is not counted in "lines read".
+- **A file with no line to import** (empty, or the column names only) is refused: "This file has no line to import."
+
+Rejected: naming each empty line (40 messages that hide the real errors); counting them without naming them ("296
+lines read" when Mary sees 256 filled ones).
+
+### A line with more or fewer values than there are columns
+
+Example: the columns are `title,login,password,notes`. Mary types `Bank,mary,abc,def,joint account`, whose password is
+`abc,def`, without quotes: 5 values for 4 columns.
+
+- **Too many values**: the line is left out and named in the preview, "line 12   5 values for 4 columns". The others
+  are imported.
+- **Too few**: the missing fields are empty, as when the last cells of a line are empty.
+- **Extra values that are empty** (`a,b,c,d,,,`) are ignored: spreadsheets add them.
+
+Rejected: refusing the whole file (one comma blocks 242 good lines); ignoring the extra values (the password is cut and
+nobody knows); refusing short lines too (readable lines are lost).
+
+Known limit: a comma forgotten in the middle of a short line shifts the values, and only the preview shows it.
 
 ### Sources and columns
 
@@ -242,7 +268,105 @@ Rejected: a box "I have deleted the file" (the page can check nothing, people ti
 
 * The names of the columns of each browser, on real exports made with fake accounts.
 * The export menus of Excel, LibreOffice and Numbers.
+* Test files with sample passwords must not be taken for leaked secrets by GitGuardian.
 
 ## Test plan
 
-To write before the code.
+Written on 2026-12-26, before the code. Made up data only: every password of a test file says that it is a sample
+(`SAMPLE-1`), and no test prints a passphrase. A new report from a tester adds a line here and a test.
+
+Three levels:
+
+* **R**, Rust tests of the engine: no browser, fast, one per rule. Most cases.
+* **P**, page tests (`e2e/`, Playwright): the path through the screens, on the built file.
+* **H**, by hand: what needs a real program or a real phone.
+
+### Reading the file (R)
+
+| # | File | Expected |
+|---|---|---|
+| R1 | Separator `,`, then `;`, then tab, same content | Same entries |
+| R2 | UTF-8 with accents, with and without BOM | Accents kept, the BOM is not part of the first column name |
+| R3 | Windows-1252 with accents, then UTF-16 | Refused: not UTF-8 |
+| R4 | Quoted values holding the separator, quotes doubled and line breaks | Kept as written |
+| R5 | Line ends CRLF, then LF; last line without a line end | Same entries |
+| R6 | A quote never closed | Whole file refused, line number given |
+| R7 | A binary file renamed `.csv` | Whole file refused |
+| R8 | Above 10 MB | Refused without being read |
+| R9 | "First line holds the column names" unticked | The first line is imported |
+| R36 | Lines `,,,,,` in the middle and at the end, and blank lines | Ignored, not counted in "lines read" |
+| R37 | An empty file, the column names only, then empty lines only | Refused: "This file has no line to import." |
+| R38 | A line with 5 values for 4 columns, an unquoted comma in the password | Left out and named with its line number, the others imported |
+| R39 | A line with 2 values for 4 columns | Imported, the missing fields empty |
+| R40 | A line with empty values after the last column | Imported as if they were not there |
+
+### Columns (R)
+
+| # | File | Expected |
+|---|---|---|
+| R10 | The column names of Chrome, Edge, Firefox and Bitwarden | Fields guessed without a correction |
+| R11 | Unknown names (`site`, `user`, `secret`) | Fields left empty, those chosen by hand are used |
+| R12 | More columns, some ticked | `name: value` in "Notes" after the existing note, the others reported as left out, an empty value adds nothing |
+| R13 | `service, notes` only | Imported, no password |
+| R14 | No title column | Title is the name of the site of the address |
+| R15 | A column "Procedure" with several lines | One step per line |
+| R16 | `0042`, spaces around a password, `=1+1`, `<img src=x>` | Kept letter for letter |
+
+### What is already there (R)
+
+| # | Vault and file | Expected |
+|---|---|---|
+| R17 | The same file imported twice | Second time: nothing added, all "already in your vault" |
+| R18 | Entry with a procedure and a note written by hand, then the file again | Skipped |
+| R19 | 4 identical lines | 1 entry, 3 already there |
+| R20 | Car insurance in the vault, motorbike in the file (other notes) | Added |
+| R21 | Password changed | Added, the old entry unchanged, named in "Check these entries" |
+| R22 | Entry renamed by hand, file without a title column | Skipped: a made up title does not count |
+| R23 | Entry renamed by hand, file with a title column | Added |
+| R24 | No web address (title and login) | Same rules on the title |
+| R25 | `https://www.example.com` in the vault, `example.com` in the file | Added: nothing is cleaned up |
+| R26 | Any import | No existing entry is changed or removed |
+
+### "Visible to" (R)
+
+| # | Case | Expected |
+|---|---|---|
+| R27 | Nobody ticked | The new entries are seen by nobody |
+| R28 | Bob ticked | Bob sees the new ones and the ones already there, and nothing else |
+| R29 | Netflix already seen by Bob, imported again for Anna | Bob and Anna see it, once |
+| R30 | The saved vault opened by Bob, by Anna and by the two independent decoders | Each sees what the preview said |
+
+### Limits (R)
+
+| # | Case | Expected |
+|---|---|---|
+| R31 | 900 entries, 99 new lines, then 100 | 99 accepted, 100 refused as a whole |
+| R32 | 999 entries, a file that holds only known lines | Accepted: nothing to add, the ticks apply |
+| R33 | Each field at its limit, then one character above | Imported, then left out and named with its line number |
+| R34 | "Notes" above the limit only once the ticked columns are added | Left out and named |
+| R35 | A line without title and web address | Left out and named |
+
+### Screens (P)
+
+| # | Case | Expected |
+|---|---|---|
+| P1 | Owner, then beneficiary | Only the owner has "Import from a CSV file" |
+| P2 | File, columns, preview, "Add", save, open the file again | Entries there, summary with the right numbers |
+| P3 | "Cancel" at the columns and at the preview, "Back" from the preview | Vault unchanged and not marked as changed |
+| P4 | "Add", then "Lock and lose my changes" | Nothing imported |
+| P5 | Preview | Passwords hidden until "Show"; without a beneficiary, no "Who can see" block |
+| P6 | More than 999 entries | "Add" disabled, message with both numbers |
+| P7 | Summary after "Add" | Reminder to save, then delete the CSV file; gone after "Save" |
+| P8 | HTML in every column, column names included | Stays text (F-47) |
+| P9 | A file that is not UTF-8 | Message and link to the user guide |
+| P10 | The whole import | No network request |
+
+### By hand (H)
+
+| # | Case |
+|---|---|
+| H1 | Real exports of Chrome, Edge, Firefox and Bitwarden, made with fake accounts |
+| H2 | A table saved by Excel (Windows and Mac), LibreOffice and Numbers, following the user guide |
+| H3 | 999 lines on a computer, then on an Android phone: time, and the page stays usable |
+| H4 | An Android phone: choose a CSV file in the file picker |
+| H5 | A beta tester imports their own export, without help; only what stops them is noted, never the file |

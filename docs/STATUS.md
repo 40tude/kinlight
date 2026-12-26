@@ -227,10 +227,13 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-None. CSV import (F-45): what is left is the screens in detail, the test plan, then the code (`docs/open/csv_import.md`).
+None. CSV import (F-45): what is left is the screens in detail, then the code (`docs/open/csv_import.md`).
 
 ## Log
 
+- 2026-12-26: CSV import, lines with too many values left out, short lines accepted. No open decision left.
+- 2026-12-26: CSV import, empty lines ignored, a file with no line refused. 1 point to decide.
+- 2026-12-26: CSV import, test plan written. 2 points to decide.
 - 2026-12-26: CSV import designed and moved to `docs/open/csv_import.md`. Entry point of the screens decided.
 - 2026-12-26: CSV import, decision 5c taken (save, then delete the CSV file). No open decision left.
 - 2026-12-26: CSV import, decision 5b taken (the people ticked also see what is already there).
