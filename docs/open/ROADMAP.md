@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : `beta.1`: the beta starts.
 * 2026-12-26 : Beta: Safari is tested during the beta, no longer before it.
 * 2026-12-26 : Beta: the freeze of the format moved to "Done so far (betas)".
 * 2026-12-26 : Freeze of the format settled: no field added before it; a witness vault is added to `0.1.0`.
@@ -77,7 +78,7 @@ Status: open
 |---|---|
 | The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
-| What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/STATUS.md`, "Decided on 2026-12-26" |
+| What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 
 | # | Test done | Source |
 |---|---|---|
@@ -125,8 +126,8 @@ Real data is allowed (decided on 2026-12-21).
 
 | Feature | State | Source |
 |---|---|---|
-| The format `kinlight-v1` is frozen | planned | `docs/STATUS.md`, "Decided on 2026-12-26" |
-| A witness vault that never changes, and a test that opens it with every later version | planned | `docs/STATUS.md`, "no field added before the freeze" |
+| The format `kinlight-v1` is frozen | planned | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
+| A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
@@ -202,13 +203,13 @@ A promise, not a date. Proposed criteria, to complete:
 * An owner can move any older vault to the newest page.
 * The user guide is complete, and real people used the tool with it.
 * Real people have used real vaults for some time, and nobody lost data.
-* An independent review of the cryptography and of the page was done (`docs/open/robustness_checked.md`). It does not block `0.1.0`. If it changes the format, a new version is published and the owners update their vault (limits in `docs/STATUS.md`, "independent review").
+* An independent review of the cryptography and of the page was done (`docs/open/robustness_checked.md`). It does not block `0.1.0`. If it changes the format, a new version is published and the owners update their vault (limits in `docs/archive/decisions.md`, "independent review").
 * Open points of the spec that touch safety are settled: threat model, legal warning.
 
 ## Open questions
 
 1. Beta without a user guide: no, a preliminary one is required (decided on 2026-12-23).
-2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed; the cryptography and the container are frozen as they are (`docs/STATUS.md`, "Decided on 2026-12-26"). No field is added before (all decided on 2026-12-26).
+2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed; the cryptography and the container are frozen as they are (`docs/archive/decisions.md`, "Decided on 2026-12-26"). No field is added before (all decided on 2026-12-26).
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
 5. Where does each line of "To place" go, or is it not planned?

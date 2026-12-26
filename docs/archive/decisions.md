@@ -12,6 +12,77 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-26 (Safari no longer blocks the beta)
+
+Changes the criteria of the beta (2026-12-17). Example: no Mac is at hand, and everything else is ready.
+
+- Safari on macOS is no longer a condition to enter the beta. It is a test of the beta (tests 1 and 2 of the
+  roadmap), to pass before `0.1.0`. A tester on a Mac is told that Safari is not tried.
+- The other criteria are met: the three tries with relatives succeeded without help (tests 10 to 12), remove and
+  rename, Firefox, the user guide, the format ready to be frozen. Next: `v0.1.0-beta.1`.
+- Rejected: waiting for a Mac (the beta would wait for a device).
+
+## Decided on 2026-12-26 (how many beneficiaries)
+
+The advice is "2 to 5" everywhere (was "3 to 5" in places): at least 2 people, and 5 are usually enough. The warning
+above 10 does not change.
+
+## Decided on 2026-12-26 (no field added before the freeze)
+
+Example: Mary has 40 entries in `0.1.0`. "Start here", criticality, 2FA, other types of entries, dependencies,
+attachments and access by two people all come later as added fields or blocks.
+
+- The format gets no new field before `0.1.0`. Each one comes with its screen.
+- At `0.1.0`, a witness vault (fake data) is kept and never changed again. A test checks that every later version
+  opens it.
+- Rejected: adding the likely fields now (designed without screens, kept for ever); turning the procedure into a
+  list of steps now (code for a feature not designed yet).
+
+## Decided on 2026-12-26 (independent review after `0.1.0`)
+
+Example: after the release, a review finds a design flaw and the format becomes `kinlight-v2`.
+
+- The independent review of the cryptography and of the page comes after `0.1.0` and does not block it. The author
+  cannot pay for one: the risk is accepted. This closes the question of spec S-09. It stays a criterion of `1.0.0`.
+- A new version of Kinlight would be published and the owners would update their vault. Limits, known:
+  - Nobody is told: the file never calls the network. The owner learns it by "Is there a newer version of
+    Kinlight?", under the first screen, when online. The same holds for a bug of the engine.
+  - Copies made before keep the flaw. They have to be deleted, and a stolen copy is out of reach.
+  - If the new version changes how the 6 words become a key, the owner has to invite everybody again.
+
+## Decided on 2026-12-26 (the core of the format is frozen at `0.1.0`)
+
+Example: Mary creates her vault with `0.1.0`. Fifteen years later Bob has this file, his 6 words and
+`docs/FORMAT-v1.md`: that must be enough to write a reader.
+
+- At `0.1.0`, the algorithms, the structure of the container, the word list, the invitation code and the control
+  words are frozen under the name `kinlight-v1`. Changing one of them gives a new name, `kinlight-v2`.
+- Every later version of Kinlight keeps reading `kinlight-v1`.
+- The strength of Argon2id is not frozen: it is written in each file. A later version may create stronger vaults; an
+  existing vault keeps its own, because changing it would mean inviting everybody again.
+- Rejected: freezing only "newer versions read older files" (a reader written from the documentation would break);
+  several algorithms to choose from (unused code, a forger could impose the weakest); protection against quantum
+  computers now (an invitation code of about 2,000 characters instead of 64).
+
+## Decided on 2026-12-26 (no retype button on the guest screen)
+
+Closes the question of 2026-12-17. Example: Bob types one wrong word that is also in the word list, so Mary sees
+other control words. Mary's screen "The words are different" tells what to ask: check the 6 words on paper, press
+"Prove my identity", type them again, compare once more.
+
+- The current screens are kept: they work well.
+- Rejected: the advice back on Bob's screen (more to read for everybody, for a rare case).
+
+## Decided on 2026-12-26 (adding fields after the freeze)
+
+Confirms points 8 and 9 of "update a vault to a newer page" (2026-12-22). Example: Mary creates her vault with
+`0.1.0`; `0.4.0` later adds a criticality to each entry.
+
+- The freeze of the format does not forbid to add a field. The newer page reads the older vault without loss, the
+  criticality is just empty. No field is ever removed.
+- The format revision grows with each added field. An older page refuses to update a vault of a higher revision,
+  because it would drop the field without saying so.
+
 ## Decided on 2026-12-24 (size of Notes and Procedure)
 
 Example: Mary pastes by mistake the terms of her bank, 1 million characters, into "Notes". Without a limit, adding the

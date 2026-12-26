@@ -16,7 +16,7 @@ Android phone opens it directly; an iPhone or iPad needs a
 
 [Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
-> **Status: alpha. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
+> **Status: beta. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
 > not open with a later version.
 
 **[Download Kinlight](https://github.com/40tude/kinlight/releases/latest)**: take `kinlight_creator.html`.
