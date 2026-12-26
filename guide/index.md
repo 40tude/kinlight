@@ -1,11 +1,20 @@
 ---
 ---
 
-<img class="hero" src="images/art/family.svg" alt="A family around a table, looking at a laptop">
-
 # For the people you love
 
-Kinlight keeps your passwords, procedures and instructions for the day something serious happens.
+***Make sure they know what to do, when you can't tell them.***
+
+<img class="hero" src="images/art/family.svg" alt="A family around a table, looking at a laptop">
+
+Kinlight is a **digital legacy vault**: one encrypted file that keeps safe the passwords, procedures and notes your loved ones will need one day. 
+
+No app, no server, no subscription. Simply a file that opens offline, for decades, in a web browser.
+
+**To create your vault,** [download](https://github.com/40tude/kinlight/releases/latest) `kinlight_creator.html`.
+
+<!-- If someone sent you a file (`kinlight_vault_...`), read the [Beneficiary](beneficiary.html) section. -->
+
 
 <ol class="story">
   <li><img src="images/art/write.svg" alt=""><p><span><b>You write</b> what they will need.</span></p></li>
