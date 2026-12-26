@@ -710,7 +710,7 @@ Decided on 2026-12-21. Kinlight follows [Semantic Versioning](https://semver.org
 |---|---|
 | `0.1.0-alpha.N` | Alphas on the way to the first release. Fake data only. The counter goes on from the first alpha |
 | `0.1.0-beta.N` | Betas on the way to the same release. Fake data only, given to people whom nobody helps |
-| `0.1.0` | The first release. Real data is allowed, so the format is frozen |
+| `0.1.0` | The first release. Real data is allowed, so the format is frozen: fields may be added, none is removed |
 | `0.2.0`, `0.3.0`, up to `0.99.0` | One minor version per main feature of `docs/open/ROADMAP.md` |
 | `0.3.1` | A fix only, no new feature |
 | `1.0.0` | A promise, defined by criteria written in `docs/open/ROADMAP.md`. It is not the first release |

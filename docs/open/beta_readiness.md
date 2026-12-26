@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : Checklist of the format: unknown fields are settled, a later field is not a blocker.
 * 2026-12-23 : "Save the file again" coded, see `docs/STATUS.md`.
 * 2026-12-23 : Decision 4 closed: no ticking of the steps and no private note of a beneficiary (F-21, F-30, F-31).
 * 2026-12-22 : Decision 2 closed: see `docs/archive/update_vault.md`.
@@ -119,9 +120,10 @@ Proposed additions:
 
 "Format ready to be frozen" would mean:
 
-* Every field needed by `0.1.0` is decided, even if its screen comes later (criticality, "start here", 2FA).
-* Decided what an older program does with a field it does not know. Today it reads the vault, and a save
-  drops the field.
+* Every field needed by `0.1.0` is decided. A field for a later feature (criticality, "start here", 2FA) may be
+  added after the freeze (confirmed on 2026-12-26).
+* Decided what an older program does with a field it does not know. Done on 2026-12-22: it reads the vault and
+  refuses to update one of a higher format revision.
 * The sample data is in English and the sample vault is regenerated (#1). Done on 2026-12-22.
 * The vocabulary used by the file format is settled.
 

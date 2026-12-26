@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
-**Last update:** 2026-12-25
+**Last update:** 2026-12-26
 **Current phase:** V1 alpha (last tag `v0.1.0-alpha.14`), still far from the beta (criteria below, first real-user tests in `docs/tests/20261217_test_alpha_v3.md`), fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -34,8 +34,9 @@ update it (and commit) at the end.
 
 - User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, 9 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
-  holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/, not tried with people.
-  The link "How to use Kinlight" is under the first screen (coded on 2026-12-23, no tag).
+  holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
+  the main feedback is that it was "a bit frightening".
+  The link "How to use Kinlight" is under the first screen (`v0.1.0-alpha.11`).
 - `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
   entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
   (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
@@ -60,7 +61,8 @@ update it (and commit) at the end.
 - Tried by hand on a Galaxy S25 on 2026-12-17 (night): the link in a mail opens in Chrome and in Edge, a saved
   attachment opens, a guest opens the new vault, and all of it worked. The two weak points are not about the page:
   the saved attachment is hard to find again, and a page cannot be installed as an app (see "Decided on 2026-12-17,
-  phone"). Not tried yet: the old Galaxy with the latest screens, a relative, a remote person.
+  phone"). Later tries, with a relative and a remote person too: beta tests 3 to 12 and 16 to 18 in
+  `docs/open/ROADMAP.md`.
 - Renaming, removing and the dropdown were checked in headless Chrome on 360 px on 2026-12-18: duplicate name,
   cancel, removal with and without an heir, a saved and an unsaved person, the refused save, 7 and 13
   beneficiaries, search, and the saved file opened by a removed and a remaining person.
@@ -86,11 +88,20 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
    (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
-2. Real-user tests: invitation with spouse (in person) and a remote person (by phone). They must
-   check the imposed 6-word passphrase (typing errors, time, non-English speakers, spec S-04) and
-   that nobody confuses the control words with the passphrase (spec I-09).
-3. Real-user test of the owner: after a save, do they read the message, and which file do they open the
-   next time? It must be the new one. The page cannot delete the old file, a browser forbids it.
+2. Beta tests left (`docs/open/ROADMAP.md`): 1 and 2 (Safari on a Mac), 13 (the beneficiary opens the vault one week
+   later), 14 (an owner alone with the user guide).
+3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
+   one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-26 (adding fields after the freeze)
+
+Confirms points 8 and 9 of "update a vault to a newer page" (2026-12-22). Example: Mary creates her vault with
+`0.1.0`; `0.4.0` later adds a criticality to each entry.
+
+- The freeze of the format does not forbid to add a field. The newer page reads the older vault without loss, the
+  criticality is just empty. No field is ever removed.
+- The format revision grows with each added field. An older page refuses to update a vault of a higher revision,
+  because it would drop the field without saying so.
 
 ## Decisions
 
@@ -171,10 +182,14 @@ first written here in a "Decided on" section, and moves there at the next tag.
 ## Open decisions
 
 - Guest screen without "Type my passphrase again" and without the advice about other words: to confirm after the real-user tests.
-- What freezing the format at `0.1.0` covers (the cryptography and the container, and whether entries may gain optional fields).
+- What freezing the format at `0.1.0` covers: the cryptography and the container, and what must be in the format before
+  the freeze. Adding fields later is settled (2026-12-26).
 
 ## Log
 
+- 2026-12-26: Confirmed that fields may be added after the freeze of the format. Stale lines of this file, of the roadmap and of `beta_readiness.md` fixed.
+- 2026-12-26: The message shown when scripts do not run now starts with "Kinlight". The user guide says what Kinlight is at the top of its home page. No tag.
+- 2026-12-26: Beta tests split into one line per test in the roadmap: 3 to 12 and 16 to 18 done. Left: 1 and 2 (Safari on a Mac), 13 to 15.
 - 2026-12-25: Competitive analysis written (`docs/open/competitive_analysis.md`), with proposed actions by priority. From search extracts, no tool tried. Nothing decided.
 - 2026-12-24: Release `v0.1.0-alpha.14` published by the author.
 - 2026-12-24: Tag `v0.1.0-alpha.14`: size limits of every field, 999 entries, bottom of the first screen in two columns, name Kinlight. Guide screenshots retaken. Decisions moved to the archive.

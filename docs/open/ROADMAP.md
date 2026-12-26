@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-26 : Freeze of the format: adding fields later is settled (open question 2).
 * 2026-12-26 : Beta: the decision on the freeze of the format is to settle before the tests.
 * 2026-12-26 : Beta: tests 3 to 12 and 16 to 18 done, moved to "Done so far (betas)".
 * 2026-12-26 : Beta: the three lines of tests split into one line per test.
@@ -115,7 +116,7 @@ Tests:
 |---|---|---|---|
 | 1 | Mac, Safari: open a vault, edit an entry, save, open the new file | planned | C-03 |
 | 2 | Mac, Safari: the icon shows in the tab, for the vault file and for the user guide | planned | C-03 |
-| 13 | The same person, one week later: they open the vault with their paper and find one password | planned | I-08 |
+| 13 | The beneficiary, one week later: they open the vault with their paper and find one password | planned | I-08 |
 | 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | planned | I-08 |
 | 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | planned | I-08, F-42 |
 
@@ -206,7 +207,7 @@ A promise, not a date. Proposed criteria, to complete:
 ## Open questions
 
 1. Beta without a user guide: no, a preliminary one is required (decided on 2026-12-23).
-2. What does the freeze of the format at `0.1.0` cover?
+2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed (`docs/STATUS.md`, "adding fields after the freeze"). Open: the cryptography, the container, and what must be in the format before.
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
 5. Where does each line of "To place" go, or is it not planned?
