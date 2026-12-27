@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-27
-**Current phase:** V1 beta (last tag `v0.1.0-beta.3`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 beta (last tag `v0.1.0-beta.4`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -220,6 +220,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-27: Tag `v0.1.0-beta.4`: the 4 control words are compared in order (screens, guide, documents), guide
+  screenshots retaken. 52 page tests green with 2 workers; some timed out with more on the PC. Decisions moved to the
+  archive.
 - 2026-12-27: CSV import validated by the author, `csv_import.md` archived. Left for the beta: the automatic lock and the
   tests with people and on a Mac (1, 2 and 13 to 15), tonight and next week.
 - 2026-12-27: Good practice "6 words on paper, in two places" written. Top menu on a phone: two lines, to think about
