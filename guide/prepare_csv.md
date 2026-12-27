@@ -49,6 +49,12 @@ opening it in a spreadsheet first.
 **Excel:** File, Save As, then the type **CSV UTF-8 (Comma delimited)**. The plain "CSV" type is not UTF-8. With some
 language settings, Excel writes semicolons instead of commas: that is fine.
 
+**UTF-8 is not always easy to find.** In Excel, only the type chosen in the list counts: choosing UTF-8 with
+**Tools**, then **Web Options**, does not change a CSV file. In this French Excel, take **CSV UTF-8 (délimité par des
+virgules)**, not **CSV (séparateur : point-virgule)**.
+
+<figure class="shot wide"><img src="images/manual/excel-csv-utf8.png" alt="The list of file types, with CSV UTF-8"><figcaption>Excel: the type CSV UTF-8 in the list</figcaption></figure>
+
 **LibreOffice Calc:** File, Save As, type **Text CSV**, tick **Edit filter settings**, then choose the character set
 **Unicode (UTF-8)**.
 

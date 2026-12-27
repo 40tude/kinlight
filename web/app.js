@@ -1720,7 +1720,11 @@ function previewRow(entry) {
   const row = el("details", {}, el("summary", {}, summary));
   row.addEventListener("toggle", () => {
     while (row.children.length > 1) row.lastChild.remove();
-    if (row.open) row.append(...entryContent(entry));
+    if (!row.open) return;
+    row.append(...entryContent(entry));
+    // Bring the opened row to the top of the box that scrolls, without moving the screen.
+    const box = row.parentElement;
+    box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top;
   });
   return row;
 }
@@ -1756,7 +1760,7 @@ async function showPreview() {
 
   if (added.length) {
     const rows = added.map((entry) => ({ name: searchable(entry.title), node: previewRow(entry) }));
-    const box = el("div", { className: "preview" }, ...rows.map(({ node }) => node));
+    const box = el("div", { className: "preview options" }, ...rows.map(({ node }) => node));
     parts.push(el("h3", {}, text("import.entries")));
     if (rows.length >= ENTRY_SEARCH_FROM) {
       parts.push(titleSearch("", (wanted) => {
@@ -1790,7 +1794,8 @@ async function showPreview() {
   add.disabled = over;
   const status = el("p", { id: "import-status", className: "status" });
   status.setAttribute("role", "status");
-  parts.push(el("p", {}, text("import.wrong")), status,
+  const wrong = el("p", { className: "wrong" }, el("strong", {}, text("import.wrong_title")), el("br", {}), text("import.wrong"));
+  parts.push(wrong, status,
     el("div", { className: "actions" }, button(text("import.back"), showColumns), button(text("import.cancel"), cancelImport), add));
   showImportStep(...parts);
 }

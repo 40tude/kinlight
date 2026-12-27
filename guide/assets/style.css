@@ -63,3 +63,4 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
   summary::-webkit-details-marker { display: none; }
   details p { display: inline; }
 }
+pre { overflow-x: auto; }

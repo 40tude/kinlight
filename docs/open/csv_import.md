@@ -179,12 +179,15 @@ Who can see these 243 new entries?
   [ ] RAZOWSKI, Bob
   [ ] SKYWALKER, Anna
 
-Something wrong? Cancel, correct your CSV file, then import it again.
+Something wrong?                                   (bold)
+Cancel, correct your CSV file, then import it again.
 
         [ Back ]   [ Cancel ]   [ Add 243 entries ]
 ```
 
 - "Back" returns to the choice of the columns, "Cancel" gives up.
+- The list shows 5 rows and scrolls in its box, as the entries of the vault do, with a search above from 5 entries
+  (test by hand of 2026-12-26).
 - A line of the list opens to check the accents and the columns. The password stays hidden until "Show".
 - **The page kindly proposes to stop there**, to work on the CSV again and to start a new import.
 - **No checkbox** to leave lines out: the owner corrects the file, or deletes the entry afterwards.
@@ -289,9 +292,11 @@ R30 is checked with the engine only: the two independent decoders read the sampl
 
 ## To check
 
-* The names of the columns of each browser, on real exports made with fake accounts.
-* The export menus of Excel, LibreOffice and Numbers.
-* Test files with sample passwords must not be taken for leaked secrets by GitGuardian.
+* The names of the columns of each browser, on real exports made with fake accounts. Edge checked on 2026-12-27:
+  `name,url,username,password,note`.
+* The export menus of Excel, LibreOffice and Numbers. Excel on Windows checked on 2026-12-27.
+* Test files with sample passwords must not be taken for leaked secrets by GitGuardian. They are in
+  `test-vectors/import/`, which it leaves out: to see at the first push.
 
 ## Test plan
 

@@ -113,5 +113,7 @@ li { margin: .4rem 0; overflow-wrap: anywhere; }
 .entry-actions { margin: 0 0 .75rem; }
 #import-body > :first-child { margin-top: 0; }
 .first-line > p:first-child { margin-bottom: 0; }
+.preview.options { margin-top: .5rem; }
+.wrong { margin: 1.5rem 0; }
 .preview details { border-bottom: 1px solid var(--line); padding: .25rem 0; }
 .preview summary { font-weight: 400; }

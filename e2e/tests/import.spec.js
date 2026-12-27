@@ -93,6 +93,16 @@ test("locking after an import gives it up", async ({ page }) => {
   await expect(summaries(page)).toHaveCount(3);
 });
 
+test("a long preview scrolls in its own box", async ({ page }) => {
+  const lines = Array.from({ length: 512 }, (_, index) => `Entry ${index}`);
+  await chooseFile(page, ["title", ...lines].join("\n"));
+  await button(page, "import.preview").click();
+  const box = page.locator(".preview");
+  expect(await box.evaluate((node) => node.clientHeight)).toBeLessThan(300);
+  expect(await box.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+  await expect(addButton(page, 512)).toBeEnabled();
+});
+
 test("more entries than free places cannot be added", async ({ page }) => {
   const lines = Array.from({ length: 1000 }, (_, index) => `Entry ${index}`);
   await chooseFile(page, ["title", ...lines].join("\n"));
