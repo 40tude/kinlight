@@ -1,7 +1,10 @@
 /* Readable on a phone, printable. No external font or script. */
 body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #272727; background: #fff; }
 nav, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: .75rem; }
+/* The menu: two lines on every screen. A screen too narrow cuts the words short, it never adds a line. */
+nav { padding-top: .75rem; }
+nav div { display: flex; gap: 1rem; }
+nav a { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: .15rem 0; }
 a { color: #183b56; }
 h1 { font-size: 1.7rem; line-height: 1.2; color: #183b56; }
 h2 { font-size: 1.3rem; margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem; }

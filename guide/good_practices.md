@@ -29,12 +29,17 @@ Book one hour in your calendar, now, every 6 months. Also review your vault afte
 </details>
 
 <details markdown="1">
-<summary>Keep your 6 words on paper</summary>
+<summary>Keep your 6 words on paper, in two places</summary>
 
 <a id="words"></a>
 
-The paper you wrote when you created your vault is the original. Keep it in a safe place, away from the file and from
-your copies of it. Never send your 6 words: lost words can never be found, by anybody.
+One paper can burn. Write your words twice: keep one at hand, and one in another home, for example at your parents',
+in a sealed envelope.
+
+**Keep them away from the file.** Anyone who has both your words and a copy of the file can read what you can read. For
+an owner, that is everything.
+
+Never keep them in a photo, an email or a file. Never read them aloud.
 
 </details>
 
@@ -86,12 +91,17 @@ Send them the file by email: they only have to keep your messages in one folder.
 ## Beneficiary
 
 <details markdown="1">
-<summary>Keep your 6 words on paper</summary>
+<summary>Keep your 6 words on paper, in two places</summary>
 
-Keep the paper in a safe place, away from the file. Never read your words aloud and never send them, not even to the
-owner.
+One paper can burn. Write your words twice: keep one at hand, and one in another home, for example at your parents',
+in a sealed envelope.
 
-If the paper is lost or cannot be read, tell the owner while they can still help: they remove you and invite you again.
+**Keep them away from the file.** Anyone who has both your words and a copy of the file can read what you can read. For
+an owner, that is everything.
+
+Never keep them in a photo, an email or a file. Never read them aloud.
+
+If your words are lost, tell the owner while they can still help: they remove you and invite you again.
 
 </details>
 

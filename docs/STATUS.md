@@ -101,6 +101,25 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-27, the menu of the guide on two lines
+
+- On every screen: "Home, Owner, Beneficiary" (who I am), then "Q&A, Good practices" (help). The link of the online
+  assistants will go at the end of the second line.
+- A screen too narrow cuts the words short ("Benefi…"), it never adds a line.
+- Rejected: wrapping at random; shorter words; a hidden menu.
+
+## Decided on 2026-12-27, the 6 words on paper, in two places
+
+Example: the house of Mary burns. The second paper, in a sealed envelope at her parents', saves her vault.
+
+- Owner and beneficiary alike: one paper at hand, one in another home, **away from the file**. Words and file together
+  open everything that this person can read.
+- It matters for a beneficiary too: after the death of the owner, nobody can invite them again.
+- Replaces "the words stay with the person" of the "Backup" decision below (I-07). The notary is still not put forward
+  for the words.
+- Rejected: a metal plate (too much for our users); a photo, a file or a password manager (the words end up next to the
+  vault); splitting the words between two places (one lost place loses everything).
+
 ## Decided on 2026-12-27, a "Good practices" page
 
 Example: Mary created her vault a month ago and wonders how to look after it. She has no precise question.
@@ -438,8 +457,10 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-27: Good practice "6 words on paper, in two places" written. Top menu on a phone: two lines, to think about
+  before the assistants add a link, then decided: two lines.
 - 2026-12-27: Guide, page "Good practices" written, advice moved there from the other pages, "every 6 months"
-  everywhere. Not published. No tag.
+  everywhere. Published. No tag.
 - 2026-12-27: Guide, "Questions" page: "Can my family open it only after my death?" written, then published. The three answers checked on a phone by the author.
 - 2026-12-27: Guide, "Questions" page: "I have a JSON file" (tried with Excel up to the import) and "in 20 years"
   written. Not built locally. No code, no tag.
