@@ -691,13 +691,15 @@ function showVault() {
   const parts = [el("div", { className: "card top" }, title, button(text("vault.lock"), askToLock))];
   if (view.damagedCount > 0) parts.push(damagedCard(view));
   if (view.isOwner) parts.push(saveBar(), session.saveStatus, ...[session.imported].filter(Boolean), ...beneficiaryList(view.beneficiaries));
-  if (view.entries.length > 0) parts.push(el("h2", {}, text("entry.list")));
-  if (view.isOwner) {
-    parts.push(el("div", { className: "actions entry-actions" }, button(text("entry.add"), addEntry), button(text("import.button"), chooseCsv)));
-  }
-  if (view.entries.length === 0 && view.damagedCount === 0) {
-    parts.push(el("p", { className: "card" }, view.isOwner ? text("vault.empty_owner") : text("vault.empty")));
-  }
+  const empty = view.entries.length === 0 && view.damagedCount === 0;
+  if (view.entries.length > 0 || empty) parts.push(el("h2", {}, text("entry.list")));
+  const actions = view.isOwner
+    ? el("div", { className: "actions entry-actions" }, button(text("entry.add"), addEntry), button(text("import.button"), chooseCsv))
+    : undefined;
+  // In an empty vault the buttons sit in the card that says so, as "Add a beneficiary" does in its own.
+  if (empty) {
+    parts.push(el("div", { className: "card no-entry" }, el("p", {}, text(view.isOwner ? "vault.empty_owner" : "vault.empty")), ...[actions].filter(Boolean)));
+  } else if (actions) parts.push(actions);
   session.choose = undefined;
   if (view.entries.length >= ENTRY_SEARCH_FROM) parts.push(...entryList(view.entries));
   else {

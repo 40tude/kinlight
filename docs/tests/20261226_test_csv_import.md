@@ -14,3 +14,10 @@ Feedback of the author, noted as it comes, then handled one by one. Design: `doc
 | H1 | Edge | `edge_export.csv`: read and imported. Chrome, Firefox and Bitwarden not tried | partly done |
 | H3 | S25 and PC | `lines_999.csv`, sent by mail to the phone: no problem, the list is very fast. The vault weighs 2,815 kB (2.88 MB on the S25). Times not measured | ok |
 | H4 | S25 | The CSV file chosen on the phone | ok |
+
+## 2026-12-27, `v0.1.0-beta.2`, a new vault
+
+| # | Screen | Feedback | State |
+|---|---|---|---|
+| F5 | Vault, no entry yet | The two buttons float between two cards: make an "Entries" section like "Beneficiaries" | fixed |
+| F6 | Vault, bottom | The information and links of the first screen | not done: they stay on the first screen only, as decided on 2026-12-22 |
