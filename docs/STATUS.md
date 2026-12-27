@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-27
-**Current phase:** V1 beta (last tag `v0.1.0-beta.1`), CSV import (F-45) coded and tried by hand with Excel and Edge, not released, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 beta (last tag `v0.1.0-beta.2`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -84,10 +84,9 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-In the beta, before anything else: release CSV import (F-45) and finish its tests by hand (H1 to H5 of
-`docs/open/csv_import.md`): Excel on Windows and Edge are tried; other browsers, Bitwarden, LibreOffice, a Mac, 999
-lines on a phone and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Before the push: ignore the
-old GitGuardian alert on `make_test_vectors.rs` as a test credential. Also listed
+In the beta, before anything else: finish the tests by hand of CSV import (F-45) (H1 to H5 of
+`docs/open/csv_import.md`): Excel on Windows, Edge and 999 lines on a phone are tried; other browsers,
+Bitwarden, LibreOffice, a Mac and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Also listed
 for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
 0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
@@ -101,7 +100,7 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
 ## Decided on 2026-12-26, CSV import
 
-Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Engine, screens and guide page coded, not released.
+Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Released in `v0.1.0-beta.2`.
 
 - **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
 - "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
@@ -242,6 +241,8 @@ None.
 
 ## Log
 
+- 2026-12-27: Tag `v0.1.0-beta.2`: import from a CSV file (F-45), guide page "Prepare your CSV file". GitGuardian
+  exclusions checked, old alerts ignored.
 - 2026-12-27: CSV import tried by hand with Excel and Edge. The preview list scrolls in its box, "Something wrong?"
   stands out, the guide shows where Excel hides "CSV UTF-8". Test files in `test-vectors/import/`.
 - 2026-12-26: CSV import, screens and guide page "Prepare your CSV file" coded; `csv` added to two diagrams. Tried by

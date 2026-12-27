@@ -16,7 +16,7 @@ How does an owner fill a vault from a CSV file (F-45), exported by a password ma
 
 Decided on 2026-12-26. Coded: the engine (`crates/kinlight-core/src/import.rs`, tests R in
 `crates/kinlight-core/tests/import.rs`), the screens (`web/`, tests P in `e2e/tests/import.spec.js`) and the page
-"Prepare your CSV file" of the user guide (`guide/prepare_csv.md`). Not released. The tests by hand (H) are left.
+"Prepare your CSV file" of the user guide (`guide/prepare_csv.md`). Released in `v0.1.0-beta.2`. Some tests by hand (H) are left.
 
 ### Scope
 
@@ -296,7 +296,7 @@ R30 is checked with the engine only: the two independent decoders read the sampl
   `name,url,username,password,note`.
 * The export menus of Excel, LibreOffice and Numbers. Excel on Windows checked on 2026-12-27.
 * Test files with sample passwords must not be taken for leaked secrets by GitGuardian. They are in
-  `test-vectors/import/`, which it leaves out: to see at the first push.
+  `test-vectors/import/`, which it leaves out (exclusion checked on 2026-12-27).
 
 ## Test plan
 
