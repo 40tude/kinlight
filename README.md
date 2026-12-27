@@ -111,7 +111,7 @@ web/                   browser UI source (plain HTML/CSS/JS)
 e2e/                   tests of the page in real browsers (Playwright)
 guide/                 user guide, a Jekyll site
 docs/                  specification, file format, developer guide, status
-test-vectors/          sample vault and independent decoders, JavaScript and Rust (fake data only)
+test-vectors/          sample vault, independent decoders, CSV files to import (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)
 ```
 

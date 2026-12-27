@@ -69,7 +69,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `crates/kinlight-wasm` | Bridge between the engine and the browser | Working |
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
-| `test-vectors` | Sample vault with fake data, and independent decoders in JavaScript and Rust | Working |
+| `test-vectors` | Sample vault with fake data, independent decoders in JavaScript and Rust, CSV files to try the import | Working |
 | `e2e` | Tests of the page in real browsers | Six scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
