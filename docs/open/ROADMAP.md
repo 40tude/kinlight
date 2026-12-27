@@ -4,6 +4,18 @@ Status: open
 
 ## History
 
+* 2026-12-27 : The quick sheets are named online assistants.
+* 2026-12-27 : Roadmap page of the web site written.
+* 2026-12-27 : Order after `0.1.0` decided and versions renumbered; richer entries and links merged.
+* 2026-12-27 : Tasks of "To place" given a version, the section is removed.
+* 2026-12-27 : "To place": most features placed or not planned.
+* 2026-12-27 : Deferred access becomes a question of the guide, in the beta.
+* 2026-12-27 : Ideas sorted: search on its own line, automatic lock in the beta, welcome message in the sheets, access by two people and other imports dropped.
+* 2026-12-27 : No printout. "How to open this vault" becomes a question of the guide, in the beta.
+* 2026-12-27 : The emergency procedure becomes the first quick sheet, due for `0.1.0`; the web site section moves under "After 0.1.0".
+* 2026-12-27 : Templates, standard procedures and assistants leave the versions for a "Web site" section.
+* 2026-12-27 : "Start here" and criticality merged in `0.2.0`; the coverage table is for later. Versions not renumbered yet.
+* 2026-12-27 : `0.1.0`: the French line reworded (F-44); "To place" keeps the other languages only.
 * 2026-12-27 : `beta.2`: CSV import released, moved to "Done so far (betas)".
 * 2026-12-27 : Beta: CSV import coded and tried by hand; the notes for its guide page are now the page.
 * 2026-12-26 : CSV import (F-45) moved before `0.1.0`, into the beta.
@@ -83,7 +95,7 @@ Status: open
 | The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
-| A second independent decoder, in Rust; each decoder folder runs on its own | `docs/STATUS.md`, "Decided on 2026-12-26, decoders" |
+| A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/open/csv_import.md` |
 
 | # | Test done | Source |
@@ -116,17 +128,23 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* Create a roadmap page for the web site to let people know what "may" come next
+* Roadmap page of the web site, "What may come next": written (`guide/roadmap.md`), published at the next push. Without version numbers; keep it in step with this file
+* The vault locks by itself after an idle time, without losing unsaved changes (E-07)
+* Guide, "Questions" page: "Can my family open it only after my death?" (no, not by itself; leave the new file with a notary instead of sending it, and the limits of this)
+* Guide, good practice: insist that the owner books one hour in their calendar every 6 months to review the vault
+* Guide, good practice: the 6 words stay on paper; a copy of the file on a USB key or another medium, at a notary or with a relative, kept apart from the words
+* Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?"
+* Guide, "Questions" page: "How will this file be opened in 20 years?" (documented format, decoders in two languages, a developer can do it), then the real question: how do you keep your passphrase available for 20 years? (L-03)
 
 ### Tests
 
 | # | Feature | State | Source |
 |---|---|---|---|
-| 1 | Mac, Safari: open a vault, edit an entry, save, open the new file | planned | C-03 |
-| 2 | Mac, Safari: the icon shows in the tab, for the vault file and for the user guide | planned | C-03 |
-| 13 | The beneficiary, one week later: they open the vault with their paper and find one password | planned | I-08 |
-| 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | planned | I-08 |
-| 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | planned | I-08, F-42 |
+| 1 | Mac, Safari: open a vault, edit an entry, save, open the new file | in progress | C-03 |
+| 2 | Mac, Safari: the icon shows in the tab, for the vault file and for the user guide | in progress | C-03 |
+| 13 | The beneficiary, one week later: they open the vault with their paper and find one password | in progress | I-08 |
+| 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | in progress | I-08 |
+| 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | in progress | I-08, F-42 |
 
 
 
@@ -137,65 +155,48 @@ Real data is allowed (decided on 2026-12-21).
 | Feature | State | Source |
 |---|---|---|
 | The format `kinlight-v1` is frozen | planned | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
-| Localization in FR as sample case | planned | ??? |
+| Screens in French, as the sample case for other languages (passphrases and control words stay in English) | planned | F-44 |
+| Online assistant "If something happens to me" on the web site, facts checked | planned | 4.8 |
+| Dependencies copied into the repository with their licenses | planned | L-06 |
+| Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
+| Legal warning about the account of a deceased person, in the guide and the emergency assistant (which says it is for France) | planned | 5.2, 10 |
+| Guide: where to keep the most recent file, and saving from a phone | planned | section 6, #5 |
 | A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
 
-## After 0.1.0: one main feature per version
+## After 0.1.0
 
-Proposed order.
+The online assistants of the web site wait for no version.
+
+### Kinlight: one main feature per version
+
+Order decided on 2026-12-27: first what protects real data, then what helps a beneficiary, then what helps the owner.
 
 | Version | Main feature | State | Source |
 |---|---|---|---|
-| 0.2.0 | "Start here": priority entries shown first | planned | E-02, F-22 |
-| 0.3.0 | The owner changes their own passphrase | planned | S-11 |
-| 0.4.0 | Criticality red, orange, green, and a coverage table | planned | K-01, K-02 |
-| 0.5.0 | Richer entries: 2FA, recovery codes, devices, phone unlock code, alerts | planned | 4.1, B-01 to B-04 |
-| 0.6.0 | Dependencies between entries, warning on circular ones | planned | F-10, F-11 |
-| 0.7.0 | Who sees what: a summary table, and a preview as one person | planned | V-07 |
-| 0.8.0 | Templates per service, and standard procedures | planned | F-01 to F-05, F-23 |
-| 0.9.0 | Built-in emergency procedure, owner deceased and phone destroyed | planned | 4.8 |
-| 0.10.0 | Printable page for the vital secrets, and "how to open this vault" | planned | A-06, L-03, L-04 |
-| 0.11.0 | Guided assistants for the owner | planned | W-01 to W-06 |
-| later | Full text search and filters, welcome message, automatic lock after idle time, access that needs a second person, import from JSON or Markdown | ideas | F-46, E-06, `docs/open/ideas.md` |
+| 0.2.0 | The owner draws a new passphrase (6 new words, never chosen) | planned | S-11 |
+| 0.3.0 | "Start here": a color per entry, red first in the owner's order, then orange, green | planned | E-02, F-22, K-01 |
+| 0.4.0 | Who sees what: a summary table, and a preview as one person | planned | V-07 |
+| 0.5.0 | Richer entries and links between them: 2FA and recovery codes, a "device" entry, what an entry needs, a procedure step that cites an entry, warnings on what is missing or out of reach | planned | 4.1, B-01 to B-03, F-10, F-11, F-20, 5.2 |
+| later | Coverage table: share of "secured" entries per color (needs the 2FA fields) | planned | K-02 |
+| later | Full text search and filters | planned | F-46 |
+| later | Languages other than English and French | planned | F-44 |
 
-## To place
+### Web site: online assistants to prepare a vault
 
-Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line of the roadmap covered them. Each one needs a version, or an explicit "not planned". Nothing is placed yet.
+No version number. Their first version is writing, not code: simple pages that ask the right questions. Later, if there are many users, they could be connected to an AI. The site helps the owner to think and to prepare what to copy into the vault. A beneficiary never needs it (decided on 2026-12-27, `docs/STATUS.md`).
 
-### Features
-
-| Feature | Source | Note |
+| Content | State | Source |
 |---|---|---|
-| A step of a procedure cites an entry, and its secret shows in one click. Entry names unique, a missing reference flagged, references updated when an entry is renamed | F-20, use case 3 | "M" requirement, today a procedure is a numbered list only |
-| Other entry types: offline secret, contract or insurance, useful contact, subscription, digital wish | 4.1 | Only the online account and the device are in 0.5.0 |
-| Attachments (scan, PDF) and a maximum file size | 4.1, 6, 10 | Some webmails refuse above 20 to 25 MB |
-| Other languages, French first, with a strings file added and the language chosen from the browser | F-44 (C) | The page is ready: all texts are in one file |
-| Update reminder for the owner: frequency, channel without a server | use case 7, W-03 | Today the guide only advises "about once a year" |
-| Deferred access: after a delay, a death certificate, or a copy left with a notary | section 3 | "Access that needs a second person" is only an idea in the last row above |
-| Graph of the access path to each critical account | F-12 (C) | |
-| Dated steps, such as "renew before March 15" | F-24 (C) | |
-| "Cold access path": for each critical account, computed without the phone, flagged when none exists | 5.2 | Needs the 2FA fields of 0.5.0 and the dependencies of 0.6.0 |
-| Guides to generate the recovery codes of the main services, and a "first power-on of the phone" procedure | 5.2 | Content more than code, close to the templates |
-| How to document passkeys, physical keys and hardware wallets | 5.2 | A product question first |
-| A paper copy of a passphrase at a notary, and sharing a secret among people | I-07, section 7 | To review: a lost passphrase is lost for good since 2026-12-20 |
-| Dependencies copied into the repository with their licenses | L-06 | Today they are only pinned by `Cargo.lock` |
-
-### Decisions and work that are not features
-
-| Item | Source | Note |
-|---|---|---|
-| Check the trademark and the domain of the name Kinlight | section 11, `docs/archive/product_naming.md` | The name is chosen (2026-12-24), these checks are not done |
-| Legal warning about signing in to the account of a deceased person | 5.2, 10 | Written in the guide, or shown by the page |
-| Independent review of the cryptography and of the page | S-09, `docs/open/robustness_checked.md` | After `0.1.0`, does not block it (decided on 2026-12-26). Free or funded help to look for |
-| Write the threat model | section 7 | Also a criterion of `1.0.0` |
-| Emergency procedure for countries other than France | 4.8 | The text is valid for France only |
-| Format and license of templates | F-04, 10 | Needed before 0.8.0 |
-| Where the owner keeps the most recent file, and saving from a phone | section 6, #5 | For the guide, the page does nothing |
-| Research: do French or European "digital will" services handle procedures? | section 9 | Not covered by the first study |
-| Write the spec requirements for what the roadmap added: automatic lock, release to download | `docs/open/ROADMAP.md` | As A-09 was written for redistribution |
+| "If something happens to me", the first red entry to write (the phone first). Due for `0.1.0`, model for the next assistants | planned | 4.8 |
+| Assistants per service (what to write down for Google, Apple, Microsoft, a bank) | planned | F-01 to F-03, F-05 |
+| Ready-made procedures to paste ("Rebuild the phone" among them) | planned | F-23, B-04 |
+| Guided questions to take stock, step by step. They propose a personal message for each beneficiary | planned | W-01, W-02, E-06 |
+| How to document passkeys, physical keys and hardware wallets | planned | 5.2 |
+| The emergency assistant for countries other than France | planned | 4.8 |
+| How to generate the recovery codes of the main services, and a "first power-on of the phone" procedure | planned | 5.2 |
 
 ## Not planned
 
@@ -204,6 +205,13 @@ Found by crossing this file with `docs/SPECIFICATION.md` on 2026-12-21. No line 
 | Firefox for Android | It does not offer to open a local file (decided on 2026-12-23) | C-03 |
 | Tick the steps of a procedure | A beneficiary cannot write in the vault, and progress kept elsewhere does not survive a new file (decided on 2026-12-23) | F-21 |
 | A private note of a beneficiary | Same reason | F-30, F-31 |
+| A printout of the vital secrets | Passwords in clear on paper and in the printer, soon out of date; an owner may write down what they want (decided on 2026-12-27) | A-06, L-04 |
+| Other entry types: offline secret, contract, contact, subscription, digital wish | Free text and the online assistants are enough (decided on 2026-12-27) | 4.1 |
+| Attachments (scan, PDF) | The file grows and mail services refuse it (decided on 2026-12-27) | 4.1 |
+| Update reminder by Kinlight | The owner books a date in their calendar (decided on 2026-12-27) | use case 7 |
+| Graph of the access path | The links between entries are enough (decided on 2026-12-27) | F-12 |
+| Dated steps | A beneficiary ticks nothing, plain text is enough (decided on 2026-12-27) | F-24 |
+| Sharing a passphrase among several people | Same risk as access by two people (decided on 2026-12-27) | section 7 |
 
 ## Toward 1.0.0
 
@@ -214,12 +222,12 @@ A promise, not a date. Proposed criteria, to complete:
 * The user guide is complete, and real people used the tool with it.
 * Real people have used real vaults for some time, and nobody lost data.
 * An independent review of the cryptography and of the page was done (`docs/open/robustness_checked.md`). It does not block `0.1.0`. If it changes the format, a new version is published and the owners update their vault (limits in `docs/archive/decisions.md`, "independent review").
-* Open points of the spec that touch safety are settled: threat model, legal warning.
+* Open points of the spec that touch safety are settled: threat model (section 7), legal warning.
 
 ## Open questions
 
 1. Beta without a user guide: no, a preliminary one is required (decided on 2026-12-23).
 2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed; the cryptography and the container are frozen as they are (`docs/archive/decisions.md`, "Decided on 2026-12-26"). No field is added before (all decided on 2026-12-26).
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
-4. Is the order after `0.1.0` right? Which of these belong before it (decision 1 of `docs/open/beta_readiness.md`)?
-5. Where does each line of "To place" go, or is it not planned?
+4. Is the order after `0.1.0` right? Settled on 2026-12-27; the automatic lock comes before it, in the beta.
+5. Where does each line of "To place" go? All placed or not planned (2026-12-27).

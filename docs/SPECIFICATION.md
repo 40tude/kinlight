@@ -147,7 +147,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 4. Consult the gaps table (not in V0): entries with no criticality, references not found, coverage rate by color; later, biometrics without a backup code, missing recovery codes, circular dependencies.
 5. Add a beneficiary, in person or by remote invitation (4.10), and tick the entries they see.
 6. Save: download a new vault file, then distribute copies (email, USB stick, cloud, notary). Each file carries its version number.
-7. Receive an update reminder (not in V0) about vital entries that are incomplete or have no procedure. ??? Frequency and channel to decide: calendar reminder, email, message at launch.
+7. No reminder by Kinlight (decided on 2026-12-27): the guide advises the owner to book one hour in their calendar every 6 months to review the vault.
 
 **Beneficiary use cases**
 
@@ -162,6 +162,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 - V0: Immediate access. The beneficiaries are trusted and hold their passphrase and a copy of the file right now.
 - In Vn the owner will be able to choose immediate access, after a delay, after presentation of a death certificate...
 - In Vn+1: Deferred access via a copy and a passphrase left with a notary.
+- Decided on 2026-12-27: no deferred access in Kinlight. The guide explains how to leave the new file with a notary instead of sending it (`docs/STATUS.md`, "opening only after the death of the owner").
 
 ## 4. Functional requirements
 
@@ -175,7 +176,7 @@ The core of the tool is:
 
 ### 4.1 Entry types
 
-In V0, a single entry type, typed by hand in the editor: title, URL, identifier, password, procedure (one step per line, each step was a checkbox in V0; V1 shows a numbered list) and notes. The point of V0 was the form factor and multi-beneficiary handling; it is validated. The types below will come next.
+In V0, a single entry type, typed by hand in the editor: title, URL, identifier, password, procedure (one step per line, each step was a checkbox in V0; V1 shows a numbered list) and notes. The point of V0 was the form factor and multi-beneficiary handling; it is validated. Decided on 2026-12-27: of the types below, only "Online account" and "Device" are planned; free text and the online assistants of the web site cover the others, and attachments are not planned.
 
 | Type | Main fields | Priority |
 | --- | --- | --- |
@@ -190,10 +191,12 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 **Criticality and coverage**
 
-- **K-01 (S)** Each entry carries a three-color criticality level, shown at the top of the entry. Red = vital, actions to take (e.g. Microsoft, online account); Orange = important without being vital (e.g. GitHub); Green = no stakes (e.g. Garmin). Absent from the V0 mockup: to be added as an entry field in the editor (the CSV column goes away with the import).
+- **K-01 (S)** Each entry carries a three-color level: red = vital, to deal with first (e.g. the phone, a Microsoft account); orange = important without being vital (e.g. GitHub); green = the least critical (e.g. Garmin). Decided on 2026-12-27: the color is the only priority mark (it also serves F-22 and E-02). Entries are shown red first, then orange, then green, as on a traffic light, and each group has a title in words ("Start here", "Important", "Can wait"), so that nobody depends on the colors alone.
 - **K-02 (S)** Coverage table: percentage of "secured" entries per level (e.g. 75% of the vital ones, 37% of the important ones, 0% of the minor ones). ??? Define "secured": password + documented 2FA + recovery codes + procedure, depending on the level?
 
 ### 4.2 Per-service templates
+
+> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/STATUS.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
 
 - **F-01 (S)** One template per common service (Microsoft, Google, Apple, Amazon, AWS, GitHub, banks, Coinbase, Ledger, Android phone, iPhone) asks the right questions: possible 2FA methods, where to find the recovery codes, whether a native legacy contact exists.
 - **F-02 (S)** Each template points out what is missing: "recovery codes not entered", "biometrics without backup code".
@@ -205,15 +208,15 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 - **F-10 (M)** An entry declares what it depends on: "GitHub 2FA = Authenticator app on the phone", "GitHub codes stored in OneDrive Personal Vault".
 - **F-11 (M)** The tool detects cycles and warns. Frequent case: recovery codes stored behind the very 2FA they are meant to bypass (e.g. GitHub codes in OneDrive Personal Vault, which requires Microsoft 2FA, which goes through the phone).
-- **F-12 (C)** A graph shows the owner the access path to each critical account starting from zero.
+- **F-12 (C)** A graph shows the owner the access path to each critical account starting from zero. Not planned (decided on 2026-12-27).
 
 ### 4.4 Procedures
 
 - **F-20 (M)** A procedure is an ordered list of steps; each step can cite an entry (the secret is displayed in one click).
 - **F-21** Not planned, decided on December 23, 2026: the beneficiary does not tick the steps. A beneficiary cannot write in the vault, and progress kept elsewhere is lost, or no longer matches, when the owner sends a new file. The V0 mockup had boxes, lost on closing.
-- **F-22 (M)** The owner marks priority procedures ("start here").
-- **F-23 (S)** Library of standard procedures: rebuild the phone, access bank accounts, report the death to the life insurer, keep Microsoft 365 for the photos, restore a Ledger, close or memorialize an account.
-- **F-24 (C)** Dated steps (e.g. "renew before March 15").
+- **F-22 (M)** The owner marks what comes first: the red entries (K-01), in the order the owner chooses.
+- **F-23 (S)** Library of standard procedures: rebuild the phone, access bank accounts, report the death to the life insurer, keep Microsoft 365 for the photos, restore a Ledger, close or memorialize an account. As online assistants on the web site (decided on 2026-12-27, see 4.2).
+- **F-24 (C)** Dated steps (e.g. "renew before March 15"). Not planned (decided on 2026-12-27).
 
 ### 4.5 Beneficiary views and notes
 
@@ -226,7 +229,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 - F-41 (M) Add, edit, delete an entry; a procedure is optional. Deletion asks for confirmation. Done in V0 and V1.
 - F-42 (M) Save = download a new file kinlight\_vault\_Firstname\_LASTNAME\_YYYYMMDD\_HHMMSS.html, in the owner's name, so that a beneficiary can tell the vaults they receive apart (decided on December 16, 2026). The interface says "Save", never "download". A banner flags unsaved changes, and the page warns before they are lost (lock, close, reload). After a save, the page names the new file and says that it replaces the one that was opened. If the owner locks then reopens the same page, it opens the last saved vault, not the one of the original file: otherwise they would see the old content, and the next save would erase their changes (decided on December 16, 2026). A reloaded page always reopens its own file. Done in V0 and V1. After a save, the page names the people to send the new file to: those added since the last file, and those whose view changed since then (an entry given, taken away, edited or deleted). A renaming alone does not count. The page compares with the file it opened or last saved; it cannot know whether the owner really sent that one (decided on December 18, 2026). Under this message, "Save the file again" downloads the same file once more, for a download that failed without a word: a second "Save" would write another file whose message names nobody (decided on December 23, 2026).
 - F-43 (M) First launch: a "create my vault" screen that shows the owner passphrase, drawn at random, has it written down then typed back, and warns that it cannot be recovered. The owner's name can be corrected during creation, without changing the passphrase; once the vault is created, it can no longer be changed (limit accepted on December 16, 2026). Done in V1.
-- F-44 (M) Language, decided on December 16, 2026. All visible texts are in US English (en-US): web interface, command-line tool, error messages. No interface text is written in French any more. (M) The web interface is ready for other languages from the start: all its texts are in a single file, looked up by a key (e.g. invite.copy\_code), and no text is hard-coded in the pages. Only en-US ships in V1; the command-line tool stays in English. (C) Other languages afterwards, French first, by simply adding a strings file, language chosen from the browser and changeable. The BIP-39 word list (passphrases, control words) stays English whatever the interface language, because it is part of the format (S-04).
+- F-44 (M) Language, decided on December 16, 2026. All visible texts are in US English (en-US): web interface, command-line tool, error messages. No interface text is written in French any more. (M) The web interface is ready for other languages from the start: all its texts are in a single file, looked up by a key (e.g. invite.copy\_code), and no text is hard-coded in the pages. The beta ships en-US only. (M) Decided on 2026-12-27: `0.1.0` adds French, as the sample case for other languages: one more strings file, language chosen from the browser and changeable. (C) Other languages afterwards, the same way. The command-line tool and the user guide stay in English. The BIP-39 word list (passphrases, control words) stays English whatever the interface language, because it is part of the format (S-04).
 - F-47 (M) Plain text only, decided on December 17, 2026. Notes, procedures and all the other fields of an entry (title, URL, identifier, password) contain only text, displayed as it was typed. No images, no clickable links, no formulas (LaTeX, MathJax), no diagrams (Mermaid), no Markdown, no HTML: whatever looks like code or formatting is displayed as letters, with no effect. Example: a note that contains `<img src="x">`, `$$x^2$$` or `https://banque.example` shows exactly these characters, and the address is not clickable. Reasons: a page that interprets content can be hijacked by booby-trapped content; it must stay readable without a library for decades, offline; and the page loads nothing from the network (A-03, L-02). Only the line break counts as structure: one step per line in a procedure. Rejected: a subset of Markdown without images or formulas (it would need a library, and every new syntax would reopen the question). Done in V1 by construction: the page sets content as text, never as HTML. Checked by hand on December 16, 2026; tested automatically since December 22, 2026 (`e2e/tests/html_is_text.spec.js`).
 - F-48 (M) Web address, decided on December 17, 2026. When the "Web address" field is not empty and badly formed, the page shows a warning under the field, without preventing saving. Well formed: optional http:// or https://, then a name with at least one dot, then optional port and path, no space. Example: "microsoft.com", "https://account.microsoft.com/login" and "http://192.168.1.1" pass; "microsoft", "https://" and "micro soft.com" warn. Reason: the field may hold something other than an address (an app name, "see the mail of March 3"), and saving a vault is never blocked for this. Rejected: refusing the entry (the person could no longer note what is not an address) and correcting it on its own (the page would change what was typed). No online check: the address is not contacted, and the vault must work offline. Done in V1.
 - F-50 (M) Size limits, decided on December 24, 2026. "Notes" and "Procedure" hold at most 10,000 characters each, the title and the login 200, the web address 2,000, the password 1,000, the first name and the last name (owner and beneficiaries) 100 each; a vault holds at most 999 entries and 999 beneficiaries. Each limit has its own named constant in one place (`kinlight-core`), so that it can change alone, for example Procedure to 2,000; every other limit follows the same rule. Above a limit, the entry is refused with a message, and the text is never cut. The limit applies when an entry is written, not when a vault is read (except the number of beneficiaries, which a reader also checks). Reason: a huge text pasted by mistake makes the page slow (about 20 seconds at 1,000,000 characters per field on a slow phone, simulated). Rejected: no limit, cutting the text, 100,000 characters. Done in V1; tested in `crates/kinlight-core/tests/limits.rs` and `e2e/tests/limits.spec.js`.
@@ -235,6 +238,8 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 - F-46 (S) Full-text search and filters (criticality, entry type). From 5 entries, the vault screen has a search field on the titles, ignoring case and accents, for the owner and for a beneficiary (decided on December 18, 2026). Every title search, here and in V-11, looks for the typed text anywhere in the title, as it is: no wildcard and no regular expression ("b*" finds only a title that holds these two characters). On the vault screen, an entry that the search leaves out is not shown below the list (decided on December 20, 2026). The rest remains to be done.
 
 ### 4.7 Guided assistants for the owner
+
+> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/STATUS.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
 
 **Not in v0.** To be handled once the entries and procedures for passwords work.
 
@@ -262,9 +267,9 @@ Proposed inventory order: 1. administrations (taxes, unemployment agency, social
 
 ### 4.8 Built-in emergency procedure: owner deceased, phone destroyed
 
-**Not in v0.** To be handled in v1 or later.
+> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/STATUS.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions.md`).
 
-The worst case serves as the default procedure, displayed first to the beneficiary. The tool pre-fills it with the entries of the vault; steps with no matching entry appear as gaps on the owner's side.
+Content of the assistant, for the worst case:
 
 1. **Do not cancel the mobile line.** As long as it exists, SMS codes remain possible. ??? To verify carrier by carrier: one source claims that a new SIM with the same number can be obtained with the death certificate; [another](https://memomori.fr/2fa-authenticator-totp-apres-deces/) says that keeping the line is rare and goes through a reasoned request from the notary.
 2. **Look for a device that is already signed in.** A computer, tablet or browser at home still open on email, cloud or the password manager: it often avoids 2FA.
@@ -330,7 +335,7 @@ Once the new file is open, the guest can delete the first one: it contains nothi
 - I-04 (M) 4 control words derived from the code, shown on both sides, checked aloud. The owner makes the call, at a number that they had before the invitation, and the screen says so: the words show that the code was not replaced, not who made it (decided on December 23, 2026). If they differ, the guest first checks their 6 words on their paper, without reading them out; if they still differ, stop. Done in V1.
 - I-05 (M) Lost passphrase, decided on December 20, 2026: it is lost for good, for a beneficiary as for the owner. This is by design: nobody can recover or replace it. An owner who is alive removes the person from the current vault, adds them again through the whole invitation procedure (new passphrase, new code, control words, entries ticked again), saves and sends the new file. Example: Bob loses his paper; Mary removes Bob, then Bob is invited as a new person. Rejected: a "new passphrase" action on an existing beneficiary. Done in V1.
 - I-06 (M) Passphrase generator: a single phrase of 6 words, in capitals, separated by hyphens, drawn from the English BIP-39 list (2048 words, 66 bits). Done in V1.
-- I-07 (C) Backup duplicate in an envelope at the notary.
+- I-07 (C) Backup duplicate in an envelope at the notary. Not planned (decided on 2026-12-27): the words stay with the person, and a copy of the file, not of the passphrase, is left with a notary or a relative.
 - I-08 (M) Real tests before freezing: a spouse in person, an elderly person guided over the phone; note the blockages and the time spent. In particular, measure the copying and typing of the 6 English words of the passphrase (S-04), and check that nobody confuses passphrase and control words (I-09).
 - I-10 (M) The field where the owner pastes the invitation code is checked as soon as it changes. Spaces, line breaks and dashes changed by mail programs are removed and the code is rewritten in its normal form; any other character, a second code, or a missing or changed character is refused with the reason. A code that already belongs to a person (or to the owner) is refused at once, with the name. The page does not pick a code out of a longer text (decided on December 18, 2026).
 - I-09 (M) The interface does not let people confuse the 4 control words and the 6 words of the passphrase, all drawn from the same English list. Control words: not a secret, open nothing, to be read aloud. Passphrase: secret, never read over the phone nor sent. Different titles, instructions and visual presentation on each screen. Done in V1: passphrase in capitals with hyphens in a black frame; control words in lowercase, numbered, each in a blue pill.
@@ -345,6 +350,8 @@ The phone is the single point of failure: it carries 2FA, bank validations and t
 - **B-02 (M)** Each entry that mentions fingerprint, Face ID or Windows Hello requires the matching backup code (phone PIN, Windows Hello PIN, banking app code). Otherwise, red alert.
 - **B-03 (M)** Each 2FA account lists its methods (SMS, app, physical key, notification) and its recovery codes; absence = alert.
 - **B-04 (M)** Standard procedure "Rebuild the phone": SIM card and SIM PIN, Google or Apple account, list of installed apps, re-enrollment of each bank, restoration of the Authenticator.
+
+The warnings of B-02 and B-03 never block a save. B-04 is an online assistant on the web site, as the standard procedures (F-23). Decided on 2026-12-27.
 
 ### 5.2 Open points
 
@@ -374,11 +381,12 @@ The owner opens the file with their passphrase, edits it, then saves: the page d
 - A-03 (M) One self-contained file holds the page, the engine and the encrypted vault (JSON block in the page). It loads no external resource and works without a network. Done in V0.
 - A-04 (M) Automatic version, invisible to the owner: UTC timestamp of the save, in the format YYYYMMDD\_HHMMSS, repeated at the end of the downloaded file name, after the owner's first and last name. Each file displays its version; a greater value means a newer file. This rule holds even if the device clock is behind (decided on December 16, 2026). Example: a vault saved on December 16, 2026 at 11:25:43 is edited on an old phone that believes it is 2024; with the phone's time, the new file would look older, and a beneficiary would keep the old one. The version is therefore the device time or, if it is not later than the version of the opened vault or of the last save, that version plus one second (here 20261216\_112544). The date is then not the real one, but the order is right. Beyond one minute behind, the page asks the owner to check their device's date. Refusing to save was ruled out: a single save made with a clock set to 2031 would block the vault until 2031.
 - A-05 (M) Copies distributed through existing channels: email, USB stick, personal cloud (OneDrive, Google Drive), left with a notary. Tested in V0: email, USB stick under Linux, OneDrive.
-- A-06 (C) Paper printout of the vital secrets only, for the notary or a bank safe.
+- A-06 (C) Paper printout of the vital secrets only. Not planned (decided on 2026-12-27): passwords in clear on paper and in the printer, soon out of date.
 - A-07 (M) No Git, no branches, no account for anyone.
 - A-08 (M) The file is the only source of truth: the owner keeps the last saved file as the reference; there is no separate "source".
 - A-09 (M) A change reaches a person only with a new file, decided on December 20, 2026. A file never updates itself: after a save (new entries, a changed password, a fixed page), the owner distributes the new vault again. Until a beneficiary receives it, they keep the previous version and see the previous content. This is by design: no server, no synchronization. The page names the people to send it to (F-42).
 - A-10 (M) Update of a vault to a newer page, decided and built on December 22, 2026. A file keeps the page it was saved with, so the new creator file offers "Update a vault I already have". The old file is read as data, never run; the whole vault is taken, nothing of the page. Only the owner passphrase updates. The opened vault says that it is not updated yet and asks whether it is the latest one; nothing is written before "Save". The page then names all beneficiaries and the old file to delete. It refuses a vault saved by a newer version of Kinlight or with a newer format revision. From release 0.1.0, every newer page reads every older vault without loss, and no field is ever removed. Details: `docs/archive/update_vault.md`.
+- A-11 (M) Release to download, decided on December 24, 2026: one official place, a GitHub release that holds `kinlight_creator.html` and its SHA-256 checksum. The CI builds it from a tag as a draft, which the author publishes. The release says how to report a problem (an e-mail address or GitHub Issues).
 
 **Open points**
 
@@ -423,7 +431,7 @@ Rust libraries: `argon2`, `aes-gcm` and `sha2` (RustCrypto project), `x25519-dal
 - S-08 (M) Removing a beneficiary: they keep access to the old copies they hold (known limit, no revocation possible). Before the removal, the page says so, lists the entries that this person can see and advises to change the passwords that matter. It forces nothing and changes no password itself (decided on December 18, 2026).
 - S-09 (M) "Zero knowledge" guarantee: nobody other than the holders of a passphrase can read the vault, because everything happens in the browser and no passphrase or key leaves the device. A verifiable guarantee (open code, no server), to explain in plain language. An independent security review comes after `0.1.0` and does not block it (decided on 2026-12-26).
 - S-10 (M) Wrong passphrase: a single message, always the same whatever was typed. It says "Wrong passphrase.", then advises to check that there is no space before or after, because copy-paste or a phone keyboard can add one (relaxation decided on December 16, 2026). The input is not corrected: a space stays an error. It also says, to everybody and whatever was typed, that a person who has not received their new file yet must use "Prove my identity": a guest who types their passphrase in the first file would otherwise be stuck (decided on December 20, 2026). No other hint about the expected form (words, hyphens, length). On the screen that updates a vault (A-10), the advice about "Prove my identity" is left out, because the screen has no such button. Done in V0, advice about spaces added in V1.
-- S-11 (M) The owner has their own passphrase, which opens everything and allows editing. They can change it. If lost, the vault is lost: no recovery mechanism. Done in V0.
+- S-11 (M) The owner has their own passphrase, which opens everything and allows editing. They can ask for a new one: the page draws 6 new random words, never words chosen by the owner (decided on 2026-12-27). The beneficiaries keep theirs. Older files still open with the old passphrase, and the page says so. This is possible because the passphrase of the owner only opens their own slot, unlike the words of a hardware wallet, from which every key is computed. If lost, the vault is lost: no recovery mechanism. Done in V0; in V1 the core can do it, the screen is not written.
 - S-12 (S) What stays visible without a passphrase: first and last name of the owner, in the file name and in the file (renaming the file does not hide it, decided on 2026-12-22), save date, number of slots (≈ people), number of entries, and the size of each rounded up to the next KiB (V1).
 - S-13 (M) Invitation (4.10): the invitation code is an X25519 public key derived from the beneficiary's passphrase by Argon2id, together with a vault fingerprint and a checksum. The owner encrypts the beneficiary's slot to this key; only the passphrase can open it. 4 control words (English BIP-39 list, 2048 words, i.e. 44 bits) protect against substitution of the code. They are computed with Argon2id, to make the search for a fake code giving the same words very costly. The interface must not let them be confused with the passphrase (I-09). Done in V1.
 - S-14 (M) Damaged entry: the beneficiary and the owner read the other entries, and the interface warns them clearly that one entry (or several) is damaged and that another copy of the vault should be tried. On the owner's side, saving is blocked until they explicitly accept to lose this entry, because it would disappear from the next files. The title of the damaged entry cannot be displayed, because it is encrypted with it. Done in V1.
@@ -431,7 +439,7 @@ Rust libraries: `argon2`, `aes-gcm` and `sha2` (RustCrypto project), `x25519-dal
 
 **Open points**
 
-- Lost passphrase: decided, it cannot be recovered (I-05, S-11). ??? Later: duplicate in an envelope at the notary, Shamir secret sharing among beneficiaries (e.g. 2 of 3) for the owner's passphrase.
+- Lost passphrase: decided, it cannot be recovered (I-05, S-11). No duplicate at the notary and no secret sharing among beneficiaries (decided on 2026-12-27).
 - ??? Threat model to write: theft of a USB stick or a phone, compromised mailbox, fake Kinlight (S-15), invitation code replaced on the way, malicious beneficiary who keeps an old copy, burglary at the notary.
 
 ## 8. Longevity, beneficiary ergonomics, constraints
@@ -442,19 +450,20 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 - L-01 (M) Open and documented format: the specification of the container (JSON structure, Argon2id parameters, algorithms, envelope) is published in clear. V0: FORMAT.md, format "kinlight-v0", marked disposable before v1.
 - L-02 (M) The file depends on no network, no external library, no service. Done in V0.
-- L-03 (S) A printable entry "How to open this vault if the file no longer works", describing the format for a future computer scientist.
-- L-04 (C) Paper printout readable without any tool for the vital secrets.
+- L-03 (S) The "Questions" page of the guide says how to open this vault if the file no longer works (documented format, independent decoders, a developer), and asks how the passphrase will still be available in 20 years. Decided on 2026-12-27, replaces a printable entry inside the vault.
+- L-04 (C) Paper printout readable without any tool for the vital secrets. Not planned, as A-06 (decided on 2026-12-27).
 - L-05 (M) An independent decoder, written from the specification alone and sharing no code with the page, reads the file. V0: tools/decrypt.mjs (Node.js, about sixty lines), successfully tested on December 16, 2026. V1: two decoders, in JavaScript (test-vectors/v1/js) and in Rust (test-vectors/v1/rust), run by the CI. Any language with Argon2id and AES-GCM can do the same.
 - L-06 (M) Project autonomy: no dependency on a third-party tool that might disappear (StatiCrypt ruled out after V(-1)); only standard libraries, copied into the project with their license.
 
 **Beneficiary ergonomics**
 
 - **E-01 (M)** A single action to open: double-click or link, then typing the passphrase. Opening measured in V0: under 1 s on a phone.
-- **E-02 (M)** "Where to start" home page: the 3 to 5 priority procedures, in order.
+- **E-02 (M)** "Start here": the red entries (K-01) come first, in the order of the owner (F-22). 3 to 5 are advised.
 - **E-03 (M)** Non-technical vocabulary; no term such as WASM, Argon2, JSON, hash.
 - **E-04 (M)** Readable on phone, tablet and computer; big buttons, high contrast.
 - **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `archive/decisions.md`).
-- **E-06 (S)** Personal welcome message from the owner.
+- **E-06 (S)** Personal welcome message from the owner. Not a feature (decided on 2026-12-27): the guided questions of the web site propose an entry per beneficiary, visible to this person only.
+- **E-07 (M)** The vault locks by itself after an idle time, without losing unsaved changes (decided on 2026-12-27). ??? Delay.
 - ??? User tests: have a real relative open the prototype without help, and time it.
 
 **Constraints**
@@ -485,7 +494,7 @@ No verified tool combines the four key needs: step-by-step procedures, per-servi
 - The Google and Apple mechanisms are free and official: the tool must offer to enable them in the Google and Apple entries, as a complement.
 - Microsoft has no legacy mechanism and closes the account after 2 years: the procedure "keep Microsoft 365 for the photos" is critical and must be among the priority procedures.
 - Password managers (Bitwarden, 1Password, KeePass) store secrets well but none guides toward procedures or detects dependencies (2FA, phone).
-- ??? Check whether French or European commercial "digital will" services exist that handle procedures (not covered by this research).
+- Not studied further (decided on 2026-12-27): French or European commercial "digital will" services that handle procedures. The competitive analysis (`docs/open/competitive_analysis.md`) covers part of it.
 
 Detailed comparison of platforms, managers and services: Existing comparison
 
@@ -540,7 +549,7 @@ The five prototype blockers are lifted. The other decisions and the V0 backlog f
 - [x] Rename "Save (download)" to "Save" (F-42).
 - [x] Edit a beneficiary, lists and search for many entries, check of the invitation code (V-11, I-10, F-46).
 - [x] "Create my vault" screen at first launch (F-43).
-- [ ] Criticality field Red / Orange / Green in the entry (K-01).
+- [ ] Color level Red / Orange / Green in the entry, red first, ordered by the owner (K-01, F-22, E-02).
 - [ ] Test Safari on macOS (C-03). Firefox on a computer done; not supported on Android.
 - [ ] Before `0.1.0`: CSV import (F-45).
 - [ ] Later: embedded Git and online page (abandoned for now).

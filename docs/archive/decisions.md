@@ -12,6 +12,61 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-27 (wording of the guide)
+
+- iPhone and iPad: say that Apple does not let them open such a file, without apologizing for it. Same tone in the
+  guide and in the message of the file.
+- Say to the owner that their vault is the invitation, and that only the new file opens for the person just added.
+
+## Decided on 2026-12-26 (CSV import)
+
+Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Released in `v0.1.0-beta.2`.
+
+- **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
+- "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
+- UTF-8 only, separator detected. Columns guessed and correctable; home made files work, extra columns go to "Notes" if
+  ticked. Only "Title" or "Web address" is required.
+- **An import only adds.** A line is skipped only when everything it brings is already in an entry.
+- A line that several entries hold gives the ticked people one of them only.
+- **The preview is mandatory**, with "Cancel" until the end and no checkbox per line. One "Visible to" for the batch,
+  which also applies to the entries already there.
+- Above 999 entries, nothing is imported; a line too long, or without title and address, is left out and named.
+- After the import: save, then delete the CSV file.
+- Entries imported with nobody ticked block "Save" like any entry without a reader (V-03): kept so. Watch the beta
+  testers.
+- Texts added while coding the screens, kept: the warning when nobody is ticked, "N lines not imported." in the
+  summary, "Who else can see the entries of this file?" and "Finish the import" when there is no new entry, the singular
+  forms.
+- Choices made while coding the engine, kept: `www.` stays in a title made from the address, a line break in a value
+  is stored as when typed, both new lines with the same address and login are named.
+- Automated tests for every rule, then from the feedback; never the real file of a user.
+
+## Decided on 2026-12-26 (decoders)
+
+Coded the same day.
+
+- **One folder per language.** `test-vectors/v1/decode.mjs` moves to `test-vectors/v1/js/`. It is moved, not copied.
+- **The sample is written in three places by the generator**, in one run: `v1/` (tests of Kinlight), `v1/js/` and
+  `v1/rust/`. Each decoder folder is self-contained. Nothing is copied by hand.
+- **The CI tests the decoders of the current format only.** When `v2` arrives, `v1/` is frozen and the CI moves to
+  `v2`. That the application still opens old files is checked by its own tests (witness vault of `0.1.0`).
+- **`cargo audit` also reads the `Cargo.lock` of the Rust decoder**: it opens real vaults with a real passphrase.
+- **The Rust decoder is self-contained.** Someone who copies only `test-vectors/v1/rust/` can run it and check the
+  sample vault. The folder holds its code, its Cargo files and its own copies of `family.vault.json`,
+  `family.expected.json` and `bip39_english.txt`. Rejected: shared data read from the parent folders (the folder alone
+  could not check anything); only the word list copied (the check of the sample would still need the parent folder).
+  Accepted cost: the copies must stay identical to the originals.
+- **HPKE is written by hand in the Rust decoder**, as in `decode.mjs`, following section 4 of `docs/FORMAT-v1.md`.
+  Argon2id, AES-256-GCM, X25519, SHA-256 and HMAC come from established libraries. Rejected: the `hpke` crate (the
+  one of the core, so a shared misuse would go unseen, and the steps would not show); other libraries than the core
+  for every primitive (more dependencies, sometimes a C compiler). The rule "no homemade crypto" is about the product.
+- **The Rust decoder hides the passphrase while it is typed** (`rpassword`, as `kinlight-cli`). Rejected: visible input
+  as in `decode.mjs` (the 6 words would stay on screen). `decode.mjs` does not change.
+- **`test-vectors/v1/rust/` and `test-vectors/v1/js/` each have a short README** that says how to run the decoder.
+  `test-vectors/README.md` is updated to match.
+- **A new format gets its own folder** (`test-vectors/v2/`), with its own samples and decoders.
+- **The CI runs both decoders**, JavaScript and Rust.
+
 ## Decided on 2026-12-26 (Safari no longer blocks the beta)
 
 Changes the criteria of the beta (2026-12-17). Example: no Mac is at hand, and everything else is ready.

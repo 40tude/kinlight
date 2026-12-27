@@ -288,6 +288,34 @@ const trash = svg(400, 260, "The table goes to the trash, and the trash is empti
   tick(352, 214),
 );
 
+// ---------- page about what may come next ----------
+
+/** A step on the way: a pole and its flag. (0, 0) is the foot of the pole. */
+const flag = (x, y, scale, fill) => group(x, y, scale, path("M0 0 V-58", "none", C.blue, 6), path("M2 -58 L40 -45 L2 -32 Z", fill));
+
+const ahead = svg(400, 260, "A person looks at the road ahead",
+  ...backdrop(400, 260),
+  // The road goes away, so its steps get smaller. No date and no number on them.
+  path("M150 236 C300 232 200 150 300 130 C350 118 330 92 366 80", "none", C.grey, 16),
+  flag(214, 208, 1.05, C.coral), flag(284, 134, 0.82, C.yellow), flag(356, 84, 0.6, C.green),
+  group(88, 140, 0.95, person({ shirt: C.blue, look: 1 })),
+);
+
+const sheets = svg(400, 260, "A person reads a quick sheet of questions",
+  ...backdrop(400, 260),
+  group(100, 140, 0.95, person({ shirt: C.coral, long: true, hair: C.hair2, look: 1 })),
+  // The sheet: a title, then boxes beside blank lines.
+  rect(206, 30, 150, 200, C.white, 10, ` stroke="${C.blue}" stroke-width="5"`),
+  rect(226, 50, 110, 16, C.yellow, 6),
+  ...[0, 1, 2, 3].flatMap((i) => [
+    rect(226, 90 + i * 34, 18, 18, "none", 4, ` stroke="${C.blue}" stroke-width="4"`),
+    rect(256, 93 + i * 34, 80, 12, C.grey, 6),
+  ]),
+  path("M229 98 l6 7 l12 -14", "none", C.green, 6), path("M229 132 l6 7 l12 -14", "none", C.green, 6),
+  hand(198, 196),
+  ask(182, 66, 0.8),
+);
+
 const out = fileURLToPath(new URL("../../guide/images/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
-for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash })) writeFileSync(`${out}${name}.svg`, content);
+for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets })) writeFileSync(`${out}${name}.svg`, content);

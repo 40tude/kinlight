@@ -89,7 +89,8 @@ Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 In the beta, before anything else: finish the tests by hand of CSV import (F-45) (H1 to H5 of
 `docs/open/csv_import.md`): Excel on Windows, Edge and 999 lines on a phone are tried; other browsers,
 Bitwarden, LibreOffice, a Mac and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Also listed
-for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
+for the beta in `docs/open/ROADMAP.md`: questions and advice to write in the guide, and the automatic lock (E-07).
+The roadmap page of the guide is written, published at the next push.
 
 0. Automated tests of the page (#6), run by the CI: six scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
@@ -100,60 +101,196 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
 
-## Decided on 2026-12-27, wording of the guide
+## Decided on 2026-12-27, online assistants
 
-- iPhone and iPad: say that Apple does not let them open such a file, without apologizing for it. Same tone in the
-  guide and in the message of the file.
-- Say to the owner that their vault is the invitation, and that only the new file opens for the person just added.
+- The "quick sheets" of the web site are named **online assistants**. Read "quick sheet" below as this.
+- They are assistants that help the owner ask the right questions. Their first version is only web pages. With many
+  users, two years from now for example, they could be connected to an AI: an idea, not a promise, and not written on
+  the public page.
+- The rules stay: nothing secret is typed on the site, and a beneficiary never needs it. An assistant with an AI would
+  have to keep them.
 
-## Decided on 2026-12-26, CSV import
+## Decided on 2026-12-27, the roadmap page
 
-Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Released in `v0.1.0-beta.2`.
+- A page of the user guide, "What may come next" (`guide/roadmap.md`), linked from its home page: no promise, no date,
+  **no version number**. No internal task and no "Not planned" list on it.
+- `docs/open/ROADMAP.md` stays the reference; the page is updated by hand.
 
-- **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
-- "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.
-- UTF-8 only, separator detected. Columns guessed and correctable; home made files work, extra columns go to "Notes" if
-  ticked. Only "Title" or "Web address" is required.
-- **An import only adds.** A line is skipped only when everything it brings is already in an entry.
-- A line that several entries hold gives the ticked people one of them only.
-- **The preview is mandatory**, with "Cancel" until the end and no checkbox per line. One "Visible to" for the batch,
-  which also applies to the entries already there.
-- Above 999 entries, nothing is imported; a line too long, or without title and address, is left out and named.
-- After the import: save, then delete the CSV file.
-- Entries imported with nobody ticked block "Save" like any entry without a reader (V-03): kept so. Watch the beta
-  testers.
-- Texts added while coding the screens, kept: the warning when nobody is ticked, "N lines not imported." in the
-  summary, "Who else can see the entries of this file?" and "Finish the import" when there is no new entry, the singular
-  forms.
-- Choices made while coding the engine, kept: `www.` stays in a title made from the address, a line break in a value
-  is stored as when typed, both new lines with the same address and login are named.
-- Automated tests for every rule, then from the feedback; never the real file of a user.
+## Decided on 2026-12-27, the order after `0.1.0`
 
-## Decided on 2026-12-26, decoders
+Rule: first what protects real data, then what helps a beneficiary, then what helps the owner.
 
-Coded the same day.
+- `0.2.0` new passphrase, `0.3.0` "Start here" and the colors, `0.4.0` who sees what, `0.5.0` richer entries and links
+  between entries (merged: both answer "Will Bob really be able to sign in?"). Then, later: coverage table, search,
+  other languages.
+- The quick sheets of the web site have no version number.
+- Rejected: "Start here" first (an entry titled "0 - Start here" helps meanwhile, nothing replaces a new passphrase).
 
-- **One folder per language.** `test-vectors/v1/decode.mjs` moves to `test-vectors/v1/js/`. It is moved, not copied.
-- **The sample is written in three places by the generator**, in one run: `v1/` (tests of Kinlight), `v1/js/` and
-  `v1/rust/`. Each decoder folder is self-contained. Nothing is copied by hand.
-- **The CI tests the decoders of the current format only.** When `v2` arrives, `v1/` is frozen and the CI moves to
-  `v2`. That the application still opens old files is checked by its own tests (witness vault of `0.1.0`).
-- **`cargo audit` also reads the `Cargo.lock` of the Rust decoder**: it opens real vaults with a real passphrase.
-- **The Rust decoder is self-contained.** Someone who copies only `test-vectors/v1/rust/` can run it and check the
-  sample vault. The folder holds its code, its Cargo files and its own copies of `family.vault.json`,
-  `family.expected.json` and `bip39_english.txt`. Rejected: shared data read from the parent folders (the folder alone
-  could not check anything); only the word list copied (the check of the sample would still need the parent folder).
-  Accepted cost: the copies must stay identical to the originals.
-- **HPKE is written by hand in the Rust decoder**, as in `decode.mjs`, following section 4 of `docs/FORMAT-v1.md`.
-  Argon2id, AES-256-GCM, X25519, SHA-256 and HMAC come from established libraries. Rejected: the `hpke` crate (the
-  one of the core, so a shared misuse would go unseen, and the steps would not show); other libraries than the core
-  for every primitive (more dependencies, sometimes a C compiler). The rule "no homemade crypto" is about the product.
-- **The Rust decoder hides the passphrase while it is typed** (`rpassword`, as `kinlight-cli`). Rejected: visible input
-  as in `decode.mjs` (the 6 words would stay on screen). `decode.mjs` does not change.
-- **`test-vectors/v1/rust/` and `test-vectors/v1/js/` each have a short README** that says how to run the decoder.
-  `test-vectors/README.md` is updated to match.
-- **A new format gets its own folder** (`test-vectors/v2/`), with its own samples and decoders.
-- **The CI runs both decoders**, JavaScript and Rust.
+## Decided on 2026-12-27, the tasks left to place
+
+- **Before `0.1.0`:** check the trademark and the domain of the name, the legal warning about the account of a deceased
+  person (guide and emergency sheet), where to keep the most recent file (guide).
+- The independent review stays after `0.1.0`; the threat model before `1.0.0`; the emergency sheet for other countries
+  later.
+- The study of French or European "digital will" services is dropped: the competitive analysis covers part of it.
+- The release to download gets its requirement in the specification (A-11).
+
+## Decided on 2026-12-27, the features left to place
+
+- **Not planned:** other entry types, attachments, a reminder by Kinlight, the graph of the access path (F-12), dated
+  steps (F-24), sharing a passphrase among several people.
+- **Update of the vault:** the guide insists that the owner books one hour in their calendar every 6 months to review it.
+- Other languages: later. Passkeys, physical keys and hardware wallets: a quick sheet of the web site.
+- "Account out of reach without the phone" is one of the warnings of the links between entries (`0.5.0`).
+- The dependencies are copied into the repository with their licenses in `0.1.0` (L-06).
+- **Backup:** the 6 words stay on paper, the original that the page asks to write. A copy of the file goes on a USB
+  key or another medium, at a notary or with a relative, apart from the words. No copy of the passphrase at a notary
+  is put forward (I-07). Rejected: the passphrase on a USB key (in clear, and a key stored for years can lose its data).
+
+## Decided on 2026-12-27, opening only after the death of the owner
+
+Example: Mary invites Bob as usual, saves the new file with his slot, and does not send it to him: she leaves it with a
+notary. Before her death Bob has his words but no file that they open; the notary has the file but no passphrase.
+
+- **Not a feature.** A file that works offline cannot know that its owner died, and a delay based on a date is defeated
+  by changing the clock. It would take a third party or a server.
+- The "Questions" page of the guide answers "Can my family open it only after my death?" with this method and its
+  limits: replace the deposit after each important change, Bob cannot check it beforehand, a lost deposit loses
+  everything (several deposits lower the risk), and it is no proof of death.
+- Rejected: access after a delay or on a death certificate inside Kinlight.
+
+## Decided on 2026-12-27, the other ideas
+
+- **Full text search and filters:** kept, later.
+- **Welcome message (E-06): not a feature.** The guided questions of the web site propose that the owner writes a
+  personal message for each beneficiary: an entry that only this person sees.
+- **Automatic lock after an idle time: in the beta**, to be in `0.1.0`. Unsaved changes must not be lost.
+- **Access that needs two people: dropped.** Example: the daughter must validate with the spouse, and both parents die
+  in the same accident; the daughter never gets in. To be reconsidered only if people ask.
+- **Import from JSON or Markdown: dropped**, CSV only. The guide answers "I have another format, what do I do?".
+
+## Decided on 2026-12-27, no printout, "in 20 years" answered by the guide
+
+- **No printout of the secrets** (A-06, L-04): passwords in clear on paper and in the printer, soon out of date.
+- **"How to open this vault" (L-03) is a question of the "Questions" page of the guide**, written during the beta,
+  because everything needed to answer it exists today. The answer: the format is documented, decoders exist in two
+  languages, ask a developer.
+- The answer ends on the question that matters: **what do you do so that your passphrase is still there in 20 years?**
+  The format can be read again later, a lost passphrase cannot be recovered.
+- Rejected: a printable entry inside the vault; a printing screen.
+
+## Decided on 2026-12-27, the emergency procedure is the first quick sheet
+
+Example: Mary dies and her phone is destroyed. Bob opens the vault. The first red entry, "If something happens to me",
+tells him not to cancel the mobile line, because codes sent by SMS would be lost.
+
+- **It is an ordinary red entry**, written by the owner and placed first. No built-in text, no screen, no fourth color.
+- A quick sheet of the web site gives the text to copy and explains why the phone comes first. The owner adapts it to
+  their country, accounts and family.
+- **This sheet is due for `0.1.0`**, when real data arrives, and is the model for the next ones. Its facts are checked
+  before it is published: the spec marks some as not verified, and they are valid for France only.
+- **Accepted:** an owner who writes nothing leaves their beneficiaries without this procedure.
+- Rejected: a procedure built into Kinlight (always there, but frozen in the files already sent, tied to one country and
+  to translate).
+
+## Decided on 2026-12-27, the vault keeps, the web site helps to think
+
+Example: Mary wonders what Bob would need if her phone is lost. A quick sheet on the web site asks the questions (who
+is the carrier, where is the SIM PIN) and offers ready-made steps. She copies them into the "Procedure" and "Notes" of
+an entry of her vault.
+
+**Why**
+
+- **Two jobs, two places.** Kinlight stores and protects what the owner wrote. Helping them decide what to write is
+  writing and advice, not code.
+- **Advice gets old.** A service changes its screens. A page of the site is corrected the same day, a vault file that
+  was already sent never changes.
+- **Kinlight stays small**, and the writing can start without waiting for a version.
+
+**Rule**
+
+- Templates (F-01 to F-05), standard procedures (F-23, B-04) and guided assistants (W-01 to W-06) become **quick
+  sheets** on the web site, not features of Kinlight.
+- The site is for **preparing**. Everything that matters is copied into the vault: a beneficiary **never needs the
+  site** on the day it counts.
+- Nothing secret is typed on the site.
+- The 2FA fields and the warnings on what is missing stay in Kinlight (see "richer entries").
+
+**Accepted:** the page cannot tell that a sheet was not followed; the completeness score (W-04) and the reminders
+(W-03) of the assistants are dropped; the owner copies and pastes.
+
+**Rejected:** templates and assistants inside the vault file (more code, and advice frozen in every file already sent).
+
+**Emergency procedure (spec 4.8), same rule.** See the next section.
+
+## Decided on 2026-12-27, who sees what
+
+Example: Mary has 40 entries and checks that Bob sees the bank and Tom does not, without opening them one by one.
+
+- The summary table and the preview "View as Bob" (V-07) stay planned.
+- Rejected: opening the file with Bob's passphrase (Mary does not know it, by design).
+
+## Decided on 2026-12-27, dependencies between entries
+
+Example: the recovery codes of GitHub are in OneDrive, which needs the Microsoft account, which sends a code to Mary's
+phone. If the phone is destroyed, the codes meant to replace it cannot be reached.
+
+- The owner says which entries an entry needs (F-10), and the page warns about loops and dead ends (F-11).
+- A step of a procedure can cite an entry, whose secret then shows in one click (F-20), in the same version: both link
+  entries to each other.
+- To settle when coded: a beneficiary may not be allowed to read the needed or cited entry.
+- Rejected: writing it in "Notes" (free, but the page detects nothing).
+
+## Decided on 2026-12-27, richer entries
+
+Example: Mary enters the password of her bank. The bank also sends a code to her phone. Bob has the password, but
+neither the phone nor a recovery code: he is locked out, and nothing told Mary.
+
+- **One version for three things**, because together they answer "Will Bob really be able to sign in?": the 2FA and
+  recovery code fields (B-03), a "device" entry with its unlock code (B-01), and warnings on what is missing (B-02,
+  B-03).
+- A warning never blocks a save.
+- The procedure "Rebuild the phone" (B-04) goes with the standard procedures (F-23), which are quick sheets of the web site.
+- Rejected: a text template in "Notes" (free, but the page cannot see what is missing, and the coverage table K-02
+  would be impossible).
+
+## Decided on 2026-12-27, the owner may draw a new passphrase
+
+Example: a visitor sees the paper where Mary wrote her 6 words. Mary asks the page for 6 new ones, writes them down,
+types them back, saves and sends the new file as usual.
+
+**Why we allow it**
+
+- **It is not choosing a passphrase.** The page draws 6 random words, as at the creation. Nobody ever types words of
+  their own, so the rule "imposed on everyone" still holds and the new passphrase is as hard to guess as the first.
+- **Ledger cannot, Kinlight can.** In a Ledger, every key and address is computed from the 24 words: new words mean a
+  new, empty wallet. In Kinlight, the 6 words of the owner only open their own slot. They can change while the entries
+  and the beneficiaries stay.
+- **Without it**, Mary would have to create a new vault, type every entry again and invite everyone again.
+
+**Rules**
+
+- The beneficiaries keep their words. Nothing changes for them.
+- The older files still open with the old words. The page says so, and Mary changes the passwords that matter.
+- Only for an owner who has opened the vault: a lost passphrase is still lost for good.
+- Rejected: no new draw, as with a Ledger (simpler to explain and one screen less, but too costly for Mary).
+
+## Decided on 2026-12-27, French in `0.1.0`
+
+- The screens exist in French from `0.1.0` (F-44), as the sample case for other languages. The passphrases and the
+  control words stay in English. The command-line tool and the user guide stay in English.
+
+## Decided on 2026-12-27, priority of the entries
+
+Example: Bob must open Mary's phone before the bank, which sends a code to that phone.
+
+- **One mark per entry, a color** (red, orange, green). It merges "Start here" (E-02, F-22) with the criticality (K-01),
+  in `0.3.0`. The coverage table (K-02) comes later.
+- Red comes first and means "deal with this first", green is the least critical. Red on top, as on a traffic light.
+- Each group has a title in words: "Start here" (red), "Important" (orange), "Can wait" (green). The red ones are in
+  the order chosen by the owner.
+- Rejected: two marks, priority and color (almost the same question twice); colors without an order (sorted by title,
+  "Bank" comes before "Mary's phone"); no color (less friendly).
 
 ## Decisions
 
@@ -162,6 +299,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-27 | wording of the guide | iPhone and iPad without apology; the vault is the invitation |
+| 2026-12-26 | CSV import | Before `0.1.0`; an import only adds, the preview is mandatory |
+| 2026-12-26 | decoders | One folder per language; a second decoder in Rust, both run by the CI |
 | 2026-12-26 | Safari no longer blocks the beta | Tried during the beta, before `0.1.0` |
 | 2026-12-26 | how many beneficiaries | 2 to 5 |
 | 2026-12-26 | no field added before the freeze | Each field comes with its screen; a witness vault at `0.1.0` |
@@ -245,10 +385,14 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Open decisions
 
-None.
+- Automatic lock (E-07): after how long, and what happens to unsaved changes.
 
 ## Log
 
+- 2026-12-27: Roadmap reviewed line by line: what is planned, moved to the web site or dropped, new order after
+  `0.1.0`, spec aligned. Page "What may come next" written in `guide/`. No code, no tag.
+- 2026-12-27: Decisions of 2026-12-26 and 27 (CSV import, decoders, wording of the guide) moved to the archive. French
+  line of the roadmap reworded.
 - 2026-12-27: Tag `v0.1.0-beta.3`: "Entries" section in an empty vault, clearer user guide (sending the vault, saving,
   iPhone and iPad), screenshots retaken.
 - 2026-12-27: Tag `v0.1.0-beta.2`: import from a CSV file (F-45), guide page "Prepare your CSV file". GitGuardian

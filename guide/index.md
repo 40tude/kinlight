@@ -24,6 +24,8 @@ No app, no server, no subscription. Simply a file that opens offline, for decade
 
 <p class="promise">No account. No server. Each person opens the file with their own passphrase and sees only what is meant for them.</p>
 
+[What may come next](roadmap.html): ideas for the future, with no promise.
+
 ## Who are you?
 
 <div class="choices">

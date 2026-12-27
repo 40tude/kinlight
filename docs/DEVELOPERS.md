@@ -666,6 +666,8 @@ From release `0.1.0`, the `kinlight-v1` format must not change any more (see "Ve
 For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub Pages
 (`.github/workflows/pages.yml`). Files, images and local preview: [guide/README.md](../guide/README.md).
 
+- `guide/roadmap.md` ("What may come next") is a shorter copy of [open/ROADMAP.md](open/ROADMAP.md), without version
+  numbers or dates: keep it in step by hand.
 - The words of the interface are copied by hand: after a change in `web/strings.en-US.json`, search the guide.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
   `guide/shots.spec.js` and writes `guide/images/auto/`. The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.

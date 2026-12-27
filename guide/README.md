@@ -8,6 +8,7 @@ Decisions: `docs/STATUS.md`.
 | `index.md`, `beneficiary.md`, `owner.md`, `qa.md` | The pages |
 | `version.md` | Where the vault sends "Is there a newer version of Kinlight?". Its address must never change |
 | `prepare_csv.md` | Where the import screen sends "How to prepare your CSV file". Its address must never change |
+| `roadmap.md` | "What may come next", linked from the home page. A shorter copy of `docs/open/ROADMAP.md`, without version numbers or dates: update it by hand when the roadmap changes |
 | `images/auto/` | Screenshots written by a script. Never edit them by hand |
 | `images/art/` | The drawings, written by `docs/assets/guide_art.mjs`. Edit the script, not the files |
 | `images/manual/` | Your own images |
