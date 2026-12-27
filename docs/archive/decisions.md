@@ -20,7 +20,7 @@ line each. A later decision can replace an earlier one. "Open decisions", when q
 
 ## Decided on 2026-12-26 (CSV import)
 
-Full text, with examples, screens and rejected options: `docs/open/csv_import.md`. Released in `v0.1.0-beta.2`.
+Full text, with examples, screens and rejected options: `docs/archive/csv_import.md`. Released in `v0.1.0-beta.2`.
 
 - **Before `0.1.0`**, during the beta. F-45 goes from (C) to (M).
 - "Import from a CSV file", next to "Add an entry", owner only. File, columns, preview, summary.

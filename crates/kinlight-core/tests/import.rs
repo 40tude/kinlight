@@ -1,5 +1,5 @@
 // Rust guideline compliant 2026-11-30
-//! CSV import: the cases of the test plan, `docs/open/csv_import.md`. FAKE DATA ONLY.
+//! CSV import: the cases of the test plan, `docs/archive/csv_import.md`. FAKE DATA ONLY.
 
 use kinlight_core::{
     BeneficiaryId, Columns, CsvTable, Entry, Field, ImportPlan, LeftOut, MAX_CSV_BYTES,

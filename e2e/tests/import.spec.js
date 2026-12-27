@@ -1,4 +1,4 @@
-// Scenario 6: the import of a CSV file, through its screens (spec F-45, docs/open/csv_import.md). The
+// Scenario 6: the import of a CSV file, through its screens (spec F-45, docs/archive/csv_import.md). The
 // rules are checked by the Rust tests. The files are made here, with sample passwords only.
 import { expect, test } from "@playwright/test";
 import { button, openVault, samplePerson, savedFile, STRINGS } from "./kinlight.js";

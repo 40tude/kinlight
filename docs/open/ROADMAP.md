@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-27 : CSV import validated, its tests by hand are closed.
 * 2026-12-27 : "Good practices" page of the guide written, its two lines moved to "Done so far (betas)".
 * 2026-12-27 : Three answers of the guide written (JSON file, in 20 years, after my death) and the roadmap page published, moved to "Done so far (betas)".
 * 2026-12-27 : The quick sheets are named online assistants.
@@ -98,7 +99,7 @@ Status: open
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
-| Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/open/csv_import.md` |
+| Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/archive/csv_import.md` |
 | Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |

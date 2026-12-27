@@ -1,6 +1,6 @@
 # Tests by hand of the CSV import
 
-Feedback of the author, noted as it comes, then handled one by one. Design: `docs/open/csv_import.md`. Fake data only.
+Feedback of the author, noted as it comes, then handled one by one. Design: `docs/archive/csv_import.md`. Fake data only.
 
 ## 2026-12-26, a simple file of 3 lines
 

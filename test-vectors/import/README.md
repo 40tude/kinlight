@@ -1,6 +1,6 @@
 # CSV files to try the import by hand
 
-Fake data only. Used by the tests H of `docs/open/csv_import.md`, not by the automated tests. Each `.csv` made with
+Fake data only. Used by the tests H of `docs/archive/csv_import.md`, not by the automated tests. Each `.csv` made with
 Excel is saved from the `.xlsx` of the same name.
 
 | File | What it checks |

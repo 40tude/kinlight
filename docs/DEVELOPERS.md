@@ -459,7 +459,7 @@ All the source files below are in `crates/kinlight-core/src`. This order goes fr
 | `limits.rs` | Every size limit, one constant each |
 | `passphrase.rs` | Drawing and reading a passphrase |
 | `owner.rs` | Everything the owner can do, and `save` |
-| `import.rs` | Import of a CSV file: read it, say what an import would do, do it (`docs/open/csv_import.md`) |
+| `import.rs` | Import of a CSV file: read it, say what an import would do, do it (`docs/archive/csv_import.md`) |
 | `vault.rs` | Reading and writing the JSON, and `unlock` |
 | `invitation.rs` | Invitation code and control words |
 | `slot.rs` | The content of a slot once decrypted |
@@ -495,7 +495,7 @@ In `app.js`, `session` describes the opened vault. `session.changed` says that s
 The page reads the bytes of the file and gives them to the engine (`readCsv`), which keeps the table in the worker. The
 page receives the first two lines only, to show the columns. `previewCsv` asks what an import would do, without doing
 it. `importCsv` computes this again, then does it. `closeCsv`, and **Lock**, drop the table. Every rule is in
-`import.rs` of the core (`docs/open/csv_import.md`). The address of the guide page about CSV files is written in
+`import.rs` of the core (`docs/archive/csv_import.md`). The address of the guide page about CSV files is written in
 `app.js` and saved in every vault: never move that page.
 
 ### How one screen serves the owner and the guest

@@ -3,7 +3,7 @@
 //!
 //! Three steps, so that nothing is added before the owner has seen it: [`CsvTable::parse`] reads
 //! the file, [`OwnerVault::plan_import`] says what an import would do, [`OwnerVault::import`] does
-//! it. The rules, with examples, are in `docs/open/csv_import.md`.
+//! it. The rules, with examples, are in `docs/archive/csv_import.md`.
 //!
 //! An import only adds: it never changes the content of an entry, never removes one and never
 //! takes a visibility away.

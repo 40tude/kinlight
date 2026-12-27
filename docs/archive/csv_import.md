@@ -1,9 +1,10 @@
 # CSV import
 
-Status: open
+Status: decided
 
 ## History
 
+* 2026-12-27 : CSV import validated by the author, tests by hand closed; document archived.
 * 2026-12-26 : Initial document: every product decision taken; code to do.
   Test plan written the same day.
 
@@ -16,7 +17,7 @@ How does an owner fill a vault from a CSV file (F-45), exported by a password ma
 
 Decided on 2026-12-26. Coded: the engine (`crates/kinlight-core/src/import.rs`, tests R in
 `crates/kinlight-core/tests/import.rs`), the screens (`web/`, tests P in `e2e/tests/import.spec.js`) and the page
-"Prepare your CSV file" of the user guide (`guide/prepare_csv.md`). Released in `v0.1.0-beta.2`. Some tests by hand (H) are left.
+"Prepare your CSV file" of the user guide (`guide/prepare_csv.md`). Released in `v0.1.0-beta.2`. Validated on 2026-12-27: the tests by hand are closed, see `docs/STATUS.md`.
 
 ### Scope
 

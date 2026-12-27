@@ -86,10 +86,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-In the beta, before anything else: finish the tests by hand of CSV import (F-45) (H1 to H5 of
-`docs/open/csv_import.md`): Excel on Windows, Edge and 999 lines on a phone are tried; other browsers,
-Bitwarden, LibreOffice, a Mac and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Also listed
-for the beta in `docs/open/ROADMAP.md`: questions and advice to write in the guide, and the automatic lock (E-07).
+Next: the automatic lock (E-07), and the feedback of the tests on a Mac (beta tests 1 and 2). CSV import is finished
+(see "Decided on 2026-12-27, CSV import is validated").
 The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are published.
 
 0. Automated tests of the page (#6), run by the CI: six scenarios are written in `e2e/`, the later ones are listed in the issue
@@ -100,6 +98,12 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    later), 14 (an owner alone with the user guide).
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-27, CSV import is validated
+
+- The author considers CSV import (F-45) finished and validated; the tests by hand are closed.
+- Accepted without them: real exports of Chrome, Firefox and Bitwarden; a table saved on a Mac, by LibreOffice or
+  Numbers; a beta tester importing their own export (parts of H1, H2 and H5).
 
 ## Decided on 2026-12-27, the menu of the guide on two lines
 
@@ -457,6 +461,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-27: CSV import validated by the author, `csv_import.md` archived. Left for the beta: the automatic lock and the
+  tests with people and on a Mac (1, 2 and 13 to 15), tonight and next week.
 - 2026-12-27: Good practice "6 words on paper, in two places" written. Top menu on a phone: two lines, to think about
   before the assistants add a link, then decided: two lines.
 - 2026-12-27: Guide, page "Good practices" written, advice moved there from the other pages, "every 6 months"
