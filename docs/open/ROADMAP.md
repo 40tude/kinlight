@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-27 : Three answers of the guide written (JSON file, in 20 years, after my death) and the roadmap page published, moved to "Done so far (betas)".
 * 2026-12-27 : The quick sheets are named online assistants.
 * 2026-12-27 : Roadmap page of the web site written.
 * 2026-12-27 : Order after `0.1.0` decided and versions renumbered; richer entries and links merged.
@@ -97,6 +98,10 @@ Status: open
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/open/csv_import.md` |
+| Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
+| Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
+| Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
+| Guide, "Questions" page: "Can my family open it only after my death?" | `guide/qa.md` |
 
 | # | Test done | Source |
 |---|---|---|
@@ -128,13 +133,9 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* Roadmap page of the web site, "What may come next": written (`guide/roadmap.md`), published at the next push. Without version numbers; keep it in step with this file
 * The vault locks by itself after an idle time, without losing unsaved changes (E-07)
-* Guide, "Questions" page: "Can my family open it only after my death?" (no, not by itself; leave the new file with a notary instead of sending it, and the limits of this)
 * Guide, good practice: insist that the owner books one hour in their calendar every 6 months to review the vault
 * Guide, good practice: the 6 words stay on paper; a copy of the file on a USB key or another medium, at a notary or with a relative, kept apart from the words
-* Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?"
-* Guide, "Questions" page: "How will this file be opened in 20 years?" (documented format, decoders in two languages, a developer can do it), then the real question: how do you keep your passphrase available for 20 years? (L-03)
 
 ### Tests
 

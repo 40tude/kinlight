@@ -90,7 +90,7 @@ In the beta, before anything else: finish the tests by hand of CSV import (F-45)
 `docs/open/csv_import.md`): Excel on Windows, Edge and 999 lines on a phone are tried; other browsers,
 Bitwarden, LibreOffice, a Mac and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Also listed
 for the beta in `docs/open/ROADMAP.md`: questions and advice to write in the guide, and the automatic lock (E-07).
-The roadmap page of the guide is written, published at the next push.
+The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are written, published at the next push.
 
 0. Automated tests of the page (#6), run by the CI: six scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
@@ -100,6 +100,43 @@ The roadmap page of the guide is written, published at the next push.
    later), 14 (an owner alone with the user guide).
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-27, "only after my death": the text of the guide
+
+Added to the owner section of `guide/qa.md`, not published yet. Method and limits: see "opening only after the death of
+the owner" below.
+
+- Three steps: invite, identify, add and save; do not send this file to the beneficiary, leave it with a notary on a USB
+  key; tell the beneficiary to keep the 6 words and where the file is.
+- **One more limit:** every copy saved after the addition opens with those words, so a newer file sent to another person
+  could be passed on.
+
+## Decided on 2026-12-27, "in 20 years": the text of the guide
+
+Added to the owner section of `guide/qa.md`, not published yet.
+
+- The file: most likely a web browser, with no promise; the published format and the two decoders, for a developer.
+- Then the real question, the 6 words: on paper, typed from that paper at each review every 6 months, and ask each
+  beneficiary about theirs.
+- **Optional advice:** keep the ZIP of the GitHub project next to the file. It holds the format and both decoders, and
+  stays if GitHub or the links disappear. It holds no secret.
+- Rejected: promising that the file will always open; a copy of the words at a notary (I-07); explaining the
+  cryptography.
+
+## Decided on 2026-12-27, "I have a JSON file" in the guide
+
+Example: Mary exports her password manager, keeps the proposed format and gets a `.json` file. Kinlight refuses it.
+
+- A question of the "Questions" page, owner section. It says first that Kinlight imports **CSV in UTF-8 only**, with a
+  link to "Prepare your CSV file".
+- In this order: export again as CSV; else convert with a spreadsheet on the computer (Excel, LibreOffice); else type
+  the entries.
+- **Never an online converter:** the passwords are in clear and the site may be a phishing trap. Delete the files and
+  empty the trash afterwards.
+- Text validated and added to `guide/qa.md`, not published yet. Tried by the author on 2026-12-27 with a made up JSON file, from Excel to
+  the import: no value was changed (leading zeros, `1E5`, accents, notes on two lines), but Excel is painful to use.
+- Rejected: a conversion script (too technical, depends on each JSON); a step by step Power Query tutorial (long,
+  different for each file, soon out of date).
 
 ## Decided on 2026-12-27, online assistants
 
@@ -389,6 +426,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-27: Guide, "Questions" page: "Can my family open it only after my death?" written. Not published.
+- 2026-12-27: Guide, "Questions" page: "I have a JSON file" (tried with Excel up to the import) and "in 20 years"
+  written. Not built locally, not published. No code, no tag.
 - 2026-12-27: Roadmap reviewed line by line: what is planned, moved to the web site or dropped, new order after
   `0.1.0`, spec aligned. Page "What may come next" written in `guide/`. No code, no tag.
 - 2026-12-27: Decisions of 2026-12-26 and 27 (CSV import, decoders, wording of the guide) moved to the archive. French

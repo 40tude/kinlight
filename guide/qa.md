@@ -32,6 +32,50 @@ ticks only the entries found.
 </details>
 
 <details markdown="1">
+<summary>I have a JSON file (or another format), not a CSV file. What do I do?</summary>
+
+Kinlight imports one format only: **CSV in UTF-8**. It does not read JSON, Excel files or any other format. See
+[Prepare your CSV file](prepare_csv.html).
+
+- **Best: export again, as CSV.** If the file comes from a password manager, go back to it and choose **CSV**. A CSV
+  export may leave things out (Bitwarden leaves out cards and identities): add them by hand.
+- **No CSV export? Use a spreadsheet on your computer**, then save as **CSV UTF-8**. It works, but it is fiddly. In
+  Excel for Windows: **Data**, **Get Data**, **From File**, **From JSON**. A second window opens, where you turn the
+  list into a table, then expand the columns one by one. LibreOffice Calc (free) can also try to open a JSON file.
+  Check the titles and a few passwords before you import.
+- **Only a few entries?** Press **Add an entry** and type them.
+
+**Never use an online converter.** Your file holds your passwords in clear. The website may be a phishing trap, made to
+collect them.
+
+When you are done, delete the JSON file, the CSV file and any spreadsheet you saved, then empty the trash.
+
+</details>
+
+<details markdown="1">
+<summary>How will this file be opened in 20 years?</summary>
+
+Most likely as today: in a web browser. Nobody can promise it, so Kinlight does not depend on it. The format of the file
+is [published](https://github.com/40tude/kinlight/blob/main/docs/FORMAT-v1.md), and two programs that read it, written
+in two languages ([JavaScript](https://github.com/40tude/kinlight/tree/main/test-vectors/v1/js) and
+[Rust](https://github.com/40tude/kinlight/tree/main/test-vectors/v1/rust)), are public. A developer can use them, or
+write a new one. They still need 6 words.
+
+If you wish, keep a copy of the Kinlight project next to your file:
+[this ZIP file from GitHub](https://github.com/40tude/kinlight/archive/refs/heads/main.zip) holds the format and both
+programs, and no secret of yours.
+
+**The real question is: will your 6 words still be there in 20 years?** A file can be read again later. Lost words can
+never be found, by anybody.
+
+- Keep them on paper.
+- Every 6 months, when you review your vault, open it by typing the words from that paper. You know at once that the
+  paper is still there and readable.
+- Ask each beneficiary whether they still have their own paper.
+
+</details>
+
+<details markdown="1">
 <summary>Can I call them at their hotel to compare the control words?</summary>
 
 **NO. Absolutely not.** Call only a number you already had, such as their mobile phone.
@@ -46,6 +90,31 @@ match, because they are the words of the code of the thief. You have just given 
 down their 6 words.
 
 You cannot reach them and cannot meet? Wait. Nothing is lost.
+
+</details>
+
+<details markdown="1">
+<summary>Can my family open it only after my death?</summary>
+
+Not by itself. A file that works offline cannot know that you have died, and a date in the file is fooled by changing
+the clock of the computer.
+
+You can get close, with a notary. For example, for Bob:
+
+1. Invite Bob as usual. Identify him, add him to the vault and save the file.
+2. **Do not send this new file to Bob.** Leave it with your notary, on a USB key.
+3. Tell Bob to keep his 6 words, and where the file is.
+
+Until then, Bob has his words, but no file that they open. The notary has the file, but no words.
+
+Know the limits:
+
+- **Any copy saved after you added Bob opens with his words.** If you send a newer file to another person, Bob could get
+  it from them.
+- After each important change, replace the file at the notary.
+- Bob cannot check beforehand that it works.
+- If the deposited file is lost and there is no other copy, everything is lost. Leaving it in two places lowers the risk.
+- This is no proof of death: it depends on the person who keeps the file.
 
 </details>
 
