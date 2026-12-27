@@ -12,3 +12,5 @@ Feedback of the author, noted as it comes, then handled one by one. Design: `doc
 | F4 | Preview | Excel file saved as "CSV UTF-8", with accents: read correctly | ok |
 | H2 | Excel on Windows | `excel_csv_utf8.csv`, saved as "CSV UTF-8": columns guessed, warning and reminder shown. Excel on a Mac, LibreOffice and Numbers not tried | partly done |
 | H1 | Edge | `edge_export.csv`: read and imported. Chrome, Firefox and Bitwarden not tried | partly done |
+| H3 | S25 and PC | `lines_999.csv`, sent by mail to the phone: no problem, the list is very fast. The vault weighs 2,815 kB (2.88 MB on the S25). Times not measured | ok |
+| H4 | S25 | The CSV file chosen on the phone | ok |
