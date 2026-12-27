@@ -137,6 +137,7 @@ Real data is allowed (decided on 2026-12-21).
 | Feature | State | Source |
 |---|---|---|
 | The format `kinlight-v1` is frozen | planned | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
+| Localization in FR as sample case | planned | ??? |
 | A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
