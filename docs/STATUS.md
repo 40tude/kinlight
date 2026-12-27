@@ -4,7 +4,7 @@ Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
 **Last update:** 2026-12-27
-**Current phase:** V1 beta (last tag `v0.1.0-beta.2`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Current phase:** V1 beta (last tag `v0.1.0-beta.3`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -241,6 +241,8 @@ None.
 
 ## Log
 
+- 2026-12-27: Tag `v0.1.0-beta.3`: "Entries" section in an empty vault, clearer user guide (sending the vault, saving,
+  iPhone and iPad), screenshots retaken.
 - 2026-12-27: Tag `v0.1.0-beta.2`: import from a CSV file (F-45), guide page "Prepare your CSV file". GitGuardian
   exclusions checked, old alerts ignored.
 - 2026-12-27: CSV import tried by hand with Excel and Edge. The preview list scrolls in its box, "Something wrong?"
