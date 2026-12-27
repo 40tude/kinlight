@@ -110,6 +110,8 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 - On every screen: "Home, Owner, Beneficiary" (who I am), then "Q&A, Good practices" (help). The link of the online
   assistants will go at the end of the second line.
 - A screen too narrow cuts the words short ("Benefi…"), it never adds a line.
+- Look (2026-12-27, evening): first line dark blue, second line a quieter blue grey under a thin rule; the current page
+  in bold; underlined only under the pointer.
 - Rejected: wrapping at random; shorter words; a hidden menu.
 
 ## Decided on 2026-12-27, the 6 words on paper, in two places

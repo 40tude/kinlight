@@ -11,13 +11,13 @@
   <nav>
     <!-- Always two lines: who I am, then where to find help. -->
     <div>
-      <a href="{{ page.root }}index.html">Home</a>
-      <a href="{{ page.root }}owner.html">Owner</a>
-      <a href="{{ page.root }}beneficiary.html">Beneficiary</a>
+      <a href="{{ page.root }}index.html"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ page.root }}owner.html"{% if page.url == "/owner.html" %} aria-current="page"{% endif %}>Owner</a>
+      <a href="{{ page.root }}beneficiary.html"{% if page.url == "/beneficiary.html" %} aria-current="page"{% endif %}>Beneficiary</a>
     </div>
     <div>
-      <a href="{{ page.root }}qa.html">Q&amp;A</a>
-      <a href="{{ page.root }}good_practices.html">Good practices</a>
+      <a href="{{ page.root }}qa.html"{% if page.url == "/qa.html" %} aria-current="page"{% endif %}>Q&amp;A</a>
+      <a href="{{ page.root }}good_practices.html"{% if page.url == "/good_practices.html" %} aria-current="page"{% endif %}>Good practices</a>
     </div>
   </nav>
   <main>
