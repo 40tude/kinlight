@@ -4,7 +4,7 @@ Status: open
 
 ## History
 
-* 2026-12-27 : `beta.2`: CSV import released.
+* 2026-12-27 : `beta.2`: CSV import released, moved to "Done so far (betas)".
 * 2026-12-27 : Beta: CSV import coded and tried by hand; the notes for its guide page are now the page.
 * 2026-12-26 : CSV import (F-45) moved before `0.1.0`, into the beta.
 * 2026-12-26 : Beta: independent decoder in Rust done, the JavaScript one moved to its own folder.
@@ -84,6 +84,7 @@ Status: open
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/STATUS.md`, "Decided on 2026-12-26, decoders" |
+| Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/open/csv_import.md` |
 
 | # | Test done | Source |
 |---|---|---|
@@ -115,8 +116,6 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* Import from CSV (a password manager) (F-45), designed in `docs/open/csv_import.md`: coded, with its page in the user
-  guide, tried with Excel and Edge, released in `beta.2`
 * Create a roadmap page for the web site to let people know what "may" come next
 
 ### Tests
