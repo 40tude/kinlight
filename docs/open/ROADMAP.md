@@ -188,7 +188,7 @@ Order decided on 2026-12-27: first what protects real data, then what helps a be
 
 ### Web site: online assistants to prepare a vault
 
-No version number. Their first version is writing, not code: simple pages that ask the right questions. Later, if there are many users, they could be connected to an AI. The site helps the owner to think and to prepare what to copy into the vault. A beneficiary never needs it (decided on 2026-12-27, `docs/STATUS.md`).
+No version number. Their first version is writing, not code: simple pages that ask the right questions. Later, if there are many users, they could be connected to an AI. The site helps the owner to think and to prepare what to copy into the vault. A beneficiary never needs it (decided on 2026-12-27, `docs/archive/decisions.md`).
 
 | Content | State | Source |
 |---|---|---|

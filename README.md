@@ -26,7 +26,7 @@ Android phone opens it directly; an iPhone or iPad needs a
 1. The **owner** creates a vault, writes down a passphrase of 6 words drawn by Kinlight, and adds entries: accounts,
    passwords, procedures.
 2. A **beneficiary** opens the file received from the owner, gets their own 6 words and sends the owner an invitation
-   code, which is not a secret. Both compare 4 control words by phone.
+   code, which is not a secret. Both compare 4 control words by phone, in order.
 3. The owner adds the beneficiary, ticks what they may see, saves and sends them the new file.
 4. When the day comes, the beneficiary opens the file with their 6 words and reads what was shared with them.
 

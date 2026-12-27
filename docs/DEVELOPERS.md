@@ -214,7 +214,7 @@ The numbers are those of the diagram above.
 4. The page turns his passphrase into a pair of keys, one secret and one public.
 5. The page shows an **invitation code**, which carries the public key. Bob copies it and sends it to Mary in a message. It is not a secret: it can only lock a slot for Bob, not open it. He can then close the page.
 6. Mary opens her vault, chooses **Add a beneficiary** and pastes the code.
-7. Her page shows **4 control words**, and they compare them by phone: Mary calls Bob, at a number that she already had (see [Who calls whom](#who-calls-whom)). Bob opens the file, presses **Prove my identity** and types his 6 words: he finds his control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives other words. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
+7. Her page shows **4 control words**, and they compare them by phone, in order: Mary calls Bob, at a number that she already had (see [Who calls whom](#who-calls-whom)). Bob opens the file, presses **Prove my identity** and types his 6 words: he finds his control words. If the words are the same, the code is really his. If not, Bob first checks his 6 words on paper, because a wrong word gives other words. If they still differ, the code was replaced on the way, and they stop. Bob never reads his 6 words aloud.
 8. Mary types the name of Bob, ticks the entries that he can see and adds him. Then she saves. The new file has a slot for him, and the page names the people who must receive it.
 9. Mary sends this **new file** to Bob.
 10. Bob opens it with his 6 words.

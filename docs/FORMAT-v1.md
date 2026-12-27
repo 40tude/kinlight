@@ -170,7 +170,7 @@ digest = Argon2id(password = "kinlight-v1/control-words" || pk, salt and paramet
 
 The first 44 bits of `digest`, most significant bit first, give four 11-bit numbers. Each one is an index, starting at 0, in the word list of section 4.
 
-Both sides compute the words on their own and compare them by voice. This detects a code that was replaced on the way. Argon2id makes it slow to search for another key pair that gives the same four words.
+Both sides compute the words on their own and compare them by voice, in order: the same words in another order do not match. This detects a code that was replaced on the way. Argon2id makes it slow to search for another key pair that gives the same four words.
 
 ## 8. What the file reveals without a passphrase
 

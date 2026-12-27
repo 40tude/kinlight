@@ -68,7 +68,7 @@ The owner calls you. Open the same file and press **Prove my identity**.
 
 {% include shot.html file="auto/beneficiary-2a-prove.png" alt="Prove my identity" %}
 
-Type your 6 words. You get **4 control words**: read them aloud. They open nothing.
+Type your 6 words. You get **4 control words**: read them aloud, in order, from 1 to 4. They open nothing.
 
 {% include shot.html file="auto/beneficiary-3-words.png" alt="The 4 control words" %}
 

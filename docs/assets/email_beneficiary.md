@@ -67,7 +67,7 @@ Chrome or Edge. Not an iPhone or iPad.
 4. Press "Copy the code", paste the code in a reply to this email and send it.
    Keep the file.
 5. I will call you. Open the same file, press "Prove my identity", type your 6 words
-   and read me the 4 words that appear.
+   and read me the 4 words that appear, in order.
 
 Then I will send you a new file. That is the one to keep.
 

@@ -91,7 +91,7 @@ When you receive the code, press **Add a beneficiary** and paste it.
 
 {% include shot.html file="auto/owner-4-add.png" wide=true alt="Add a beneficiary" %}
 
-**Call them yourself, at a number you already had.** They read you 4 words.
+**Call them yourself, at a number you already had.** They read you 4 words. Check each one against the same number.
 
 <img class="art" src="images/art/id-check.svg" alt="">
 

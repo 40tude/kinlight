@@ -162,7 +162,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 - V0: Immediate access. The beneficiaries are trusted and hold their passphrase and a copy of the file right now.
 - In Vn the owner will be able to choose immediate access, after a delay, after presentation of a death certificate...
 - In Vn+1: Deferred access via a copy and a passphrase left with a notary.
-- Decided on 2026-12-27: no deferred access in Kinlight. The guide explains how to leave the new file with a notary instead of sending it (`docs/STATUS.md`, "opening only after the death of the owner").
+- Decided on 2026-12-27: no deferred access in Kinlight. The guide explains how to leave the new file with a notary instead of sending it (`docs/archive/decisions.md`, "opening only after the death of the owner").
 
 ## 4. Functional requirements
 
@@ -196,7 +196,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.2 Per-service templates
 
-> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/STATUS.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
 
 - **F-01 (S)** One template per common service (Microsoft, Google, Apple, Amazon, AWS, GitHub, banks, Coinbase, Ledger, Android phone, iPhone) asks the right questions: possible 2FA methods, where to find the recovery codes, whether a native legacy contact exists.
 - **F-02 (S)** Each template points out what is missing: "recovery codes not entered", "biometrics without backup code".
@@ -239,7 +239,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.7 Guided assistants for the owner
 
-> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/STATUS.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
 
 **Not in v0.** To be handled once the entries and procedures for passwords work.
 
@@ -267,7 +267,7 @@ Proposed inventory order: 1. administrations (taxes, unemployment agency, social
 
 ### 4.8 Built-in emergency procedure: owner deceased, phone destroyed
 
-> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/STATUS.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/archive/decisions.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions.md`).
 
 Content of the assistant, for the worst case:
 
@@ -332,7 +332,7 @@ Once the new file is open, the guest can delete the first one: it contains nothi
 - I-01 (M) The beneficiary's passphrase is imposed: 6 words drawn at random by the page. They can neither choose nor change it. The owner never sees it, even in person. Done in V1.
 - I-02 (M) Golden rule: the file and the passphrase never travel through the same channel.
 - I-03 (M) The invitation code may travel in clear; no technical term ("public key") in the interface. Done in V1.
-- I-04 (M) 4 control words derived from the code, shown on both sides, checked aloud. The owner makes the call, at a number that they had before the invitation, and the screen says so: the words show that the code was not replaced, not who made it (decided on December 23, 2026). If they differ, the guest first checks their 6 words on their paper, without reading them out; if they still differ, stop. Done in V1.
+- I-04 (M) 4 control words derived from the code, shown on both sides, checked aloud, in order (decided on December 27, 2026). The owner makes the call, at a number that they had before the invitation, and the screen says so: the words show that the code was not replaced, not who made it (decided on December 23, 2026). If they differ, the guest first checks their 6 words on their paper, without reading them out; if they still differ, stop. Done in V1.
 - I-05 (M) Lost passphrase, decided on December 20, 2026: it is lost for good, for a beneficiary as for the owner. This is by design: nobody can recover or replace it. An owner who is alive removes the person from the current vault, adds them again through the whole invitation procedure (new passphrase, new code, control words, entries ticked again), saves and sends the new file. Example: Bob loses his paper; Mary removes Bob, then Bob is invited as a new person. Rejected: a "new passphrase" action on an existing beneficiary. Done in V1.
 - I-06 (M) Passphrase generator: a single phrase of 6 words, in capitals, separated by hyphens, drawn from the English BIP-39 list (2048 words, 66 bits). Done in V1.
 - I-07 (C) Backup duplicate in an envelope at the notary. Not planned (decided on 2026-12-27): the notary is left a copy of the file, not of the passphrase. The guide advises two papers in two homes, away from the file (decided on 2026-12-27).
