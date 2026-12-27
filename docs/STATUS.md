@@ -101,6 +101,18 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
 
+## Decided on 2026-12-27, a "Good practices" page
+
+Example: Mary created her vault a month ago and wonders how to look after it. She has no precise question.
+
+- A page like "Questions": a drawing, the two roles at the top, one folded advice per line. It grows over time.
+- **No repetition:** an advice is written in full there only; the other pages say it in one line and link.
+- Reached from the home page, the top menu and the "Questions" page. The question about categories moves there.
+- In the top menu, "Questions" becomes "Q&A"; the page and the home button keep their words.
+- **Every 6 months** everywhere, no longer "once a year".
+- The buttons stay one above the other, as on every page.
+- Rejected: everything in "Questions" (it would grow, and an advice is not a question one thinks of asking).
+
 ## Decided on 2026-12-27, "only after my death": the text of the guide
 
 Added to the owner section of `guide/qa.md`, published. Method and limits: see "opening only after the death of
@@ -426,6 +438,8 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-27: Guide, page "Good practices" written, advice moved there from the other pages, "every 6 months"
+  everywhere. Not published. No tag.
 - 2026-12-27: Guide, "Questions" page: "Can my family open it only after my death?" written, then published. The three answers checked on a phone by the author.
 - 2026-12-27: Guide, "Questions" page: "I have a JSON file" (tried with Excel up to the import) and "in 20 years"
   written. Not built locally. No code, no tag.

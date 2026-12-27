@@ -220,7 +220,7 @@ The numbers are those of the diagram above.
 10. Bob opens it with his 6 words.
 11. He sees only his entries, read only. He does not need the first file any more and can delete it, because it will never open with his passphrase.
 
-**Later.** Mary changes her vault, saves and sends the new file, about once a year and after each important change. Bob keeps the same passphrase. No new invitation is needed. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
+**Later.** Mary changes her vault, saves and sends the new file, every 6 months and after each important change. Bob keeps the same passphrase. No new invitation is needed. When something serious happens to Mary, Bob opens the last file that he received, with his paper.
 
 When both people share one computer, the code is copied from one tab to the other and step 7 is not needed.
 

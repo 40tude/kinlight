@@ -197,7 +197,7 @@ const save = svg(400, 260, "A new file replaces the old one",
   circle(362, 62, 24, C.yellow), path("M362 49 v26 M349 62 h26", "none", C.blue, 7),
 );
 
-const later = svg(400, 260, "A calendar: come back once a year",
+const later = svg(400, 260, "A calendar: come back every 6 months",
   ...backdrop(400, 260),
   rect(110, 50, 180, 170, C.white, 14, ` stroke="${C.blue}" stroke-width="6"`),
   path("M110 92 H290", "none", C.blue, 6), path("M150 34 v32 M250 34 v32", "none", C.blue, 10),
@@ -316,6 +316,21 @@ const sheets = svg(400, 260, "A person reads a quick sheet of questions",
   ask(182, 66, 0.8),
 );
 
+// ---------- page about good practices ----------
+
+const habits = svg(400, 260, "A person ticks a list of good habits",
+  ...backdrop(400, 260),
+  group(112, 140, 0.95, person({ shirt: C.green, skin: C.skin2, long: true, look: 1 })),
+  rect(212, 36, 148, 196, C.white, 10, ` stroke="${C.blue}" stroke-width="5"`),
+  rect(256, 24, 60, 24, C.yellow, 8),
+  ...[0, 1, 2, 3].flatMap((i) => [
+    rect(232, 72 + i * 38, 20, 20, "none", 4, ` stroke="${C.blue}" stroke-width="4"`),
+    rect(264, 76 + i * 38, 76, 12, C.grey, 6),
+  ]),
+  ...[0, 1, 2].map((i) => path(`M235 ${81 + i * 38} l6 7 l13 -15`, "none", C.green, 6)),
+  hand(206, 200, C.skin2), path("M210 194 L232 196", "none", C.yellow, 10),
+);
+
 const out = fileURLToPath(new URL("../../guide/images/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
-for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets })) writeFileSync(`${out}${name}.svg`, content);
+for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets, habits })) writeFileSync(`${out}${name}.svg`, content);

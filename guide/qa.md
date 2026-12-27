@@ -14,20 +14,10 @@ title: Questions and answers
 ## Owner
 
 <details markdown="1">
-<summary>There are no categories. How do I sort my entries?</summary>
+<summary>How do I keep my vault in good shape, and sort my entries?</summary>
 
-Kinlight has no categories, by design: no list of categories suits everybody. Your titles make your own.
-
-Start each title with the same word: first the family, then the name.
-
-- Bank - Main account
-- Bank - Savings
-- Health - Insurance
-
-Entries are sorted by title, so a family stays together.
-
-To let a person see a whole family, edit this person, type "Bank" in "Search a title", then press "Tick all". The button
-ticks only the entries found.
+See the [good practices for owners](good_practices.html#owner): review your vault, keep your 6 words and a copy of your
+file, [sort your entries with their titles](good_practices.html#titles) since there are no categories.
 
 </details>
 
@@ -55,6 +45,8 @@ When you are done, delete the JSON file, the CSV file and any spreadsheet you sa
 <details markdown="1">
 <summary>How will this file be opened in 20 years?</summary>
 
+<a id="twenty-years"></a>
+
 Most likely as today: in a web browser. Nobody can promise it, so Kinlight does not depend on it. The format of the file
 is [published](https://github.com/40tude/kinlight/blob/main/docs/FORMAT-v1.md), and two programs that read it, written
 in two languages ([JavaScript](https://github.com/40tude/kinlight/tree/main/test-vectors/v1/js) and
@@ -68,10 +60,8 @@ programs, and no secret of yours.
 **The real question is: will your 6 words still be there in 20 years?** A file can be read again later. Lost words can
 never be found, by anybody.
 
-- Keep them on paper.
-- Every 6 months, when you review your vault, open it by typing the words from that paper. You know at once that the
-  paper is still there and readable.
-- Ask each beneficiary whether they still have their own paper.
+[Keep them on paper](good_practices.html#words), and check that paper each time you
+[review your vault, every 6 months](good_practices.html#review).
 
 </details>
 
@@ -119,6 +109,13 @@ Know the limits:
 </details>
 
 ## Beneficiary
+
+<details markdown="1">
+<summary>I received a vault. What should I do to be ready?</summary>
+
+See the [good practices for beneficiaries](good_practices.html#beneficiary).
+
+</details>
 
 <details markdown="1">
 <summary>I lost the file, but I still have my 6 words. What can I do?</summary>

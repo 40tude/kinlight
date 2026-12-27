@@ -32,4 +32,5 @@ No app, no server, no subscription. Simply a file that opens offline, for decade
   <a href="owner.html"><b>Owner</b><span>I want to create my vault</span></a>
   <a href="beneficiary.html"><b>Beneficiary</b><span>Someone sent me a file</span></a>
   <a href="qa.html"><b>Questions</b><span>I am looking for an answer</span></a>
+  <a href="good_practices.html"><b>Good practices</b><span>I want to do it well</span></a>
 </div>

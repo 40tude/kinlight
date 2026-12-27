@@ -89,7 +89,7 @@ Screens are named by their title. "Outside" means outside Kinlight: mail, messag
 | 39 | Bob | Opened for Bob | Sees his entries, read only | If Mary ticked nothing for him: "There is no entry for you in this vault" |
 | 40 | Bob | Outside | Deletes the first vault | **NEW**, told at step 4 of the list "What to do next". The first vault never opens with his passphrase. The screen cannot say it: the new vault does not know the name of the first one, and a browser cannot delete a file |
 
-Later, no new invitation is needed. Mary sends a new vault about once a year and after each important change. Bob keeps his passphrase and opens the most recent vault he received.
+Later, no new invitation is needed. Mary sends a new vault every 6 months and after each important change. Bob keeps his passphrase and opens the most recent vault he received.
 
 ## The same story as diagrams
 

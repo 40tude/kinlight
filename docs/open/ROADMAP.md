@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-27 : "Good practices" page of the guide written, its two lines moved to "Done so far (betas)".
 * 2026-12-27 : Three answers of the guide written (JSON file, in 20 years, after my death) and the roadmap page published, moved to "Done so far (betas)".
 * 2026-12-27 : The quick sheets are named online assistants.
 * 2026-12-27 : Roadmap page of the web site written.
@@ -102,6 +103,7 @@ Status: open
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
 | Guide, "Questions" page: "Can my family open it only after my death?" | `guide/qa.md` |
+| Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `guide/good_practices.md` |
 
 | # | Test done | Source |
 |---|---|---|
@@ -134,8 +136,6 @@ No feature left: see "Done so far (alphas)".
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
 * The vault locks by itself after an idle time, without losing unsaved changes (E-07)
-* Guide, good practice: insist that the owner books one hour in their calendar every 6 months to review the vault
-* Guide, good practice: the 6 words stay on paper; a copy of the file on a USB key or another medium, at a notary or with a relative, kept apart from the words
 
 ### Tests
 

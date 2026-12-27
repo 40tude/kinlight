@@ -111,11 +111,8 @@ them the new one, and send it to everyone named on the screen.
 
 {% include shot.html file="auto/owner-5-saved.png" wide=true alt="Send the new file to these people" %}
 
-Open the new file once, then delete the old ones. Keep a copy on a USB stick.
-
-**Tell the people you trust who else has your file.**
-
-**Keep few beneficiaries**, 2 to 5. Send them the file by email: they only have to keep your messages in one folder.
+Open the new file once, then delete the old ones.
+[Keep a copy in another place](good_practices.html#copy), and [keep few beneficiaries](good_practices.html#few), 2 to 5.
 
 ## What's next
 
@@ -124,15 +121,16 @@ Open the new file once, then delete the old ones. Keep a copy on a USB stick.
 You know how it works. Now make it yours, at your own pace.
 
 1. Delete the practice entry: press **Delete** on it.
-2. Add some of your passwords, procedures and notes: bank, phone, email, insurance, computer. To sort them, start their
-   titles with the same word: "Bank - Savings", "Bank - Switzerland".
+2. Add some of your passwords, procedures and notes: bank, phone, email, insurance, computer.
+   [Sort them with their titles](good_practices.html#titles).
    Already in a password manager or a spreadsheet? [Prepare your CSV file](prepare_csv.html), then import it.
 3. Invite one or two more people. At least 2 people in all; usually, 5 are enough.
 4. Press **Save**, then send the new file to your beneficiaries by email.
 
 <img class="art" src="images/art/later.svg" alt="">
 
-Come back after each big change, and about once a year. Save, then send.
+Come back every 6 months, and after each big change. Save, then send. See the
+[good practices](good_practices.html#owner).
 
 ## If something goes wrong
 

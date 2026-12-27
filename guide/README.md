@@ -6,6 +6,7 @@ Decisions: `docs/STATUS.md`.
 | Path | What it is |
 |---|---|
 | `index.md`, `beneficiary.md`, `owner.md`, `qa.md` | The pages |
+| `good_practices.md` | Advice for both roles. An advice is written in full here only; the other pages say it in one line and link |
 | `version.md` | Where the vault sends "Is there a newer version of Kinlight?". Its address must never change |
 | `prepare_csv.md` | Where the import screen sends "How to prepare your CSV file". Its address must never change |
 | `roadmap.md` | "What may come next", linked from the home page. A shorter copy of `docs/open/ROADMAP.md`, without version numbers or dates: update it by hand when the roadmap changes |
