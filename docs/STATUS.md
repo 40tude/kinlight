@@ -18,7 +18,7 @@ update it (and commit) at the end.
 - `CLAUDE.md` + this file.
 - V1 format `kinlight-v1`, documented in `docs/FORMAT-v1.md`.
 - `kinlight-core`: key derivation, entry encryption, one slot per person, JSON container,
-  owner edits, passphrase generator, invitation code and 4 control words. 60 tests, clippy clean.
+  owner edits, passphrase generator, invitation code and 4 control words. Import from a CSV file. Tested, clippy clean.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project.
 - `test-vectors/v1`: sample vault, expected content, and two decoders that share no code with the Rust
   crates, in JavaScript (`js/`) and in Rust (`rust/`, a project of its own, HPKE by hand).
@@ -29,10 +29,12 @@ update it (and commit) at the end.
   invitation, saving). Errors reach the page as codes, such as `wrong_passphrase`. Tested natively;
   the whole life of a vault was also checked by hand in WebAssembly, under Node.js,
   and the saved file was read by the independent decoder.
+- CSV import (F-45), released in `v0.1.0-beta.2`: engine, screens, guide page, automated tests. Test files for the
+  tries by hand in `test-vectors/import/`.
 
 ## In progress
 
-- User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, 9 screenshots taken by a script, one diagram,
+- User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
   the main feedback is that it was "a bit frightening".
@@ -89,7 +91,7 @@ In the beta, before anything else: finish the tests by hand of CSV import (F-45)
 Bitwarden, LibreOffice, a Mac and a beta tester are left (`docs/tests/20261226_test_csv_import.md`). Also listed
 for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
 
-0. Automated tests of the page (#6), run by the CI: the first 4 scenarios are written in `e2e/`, the later ones are listed in the issue
+0. Automated tests of the page (#6), run by the CI: six scenarios are written in `e2e/`, the later ones are listed in the issue
    (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
@@ -97,6 +99,12 @@ for the beta in `docs/open/ROADMAP.md`: a roadmap page on the web site.
    later), 14 (an owner alone with the user guide).
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
+
+## Decided on 2026-12-27, wording of the guide
+
+- iPhone and iPad: say that Apple does not let them open such a file, without apologizing for it. Same tone in the
+  guide and in the message of the file.
+- Say to the owner that their vault is the invitation, and that only the new file opens for the person just added.
 
 ## Decided on 2026-12-26, CSV import
 
