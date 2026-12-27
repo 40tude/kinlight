@@ -96,7 +96,7 @@ Say what you were doing, what you saw, your device, and the version shown under 
 
 <a id="iphone"></a>
 
-On an iPhone or iPad, tapping the file only shows a preview, and Kinlight does not work there.
+On an iPhone or iPad, Apple only shows a preview of the file: nothing in it works.
 
 If you have nothing else, there is a detour with **Shortcuts**, an app made by Apple. Use it to **read** a vault. Saving changes this way has not been tested. The names below may differ with your version of iOS.
 

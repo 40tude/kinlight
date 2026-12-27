@@ -21,7 +21,7 @@ No 6 words yet? Start at step 1, while the owner can still answer you.
 
 <img class="art" src="images/art/devices.svg" alt="">
 
-**A computer is best.** An Android phone works too, with Chrome or Edge. Kinlight does not open [easily](qa.html#iphone) on an iPhone or iPad.
+**A computer is best.** An Android phone works too, with Chrome or Edge. Apple does not let you open a file like this [easily](qa.html#iphone) on an iPhone or iPad.
 
 ## Open the file you received
 {: .step}
@@ -62,7 +62,7 @@ Press **Copy the code** and paste it in an email or a message. The code is not a
 ## Read 4 words on the phone
 {: .step}
 
-<img class="art" src="images/art/invite.svg" alt="">
+<img class="art" src="images/art/id-check.svg" alt="">
 
 The owner calls you. Open the same file and press **Prove my identity**.
 

@@ -167,7 +167,18 @@ const entries = svg(400, 260, "A person fills in the vault on a computer",
   hand(166, 210),
 );
 
-const invite = svg(400, 260, "Two people compare 4 words by phone",
+const invite = svg(400, 260, "The owner sends the vault file by email",
+  ...backdrop(400, 260),
+  group(76, 156, 0.82, person({ shirt: C.blue, look: 1 })),
+  group(324, 156, 0.82, person({ shirt: C.coral, long: true, hair: C.hair2, look: -1 })),
+  // The vault file half out of an envelope, on its way.
+  group(200, 64, 0.8, file()),
+  rect(146, 92, 108, 72, C.white, 8, ` stroke="${C.blue}" stroke-width="5"`),
+  path("M148 96 L200 134 L252 96", "none", C.blue, 5),
+  path("M150 198 H236", "none", C.green, 9), path("M230 180 L258 198 L230 216 Z", C.green),
+);
+
+const id_check = svg(400, 260, "Two people compare 4 words by phone",
   ...backdrop(400, 260),
   group(76, 158, 0.82, person({ shirt: C.blue, look: 1 })),
   group(324, 158, 0.82, person({ shirt: C.coral, long: true, hair: C.hair2, look: -1 })),
@@ -279,4 +290,4 @@ const trash = svg(400, 260, "The table goes to the trash, and the trash is empti
 
 const out = fileURLToPath(new URL("../../guide/images/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
-for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, save, later, devices, start, questions, "table-in": table_in, clear, check, trash })) writeFileSync(`${out}${name}.svg`, content);
+for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash })) writeFileSync(`${out}${name}.svg`, content);

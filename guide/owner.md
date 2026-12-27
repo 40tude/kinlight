@@ -17,7 +17,7 @@ happen. A mistake, or your words lost? Just start again.
 
 <img class="art" src="images/art/devices.svg" alt="">
 
-**A computer is best.** An Android phone works too, with Chrome or Edge. Kinlight does not open [easily](qa.html#iphone) on an iPhone or iPad.
+**A computer is best.** An Android phone works too, with Chrome or Edge. Apple does not let you open a file like this [easily](qa.html#iphone) on an iPhone or iPad.
 
 ## Create your vault
 {: .step}
@@ -80,7 +80,8 @@ Then press **Add this entry**.
 
 Start with one person you trust. It can be someone next to you.
 
-Send them your latest file, for example by email.
+**Send them your vault: it is the invitation.** There is only one file, the latest one you saved, and nothing else to
+send. Email is fine: they cannot read anything in it yet.
 
 They open it, press **Send my invitation code**, and send you the code.
 
@@ -92,6 +93,8 @@ When you receive the code, press **Add a beneficiary** and paste it.
 
 **Call them yourself, at a number you already had.** They read you 4 words.
 
+<img class="art" src="images/art/id-check.svg" alt="">
+
 {% include shot.html file="auto/owner-4-beneficiary.png" alt="The words are the same" %}
 
 In the same room? Press **We are in the same room**. Then type their name and tick what they can see.
@@ -101,7 +104,10 @@ In the same room? Press **We are in the same room**. Then type their name and ti
 
 <img class="art" src="images/art/save.svg" alt="">
 
-Press **Save**. You get a **new file**. Send it to the people named on the screen.
+Press **Save**. You get a **new file**.
+
+**Only this new file opens for the person you have just added.** The one you sent them before never will. So send
+them the new one, and send it to everyone named on the screen.
 
 {% include shot.html file="auto/owner-5-saved.png" wide=true alt="Send the new file to these people" %}
 
