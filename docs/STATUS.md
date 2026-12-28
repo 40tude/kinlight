@@ -90,11 +90,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the feedback of the tests on a Mac and the first screen, one by one:
-
-- Safari 16.5.2 shows no icon in the tab (beta test 2), for the vault and for the guide.
-- Safari asks to allow the download and names the file with empty quotation marks.
-- The first screen is to be simplified: the author sent a drawing. The title of the invitation block stays for now.
+Next: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
+Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
 
 CSV import is finished
 (`docs/archive/decisions.md`, "CSV import is validated").
@@ -264,7 +261,8 @@ say. Rejected: doing nothing (only looks, but the fix is small), a PNG alone (le
 
 ## Log
 
-- 2026-12-28: PNG icon coded on branch `feat/png_icon`, for beta test 2. To try on the Mac.
+- 2026-12-28: Safari, refused download: nothing changes for now, problem and proposed solution in issue #9.
+- 2026-12-28: PNG icon for beta test 2, merged into `main` and published with the guide. To try on the Mac.
 - 2026-12-28: First screen: the name of the owner stays under it, as decided on 2026-12-22. The author sent a new
   drawing: header with logo and "Kinlight", one title per card. Coded on branch `feat/first_screen`, page tests pass.
   Tried by the author.
