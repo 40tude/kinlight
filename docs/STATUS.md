@@ -282,6 +282,13 @@ Example: a sentence about the control words reads well alone, and is misundersto
 follows six journeys of `docs/LOCALIZATION.md` besides reading the texts, and says which ones; all of them are followed
 before the merge. Rejected: reading the sentences only.
 
+## Decided on 2026-12-28, translation with an AI
+
+Example: somebody asks a coding assistant to translate into Italian. `docs/LOCALIZATION.md` gives a prompt to paste,
+which sends the AI to the document itself instead of repeating its rules. The author reads every text before the pull
+request and says that an AI translated; an AI never counts as a reviewer. Rejected: rules copied in the prompt (they
+would drift apart), a chat window without access to the files (texts get lost).
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.

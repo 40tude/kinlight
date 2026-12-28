@@ -161,6 +161,32 @@ every language one below the other.
 Without Rust on your computer, skip this step: GitHub builds the file of your pull request. Say in the pull request
 that you did not try it.
 
+## Translation with an AI
+
+An AI may translate for you. It needs to read the files of the repository and to run commands on your computer, as a
+coding assistant does. With a chat window only, hundreds of texts copied by hand easily end with some missing.
+
+Do steps 1 and 2, then paste this prompt, with your language and your code:
+
+```text
+You are helping me translate Kinlight into <LANGUAGE> (code <xx-XX>).
+Read docs/LOCALIZATION.md first and follow it step by step.
+- Change web/strings.<xx-XX>.json only.
+- Before translating, propose the glossary and wait for my approval.
+- Never change a key or an "en" field.
+- Run the build and fix every warning.
+- Make the safety sheet and translate each safety text back into English,
+  so that I can compare.
+- Report every place where the document was unclear or missing something.
+- Do not commit or push. I read everything first.
+```
+
+The translation is yours:
+
+- Read every text before you open the pull request, and say there that an AI translated.
+- An AI never counts as a reviewer. The [review](#review) by a person stays required.
+- The translation back into English helps you to see a wrong meaning. It does not replace the reviewer.
+
 ## Review
 
 1. Open a pull request from your branch to `main`. Commit title: `feat: add Polish screens`.
