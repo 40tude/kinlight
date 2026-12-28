@@ -222,6 +222,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: Release `v0.1.0-beta.5` published by the author.
 - 2026-12-28: Tag `v0.1.0-beta.5`: an idle vault locks or is hidden after 5 minutes (E-07), screenshot in the JSON answer
   of the guide, guide screenshots retaken. Decisions moved to the archive.
 - 2026-12-28: Automatic lock tried on a phone by the author: screen off for more than 5 minutes, the passphrase shows the

@@ -25,6 +25,7 @@ This guide is for a developer who discovers the project. It assumes that you can
   - [How long to open a stolen file](#how-long-to-open-a-stolen-file)
   - [What the encryption does not protect against](#what-the-encryption-does-not-protect-against)
 - [One file, nothing else](#one-file-nothing-else)
+  - [Why a vault is about 1.2 MB](#why-a-vault-is-about-12-mb)
 - [Use the engine from Rust](#use-the-engine-from-rust)
 - [Where to read the code](#where-to-read-the-code)
   - [How the owner edits](#how-the-owner-edits)
@@ -405,6 +406,28 @@ If a file is stolen but no passphrase is, there is no emergency, but the file ca
 The application is one HTML file. It needs no server, no account and no network, and the page forbids the browser to load anything from it. The page holds no npm package and no third-party JavaScript: npm is only for the automated tests of the page, in `e2e/`. The engine has few direct dependencies, listed in the diagram.
 
 <img src="assets/flow_07_source_to_file.webp" alt="From the source code to one HTML file: compile, assemble, dependencies and decoders" width="100%">
+
+### Why a vault is about 1.2 MB
+
+Because **every vault carries the whole program**. This is what lets it open offline in 20 years, with nothing to install.
+The data of the owner is almost nothing in it. Measured on the sample vault (3 entries, `0.1.0-beta.5`), 1,236 KB in all:
+
+| Part | Size | Share |
+|---|---|---|
+| **The Rust engine**, compiled to WebAssembly | 1,012 KB | **82%** |
+| The code of the screens (`app.js`) | 92 KB | 7% |
+| The "glue" between JavaScript and the engine | 76 KB | 6% |
+| The texts of the interface | 21 KB | 2% |
+| **The encrypted data** | 11 KB | **1%** |
+| The style and the rest of the page | 24 KB | 2% |
+
+Why the engine weighs so much:
+
+- **WebAssembly** is Rust translated into a format that the browser runs. It holds the encryption (Argon2id, AES-GCM,
+  the invitation), the reading of JSON and CSV, the word list of the passphrases, and the code of the Rust standard
+  library that they use. The weight of each one was not measured.
+- **It is written in Base64**, binary turned into text so that it fits in an HTML file. This adds one third: about
+  760 KB become 1,012 KB.
 
 ## Use the engine from Rust
 
