@@ -205,6 +205,18 @@ first written here in a "Decided on" section, and moves there at the next tag.
 | 2026-12-16 | language | US English everywhere, all texts in one file |
 | 2026-12-16 | V1 core | HPKE, X25519, 6 words, Argon2id 64 MiB and 3 passes, damaged entries |
 
+## Decided on 2026-12-28, titles of the roadmap
+
+Everything to do before `0.1.0`, the freeze of the format included, is listed under "Toward 0.1.0: beta" in `docs/open/ROADMAP.md`. "0.1.0: first release" holds no task, only what the tag means. Example: French screens are coded and tried in a beta, then `v0.1.0` is tagged. Rejected: a "Toward 0.1.0: release" section, which suggests a phase that the tags do not have; a release candidate (`0.1.0-rc.1`), one more step with no use for one author.
+
+## Decided on 2026-12-28, the format is frozen now
+
+`kinlight-v1` does not change any more before `0.1.0`: its line moves to "Done so far (betas)". The promise made to users still starts at `0.1.0`, so `README.md`, `docs/FORMAT-v1.md` and `docs/DEVELOPERS.md` stay as they are. The witness vault is still to make.
+
+## Decided on 2026-12-28, the first assistant and outside contributions
+
+The first online assistant, "If something happens to me" (owner dead, phone destroyed), sets the format and the way of writing the next ones, with outside contributors in mind. Example: an expert of a phone carrier explains how to get back the number of a phone lost at sea. To settle when the format is defined: who wrote it, who checked it, when, for which country, under which license.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -222,6 +234,9 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: First online assistant: outside contributions are expected, noted.
+- 2026-12-28: Format `kinlight-v1` frozen ahead of `0.1.0`.
+- 2026-12-28: Roadmap: the tasks of "0.1.0: first release" moved under "Toward 0.1.0: beta".
 - 2026-12-28: Release `v0.1.0-beta.5` published by the author.
 - 2026-12-28: Tag `v0.1.0-beta.5`: an idle vault locks or is hidden after 5 minutes (E-07), screenshot in the JSON answer
   of the guide, guide screenshots retaken. Decisions moved to the archive.
