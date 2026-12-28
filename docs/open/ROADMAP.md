@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : `beta.5`: automatic lock released, moved to "Done so far (betas)".
 * 2026-12-27 : Automatic lock (E-07) decided and coded, to try by hand before it is done.
 * 2026-12-27 : CSV import validated, its tests by hand are closed.
 * 2026-12-27 : "Good practices" page of the guide written, its two lines moved to "Done so far (betas)".
@@ -101,6 +102,7 @@ Status: open
 | What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/archive/csv_import.md` |
+| The vault locks by itself after 5 idle minutes, without losing unsaved changes (`beta.5`) | E-07 |
 | Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
@@ -137,7 +139,7 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* The vault locks by itself after an idle time, without losing unsaved changes (E-07): coded and tried on a computer, to try on a phone
+No feature left: see "Done so far (betas)".
 
 ### Tests
 

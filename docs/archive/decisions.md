@@ -12,6 +12,34 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-27 (automatic lock, E-07)
+
+Example: the owner added three entries, is typing a fourth one, and leaves for 30 minutes without saving.
+
+- **Nothing to lose** (a beneficiary, or an owner with no change): after the idle time, the vault locks as with the
+  "Lock" button, and its memory is emptied.
+- **Changes not saved:** the screen is hidden and nothing is erased. The passphrase shows the vault again, as it was,
+  a half filled form included. A wrong passphrase gives the usual message. "Lock and lose my changes" locks after a
+  confirmation.
+- **Idle time: 5 minutes** (10 at first, shortened on 2026-12-28 after the tries by hand, it felt long), the same for everyone, no setting in the page. One named constant, so that it is easy to
+  change if testers ask. Idle means no click, key, touch or scroll in the vault. The page compares
+  the time of the clock, so that a computer that slept locks when it wakes up. Rejected: 2 minutes (locks in the
+  middle of a procedure), 30 minutes or more, a setting of the owner, one time per role, lock on a change of tab.
+- **No warning before**, since nothing is ever lost. After a lock, the lock screen says: "Your vault was locked
+  because nothing was done for a while." The sentence goes away once the vault is open. Rejected: a countdown, no
+  explanation (the lock looks like a failure), the number of minutes in the text.
+- **Screens that show the 6 words** (creation of a vault, invitation; the words and the screen where they are typed
+  back): after the same idle time the words are removed and the page goes back (the name screen, already filled, or the
+  lock screen), saying to throw away the paper. New words are drawn later. Nothing is lost: no vault and no code exist
+  yet. The invitation code and the control words stay, they are not secret. Rejected: do nothing, hide behind a button
+  (anyone can press it), ask to type the words to see them again.
+- **A passphrase typed on the lock screen and not sent** is emptied after the same idle time, and "Show" is unticked,
+  without a message.
+- Accepted limit: in the second case the secrets stay in memory. This protects from someone who passes by, not from
+  someone who digs into the browser.
+- Rejected: no lock while something is not saved; save by itself then lock (a file nobody asked for, which one to
+  send?); warn then lock and lose; hide in every case (secrets kept for nothing).
+
 ## Decided on 2026-12-27 (the control words are compared in order)
 
 Example: Bob reads his 4 words in any order, and Mary finds all four on her screen. She must not accept them.

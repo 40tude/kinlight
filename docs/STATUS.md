@@ -3,8 +3,8 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
-**Last update:** 2026-12-27
-**Current phase:** V1 beta (last tag `v0.1.0-beta.4`), CSV import (F-45) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
+**Last update:** 2026-12-28
+**Current phase:** V1 beta (last tag `v0.1.0-beta.5`), CSV import (F-45) and the automatic lock (E-07) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
 
@@ -29,13 +29,12 @@ update it (and commit) at the end.
   invitation, saving). Errors reach the page as codes, such as `wrong_passphrase`. Tested natively;
   the whole life of a vault was also checked by hand in WebAssembly, under Node.js,
   and the saved file was read by the independent decoder.
+- Automatic lock (E-07), released in `v0.1.0-beta.5`: seventh page test, tried by hand on a computer and a phone.
 - CSV import (F-45), released in `v0.1.0-beta.2`: engine, screens, guide page, automated tests. Test files for the
   tries by hand in `test-vectors/import/`.
 
 ## In progress
 
-- Automatic lock (E-07): coded on 2026-12-27 with a seventh page test. Tried by hand on 2026-12-28 by the author, as a beneficiary and as
-  the owner: all good. A phone is still to try. No tag.
 - User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -88,7 +87,7 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: try the automatic lock (E-07) by hand, and the feedback of the tests on a Mac (beta tests 1 and 2). CSV import is finished
+Next: the feedback of the tests on a Mac (beta tests 1 and 2). CSV import is finished
 (`docs/archive/decisions.md`, "CSV import is validated").
 The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are published.
 
@@ -101,34 +100,6 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
    one. The page cannot delete the old file, a browser forbids it.
 
-## Decided on 2026-12-27 (automatic lock, E-07)
-
-Example: the owner added three entries, is typing a fourth one, and leaves for 30 minutes without saving.
-
-- **Nothing to lose** (a beneficiary, or an owner with no change): after the idle time, the vault locks as with the
-  "Lock" button, and its memory is emptied.
-- **Changes not saved:** the screen is hidden and nothing is erased. The passphrase shows the vault again, as it was,
-  a half filled form included. A wrong passphrase gives the usual message. "Lock and lose my changes" locks after a
-  confirmation.
-- **Idle time: 5 minutes** (10 at first, shortened on 2026-12-28 after the tries by hand, it felt long), the same for everyone, no setting in the page. One named constant, so that it is easy to
-  change if testers ask. Idle means no click, key, touch or scroll in the vault. The page compares
-  the time of the clock, so that a computer that slept locks when it wakes up. Rejected: 2 to 5 minutes (locks in the
-  middle of a procedure), 30 minutes or more, a setting of the owner, one time per role, lock on a change of tab.
-- **No warning before**, since nothing is ever lost. After a lock, the lock screen says: "Your vault was locked
-  because nothing was done for a while." The sentence goes away once the vault is open. Rejected: a countdown, no
-  explanation (the lock looks like a failure), the number of minutes in the text.
-- **Screens that show the 6 words** (creation of a vault, invitation; the words and the screen where they are typed
-  back): after the same idle time the words are removed and the page goes back (the name screen, already filled, or the
-  lock screen), saying to throw away the paper. New words are drawn later. Nothing is lost: no vault and no code exist
-  yet. The invitation code and the control words stay, they are not secret. Rejected: do nothing, hide behind a button
-  (anyone can press it), ask to type the words to see them again.
-- **A passphrase typed on the lock screen and not sent** is emptied after the same idle time, and "Show" is unticked,
-  without a message.
-- Accepted limit: in the second case the secrets stay in memory. This protects from someone who passes by, not from
-  someone who digs into the browser.
-- Rejected: no lock while something is not saved; save by itself then lock (a file nobody asked for, which one to
-  send?); warn then lock and lose; hide in every case (secrets kept for nothing).
-
 ## Decisions
 
 Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
@@ -136,6 +107,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-27 | automatic lock | 5 minutes; locked, or hidden when something is not saved |
 | 2026-12-27 | control words | Compared in order, from 1 to 4 |
 | 2026-12-27 | CSV import is validated | Tests by hand closed |
 | 2026-12-27 | menu of the guide | Two lines on every screen; the current page in bold |
@@ -250,6 +222,10 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: Tag `v0.1.0-beta.5`: an idle vault locks or is hidden after 5 minutes (E-07), screenshot in the JSON answer
+  of the guide, guide screenshots retaken. Decisions moved to the archive.
+- 2026-12-28: Automatic lock tried on a phone by the author: screen off for more than 5 minutes, the passphrase shows the
+  vault again with the entry being edited.
 - 2026-12-28: Guide, "I have a JSON file": screenshot of the Excel menu added. Not built locally.
 - 2026-12-28: Automatic lock tried by hand: works well. Idle time shortened from 10 to 5 minutes; spec, guide and page
   test follow.
