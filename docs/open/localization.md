@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : Step 3, `docs/LOCALIZATION.md` written, not yet followed.
 * 2026-12-28 : Step 2 coded in `feat/localization_FR`, not tried by hand.
 * 2026-12-28 : Initial document: decisions on languages, plan, points to settle. No code yet.
 

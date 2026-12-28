@@ -287,6 +287,8 @@ A text is a safety text when a wrong translation can make somebody reveal a secr
 
 ## Log
 
+- 2026-12-28: `docs/LOCALIZATION.md` written (step 3). Its two commands tried with a throwaway Polish file. The list of safety
+  texts is to validate. Found: `app.no_script` shows in English whatever the language.
 - 2026-12-28: Localization, step 2 coded on branch `feat/localization_FR`: several languages in the file, list on the first
   screen, plurals, numbers, sorting, translations behind English left out (required for French). No French file yet.
   Format, lints, tests, Node.js decoder and 84 page tests green on a PC. Not tried by hand.
