@@ -12,6 +12,9 @@ Sujet de cette session : <à compléter, ou supprimer cette ligne>
 - Mes retours et captures d'écran : on les note, puis on les traite un par un.
 - Réponses courtes et claires, en français. Explique les termes techniques avec des mots simples.
 
+## Avant de coder
+- Mettre à jour DEVELOPERS.md afin qu'un nouveau developpeur comprenne pourquoi et ce qui a été fait, pourquoi et comment.
+
 ## Pour finir
 - Mettre à jour STATUS.md, DEVELOPERS.md et ROADMAP.md, et vérifier les .drawio de docs/assets/.
 - Me proposer le message de commit. Ne commite et ne pousse que si je le demande.
