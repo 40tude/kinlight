@@ -276,6 +276,12 @@ Example: Jeanne opens the file on an iPhone, where no script runs and nobody can
 written in every language, one below the other. The list of safety texts of `docs/LOCALIZATION.md` is validated. Rejected:
 English only (that is where the person is stuck).
 
+## Decided on 2026-12-28, walkthroughs of a reviewer
+
+Example: a sentence about the control words reads well alone, and is misunderstood during an invitation. A reviewer
+follows six journeys of `docs/LOCALIZATION.md` besides reading the texts, and says which ones; all of them are followed
+before the merge. Rejected: reading the sentences only.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -293,6 +299,8 @@ English only (that is where the person is stuck).
 
 ## Log
 
+- 2026-12-28: French tried by the author on a PC and a phone: opening, change of language, new entry, file sent by mail,
+  creation of a vault and invitation. All understood, the order of the 4 control words included.
 - 2026-12-28: Three texts added to the safety texts, 38 in all. French screens reviewed by the author and committed.
 - 2026-12-28: Safety texts read by the author, two sentences corrected. The sheet that lists them is made by
   `docs/assets/safety_sheet.mjs`.

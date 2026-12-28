@@ -61,6 +61,8 @@ Full text in `docs/STATUS.md`, "Decided on 2026-12-28".
   let an intruder in, or lose data. `LOCALIZATION.md` lists their keys.
 - One branch per language, `feat/localization_FR`, `feat/localization_PL`..., so that translations can go on side by
   side. The code common to every language is written in the French one.
+- The reviewer also follows the walkthroughs of `LOCALIZATION.md`, with two files that the translator sends: a sentence
+  read alone does not show whether it is understood in the middle of an action.
 - `docs/LOCALIZATION.md` explains all of this, for the application and for the guide.
 
 ## Plan

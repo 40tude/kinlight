@@ -152,16 +152,8 @@ The command prints the path of one HTML file. Before that it lists what is wrong
 A text with a problem is **left out of the file**, which shows the English sentence instead. For French, the build
 fails: see [French](#french).
 
-Then read your texts on the screens. Open the file that was built and choose your language in the list of the first
-screen. The sample vault holds fake data; the passphrases of its people are public test values, in
-`test-vectors/v1/family.expected.json`. Try at least:
-
-- as the owner: open, add and edit an entry, import a CSV file (`test-vectors/import/`), save;
-- as a beneficiary: open the vault;
-- the invitation: "Send my invitation code", then "Prove my identity";
-- on the blank file, built with `cargo run -p xtask -- dist`: create a vault.
-
-Check on a narrow window, as a phone, that nothing is cut.
+Then read your texts on the screens: follow every [walkthrough](#walkthroughs). Check on a narrow window, as a phone,
+that nothing is cut.
 
 `app.no_script` cannot be tried this way: it shows where scripts do not run, such as the preview of an iPhone, with
 every language one below the other.
@@ -174,16 +166,18 @@ that you did not try it.
 1. Open a pull request from your branch to `main`. Commit title: `feat: add Polish screens`.
 2. Find a reviewer who reads your language. If you know nobody, open an issue titled "Review wanted: Polish", with the
    label `help wanted`. Without a reviewer, the language waits.
-3. The reviewer may use any GitHub account. In the tab "Files changed" of the pull request, they comment on lines or
-   suggest changes, then choose "Review changes", "Approve", and **say what they read**.
-4. Several reviewers may share the work. The pull request is merged when every text of the screens is approved.
-5. A text changed after an approval is approved again.
+3. The reviewer follows the [walkthroughs](#walkthroughs), with the two files that the author sends.
+4. The reviewer may use any GitHub account. In the tab "Files changed" of the pull request, they comment on lines or
+   suggest changes, then choose "Review changes", "Approve", and **say what they read and which walkthroughs they followed**.
+5. Several reviewers may share the work. The pull request is merged when every text of the screens is approved, and every walkthrough followed by a reviewer.
+6. A text changed after an approval is approved again.
 
 The same rules apply to later corrections.
 
 ### For the reviewer
 
-You do not need to install anything. Read the English sentence in `en`, then the translation in `text`. Read the
+You do not need to install anything. Reading a sentence alone is not enough: the walkthroughs show whether somebody who
+meets it in the middle of an action understands what to do. Read the English sentence in `en`, then the translation in `text`. Read the
 safety texts first: they are where a mistake costs the most. Then read the rest. Check too that the names of buttons
 quoted in sentences match the buttons.
 
@@ -209,6 +203,64 @@ It never writes over an existing sheet: delete the old one to get a new one. A c
 | Lose data | `create.warning`, `create.done_keep`, `create.done_delete`, `create.done_delete_unnamed`, `lock.words_removed`, `invite.next_close`, `invite.after_delete`, `update.delete_old`, `vault.damaged_owner`, `vault.accept_loss`, `vault.loss_accepted`, `vault.lock_unsaved`, `vault.lock_anyway`, `entry.delete_question`, `footer.test_version`, `update.keep_file`, `update.not_updated` |
 
 Whoever adds such a text to Kinlight adds its key here.
+
+## Walkthroughs
+
+Six journeys where a misunderstanding costs the most. A reading of the sentences does not replace them.
+
+**The two files.** The author of the translation builds them (step 4) and sends them to the reviewer: the sample vault,
+and the blank file that creates a vault. Both hold fake data only. The reviewer opens them in a browser, chooses the
+language on the first screen, and takes the passphrases of the sample people from `test-vectors/v1/family.expected.json`
+of the repository. Buttons are named here in English: the screen shows their translation.
+
+One person can play two parts, with the same file open in two tabs, one for the owner and one for the beneficiary.
+**At each screen, do only what the text says.** Wherever you hesitate, the text is to improve.
+
+### 1. Invite a beneficiary
+
+1. Beneficiary: open the sample vault, "Send my invitation code", write the 6 words down, type them back, copy the code.
+2. Owner (Mary): open the sample vault, "Add a beneficiary", paste the code.
+3. Beneficiary: go back to the first screen, "Prove my identity", type the 6 words.
+4. Owner: compare the 4 words with those of the beneficiary, "The words are the same", give a name, tick an entry,
+   "Add this beneficiary", "Save".
+5. Beneficiary: open the new file with the 6 words.
+
+Check: is it clear that the 6 words are secret, never read aloud nor sent? That the 4 control words are read aloud,
+in order, and open nothing? That the owner calls, at a number already known?
+
+### 2. The control words differ
+
+Do steps 1 to 3 above, then press "The words are different".
+
+Check: is it clear what to try, and that the person must **not** be added if the words stay different?
+
+### 3. Create a vault
+
+On the blank file, create a vault until "Your vault is saved". On the way, type the 6 words wrong once.
+
+Check: is it clear that losing the passphrase loses the vault, which file to keep, and which one may be deleted?
+
+### 4. Save and send
+
+In the sample vault, as Mary, change an entry that Bob sees, then "Save".
+
+Check: is it clear which file is now the good one, and whom to send it to?
+
+### 5. Remove a beneficiary
+
+In the sample vault, as Mary, press "Remove" beside Bob, read, then remove them and give the entries that nobody else
+would see to Han, or to nobody, and "Save".
+
+Check: is it clear that copies which Bob already has still open, and that changing the passwords themselves is the only
+protection?
+
+### 6. Import, and update
+
+As Mary, import a file of `test-vectors/import/`. Then, on the blank file, press "Update a vault I already have" and
+choose a vault saved in walkthrough 3 or 4.
+
+Check: is it clear that the CSV file holds passwords in clear and must be deleted, and that a file received from
+somebody else must never be updated?
 
 ## When the English text changes
 
