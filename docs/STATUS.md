@@ -240,6 +240,13 @@ almost the same thing.
 
 Rejected: removing the name of the owner, or showing it only once the vault is open.
 
+## Decided on 2026-12-28, a PNG icon for older browsers
+
+Example: somebody with an older Mac (Safari 16.5.2) opens the vault among ten tabs and sees a grey compass. Safari
+shows SVG icons from version 26 only. The vault and the guide give the same drawing as a PNG too; in the vault it is
+written in the file (about 2 KB). Not sure: whether an older Safari shows any icon for a local file; the tester will
+say. Rejected: doing nothing (only looks, but the fix is small), a PNG alone (less sharp on recent screens).
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -257,6 +264,7 @@ Rejected: removing the name of the owner, or showing it only once the vault is o
 
 ## Log
 
+- 2026-12-28: PNG icon coded on branch `feat/png_icon`, for beta test 2. To try on the Mac.
 - 2026-12-28: First screen: the name of the owner stays under it, as decided on 2026-12-22. The author sent a new
   drawing: header with logo and "Kinlight", one title per card. Coded on branch `feat/first_screen`, page tests pass.
   Tried by the author.
