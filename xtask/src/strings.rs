@@ -22,6 +22,10 @@ const COMPLETE: &[&str] = &["fr-FR"];
 /// Key of the name of a language, in that language. The page lists the languages with it.
 const NAME_KEY: &str = "language.name";
 
+/// Key of the text shown where scripts do not run. The template asks for it in every language, with
+/// the mark `{{no_script}}`.
+pub const NO_SCRIPT_KEY: &str = "app.no_script";
+
 /// Plural forms that `Intl.PluralRules` can ask for.
 const FORMS: &[&str] = &["zero", "one", "two", "few", "many", "other"];
 
@@ -168,6 +172,17 @@ impl Strings {
         }
     }
 
+    /// The sentence of a key in each language that has it, English first, with the code of each.
+    pub fn in_every_language(&self, key: &str) -> Result<Vec<(&str, &str)>> {
+        let mut sentences = vec![(REFERENCE, self.english(key)?)];
+        for (code, texts) in &self.translations {
+            if let Some(Text::Plain(sentence)) = texts.get(key) {
+                sentences.push((code, sentence));
+            }
+        }
+        Ok(sentences)
+    }
+
     /// Checks that the page finds every text it asks for, and that no text is left over.
     pub fn check(&self, template: &str, app: &str) -> Result<()> {
         for (source, start) in [
@@ -187,7 +202,8 @@ impl Strings {
         for key in self.reference.keys() {
             let used = app.contains(&format!("\"{key}\""))
                 || template.contains(&format!("\"{key}\""))
-                || template.contains(&format!("{{{{text:{key}}}}}"));
+                || template.contains(&format!("{{{{text:{key}}}}}"))
+                || (key == NO_SCRIPT_KEY && template.contains("{{no_script}}"));
             ensure!(used, "no page uses the text {key}");
         }
         Ok(())

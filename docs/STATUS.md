@@ -270,6 +270,12 @@ Example: after an import, Polish needs 1 wiersz, 2 wiersze, 5 wierszy. The brows
 
 A text is a safety text when a wrong translation can make somebody reveal a secret, let an intruder in, or lose data. Example: "never read it aloud". `docs/LOCALIZATION.md` lists their keys and the reviewer reads them first. Rejected: a mark in the English file (changes its format, and is forgotten as easily); no list.
 
+## Decided on 2026-12-28, the message without scripts
+
+Example: Jeanne opens the file on an iPhone, where no script runs and nobody can choose a language. `app.no_script` is
+written in every language, one below the other. The list of safety texts of `docs/LOCALIZATION.md` is validated. Rejected:
+English only (that is where the person is stuck).
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -287,6 +293,7 @@ A text is a safety text when a wrong translation can make somebody reveal a secr
 
 ## Log
 
+- 2026-12-28: The message without scripts is written in every language.
 - 2026-12-28: `docs/LOCALIZATION.md` written (step 3). Its two commands tried with a throwaway Polish file. The list of safety
   texts is to validate. Found: `app.no_script` shows in English whatever the language.
 - 2026-12-28: Localization, step 2 coded on branch `feat/localization_FR`: several languages in the file, list on the first

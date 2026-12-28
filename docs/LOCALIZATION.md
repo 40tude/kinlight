@@ -154,8 +154,8 @@ screen. The sample vault holds fake data; the passphrases of its people are publ
 
 Check on a narrow window, as a phone, that nothing is cut.
 
-Known limit: `app.no_script`, shown where scripts do not run (such as the preview of an iPhone), shows in English only
-for now.
+`app.no_script` cannot be tried this way: it shows where scripts do not run, such as the preview of an iPhone, with
+every language one below the other.
 
 Without Rust on your computer, skip this step: GitHub builds the file of your pull request. Say in the pull request
 that you did not try it.

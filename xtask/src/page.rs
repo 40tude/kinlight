@@ -4,7 +4,7 @@
 use anyhow::{Context, Result, bail, ensure};
 use base64ct::{Base64, Encoding};
 
-use crate::strings::Strings;
+use crate::strings::{NO_SCRIPT_KEY, Strings};
 
 /// Content of the vault element in a blank page, see section 1 of `docs/FORMAT-v1.md`.
 ///
@@ -35,6 +35,7 @@ pub fn assemble(parts: &Parts) -> Result<String> {
             "engine" => inline(&parts.engine, "</script")?.to_owned(),
             "wasm" => Base64::encode_string(&parts.wasm),
             "strings" => parts.strings.to_json()?,
+            "no_script" => no_script(&parts.strings)?,
             "vault" => parts.vault.as_deref().unwrap_or(NO_VAULT).to_owned(),
             // `xtask` has the version of the workspace, the same as the crates in the page.
             "version" => env!("CARGO_PKG_VERSION").to_owned(),
@@ -44,6 +45,22 @@ pub fn assemble(parts: &Parts) -> Result<String> {
             },
         })
     })
+}
+
+/// The message for where scripts do not run, one paragraph of it per language.
+fn no_script(strings: &Strings) -> Result<String> {
+    let lines: Vec<String> = strings
+        .in_every_language(NO_SCRIPT_KEY)?
+        .into_iter()
+        .map(|(code, sentence)| {
+            let sentence = escape(sentence);
+            format!(
+                "<span lang=\"{}\"><b>Kinlight</b>: {sentence}</span>",
+                escape(code)
+            )
+        })
+        .collect();
+    Ok(lines.join("<br><br>"))
 }
 
 /// Replaces each `{{mark}}` of the template. The inserted texts are not searched for marks.
@@ -111,6 +128,26 @@ mod tests {
             page,
             format!("<Tom &amp; &lt;Jerry&gt;|{app}|AQID>"),
             "a mark inside an inserted source must stay as it is"
+        );
+    }
+
+    #[test]
+    fn the_message_without_scripts_is_in_every_language() {
+        let english = r#"{"app.no_script": "No <script>", "language.name": "English"}"#;
+        let french = r#"{
+            "app.no_script": {"en": "No <script>", "text": "Pas de <script>"},
+            "language.name": {"en": "English", "text": "Français"}
+        }"#;
+        let mut strings = Strings::parse(english).unwrap();
+        strings.translate("fr-FR", french).unwrap();
+        let page = assemble(&Parts {
+            strings,
+            ..parts("{{no_script}}", r#""language.name""#)
+        });
+        assert_eq!(
+            page.unwrap(),
+            "<span lang=\"en-US\"><b>Kinlight</b>: No &lt;script&gt;</span><br><br>\
+             <span lang=\"fr-FR\"><b>Kinlight</b>: Pas de &lt;script&gt;</span>"
         );
     }
 
