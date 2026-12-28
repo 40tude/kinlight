@@ -4,6 +4,10 @@ Status: open
 
 ## History
 
+* 2026-12-28 : Localization: the French screens line becomes three lines, the guide in French is added.
+* 2026-12-28 : First online assistant: its subject, and outside contributors.
+* 2026-12-28 : The format is frozen, moved to "Done so far (betas)".
+* 2026-12-28 : What is left before `0.1.0` moved under "Toward 0.1.0: beta"; "0.1.0: first release" only says what the tag means.
 * 2026-12-28 : `beta.5`: automatic lock released, moved to "Done so far (betas)".
 * 2026-12-27 : Automatic lock (E-07) decided and coded, to try by hand before it is done.
 * 2026-12-27 : CSV import validated, its tests by hand are closed.
@@ -99,7 +103,7 @@ Status: open
 |---|---|
 | The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
-| What the freeze of the format covers is decided, and the format is ready to be frozen (2026-12-26) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
+| The format `kinlight-v1` is frozen: what this covers was decided on 2026-12-26, and it does not change before `0.1.0` (2026-12-28) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/archive/csv_import.md` |
 | The vault locks by itself after 5 idle minutes, without losing unsaved changes (`beta.5`) | E-07 |
@@ -137,9 +141,24 @@ No feature left: see "Done so far (alphas)".
 
 ## Toward 0.1.0: beta
 
-Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
+Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everything left before `0.1.0` is listed here; what is finished moves to "Done so far (betas)".
 
-No feature left: see "Done so far (betas)".
+### Features
+
+| Feature | State | Source |
+|---|---|---|
+| Screens in several languages, French first (passphrases and control words stay in English) | in progress | F-44, `docs/open/localization.md` |
+| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation | in progress | F-44, `docs/open/localization.md` |
+| User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
+| First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
+| Dependencies copied into the repository with their licenses | planned | L-06 |
+| Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
+| Legal warning about the account of a deceased person, in the guide and the emergency assistant (which says it is for France) | planned | 5.2, 10 |
+| Guide: where to keep the most recent file, and saving from a phone | planned | section 6, #5 |
+| A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
+| Complete user guide, tested by people who follow it alone | planned | #3 |
+| Minimum browser versions written | planned | C-03 |
+| Real people succeed again on the final screens | planned | I-08 |
 
 ### Tests
 
@@ -151,25 +170,9 @@ No feature left: see "Done so far (betas)".
 | 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | in progress | I-08 |
 | 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | in progress | I-08, F-42 |
 
-
-
 ## 0.1.0: first release
 
-Real data is allowed (decided on 2026-12-21).
-
-| Feature | State | Source |
-|---|---|---|
-| The format `kinlight-v1` is frozen | planned | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
-| Screens in French, as the sample case for other languages (passphrases and control words stay in English) | planned | F-44 |
-| Online assistant "If something happens to me" on the web site, facts checked | planned | 4.8 |
-| Dependencies copied into the repository with their licenses | planned | L-06 |
-| Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
-| Legal warning about the account of a deceased person, in the guide and the emergency assistant (which says it is for France) | planned | 5.2, 10 |
-| Guide: where to keep the most recent file, and saving from a phone | planned | section 6, #5 |
-| A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
-| Complete user guide, tested by people who follow it alone | planned | #3 |
-| Minimum browser versions written | planned | C-03 |
-| Real people succeed again on the final screens | planned | I-08 |
+Tagged when every line of "Toward 0.1.0: beta" is done. From this tag, real data is allowed (decided on 2026-12-21) and the promise about the format starts for users: fields may be added, none is removed.
 
 ## After 0.1.0
 

@@ -8,6 +8,13 @@ const json = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.m
 /** The visible texts of the page, by key, so that a change of wording does not break a test. */
 export const STRINGS = json("web/strings.en-US.json");
 
+/** An English text with its {placeholders} filled, in the plural form of `values.count`, as the page does. */
+export function filled(key, values) {
+  let found = STRINGS[key];
+  if (typeof found !== "string") found = found[new Intl.PluralRules("en-US").select(values.count)] ?? found.other;
+  return Object.entries(values).reduce((sentence, [name, value]) => sentence.replace(`{${name}}`, value), found);
+}
+
 /** A person of the sample vault. Their passphrase is a public test value. */
 export const samplePerson = (firstName) =>
   json("test-vectors/v1/family.expected.json").people.find((person) => person.firstName === firstName);

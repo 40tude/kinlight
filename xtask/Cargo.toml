@@ -11,5 +11,6 @@ publish = false
 anyhow = { workspace = true, features = ["std"] }
 base64ct = { workspace = true, features = ["alloc"] }
 kinlight-core.workspace = true
+serde = { workspace = true, features = ["derive", "std"] }
 serde_json = { workspace = true, features = ["std"] }
 wasm-bindgen-cli-support.workspace = true

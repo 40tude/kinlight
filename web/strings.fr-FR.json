@@ -1,0 +1,1230 @@
+{
+  "language.name": {
+    "en": "English",
+    "text": "Français"
+  },
+  "language.label": {
+    "en": "Language",
+    "text": "Langue"
+  },
+  "app.title": {
+    "en": "Kinlight vault",
+    "text": "Coffre Kinlight"
+  },
+  "app.no_script": {
+    "en": "This file cannot run here. Open it in a web browser on a computer (PC or Mac) or on an Android phone. Apple does not let an iPhone or iPad run it.",
+    "text": "Ce fichier ne peut pas fonctionner ici. Ouvrez-le dans un navigateur web sur un ordinateur (PC ou Mac) ou sur un téléphone Android. Apple ne permet pas à un iPhone ou à un iPad de l'exécuter."
+  },
+  "lock.idle": {
+    "en": "Your vault was locked because nothing was done for a while.",
+    "text": "Votre coffre a été verrouillé parce que rien n'a été fait pendant un moment."
+  },
+  "lock.words_removed": {
+    "en": "The 6 words were removed because nothing was done for a while. New words will be drawn: throw away the paper with the old ones.",
+    "text": "Les 6 mots ont été effacés parce que rien n'a été fait pendant un moment. De nouveaux mots seront tirés : jetez le papier qui porte les anciens."
+  },
+  "hidden.title": {
+    "en": "Your vault is hidden",
+    "text": "Votre coffre est masqué"
+  },
+  "hidden.intro": {
+    "en": "Nothing was done for a while. Your changes are not saved yet.",
+    "text": "Rien n'a été fait pendant un moment. Vos modifications ne sont pas encore enregistrées."
+  },
+  "hidden.show": {
+    "en": "Show my vault",
+    "text": "Afficher mon coffre"
+  },
+  "hidden.keep": {
+    "en": "Cancel",
+    "text": "Annuler"
+  },
+  "unlock.title": {
+    "en": "Open the vault",
+    "text": "Ouvrir le coffre"
+  },
+  "unlock.hint": {
+    "en": "No passphrase yet? Press \"Send my invitation code\"",
+    "text": "Pas encore de phrase de passe ? Appuyez sur « Envoyer mon code d'invitation »"
+  },
+  "unlock.or": {
+    "en": "or",
+    "text": "ou"
+  },
+  "unlock.passphrase": {
+    "en": "Passphrase",
+    "text": "Phrase de passe"
+  },
+  "unlock.show": {
+    "en": "Show what I type",
+    "text": "Afficher ce que je tape"
+  },
+  "unlock.open": {
+    "en": "Open",
+    "text": "Ouvrir"
+  },
+  "unlock.wait": {
+    "en": "Opening, please wait. This can take a few seconds.",
+    "text": "Ouverture en cours, veuillez patienter. Cela peut prendre quelques secondes."
+  },
+  "unlock.wrong_passphrase": {
+    "en": "Wrong passphrase. Check that there is no space before or after it: copy and paste or a phone keyboard can add one. If the owner has not sent you your new file yet, use \"Prove my identity\" below.",
+    "text": "Phrase de passe incorrecte. Vérifiez qu'il n'y a pas d'espace avant ou après : un copier-coller ou le clavier d'un téléphone peut en ajouter un. Si le titulaire ne vous a pas encore envoyé votre nouveau fichier, utilisez « Prouver mon identité » ci-dessous."
+  },
+  "unlock.wrong_passphrase_update": {
+    "en": "Wrong passphrase. Check that there is no space before or after it: copy and paste or a phone keyboard can add one.",
+    "text": "Phrase de passe incorrecte. Vérifiez qu'il n'y a pas d'espace avant ou après : un copier-coller ou le clavier d'un téléphone peut en ajouter un."
+  },
+  "unlock.invalid_vault": {
+    "en": "This file is damaged. Try another copy of the file.",
+    "text": "Ce fichier est endommagé. Essayez une autre copie du fichier."
+  },
+  "unlock.unsupported_format": {
+    "en": "Kinlight cannot read this vault: its format is not supported.",
+    "text": "Kinlight ne peut pas lire ce coffre : son format n'est pas pris en charge."
+  },
+  "unlock.unexpected": {
+    "en": "The vault could not be opened. Close this tab, open the file again, or try another browser.",
+    "text": "Le coffre n'a pas pu être ouvert. Fermez cet onglet, ouvrez de nouveau le fichier, ou essayez un autre navigateur."
+  },
+  "update.button": {
+    "en": "Update a vault I already have",
+    "text": "Mettre à jour un coffre que j'ai déjà"
+  },
+  "update.choose_hint": {
+    "en": "Choose the latest vault that you saved. Never use a file that someone sent to you.",
+    "text": "Choisissez le dernier coffre que vous avez enregistré. N'utilisez jamais un fichier que quelqu'un vous a envoyé."
+  },
+  "update.unlock_title": {
+    "en": "Open the vault to update",
+    "text": "Ouvrir le coffre à mettre à jour"
+  },
+  "update.other_file": {
+    "en": "Choose another file",
+    "text": "Choisir un autre fichier"
+  },
+  "update.not_owner": {
+    "en": "Only the owner can update this vault.",
+    "text": "Seul le titulaire peut mettre à jour ce coffre."
+  },
+  "update.keep_file": {
+    "en": "Keep your file: it still opens.",
+    "text": "Gardez votre fichier : il s'ouvre toujours."
+  },
+  "update.unreadable": {
+    "en": "This vault cannot be updated. The file is damaged, or was made with an older test version.",
+    "text": "Ce coffre ne peut pas être mis à jour. Le fichier est endommagé, ou a été créé avec une ancienne version d'essai."
+  },
+  "update.older": {
+    "en": "This Kinlight is older than your vault.",
+    "text": "Ce Kinlight est plus ancien que votre coffre."
+  },
+  "update.older_vault": {
+    "en": "Your vault: {version}",
+    "text": "Votre coffre : {version}"
+  },
+  "update.older_page": {
+    "en": "This Kinlight: {version}",
+    "text": "Ce Kinlight : {version}"
+  },
+  "update.older_next": {
+    "en": "Get the latest Kinlight and try again.",
+    "text": "Procurez-vous le dernier Kinlight et recommencez."
+  },
+  "update.not_updated": {
+    "en": "NOT updated yet.",
+    "text": "PAS encore mis à jour."
+  },
+  "update.latest": {
+    "en": "Is this your latest vault?",
+    "text": "Est-ce bien votre dernier coffre ?"
+  },
+  "update.check": {
+    "en": "Check it, then press Save.",
+    "text": "Vérifiez-le, puis appuyez sur Enregistrer."
+  },
+  "update.done": {
+    "en": "Your vault is updated.",
+    "text": "Votre coffre est à jour."
+  },
+  "update.new_file": {
+    "en": "New file:",
+    "text": "Nouveau fichier :"
+  },
+  "update.send": {
+    "en": "Send it to:",
+    "text": "Envoyez-le à :"
+  },
+  "update.delete_old": {
+    "en": "Open the new file once, then delete:",
+    "text": "Ouvrez une fois le nouveau fichier, puis supprimez :"
+  },
+  "invite.title": {
+    "en": "Your invitation",
+    "text": "Votre invitation"
+  },
+  "invite.back": {
+    "en": "Back to the first screen",
+    "text": "Revenir au premier écran"
+  },
+  "invite.passphrase_intro": {
+    "en": "Write these 6 words on paper, exactly as shown: with the hyphens, without any space.",
+    "text": "Écrivez ces 6 mots sur papier, exactement comme ils sont affichés : avec les traits d'union, sans aucune espace."
+  },
+  "invite.warning": {
+    "en": "Secret. Never read it aloud and never send it, not even to the owner. If you lose it, nobody can recover it.",
+    "text": "Secrète. Ne la lisez jamais à voix haute et ne l'envoyez jamais, pas même au titulaire. Si vous la perdez, personne ne peut la retrouver."
+  },
+  "invite.check_intro": {
+    "en": "Type the passphrase as you wrote it on your paper. You will have to type it each time you open the vault.",
+    "text": "Tapez la phrase de passe telle que vous l'avez écrite sur votre papier. Vous devrez la taper à chaque ouverture du coffre."
+  },
+  "invite.submit": {
+    "en": "Show my invitation code",
+    "text": "Afficher mon code d'invitation"
+  },
+  "invite.wait": {
+    "en": "Preparing your invitation code, please wait. This can take a few seconds.",
+    "text": "Préparation de votre code d'invitation, veuillez patienter. Cela peut prendre quelques secondes."
+  },
+  "invite.unusable_passphrase": {
+    "en": "Kinlight cannot use what you typed. Check it, then check what you wrote down. There must be no space before or after it.",
+    "text": "Kinlight ne peut pas utiliser ce que vous avez tapé. Vérifiez-le, puis vérifiez ce que vous avez noté. Il ne doit y avoir aucune espace avant ou après."
+  },
+  "invite.code_title": {
+    "en": "Your invitation code",
+    "text": "Votre code d'invitation"
+  },
+  "invite.copy_code": {
+    "en": "Copy the code",
+    "text": "Copier le code"
+  },
+  "invite.copied": {
+    "en": "The code is copied. Paste it in a message to the owner.",
+    "text": "Le code est copié. Collez-le dans un message au titulaire."
+  },
+  "invite.copy_refused": {
+    "en": "Your browser refused to copy the code. The code is selected: copy it yourself, with Ctrl+C or with a long press on it.",
+    "text": "Votre navigateur a refusé de copier le code. Le code est sélectionné : copiez-le vous-même, avec Ctrl+C ou avec un appui long dessus."
+  },
+  "invite.next_title": {
+    "en": "What to do next",
+    "text": "Que faire maintenant"
+  },
+  "invite.next_send": {
+    "en": "Send this code to the owner, with the tool of your choice.",
+    "text": "Envoyez ce code au titulaire, avec l'outil de votre choix."
+  },
+  "invite.control_words": {
+    "en": "Control words",
+    "text": "Mots de contrôle"
+  },
+  "invite.control_not_secret": {
+    "en": "They are not a secret and they do not open anything. They are not the passphrase, which must never be read aloud.",
+    "text": "Ils ne sont pas secrets et ils n'ouvrent rien. Ce n'est pas la phrase de passe, qui ne doit jamais être lue à voix haute."
+  },
+  "invite.identity_title": {
+    "en": "Confirm your identity with the owner",
+    "text": "Confirmer votre identité auprès du titulaire"
+  },
+  "invite.step_code": {
+    "en": "Step 1. The first time",
+    "text": "Étape 1. La première fois"
+  },
+  "invite.send_code": {
+    "en": "Send my invitation code",
+    "text": "Envoyer mon code d'invitation"
+  },
+  "invite.show_code": {
+    "en": "Show my invitation code",
+    "text": "Afficher mon code d'invitation"
+  },
+  "invite.step_prove": {
+    "en": "Step 2. You are on the phone with the owner",
+    "text": "Étape 2. Vous êtes au téléphone avec le titulaire"
+  },
+  "invite.prove": {
+    "en": "Prove my identity",
+    "text": "Prouver mon identité"
+  },
+  "invite.prove_title": {
+    "en": "Your 4 control words",
+    "text": "Vos 4 mots de contrôle"
+  },
+  "invite.prove_intro": {
+    "en": "Type the 6 words from your paper.",
+    "text": "Tapez les 6 mots de votre papier."
+  },
+  "invite.prove_warning": {
+    "en": "Remember: never read these 6 words aloud.",
+    "text": "Rappel : ne lisez jamais ces 6 mots à voix haute."
+  },
+  "invite.prove_submit": {
+    "en": "Show my 4 control words",
+    "text": "Afficher mes 4 mots de contrôle"
+  },
+  "invite.prove_wait": {
+    "en": "Preparing your control words, please wait. This can take a few seconds.",
+    "text": "Préparation de vos mots de contrôle, veuillez patienter. Cela peut prendre quelques secondes."
+  },
+  "invite.words_title": {
+    "en": "Read these 4 words to the owner, in order",
+    "text": "Lisez ces 4 mots au titulaire, dans l'ordre"
+  },
+  "invite.after_title": {
+    "en": "What happens next",
+    "text": "La suite"
+  },
+  "invite.after_new": {
+    "en": "The owner sends you a new file. Open it with your 6 words.",
+    "text": "Le titulaire vous envoie un nouveau fichier. Ouvrez-le avec vos 6 mots."
+  },
+  "invite.after_delete": {
+    "en": "Then delete this file: it never opens with your passphrase.",
+    "text": "Supprimez alors ce fichier-ci : il ne s'ouvrira jamais avec votre phrase de passe."
+  },
+  "invite.done": {
+    "en": "Done",
+    "text": "Terminé"
+  },
+  "invite.back_short": {
+    "en": "Back",
+    "text": "Retour"
+  },
+  "invite.check_warning": {
+    "en": "This passphrase is secret. Never read it aloud and never send it to anybody, not even to the owner. If you lose it, nobody can recover it for you.",
+    "text": "Cette phrase de passe est secrète. Ne la lisez jamais à voix haute et ne l'envoyez à personne, pas même au titulaire. Si vous la perdez, personne ne peut la retrouver pour vous."
+  },
+  "invite.next_close": {
+    "en": "Close, but keep this file.",
+    "text": "Fermez, mais gardez ce fichier."
+  },
+  "invite.next_again": {
+    "en": "When the owner calls, open this file and press \"Prove my identity\".",
+    "text": "Quand le titulaire appelle, ouvrez ce fichier et appuyez sur « Prouver mon identité »."
+  },
+  "footer.test_version": {
+    "en": "Test version. Do not store real passwords.",
+    "text": "Version d'essai. N'y mettez pas de vrais mots de passe."
+  },
+  "footer.guide": {
+    "en": "How to use Kinlight",
+    "text": "Comment utiliser Kinlight"
+  },
+  "footer.vault_of": {
+    "en": "Vault of {name}",
+    "text": "Coffre de {name}"
+  },
+  "footer.program": {
+    "en": "Kinlight {version}",
+    "text": "Kinlight {version}"
+  },
+  "footer.newer": {
+    "en": "Is there a newer version of Kinlight?",
+    "text": "Existe-t-il une version plus récente de Kinlight ?"
+  },
+  "limit.count": {
+    "en": "{count} / {max} characters",
+    "text": "{count} / {max} caractères"
+  },
+  "limit.over": {
+    "en": "{count} / {max} characters. Shorten this text.",
+    "text": "{count} / {max} caractères. Raccourcissez ce texte."
+  },
+  "limit.refused": {
+    "en": "Nothing was done. Shorten the texts that are too long.",
+    "text": "Rien n'a été fait. Raccourcissez les textes trop longs."
+  },
+  "entry.too_many": {
+    "en": "Your vault has reached the maximum of {max} entries.",
+    "text": "Votre coffre a atteint le maximum de {max} fiches."
+  },
+  "vault.create": {
+    "en": "Create my vault",
+    "text": "Créer mon coffre"
+  },
+  "create.intro": {
+    "en": "This file does not contain a vault yet. Create yours in a few minutes.",
+    "text": "Ce fichier ne contient pas encore de coffre. Créez le vôtre en quelques minutes."
+  },
+  "create.first_name": {
+    "en": "Your first name",
+    "text": "Votre prénom"
+  },
+  "create.last_name": {
+    "en": "Your last name",
+    "text": "Votre nom"
+  },
+  "create.missing_name": {
+    "en": "Type your first name and your last name. Both are required.",
+    "text": "Tapez votre prénom et votre nom. Les deux sont obligatoires."
+  },
+  "create.continue": {
+    "en": "Continue",
+    "text": "Continuer"
+  },
+  "create.draw_wait": {
+    "en": "Drawing your passphrase, please wait.",
+    "text": "Tirage de votre phrase de passe, veuillez patienter."
+  },
+  "create.passphrase_title": {
+    "en": "Your passphrase",
+    "text": "Votre phrase de passe"
+  },
+  "create.owner": {
+    "en": "For the vault of {name}",
+    "text": "Pour le coffre de {name}"
+  },
+  "create.passphrase_intro": {
+    "en": "This passphrase was drawn at random for you. It is the only key to your vault. Write it down on paper exactly as it is shown, with the hyphens and without any space.",
+    "text": "Cette phrase de passe a été tirée au hasard pour vous. C'est la seule clé de votre coffre. Écrivez-la sur papier exactement comme elle est affichée, avec les traits d'union et sans aucune espace."
+  },
+  "create.warning": {
+    "en": "If you lose this passphrase, you lose your vault. Nobody can recover it for you.",
+    "text": "Si vous perdez cette phrase de passe, vous perdez votre coffre. Personne ne peut la retrouver pour vous."
+  },
+  "create.written": {
+    "en": "I have written it down",
+    "text": "Je l'ai notée"
+  },
+  "create.change_name": {
+    "en": "Change the name",
+    "text": "Changer le nom"
+  },
+  "create.check_title": {
+    "en": "Check your copy",
+    "text": "Vérifiez votre copie"
+  },
+  "create.check_intro": {
+    "en": "Type the passphrase as you wrote it on your paper. You will have to type it each time you open your vault.",
+    "text": "Tapez la phrase de passe telle que vous l'avez écrite sur votre papier. Vous devrez la taper à chaque ouverture de votre coffre."
+  },
+  "create.mismatch": {
+    "en": "This is not the passphrase that was shown. Check what you typed, then what you wrote down. There must be no space before or after it.",
+    "text": "Ce n'est pas la phrase de passe qui a été affichée. Vérifiez ce que vous avez tapé, puis ce que vous avez noté. Il ne doit y avoir aucune espace avant ou après."
+  },
+  "create.show_again": {
+    "en": "Show the passphrase again",
+    "text": "Afficher de nouveau la phrase de passe"
+  },
+  "create.wait": {
+    "en": "Creating your vault, please wait. This can take a few seconds.",
+    "text": "Création de votre coffre, veuillez patienter. Cela peut prendre quelques secondes."
+  },
+  "create.done_title": {
+    "en": "Your vault is saved",
+    "text": "Votre coffre est enregistré"
+  },
+  "create.done_keep": {
+    "en": "Keep this file: it is your vault.",
+    "text": "Gardez ce fichier : c'est votre coffre."
+  },
+  "create.done_next": {
+    "en": "Open it now to check your passphrase.",
+    "text": "Ouvrez-le maintenant pour vérifier votre phrase de passe."
+  },
+  "create.done_delete": {
+    "en": "Then you can delete {creator}.",
+    "text": "Vous pourrez alors supprimer {creator}."
+  },
+  "create.done_delete_unnamed": {
+    "en": "Then you can delete the file you opened to create your vault.",
+    "text": "Vous pourrez alors supprimer le fichier que vous aviez ouvert pour créer votre coffre."
+  },
+  "create.unexpected": {
+    "en": "The vault could not be created. Close this tab, open the file again, or try another browser.",
+    "text": "Le coffre n'a pas pu être créé. Fermez cet onglet, ouvrez de nouveau le fichier, ou essayez un autre navigateur."
+  },
+  "vault.opened_as": {
+    "en": "Opened for {name}",
+    "text": "Ouvert pour {name}"
+  },
+  "vault.version": {
+    "en": "File version: {version} (UTC)",
+    "text": "Version du fichier : {version} (UTC)"
+  },
+  "vault.lock": {
+    "en": "Lock",
+    "text": "Verrouiller"
+  },
+  "vault.lock_unsaved": {
+    "en": "You have unsaved changes. If you lock the vault now, they are lost.",
+    "text": "Vous avez des modifications non enregistrées. Si vous verrouillez le coffre maintenant, elles sont perdues."
+  },
+  "vault.lock_anyway": {
+    "en": "Lock and lose my changes",
+    "text": "Verrouiller et perdre mes modifications"
+  },
+  "vault.keep_editing": {
+    "en": "Keep editing",
+    "text": "Continuer à modifier"
+  },
+  "vault.save": {
+    "en": "Save",
+    "text": "Enregistrer"
+  },
+  "vault.unsaved": {
+    "en": "You have unsaved changes.",
+    "text": "Vous avez des modifications non enregistrées."
+  },
+  "vault.save_again": {
+    "en": "Save the file again",
+    "text": "Enregistrer de nouveau le fichier"
+  },
+  "vault.saved": {
+    "en": "Your vault was saved as:",
+    "text": "Votre coffre a été enregistré sous le nom :"
+  },
+  "vault.saved_replaces": {
+    "en": "From now on, use this new file. It replaces every older copy, such as the file you opened:",
+    "text": "Désormais, utilisez ce nouveau fichier. Il remplace toutes les copies plus anciennes, comme le fichier que vous avez ouvert :"
+  },
+  "vault.saved_replaces_unnamed": {
+    "en": "From now on, use this new file. It replaces the file you opened and every older copy.",
+    "text": "Désormais, utilisez ce nouveau fichier. Il remplace le fichier que vous avez ouvert et toutes les copies plus anciennes."
+  },
+  "vault.saved_send": {
+    "en": "Now send this new file to:",
+    "text": "Envoyez maintenant ce nouveau fichier à :"
+  },
+  "vault.saved_send_why": {
+    "en": "They open it with their own passphrase. The file they already have will never open with it.",
+    "text": "Ces personnes l'ouvrent avec leur propre phrase de passe. Le fichier qu'elles ont déjà ne s'ouvrira jamais avec."
+  },
+  "vault.saved_send_changed": {
+    "en": "What these people can see has changed. Send them this new file:",
+    "text": "Ce que ces personnes peuvent voir a changé. Envoyez-leur ce nouveau fichier :"
+  },
+  "vault.saved_send_changed_why": {
+    "en": "The file they already have still opens, but it shows the old content.",
+    "text": "Le fichier qu'elles ont déjà s'ouvre toujours, mais il montre l'ancien contenu."
+  },
+  "vault.clock_behind": {
+    "en": "The date of this device is earlier than the date of your last file. Check the date and time of this device. Your new file still counts as the most recent one, but the date in its name is not the real one.",
+    "text": "La date de cet appareil est antérieure à celle de votre dernier fichier. Vérifiez la date et l'heure de cet appareil. Votre nouveau fichier compte toujours comme le plus récent, mais la date dans son nom n'est pas la vraie."
+  },
+  "vault.save_orphans": {
+    "en": "Nothing was saved. No beneficiary can see these entries:",
+    "text": "Rien n'a été enregistré. Aucun bénéficiaire ne peut voir ces fiches :"
+  },
+  "vault.save_orphans_fix": {
+    "en": "Tick at least one person under \"Visible to\" in each of them, then save again.",
+    "text": "Dans chacune, cochez au moins une personne sous « Visible par », puis enregistrez de nouveau."
+  },
+  "vault.save_damaged": {
+    "en": "Nothing was saved. First decide what to do about the damaged entries, at the top of the screen.",
+    "text": "Rien n'a été enregistré. Décidez d'abord que faire des fiches endommagées, en haut de l'écran."
+  },
+  "vault.unexpected": {
+    "en": "Something went wrong and this was not done. Try again. If it fails again, open the file in another browser.",
+    "text": "Un problème est survenu et cela n'a pas été fait. Réessayez. Si cela échoue encore, ouvrez le fichier dans un autre navigateur."
+  },
+  "vault.damaged_owner": {
+    "en": "First lock this vault and open another copy: on a USB stick, in an email, or with a person you gave it to. If no copy opens better, you can go on without the damaged entries. The files you save will not contain them. Until you agree, you cannot save.",
+    "text": "Verrouillez d'abord ce coffre et ouvrez une autre copie : sur une clé USB, dans un courriel, ou chez une personne à qui vous l'avez donnée. Si aucune copie ne s'ouvre mieux, vous pouvez continuer sans les fiches endommagées. Les fichiers que vous enregistrerez ne les contiendront plus. Tant que vous n'avez pas accepté, vous ne pouvez pas enregistrer."
+  },
+  "vault.accept_loss": {
+    "en": "I agree to lose the damaged entries",
+    "text": "J'accepte de perdre les fiches endommagées"
+  },
+  "vault.loss_accepted": {
+    "en": "The next file you save will not contain the damaged entries. Keep the file you opened. If you change your mind, lock this vault without saving.",
+    "text": "Le prochain fichier que vous enregistrerez ne contiendra pas les fiches endommagées. Gardez le fichier que vous avez ouvert. Si vous changez d'avis, verrouillez ce coffre sans enregistrer."
+  },
+  "vault.damaged": {
+    "en": "Damaged entries that cannot be shown: {count}. Try another copy of the file.",
+    "text": "Fiches endommagées impossibles à afficher : {count}. Essayez une autre copie du fichier."
+  },
+  "vault.empty_owner": {
+    "en": "There is no entry in your vault yet.",
+    "text": "Il n'y a pas encore de fiche dans votre coffre."
+  },
+  "vault.empty": {
+    "en": "There is no entry for you in this vault.",
+    "text": "Il n'y a aucune fiche pour vous dans ce coffre."
+  },
+  "entry.list": {
+    "en": "Entries",
+    "text": "Fiches"
+  },
+  "entry.count": {
+    "en": {
+      "one": "{count} entry",
+      "other": "{count} entries"
+    },
+    "text": {
+      "one": "{count} fiche",
+      "other": "{count} fiches"
+    }
+  },
+  "entry.found": {
+    "en": {
+      "one": "{shown} of {count} entry",
+      "other": "{shown} of {count} entries"
+    },
+    "text": {
+      "one": "{shown} sur {count} fiche",
+      "other": "{shown} sur {count} fiches"
+    }
+  },
+  "entries.search": {
+    "en": "Search a title",
+    "text": "Chercher un titre"
+  },
+  "entries.ticked": {
+    "en": "{ticked} of {count} ticked",
+    "text": "Fiches cochées : {ticked} sur {count}"
+  },
+  "entries.ticked_only": {
+    "en": "Show ticked only",
+    "text": "Afficher les fiches cochées seulement"
+  },
+  "entries.tick_shown": {
+    "en": "Tick all ({count})",
+    "text": "Tout cocher ({count})"
+  },
+  "entries.untick_shown": {
+    "en": "Untick all ({count})",
+    "text": "Tout décocher ({count})"
+  },
+  "entries.none_found": {
+    "en": "No entry matches.",
+    "text": "Aucune fiche ne correspond."
+  },
+  "entry.add": {
+    "en": "Add an entry",
+    "text": "Ajouter une fiche"
+  },
+  "entry.add_title": {
+    "en": "New entry",
+    "text": "Nouvelle fiche"
+  },
+  "entry.add_this": {
+    "en": "Add this entry",
+    "text": "Ajouter cette fiche"
+  },
+  "entry.edit": {
+    "en": "Edit",
+    "text": "Modifier"
+  },
+  "entry.edit_title": {
+    "en": "Edit the entry",
+    "text": "Modifier la fiche"
+  },
+  "entry.apply": {
+    "en": "Keep these changes",
+    "text": "Garder ces modifications"
+  },
+  "entry.cancel": {
+    "en": "Cancel",
+    "text": "Annuler"
+  },
+  "entry.not_saved_yet": {
+    "en": "Your file does not change until you use Save, on the next screen.",
+    "text": "Votre fichier ne change pas tant que vous n'utilisez pas Enregistrer, sur l'écran suivant."
+  },
+  "entry.missing_title": {
+    "en": "Type a title. It is required.",
+    "text": "Tapez un titre. Il est obligatoire."
+  },
+  "entry.delete": {
+    "en": "Delete",
+    "text": "Supprimer"
+  },
+  "entry.delete_question": {
+    "en": "Delete \"{title}\"? The next file you save will not contain it.",
+    "text": "Supprimer « {title} » ? Le prochain fichier que vous enregistrerez ne la contiendra pas."
+  },
+  "entry.keep": {
+    "en": "Do not delete",
+    "text": "Ne pas supprimer"
+  },
+  "entry.visible_to": {
+    "en": "Visible to",
+    "text": "Visible par"
+  },
+  "entry.title": {
+    "en": "Title (required)",
+    "text": "Titre (obligatoire)"
+  },
+  "entry.url": {
+    "en": "Web address",
+    "text": "Adresse web"
+  },
+  "entry.url_warning": {
+    "en": "This does not look like a web address. You can keep it as it is.",
+    "text": "Cela ne ressemble pas à une adresse web. Vous pouvez la garder telle quelle."
+  },
+  "entry.login": {
+    "en": "Login",
+    "text": "Identifiant"
+  },
+  "entry.password": {
+    "en": "Password",
+    "text": "Mot de passe"
+  },
+  "entry.show_password": {
+    "en": "Show password",
+    "text": "Afficher le mot de passe"
+  },
+  "entry.hide_password": {
+    "en": "Hide password",
+    "text": "Masquer le mot de passe"
+  },
+  "entry.procedure": {
+    "en": "Procedure",
+    "text": "Procédure"
+  },
+  "entry.procedure_label": {
+    "en": "Procedure, one step per line (optional)",
+    "text": "Procédure, une étape par ligne (facultatif)"
+  },
+  "entry.notes": {
+    "en": "Notes",
+    "text": "Notes"
+  },
+  "person.list": {
+    "en": "Beneficiaries",
+    "text": "Bénéficiaires"
+  },
+  "person.none": {
+    "en": "Nobody else can open your vault yet.",
+    "text": "Personne d'autre ne peut encore ouvrir votre coffre."
+  },
+  "person.add": {
+    "en": "Add a beneficiary",
+    "text": "Ajouter un bénéficiaire"
+  },
+  "person.edit": {
+    "en": "Edit",
+    "text": "Modifier"
+  },
+  "person.edited": {
+    "en": "Your changes for {name} are not in your file yet. Use Save to write the new file.",
+    "text": "Vos modifications pour {name} ne sont pas encore dans votre fichier. Utilisez Enregistrer pour écrire le nouveau fichier."
+  },
+  "person.remove": {
+    "en": "Remove",
+    "text": "Retirer"
+  },
+  "person.keep": {
+    "en": "Do not remove",
+    "text": "Ne pas retirer"
+  },
+  "person.remove_question": {
+    "en": "Remove {name}? Copies of your file that this person already has will still open with their passphrase. The removal only changes the files you save from now on.",
+    "text": "Retirer {name} ? Les copies de votre fichier que cette personne possède déjà s'ouvriront toujours avec sa phrase de passe. Le retrait ne change que les fichiers que vous enregistrerez désormais."
+  },
+  "person.remove_unsaved": {
+    "en": "Remove {name}? They are not in any file yet, so no file opens with their passphrase.",
+    "text": "Retirer {name} ? Cette personne n'est encore dans aucun fichier : aucun fichier ne s'ouvre avec sa phrase de passe."
+  },
+  "person.remove_seen": {
+    "en": "{name} can see these entries:",
+    "text": "{name} peut voir ces fiches :"
+  },
+  "person.remove_advice": {
+    "en": "If this matters, change these passwords on the websites and services themselves, then update the entries.",
+    "text": "Si c'est important, changez ces mots de passe sur les sites et les services eux-mêmes, puis mettez les fiches à jour."
+  },
+  "person.remove_orphans": {
+    "en": "Nobody else can see these entries:",
+    "text": "Personne d'autre ne peut voir ces fiches :"
+  },
+  "person.heirs": {
+    "en": "Give these entries to",
+    "text": "Donner ces fiches à"
+  },
+  "person.remove_orphans_fix": {
+    "en": "You can tick nobody now. But before you save, each entry needs at least one person who can see it.",
+    "text": "Vous pouvez ne cocher personne pour l'instant. Mais avant d'enregistrer, chaque fiche doit avoir au moins une personne qui peut la voir."
+  },
+  "person.removed": {
+    "en": "{name} is removed, but your file does not show it yet. Use Save to write the new file.",
+    "text": "Le retrait de {name} n'est pas encore dans votre fichier. Utilisez Enregistrer pour écrire le nouveau fichier."
+  },
+  "people.nobody": {
+    "en": "Nobody",
+    "text": "Personne"
+  },
+  "people.count": {
+    "en": {
+      "one": "{count} person: {names}",
+      "other": "{count} people: {names}"
+    },
+    "text": {
+      "one": "{count} personne : {names}",
+      "other": "{count} personnes : {names}"
+    }
+  },
+  "people.search": {
+    "en": "Search a name",
+    "text": "Chercher un nom"
+  },
+  "people.scroll": {
+    "en": {
+      "one": "{count} person. Scroll to see it.",
+      "other": "{count} people. Scroll to see them all."
+    },
+    "text": {
+      "one": "{count} personne. Faites défiler pour la voir.",
+      "other": "{count} personnes. Faites défiler pour les voir toutes."
+    }
+  },
+  "person.many": {
+    "en": {
+      "one": "With more than {count} beneficiary, it is easy to tick the wrong name. Check each name before you save.",
+      "other": "With more than {count} beneficiaries, it is easy to tick the wrong name. Check each name before you save."
+    },
+    "text": {
+      "one": "Avec plus de {count} bénéficiaire, il est facile de cocher le mauvais nom. Vérifiez chaque nom avant d'enregistrer.",
+      "other": "Avec plus de {count} bénéficiaires, il est facile de cocher le mauvais nom. Vérifiez chaque nom avant d'enregistrer."
+    }
+  },
+  "person.code_title": {
+    "en": "Paste the invitation code",
+    "text": "Collez le code d'invitation"
+  },
+  "person.step_send": {
+    "en": "Send your file to the person you want to add.",
+    "text": "Envoyez votre fichier à la personne que vous voulez ajouter."
+  },
+  "person.step_invited": {
+    "en": "They open it, press \"Send my invitation code\", and send you the code.",
+    "text": "Elle l'ouvre, appuie sur « Envoyer mon code d'invitation » et vous envoie le code."
+  },
+  "person.step_paste": {
+    "en": "Paste this code here.",
+    "text": "Collez ce code ici."
+  },
+  "person.code": {
+    "en": "Invitation code",
+    "text": "Code d'invitation"
+  },
+  "person.code_wait": {
+    "en": "Checking the code, please wait. This can take a few seconds.",
+    "text": "Vérification du code, veuillez patienter. Cela peut prendre quelques secondes."
+  },
+  "person.invalid_code": {
+    "en": "This is not a complete invitation code. A part may be missing or changed. Ask the person to copy the code again, then paste only the code.",
+    "text": "Ce code d'invitation n'est pas complet. Une partie manque ou a changé. Demandez à la personne de copier de nouveau le code, puis collez uniquement le code."
+  },
+  "person.code_complete": {
+    "en": "Code complete.",
+    "text": "Code complet."
+  },
+  "person.code_other": {
+    "en": "There is something else than a code here, such as a word or a sign. Paste only the code.",
+    "text": "Il y a ici autre chose qu'un code, comme un mot ou un signe. Collez uniquement le code."
+  },
+  "person.two_codes": {
+    "en": "There are two codes here. Keep only one.",
+    "text": "Il y a deux codes ici. N'en gardez qu'un."
+  },
+  "person.not_code": {
+    "en": "This is not an invitation code. A code starts with KL1.",
+    "text": "Ce n'est pas un code d'invitation. Un code commence par KL1."
+  },
+  "person.code_taken": {
+    "en": "This code belongs to {name}, who is already a beneficiary. There is nothing to add: send them your last file.",
+    "text": "Ce code est celui de {name}, qui est déjà bénéficiaire. Il n'y a rien à ajouter : envoyez-lui votre dernier fichier."
+  },
+  "person.code_taken_unsaved": {
+    "en": "This code belongs to {name}, who is already a beneficiary. There is nothing to add: use Save, then send them the new file.",
+    "text": "Ce code est celui de {name}, qui est déjà bénéficiaire. Il n'y a rien à ajouter : utilisez Enregistrer, puis envoyez-lui le nouveau fichier."
+  },
+  "person.code_mine": {
+    "en": "This is your own code: your passphrase already opens your vault. Ask the person to draw their own passphrase.",
+    "text": "C'est votre propre code : votre phrase de passe ouvre déjà votre coffre. Demandez à la personne de tirer sa propre phrase de passe."
+  },
+  "person.foreign_code": {
+    "en": "This code was made with another vault. Send your own file to the person, and ask them to press \"Send my invitation code\" in that file.",
+    "text": "Ce code a été créé avec un autre coffre. Envoyez votre propre fichier à la personne et demandez-lui d'appuyer sur « Envoyer mon code d'invitation » dans ce fichier."
+  },
+  "person.passphrase_in_use": {
+    "en": "The passphrase behind this code already opens your vault. If this person is already one of your beneficiaries, there is nothing to add: send them your last file. Otherwise, ask them to open your file, press \"Send my invitation code\" and draw a new passphrase.",
+    "text": "La phrase de passe liée à ce code ouvre déjà votre coffre. Si cette personne est déjà l'un de vos bénéficiaires, il n'y a rien à ajouter : envoyez-lui votre dernier fichier. Sinon, demandez-lui d'ouvrir votre fichier, d'appuyer sur « Envoyer mon code d'invitation » et de tirer une nouvelle phrase de passe."
+  },
+  "person.compare_title": {
+    "en": "Compare the control words",
+    "text": "Comparez les mots de contrôle"
+  },
+  "person.compare_intro": {
+    "en": "Call the person yourself, at a number you already had, and ask them to read their 4 control words aloud, in order, from 1 to 4. The same words in another order are not the same. This shows that nobody replaced the code on its way. Do not compare them by message, and never ask for the passphrase.",
+    "text": "Appelez la personne vous-même, à un numéro que vous aviez déjà, et demandez-lui de lire à voix haute ses 4 mots de contrôle, dans l'ordre, de 1 à 4. Les mêmes mots dans un autre ordre ne sont pas identiques. Cela montre que personne n'a remplacé le code en chemin. Ne les comparez pas par message, et ne demandez jamais la phrase de passe."
+  },
+  "person.compare_same_room": {
+    "en": "If the person is in the same room as you, there is no need to compare.",
+    "text": "Si la personne est dans la même pièce que vous, il est inutile de comparer."
+  },
+  "person.words_same": {
+    "en": "The words are the same",
+    "text": "Les mots sont identiques"
+  },
+  "person.same_room": {
+    "en": "We are in the same room",
+    "text": "Nous sommes dans la même pièce"
+  },
+  "person.words_differ": {
+    "en": "The words are different",
+    "text": "Les mots sont différents"
+  },
+  "person.differ_title": {
+    "en": "The words are different",
+    "text": "Les mots sont différents"
+  },
+  "person.differ_check": {
+    "en": "Ask the person to check the 6 words of their passphrase on their paper, alone and without reading them aloud. One wrong word gives other control words.",
+    "text": "Demandez à la personne de vérifier les 6 mots de sa phrase de passe sur son papier, seule et sans les lire à voix haute. Un seul mot faux donne d'autres mots de contrôle."
+  },
+  "person.differ_retype": {
+    "en": "Ask them to open the file again, press \"Prove my identity\" and type their 6 words again.",
+    "text": "Demandez-lui d'ouvrir de nouveau le fichier, d'appuyer sur « Prouver mon identité » et de retaper ses 6 mots."
+  },
+  "person.differ_compare": {
+    "en": "Compare the 4 control words once more.",
+    "text": "Comparez encore une fois les 4 mots de contrôle."
+  },
+  "person.differ_stop": {
+    "en": "If the words are still different, stop here: somebody may have replaced the code on its way. Do not add this person with this code.",
+    "text": "Si les mots sont toujours différents, arrêtez-vous là : quelqu'un a peut-être remplacé le code en chemin. N'ajoutez pas cette personne avec ce code."
+  },
+  "person.compare_again": {
+    "en": "Compare the words again",
+    "text": "Comparer de nouveau les mots"
+  },
+  "person.details_title": {
+    "en": "Who is it, and what can they see?",
+    "text": "Qui est-ce, et que peut voir cette personne ?"
+  },
+  "person.first_name": {
+    "en": "First name",
+    "text": "Prénom"
+  },
+  "person.last_name": {
+    "en": "Last name",
+    "text": "Nom"
+  },
+  "person.missing_name": {
+    "en": "Type the first name and the last name. Both are required.",
+    "text": "Tapez le prénom et le nom. Les deux sont obligatoires."
+  },
+  "person.duplicate_name": {
+    "en": "One of your beneficiaries already has this name. Add something to tell them apart, such as a second first name.",
+    "text": "L'un de vos bénéficiaires porte déjà ce nom. Ajoutez de quoi les distinguer, comme un deuxième prénom."
+  },
+  "person.too_many": {
+    "en": "Your vault has reached the maximum number of beneficiaries. This person was not added.",
+    "text": "Votre coffre a atteint le nombre maximal de bénéficiaires. Cette personne n'a pas été ajoutée."
+  },
+  "person.entries": {
+    "en": "Entries this person can see",
+    "text": "Fiches que cette personne peut voir"
+  },
+  "person.no_entries": {
+    "en": "There is no entry in your vault yet. You can add this person now and tick \"Visible to\" in each entry later.",
+    "text": "Il n'y a pas encore de fiche dans votre coffre. Vous pouvez ajouter cette personne maintenant et cocher « Visible par » dans chaque fiche plus tard."
+  },
+  "person.unseen": {
+    "en": "Nobody can see these entries yet:",
+    "text": "Personne ne peut encore voir ces fiches :"
+  },
+  "person.unseen_more": {
+    "en": {
+      "one": "and {count} more",
+      "other": "and {count} more"
+    },
+    "text": {
+      "one": "et {count} autre",
+      "other": "et {count} autres"
+    }
+  },
+  "person.unseen_fix": {
+    "en": "You can add this person now. But before you save, each entry needs at least one person who can see it.",
+    "text": "Vous pouvez ajouter cette personne maintenant. Mais avant d'enregistrer, chaque fiche doit avoir au moins une personne qui peut la voir."
+  },
+  "person.edit_unseen_fix": {
+    "en": "You can keep these changes now. But before you save, each entry needs at least one person who can see it.",
+    "text": "Vous pouvez garder ces modifications maintenant. Mais avant d'enregistrer, chaque fiche doit avoir au moins une personne qui peut la voir."
+  },
+  "person.edit_open": {
+    "en": "Nothing was done. First keep or cancel your changes in the form under \"Beneficiaries\", then try again.",
+    "text": "Rien n'a été fait. Gardez ou annulez d'abord vos modifications dans le formulaire sous « Bénéficiaires », puis recommencez."
+  },
+  "person.add_wait": {
+    "en": "Adding this person, please wait.",
+    "text": "Ajout de cette personne, veuillez patienter."
+  },
+  "person.add_this": {
+    "en": "Add this beneficiary",
+    "text": "Ajouter ce bénéficiaire"
+  },
+  "person.added": {
+    "en": "{name} is added, but not in your file yet. Use Save to write the new file.",
+    "text": "L'ajout de {name} n'est pas encore dans votre fichier. Utilisez Enregistrer pour écrire le nouveau fichier."
+  },
+  "person.cancel": {
+    "en": "Cancel, do not add anybody",
+    "text": "Annuler, n'ajouter personne"
+  },
+  "import.button": {
+    "en": "Import from a CSV file",
+    "text": "Importer d'un fichier CSV"
+  },
+  "import.title": {
+    "en": "Import from a CSV file",
+    "text": "Importer d'un fichier CSV"
+  },
+  "import.reading": {
+    "en": "Reading your file, please wait.",
+    "text": "Lecture de votre fichier, veuillez patienter."
+  },
+  "import.how": {
+    "en": "How to prepare your CSV file",
+    "text": "Comment préparer votre fichier CSV"
+  },
+  "import.file": {
+    "en": "File: {name}",
+    "text": "Fichier : {name}"
+  },
+  "import.names_line": {
+    "en": "The first line holds the column names",
+    "text": "La première ligne contient les noms des colonnes"
+  },
+  "import.columns_intro": {
+    "en": "Say which column of your file goes to which field.",
+    "text": "Indiquez quelle colonne de votre fichier va dans quel champ."
+  },
+  "import.no_column": {
+    "en": "(none)",
+    "text": "(aucune)"
+  },
+  "import.column": {
+    "en": "Column {number}",
+    "text": "Colonne {number}"
+  },
+  "import.field_title": {
+    "en": "Title",
+    "text": "Titre"
+  },
+  "import.first_value": {
+    "en": "First line:",
+    "text": "Première ligne :"
+  },
+  "import.empty_value": {
+    "en": "(empty)",
+    "text": "(vide)"
+  },
+  "import.others": {
+    "en": "Other columns of your file",
+    "text": "Autres colonnes de votre fichier"
+  },
+  "import.others_hint": {
+    "en": "Tick those to add to \"Notes\". The others are left out.",
+    "text": "Cochez celles à ajouter aux « Notes ». Les autres sont laissées de côté."
+  },
+  "import.preview": {
+    "en": "Preview",
+    "text": "Aperçu"
+  },
+  "import.preview_needs": {
+    "en": "Choose a column for \"Title\" or \"Web address\" to see the preview.",
+    "text": "Choisissez une colonne pour « Titre » ou « Adresse web » pour voir l'aperçu."
+  },
+  "import.cancel": {
+    "en": "Cancel",
+    "text": "Annuler"
+  },
+  "import.back": {
+    "en": "Back",
+    "text": "Retour"
+  },
+  "import.preview_title": {
+    "en": "Preview of the import. Nothing is added yet.",
+    "text": "Aperçu de l'import. Rien n'est encore ajouté."
+  },
+  "import.lines": {
+    "en": {
+      "one": "{count} line read",
+      "other": "{count} lines read"
+    },
+    "text": {
+      "one": "{count} ligne lue",
+      "other": "{count} lignes lues"
+    }
+  },
+  "import.to_add": {
+    "en": {
+      "one": "{count} entry to add",
+      "other": "{count} entries to add"
+    },
+    "text": {
+      "one": "{count} fiche à ajouter",
+      "other": "{count} fiches à ajouter"
+    }
+  },
+  "import.already": {
+    "en": {
+      "one": "{count} already in your vault",
+      "other": "{count} already in your vault"
+    },
+    "text": {
+      "one": "{count} déjà dans votre coffre",
+      "other": "{count} déjà dans votre coffre"
+    }
+  },
+  "import.already_seen": {
+    "en": {
+      "one": "{count} already in your vault: the people you tick will see them too",
+      "other": "{count} already in your vault: the people you tick will see them too"
+    },
+    "text": {
+      "one": "{count} déjà dans votre coffre : les personnes que vous cochez la verront aussi",
+      "other": "{count} déjà dans votre coffre : les personnes que vous cochez les verront aussi"
+    }
+  },
+  "import.twins": {
+    "en": "Check these entries, another one has the same web address and login:",
+    "text": "Vérifiez ces fiches, une autre a la même adresse web et le même identifiant :"
+  },
+  "import.columns_left_out": {
+    "en": "Columns left out: {names}",
+    "text": "Colonnes laissées de côté : {names}"
+  },
+  "import.left_out": {
+    "en": {
+      "one": "{count} line cannot be imported:",
+      "other": "{count} lines cannot be imported:"
+    },
+    "text": {
+      "one": "{count} ligne ne peut pas être importée :",
+      "other": "{count} lignes ne peuvent pas être importées :"
+    }
+  },
+  "import.too_many_values": {
+    "en": "line {line}: {found} values for {max} columns",
+    "text": "ligne {line} : {found} valeurs pour {max} colonnes"
+  },
+  "import.too_long": {
+    "en": "line {line}: {field} too long ({found} / {max})",
+    "text": "ligne {line} : {field} trop long ({found} / {max})"
+  },
+  "import.no_title": {
+    "en": "line {line}: no title and no web address",
+    "text": "ligne {line} : ni titre ni adresse web"
+  },
+  "import.over_limit": {
+    "en": {
+      "one": "{count} entry to add, only {free} free places. Remove lines from your CSV file, or entries from your vault.",
+      "other": "{count} entries to add, only {free} free places. Remove lines from your CSV file, or entries from your vault."
+    },
+    "text": {
+      "one": "{count} fiche à ajouter, seulement {free} places libres. Retirez des lignes de votre fichier CSV, ou des fiches de votre coffre.",
+      "other": "{count} fiches à ajouter, seulement {free} places libres. Retirez des lignes de votre fichier CSV, ou des fiches de votre coffre."
+    }
+  },
+  "import.entries": {
+    "en": "Entries to add",
+    "text": "Fiches à ajouter"
+  },
+  "import.who": {
+    "en": {
+      "one": "Who can see this new entry?",
+      "other": "Who can see these {count} new entries?"
+    },
+    "text": {
+      "one": "Qui peut voir cette nouvelle fiche ?",
+      "other": "Qui peut voir ces {count} nouvelles fiches ?"
+    }
+  },
+  "import.who_none_new": {
+    "en": "Who else can see the entries of this file?",
+    "text": "Qui d'autre peut voir les fiches de ce fichier ?"
+  },
+  "import.who_later": {
+    "en": "You can change this later, entry by entry or person by person.",
+    "text": "Vous pourrez changer cela plus tard, fiche par fiche ou personne par personne."
+  },
+  "import.who_nobody": {
+    "en": "Nobody is ticked. Before you save, each entry needs at least one person who can see it.",
+    "text": "Personne n'est coché. Avant d'enregistrer, chaque fiche doit avoir au moins une personne qui peut la voir."
+  },
+  "import.wrong_title": {
+    "en": "Something wrong?",
+    "text": "Quelque chose ne va pas ?"
+  },
+  "import.wrong": {
+    "en": "Cancel, correct your CSV file, then import it again.",
+    "text": "Annulez, corrigez votre fichier CSV, puis importez-le de nouveau."
+  },
+  "import.add": {
+    "en": {
+      "one": "Add {count} entry",
+      "other": "Add {count} entries"
+    },
+    "text": {
+      "one": "Ajouter {count} fiche",
+      "other": "Ajouter {count} fiches"
+    }
+  },
+  "import.finish": {
+    "en": "Finish the import",
+    "text": "Terminer l'import"
+  },
+  "import.adding": {
+    "en": "Adding, please wait.",
+    "text": "Ajout en cours, veuillez patienter."
+  },
+  "import.done": {
+    "en": "{lines}, {added}, {already} already in your vault.",
+    "text": "{lines}, {added}, {already} déjà dans votre coffre."
+  },
+  "import.added": {
+    "en": {
+      "one": "{count} entry added",
+      "other": "{count} entries added"
+    },
+    "text": {
+      "one": "{count} fiche ajoutée",
+      "other": "{count} fiches ajoutées"
+    }
+  },
+  "import.done_left_out": {
+    "en": {
+      "one": "{count} line not imported.",
+      "other": "{count} lines not imported."
+    },
+    "text": {
+      "one": "{count} ligne non importée.",
+      "other": "{count} lignes non importées."
+    }
+  },
+  "import.then_save": {
+    "en": "Save your vault.",
+    "text": "Enregistrez votre coffre."
+  },
+  "import.then_delete": {
+    "en": "Then delete your CSV file, and empty the trash: it holds your passwords in clear. Kinlight cannot delete it for you.",
+    "text": "Supprimez ensuite votre fichier CSV et videz la corbeille : il contient vos mots de passe en clair. Kinlight ne peut pas le supprimer à votre place."
+  },
+  "import.too_large": {
+    "en": "This file is too large. A CSV file of passwords weighs far less than 1 MB.",
+    "text": "Ce fichier est trop volumineux. Un fichier CSV de mots de passe pèse bien moins de 1 Mo."
+  },
+  "import.not_utf8": {
+    "en": "This file is not in UTF-8. Save it again as CSV UTF-8.",
+    "text": "Ce fichier n'est pas en UTF-8. Enregistrez-le de nouveau au format CSV UTF-8."
+  },
+  "import.not_text": {
+    "en": "This file is not a CSV file. Nothing was imported.",
+    "text": "Ce fichier n'est pas un fichier CSV. Rien n'a été importé."
+  },
+  "import.unclosed_quote": {
+    "en": "A quote opened at line {line} is never closed. Nothing was imported.",
+    "text": "Un guillemet ouvert à la ligne {line} n'est jamais fermé. Rien n'a été importé."
+  },
+  "import.no_line": {
+    "en": "This file has no line to import.",
+    "text": "Ce fichier n'a aucune ligne à importer."
+  }
+}

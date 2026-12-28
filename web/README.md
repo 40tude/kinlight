@@ -7,7 +7,8 @@ live in their own folder, `e2e/` (`docs/archive/page_tests.md`).
 |---|---|
 | `index.html` | Template of the page. The build fills each `{{...}}` |
 | `style.css` | Look of the page |
-| `strings.en-US.json` | **Every** visible text, by key (`area.name`) |
+| `strings.en-US.json` | **Every** visible text, by key (`area.name`), in English |
+| `strings.<code>.json` | The same texts in another language (`docs/open/localization.md`) |
 | `app.js` | Screens |
 | `engine.js` | Runs `kinlight-wasm`, in a Web Worker when possible |
 
@@ -23,3 +24,11 @@ its owner in the copy (`vaultFile`). The copy is taken by the first statement of
 
 To show a text, add it to `strings.en-US.json`, then use `data-text="area.name"` in the HTML or
 `text("area.name")` in JavaScript. `data-placeholder="area.name"` fills the hint of a field. Words between two pairs of asterisks, such as `**secret**`, are shown in bold, never as HTML. The build fails when a key is missing or no longer used.
+
+A text that counts something has one sentence per plural form, `{"one": "...", "other": "..."}`, and the code gives
+the number as `count`, not formatted: `text()` writes it as the language does.
+
+Another language is one more file, `strings.<code>.json`, such as `strings.pl-PL.json`, found by the build. Each key
+holds `en`, the English text it was translated from, and `text`. A text that is missing, or whose `en` is no longer
+the English one, is left out and shows in English; the build says so. For French the build fails instead. The list
+of languages shows on the first screen only when the file holds more than one.

@@ -18,8 +18,12 @@
 <body>
 <main>
   <!-- Seen only where scripts do not run, such as the file preview of an iPhone, which also ignores
-       noscript. app.js removes it. -->
-  <p id="no-script" class="card"><b>Kinlight</b>: {{text:app.no_script}}</p>
+       noscript. Nobody can choose a language there: the build writes it in every language. app.js
+       removes it. -->
+  <p id="no-script" class="card">{{no_script}}</p>
+
+  <!-- On the first screens only, and when the file holds several languages. app.js fills the list. -->
+  <p id="language-bar" hidden><select id="language"></select></p>
 
   <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. -->
   <section id="lock-screen" hidden>
@@ -285,7 +289,7 @@
 <!-- The full name of the owner, readable without a passphrase as in the name of the file. app.js writes
      it at each save. -->
 <script id="kinlight-owner" type="application/json">null</script>
-<!-- Every text of the interface, by key. -->
+<!-- Every text of the interface, by language then by key. -->
 <script id="kinlight-strings" type="application/json">
 {{strings}}
 </script>

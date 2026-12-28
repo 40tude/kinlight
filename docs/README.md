@@ -11,6 +11,7 @@ True today, kept up to date. Code and other files link to them, so they never mo
 | [WHY_TRUST.md](WHY_TRUST.md) | Explain to somebody why they can trust Kinlight |
 | [DEVELOPERS.md](DEVELOPERS.md) | Get started as a developer |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the vault file |
+| [LOCALIZATION.md](LOCALIZATION.md) | Add, correct or review a language |
 | [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
 
 ## Everything else: one folder per role
@@ -20,7 +21,7 @@ True today, kept up to date. Code and other files link to them, so they never mo
 | `open/` | Anything being worked on: questions, proposals, drafts, texts for outsiders | `ideas.md`, `beta_readiness.md`, `TEMPLATE.md` |
 | `tests/` | Test plans and their results | `20261217_test_alpha_v3.md` |
 | `archive/` | Settled or abandoned topics, kept for history | |
-| `assets/` | Images, slides, any non-text file | `invitations.pptx` |
+| `assets/` | Images, slides, any non-text file, and the scripts that export or extract them | `invitations.pptx` |
 
 ## Rules
 

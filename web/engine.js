@@ -229,6 +229,10 @@ function startEngine(wasm) {
     },
 
     /** Creates an empty vault: its JSON block and the name of its owner. `version` is the UTC save time. */
+    setLanguage(code) {
+      sortLanguage = code;
+    },
+
     createVault({ firstName, lastName, passphrase, version }) {
       const owner = wasm_bindgen.OwnerVault.create(firstName, lastName, passphrase);
       try {
@@ -240,6 +244,9 @@ function startEngine(wasm) {
     },
   };
 }
+
+/** The language whose order the lists follow. Set by the page. */
+let sortLanguage = "en-US";
 
 /** Copies everything the owner sees, with the identifiers of the people who see each entry. */
 function readOwner(owner) {
@@ -260,7 +267,7 @@ function readOwner(owner) {
  * order of the core compares code points, which puts "Évrard" after "Zola".
  */
 function readBeneficiaries(owner) {
-  const { compare } = new Intl.Collator("en-US");
+  const { compare } = new Intl.Collator(sortLanguage);
   const people = owner.beneficiaries().map((person) => {
     const { id, name, firstName, lastName } = person;
     person.free();
@@ -271,7 +278,7 @@ function readBeneficiaries(owner) {
 
 /** Sorts entries in the order of every list: by title, accents next to the plain letters (spec V-12). */
 function byTitle(entries) {
-  const { compare } = new Intl.Collator("en-US");
+  const { compare } = new Intl.Collator(sortLanguage);
   return entries.sort((a, b) => compare(a.title, b.title));
 }
 

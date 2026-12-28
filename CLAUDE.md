@@ -107,7 +107,8 @@ outside it (keep, send, delete, find, its name). Never "page" (decided on 2026-1
 - Every message and every user interface (web, CLI, errors) is in US English. French screens are added in
   `0.1.0` (F-44). French still quoted in the spec is history.
 - Web UI strings are looked up by dotted keys (`area.name`, e.g. `unlock.wrong_passphrase`); the real
-  text lives only in the strings file.
+  text lives only in the strings files, one per language (`docs/LOCALIZATION.md`). Whoever changes an English
+  text changes the French one in the same commit: the build fails otherwise.
 - Code comments, identifiers, commit messages and docs for developers in US English.
 - Commit titles: conventional commits, short (`feat: …`, `fix: …`, `chore: …`, `docs: …`, `ci: …`).
 - Platform: Windows 11, PowerShell 7 (give PowerShell commands, not bash). Repo lives in OneDrive.

@@ -11,7 +11,7 @@ change.
 
 ## With the first release
 
-- The screens in French.
+- The screens and this guide in French.
 - A first online assistant, "If something happens to me": what to write down first for your loved ones.
 
 ## Then, one after the other

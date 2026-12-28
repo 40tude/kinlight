@@ -71,7 +71,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
 | `test-vectors` | Sample vault with fake data, independent decoders in JavaScript and Rust, CSV files to try the import | Working |
-| `e2e` | Tests of the page in real browsers | Seven scenarios, more to come |
+| `e2e` | Tests of the page in real browsers | Eight scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
 `docs/STATUS.md` says what is done and what comes next. It is always more recent than this table.
@@ -167,7 +167,7 @@ The Rust one is a project of its own, outside the workspace: `cargo test --works
 | Invitation code | What a future beneficiary sends to the owner. Not a secret |
 | Control words | 4 words read by phone to check that the code was not replaced. Not a secret |
 
-Everything is in US English: interfaces, messages, code, comments, developer documentation and sample data. Some tests keep accented text on purpose, to check that it survives encryption. A fiche (French) is called an "Entry" everywhere: interfaces, code and file format. Only the specification mentions `fiche`, as the French term.
+Everything is written in US English: interfaces, messages, code, comments, developer documentation and sample data. The screens can be translated, one file per language (see "Show a text in the page"). Some tests keep accented text on purpose, to check that it survives encryption. A fiche (French) is called an "Entry" everywhere: interfaces, code and file format. Only the specification mentions `fiche`, as the French term.
 
 ## How a vault works
 
@@ -612,7 +612,7 @@ node test-vectors/v1/js/decode.mjs
 
 ### The page
 
-**Today** seven scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, Mary imports a CSV file, and an idle page locks, hides or forgets what it shows. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
+**Today** eight scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, Mary imports a CSV file, an idle page locks, hides or forgets what it shows, and a page with a second language follows the browser and can be changed. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 
@@ -899,6 +899,8 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`, then an operation in `web/engine.js` that calls it, and in `app.js` the screen that sends the request with `askEngine`.
 
 **Show a text in the page.** Add it to `web/strings.en-US.json` under a key such as `unlock.open`. Then use `data-text="unlock.open"` in the HTML or `text("unlock.open")` in JavaScript. A text may mark words in bold with two asterisks on each side, such as `**secret**`: the page builds the bold element itself, never HTML. `data-placeholder="key"` fills the hint of a field. Never write a visible text anywhere else. The build fails when a key is missing or no longer used.
+
+**Translate the page.** `web/strings.<code>.json` adds a language: the build finds it (`xtask/src/strings.rs`), and no list of languages exists elsewhere, so removing one is deleting its file. Each key holds `en`, the English text it was translated from, and `text`. A translation that is missing or behind the English one is left out of the file, which shows English there; the build prints a warning, or fails for French. A text that counts something has one sentence per form of `Intl.PluralRules`, with `count` given as a number. For translators and reviewers: [LOCALIZATION.md](LOCALIZATION.md). Decisions: [open/localization.md](open/localization.md).
 
 **Show an error to the user.** Use the `is_*` methods of `Error`, such as `is_wrong_passphrase`. Do not show the text of the error: it is meant for developers. `explain` in the `source.rs` file of `kinlight-cli` is an example. The page receives a code instead, such as `wrong_passphrase`, and `app.js` gives the text of each code.
 

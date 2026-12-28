@@ -1,7 +1,7 @@
 // Scenario 6: the import of a CSV file, through its screens (spec F-45, docs/archive/csv_import.md). The
 // rules are checked by the Rust tests. The files are made here, with sample passwords only.
 import { expect, test } from "@playwright/test";
-import { button, openVault, samplePerson, savedFile, STRINGS } from "./kinlight.js";
+import { button, filled, openVault, samplePerson, savedFile, STRINGS } from "./kinlight.js";
 
 const HEADER = "name,url,username,password,note,favorite";
 const FILE = [
@@ -15,7 +15,6 @@ const FILE = [
 
 const csvFile = (content) => ({ name: "passwords.csv", mimeType: "text/csv", buffer: Buffer.from(content) });
 const summaries = (page) => page.locator("#vault-screen details[data-id] > summary");
-const filled = (key, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, v), STRINGS[key]);
 
 /** Mary opens the sample vault, then picks a file. */
 async function chooseFile(page, content) {
@@ -25,7 +24,7 @@ async function chooseFile(page, content) {
 }
 
 const addButton = (page, count) =>
-  page.getByRole("button", { name: filled(count === 1 ? "import.add_one" : "import.add", { count }), exact: true });
+  page.getByRole("button", { name: filled("import.add", { count }), exact: true });
 
 test("only the owner can import", async ({ page }) => {
   await openVault(page, process.env.KINLIGHT_SAMPLE_PAGE, samplePerson("Bob").passphrase);
