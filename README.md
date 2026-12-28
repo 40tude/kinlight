@@ -16,8 +16,8 @@ Android phone opens it directly; an iPhone or iPad needs a
 
 [Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
-> **Status: beta. Use fake data only.** The file format is not frozen before release `0.1.0`: a vault made today may
-> not open with a later version.
+> **Status: beta. Use fake data only.** The file format is frozen ahead of release `0.1.0`, and real data waits for
+> that release.
 
 **[Download Kinlight](https://github.com/40tude/kinlight/releases/latest)**: take `kinlight_creator.html`.
 
@@ -45,7 +45,7 @@ names them after each save. Until they receive it, they see the old content.
 | Works | Not yet |
 |---|---|
 | Create a vault, edit entries, choose who sees them, save | [User guide](https://40tude.github.io/kinlight/): in progress ([#3](https://github.com/40tude/kinlight/issues/3)) |
-| Invite, edit and remove beneficiaries | Tries by hand on Safari |
+| Invite, edit and remove beneficiaries | A warning when Safari refuses a download ([#9](https://github.com/40tude/kinlight/issues/9)) |
 | Lists and search for many entries and people | Independent security audit |
 | Update an old vault to a newer page | |
 | Command-line, Node.js and standalone Rust decoders | |
@@ -79,6 +79,8 @@ and type one of these passphrases:
 | `CHERRY-MOUNTAIN-LAMP-VIOLIN-OCEAN-TIGER` | Mary, the owner |
 | `BICYCLE-CLOUD-TOAST-CASTLE-GIRAFFE-RIVER` | Bob, a beneficiary |
 | `SAND-GUITAR-SNOW-FOREST-BANANA-WINDOW` | Han, a beneficiary |
+
+The line "Vault of ..." does not show in this sample file: Kinlight writes it when the owner saves.
 
 To start from a blank page and create your own test vault, run `cargo run -p xtask -- dist`.
 
