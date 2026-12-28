@@ -241,6 +241,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: Release `v0.1.0-beta.6` published by the author. Footer in French on two balanced lines, accepted.
 - 2026-12-28: Tag `v0.1.0-beta.6`: screens in French, `docs/LOCALIZATION.md` with its prompt for an AI, guide
   screenshots retaken. Pull request #8 merged. Decisions moved to the archive.
 - 2026-12-28: French tried by the author on a PC and a phone: opening, change of language, new entry, file sent by mail,
