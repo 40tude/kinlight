@@ -250,6 +250,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: Guide, "I have a JSON file": screenshot of the Excel menu added. Not built locally.
 - 2026-12-28: Automatic lock tried by hand: works well. Idle time shortened from 10 to 5 minutes; spec, guide and page
   test follow.
 - 2026-12-27: Automatic lock (E-07) decided point by point, then coded: 10 minutes (`IDLE_LOCK_MINUTES` in `app.js`). Format,

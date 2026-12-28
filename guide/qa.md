@@ -30,9 +30,13 @@ Kinlight imports one format only: **CSV in UTF-8**. It does not read JSON, Excel
 - **Best: export again, as CSV.** If the file comes from a password manager, go back to it and choose **CSV**. A CSV
   export may leave things out (Bitwarden leaves out cards and identities): add them by hand.
 - **No CSV export? Use a spreadsheet on your computer**, then save as **CSV UTF-8**. It works, but it is fiddly. In
-  Excel for Windows: **Data**, **Get Data**, **From File**, **From JSON**. A second window opens, where you turn the
-  list into a table, then expand the columns one by one. LibreOffice Calc (free) can also try to open a JSON file.
-  Check the titles and a few passwords before you import.
+  Excel for Windows: **Data**, **Get Data**, **From File**, **From JSON**. In this French Excel: **Données**,
+  **Obtenir des données**, **À partir d'un fichier**, **À partir de JSON**.
+
+  <figure class="shot wide"><img src="images/manual/open_json.png" alt="The Excel menu Get Data, From File, with From JSON"><figcaption>Excel: where to find From JSON</figcaption></figure>
+
+  A second window opens, where you turn the list into a table, then expand the columns one by one. LibreOffice Calc
+  (free) can also try to open a JSON file. Check the titles and a few passwords before you import.
 - **Only a few entries?** Press **Add an entry** and type them.
 
 **Never use an online converter.** Your file holds your passwords in clear. The website may be a phishing trap, made to
