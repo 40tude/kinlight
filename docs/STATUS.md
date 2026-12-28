@@ -293,6 +293,12 @@ English only (that is where the person is stuck).
 
 ## Log
 
+- 2026-12-28: Three texts added to the safety texts, 38 in all. French screens reviewed by the author and committed.
+- 2026-12-28: Safety texts read by the author, two sentences corrected. The sheet that lists them is made by
+  `docs/assets/safety_sheet.mjs`.
+- 2026-12-28: French screens written by following `docs/LOCALIZATION.md`, which got what was missing: glossary first, formal
+  or informal, no gender, quotation marks. 6 screens looked at on a narrow window. To review by the author. The guide
+  screenshots will show the list of languages: retake them at the next tag.
 - 2026-12-28: The message without scripts is written in every language.
 - 2026-12-28: `docs/LOCALIZATION.md` written (step 3). Its two commands tried with a throwaway Polish file. The list of safety
   texts is to validate. Found: `app.no_script` shows in English whatever the language.

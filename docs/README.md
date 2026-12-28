@@ -21,7 +21,7 @@ True today, kept up to date. Code and other files link to them, so they never mo
 | `open/` | Anything being worked on: questions, proposals, drafts, texts for outsiders | `ideas.md`, `beta_readiness.md`, `TEMPLATE.md` |
 | `tests/` | Test plans and their results | `20261217_test_alpha_v3.md` |
 | `archive/` | Settled or abandoned topics, kept for history | |
-| `assets/` | Images, slides, any non-text file | `invitations.pptx` |
+| `assets/` | Images, slides, any non-text file, and the scripts that export or extract them | `invitations.pptx` |
 
 ## Rules
 

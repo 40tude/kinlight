@@ -75,7 +75,8 @@ screen lists the languages with it, and nothing builds without it.
 
 ### Words to keep consistent
 
-Choose one translation for each of these, and use it everywhere.
+Before translating anything else, choose one translation for each of these, use it everywhere, and list your choices in
+the pull request: the reviewer checks them first.
 
 | English | Meaning |
 |---|---|
@@ -92,10 +93,18 @@ Choose one translation for each of these, and use it everywhere.
 A reader must never confuse the 4 control words with the 6 words of the passphrase. Never use "page" to name the vault
 or the file, and add no word about cryptography.
 
+### How to speak to the reader
+
+- If your language has a formal and an informal "you", choose one and keep it. French uses the formal one.
+- Kinlight does not know whether `{name}` is a woman or a man. Turn the sentence so that no word agrees with the
+  person: "{name} is removed" becomes in French "Le retrait de {name}...".
+- Read each text as somebody with no technical skill, on a hard day: short sentences, everyday words.
+
 ### Names of buttons and fields
 
 Some sentences name a button or a field between quotes, such as "Prove my identity", "Send my invitation code" or
-"Visible to". Use **exactly** the words you gave to that button or field. No check can see this: read your file again.
+"Visible to". Use **exactly** the words you gave to that button or field, between the quotation marks of your language.
+No check can see this: read your file again.
 
 ### Marks
 
@@ -182,11 +191,22 @@ quoted in sentences match the buttons.
 
 A wrong translation of these can make somebody reveal a secret, let an intruder in, or lose data.
 
+The tool `docs/assets/safety_sheet.mjs` puts them side by side with English, whether or not you can bring their screen
+up. It reads the keys in the table below, and writes one sheet with a box to tick per text in the temporary folder of
+your computer, then prints its path. It needs Node.js only. Run it with your code, for example for French:
+
+```powershell
+node docs/assets/safety_sheet.mjs fr-FR
+```
+
+It never writes over an existing sheet: delete the old one to get a new one. A correction goes in
+`web/strings.<code>.json`, not in the sheet.
+
 | Risk | Keys |
 |---|---|
 | Reveal a secret | `create.passphrase_intro`, `invite.passphrase_intro`, `invite.warning`, `invite.check_warning`, `invite.prove_warning`, `invite.control_not_secret`, `invite.words_title`, `invite.next_send`, `person.differ_check`, `import.then_delete` |
 | Let an intruder in | `person.compare_intro`, `person.compare_same_room`, `person.words_same`, `person.same_room`, `person.words_differ`, `person.differ_compare`, `person.differ_stop`, `update.choose_hint`, `person.remove_question`, `person.remove_unsaved`, `person.remove_advice` |
-| Lose data | `create.warning`, `create.done_keep`, `create.done_delete`, `create.done_delete_unnamed`, `lock.words_removed`, `invite.next_close`, `invite.after_delete`, `update.delete_old`, `vault.damaged_owner`, `vault.accept_loss`, `vault.loss_accepted`, `vault.lock_unsaved`, `vault.lock_anyway`, `entry.delete_question` |
+| Lose data | `create.warning`, `create.done_keep`, `create.done_delete`, `create.done_delete_unnamed`, `lock.words_removed`, `invite.next_close`, `invite.after_delete`, `update.delete_old`, `vault.damaged_owner`, `vault.accept_loss`, `vault.loss_accepted`, `vault.lock_unsaved`, `vault.lock_anyway`, `entry.delete_question`, `footer.test_version`, `update.keep_file`, `update.not_updated` |
 
 Whoever adds such a text to Kinlight adds its key here.
 
@@ -201,7 +221,9 @@ correct `text`. For keys that are new, add them with their `en` and `text`.
 ## French
 
 French is maintained by the author of Kinlight, and is complete at all times: a French text missing or behind stops the
-build. Whoever changes an English text changes the French one in the same commit. The languages held to this are listed
+build. Whoever changes an English text changes the French one in the same commit. Its words: coffre (vault), fiche
+(entry), titulaire (owner), bénéficiaire, phrase de passe (passphrase), mot de passe (password), code d'invitation,
+mots de contrôle. The languages held to this are listed
 in `COMPLETE`, in `xtask/src/strings.rs`.
 
 ## Removing a language

@@ -147,8 +147,8 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| Screens in several languages, French first (passphrases and control words stay in English) | planned | F-44, `docs/open/localization.md` |
-| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation | planned | F-44, `docs/open/localization.md` |
+| Screens in several languages, French first (passphrases and control words stay in English) | in progress | F-44, `docs/open/localization.md` |
+| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation | in progress | F-44, `docs/open/localization.md` |
 | User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |

@@ -14,16 +14,21 @@ const FRENCH = {
   "import.lines": { one: "{count} ligne lue", other: "{count} lignes lues" },
 };
 
-/** Returns the address of a copy of a built page that also holds `FRENCH`. */
-function withFrench(address) {
+/**
+ * Returns the address of a copy of a built page whose other languages are those of `others`: the real
+ * translations are left out, so that a change of wording does not break a test.
+ */
+function withLanguages(address, others) {
   const page = readFileSync(fileURLToPath(address), "utf8");
   const element = /(<script id="kinlight-strings" type="application\/json">)([\s\S]*?)(<\/script>)/;
   const changed = page.replace(element, (_, open, json, close) =>
-    `${open}${JSON.stringify({ ...JSON.parse(json), "fr-FR": FRENCH })}${close}`);
-  const path = test.info().outputPath("two_languages.html");
+    `${open}${JSON.stringify({ "en-US": JSON.parse(json)["en-US"], ...others })}${close}`);
+  const path = test.info().outputPath("languages.html");
   writeFileSync(path, changed);
   return pathToFileURL(path).href;
 }
+
+const withFrench = (address) => withLanguages(address, { "fr-FR": FRENCH });
 
 const title = (page) => page.locator("#unlock-title");
 const picker = (page) => page.locator("#language");
@@ -74,7 +79,7 @@ test.describe("with a browser set to the French of Canada", () => {
 });
 
 test("a file with one language shows no list", async ({ page }) => {
-  await page.goto(process.env.KINLIGHT_SAMPLE_PAGE);
+  await page.goto(withLanguages(process.env.KINLIGHT_SAMPLE_PAGE, {}));
   await expect(title(page)).toHaveText(STRINGS["unlock.title"]);
   await expect(picker(page)).toBeHidden();
 });
