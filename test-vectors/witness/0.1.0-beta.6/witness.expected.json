@@ -1,0 +1,136 @@
+{
+  "_warning": "FAKE DATA ONLY. These passphrases are public test values, never reuse them.",
+  "people": [
+    {
+      "entries": [
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Every field of this entry is filled.",
+          "password": "Fake-Moon-Basket-31 \"&'<>\\",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "1 Every field (SAMPLE)",
+          "url": "https://account.example/sign-in?user=mary&lang=en#top"
+        },
+        {
+          "login": "",
+          "notes": "« Clé » żółć 鍵 🔑 \"quoted\" <b>not bold</b> </script>",
+          "password": "",
+          "procedure": "",
+          "title": "2 Lettres éàçœ (SAMPLE)",
+          "url": ""
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Open the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\n",
+          "title": "3 Long procedure (SAMPLE)",
+          "url": ""
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "",
+          "title": "4 Title only (SAMPLE)",
+          "url": ""
+        }
+      ],
+      "firstName": "Mary",
+      "kind": "owner",
+      "lastName": "Poppins",
+      "passphrase": "ANCHOR-BRIDGE-CAMERA-DESERT-ENGINE-FOREST"
+    },
+    {
+      "entries": [
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Every field of this entry is filled.",
+          "password": "Fake-Moon-Basket-31 \"&'<>\\",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "1 Every field (SAMPLE)",
+          "url": "https://account.example/sign-in?user=mary&lang=en#top"
+        },
+        {
+          "login": "",
+          "notes": "« Clé » żółć 鍵 🔑 \"quoted\" <b>not bold</b> </script>",
+          "password": "",
+          "procedure": "",
+          "title": "2 Lettres éàçœ (SAMPLE)",
+          "url": ""
+        }
+      ],
+      "firstName": "Bob",
+      "invitation": {
+        "code": "KL1-ZY34-FLFA-IVO5-ZXDK-MBB3-TCY6-M5AP-URCF-ADPV-3KIK-4A2D-TQEY-K2SC-DKST-JINC-42RL",
+        "controlWords": [
+          "lock",
+          "skirt",
+          "quarter",
+          "multiply"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Razowski",
+      "passphrase": "GARDEN-HAMMER-ISLAND-JUNGLE-KITCHEN-LEMON"
+    },
+    {
+      "entries": [
+        {
+          "login": "mary.poppins@outlook.example",
+          "notes": "Every field of this entry is filled.",
+          "password": "Fake-Moon-Basket-31 \"&'<>\\",
+          "procedure": "Sign in with the login above\nCheck the subscription",
+          "title": "1 Every field (SAMPLE)",
+          "url": "https://account.example/sign-in?user=mary&lang=en#top"
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "Open the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\nOpen the desk drawer (SAMPLE)\n",
+          "title": "3 Long procedure (SAMPLE)",
+          "url": ""
+        },
+        {
+          "login": "",
+          "notes": "",
+          "password": "",
+          "procedure": "",
+          "title": "4 Title only (SAMPLE)",
+          "url": ""
+        }
+      ],
+      "firstName": "Han",
+      "invitation": {
+        "code": "KL1-ZY34-FLH6-OCGH-VKZS-LLC5-ABXU-X4JK-NQT7-RTIK-IPPK-UP3M-DSOM-2LBU-VIKO-NIY2-BO6D",
+        "controlWords": [
+          "winter",
+          "invite",
+          "burst",
+          "vibrant"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Solo",
+      "passphrase": "MARBLE-NEPHEW-ORANGE-PENCIL-RABBIT-SADDLE"
+    },
+    {
+      "entries": [],
+      "firstName": "Zoë",
+      "invitation": {
+        "code": "KL1-ZY34-FLFS-HD4K-GT7H-B55E-QSSG-KC2B-RR4W-FRZF-2YJC-25OU-SOJ5-7QJY-LNNH-NMYF-OUEL",
+        "controlWords": [
+          "name",
+          "piano",
+          "buzz",
+          "genuine"
+        ]
+      },
+      "kind": "beneficiary",
+      "lastName": "Müller",
+      "passphrase": "TABLE-UMBRELLA-VELVET-WAGON-YELLOW-ZEBRA"
+    }
+  ],
+  "version": "20261228_120000"
+}

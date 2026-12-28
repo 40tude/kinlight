@@ -9,6 +9,7 @@ of kinlight-core, kinlight-cli and kinlight-wasm. FAKE DATA ONLY.
 | `v1/family.expected.json` | Passphrases, what each person must see, invitation codes and control words |
 | `v1/js/` | Independent decoder in JavaScript ([README](v1/js/README.md)) |
 | `v1/rust/` | Independent decoder in Rust, a project of its own ([README](v1/rust/README.md)) |
+| `witness/<version>/` | Files made by earlier versions of Kinlight, **never changed**: see [The witness vaults](../docs/DEVELOPERS.md#the-witness-vaults) |
 
 Both decoders are written from `docs/FORMAT-v1.md` only. Each folder is self-contained: it holds its own
 copy of the sample vault, of the expected content and of the word list.

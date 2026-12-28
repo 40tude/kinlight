@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : The witness vault is made and tested, moved to "Done so far (betas)".
 * 2026-12-28 : Mac tests: tests 1, 14 and 15 done; test 2 failed (no icon in Safari).
 * 2026-12-28 : `beta.6`: French screens and `docs/LOCALIZATION.md` released, moved to "Done so far (betas)".
 * 2026-12-28 : Localization: the French screens line becomes three lines, the guide in French is added.
@@ -111,6 +112,7 @@ Status: open
 | The vault locks by itself after 5 idle minutes, without losing unsaved changes (`beta.5`) | E-07 |
 | Screens in several languages, French first; passphrases and control words stay in English (`beta.6`) | F-44, `docs/open/localization.md` |
 | `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation (`beta.6`) | F-44 |
+| A witness vault that never changes, the first one made by `beta.6`, and tests that open, save and update it with every later version | `docs/DEVELOPERS.md`, "The witness vaults" |
 | Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
@@ -159,7 +161,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
 | Legal warning about the account of a deceased person, in the guide and the emergency assistant (which says it is for France) | planned | 5.2, 10 |
 | Guide: where to keep the most recent file, and saving from a phone | planned | section 6, #5 |
-| A witness vault that never changes, and a test that opens it with every later version | planned | `docs/archive/decisions.md`, "no field added before the freeze" |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |

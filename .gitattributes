@@ -1,0 +1,2 @@
+# Witness vaults must stay byte for byte as they were made (docs/DEVELOPERS.md).
+test-vectors/witness/** -text

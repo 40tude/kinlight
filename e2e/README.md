@@ -77,6 +77,7 @@ Read them in this order.
 | `tests/import.spec.js` | The sixth one: Mary imports a CSV file, looks at the preview, saves, and Bob sees what she gave him. Then the refusals |
 | `tests/idle.spec.js` | The seventh one: the clock of the page is moved forward. An idle vault locks, or is hidden when something is not saved, and the 6 words are removed |
 | `tests/language.spec.js` | The eighth one: a second language is added to the built page. It follows the browser, can be changed, and stays in the saved file |
+| `tests/witness.spec.js` | The ninth one: today's page updates each file of `test-vectors/witness`, then everybody opens the new one |
 | `tests/kinlight.js` | What scenarios share: texts and buttons of the page, people of the sample vault, typing and writing down a passphrase, opening and saving a file |
 | `playwright.config.js` | The four configurations: Chromium on a computer and as a phone, Firefox, WebKit |
 | `guide/shots.spec.js` | Not a test: it takes the screenshots of the user guide, with `npm run shots` |

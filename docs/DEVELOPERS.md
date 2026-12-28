@@ -36,6 +36,7 @@ This guide is for a developer who discovers the project. It assumes that you can
 - [Tests](#tests)
   - [Rust and decoder](#rust-and-decoder)
   - [The page](#the-page)
+  - [The witness vaults](#the-witness-vaults)
   - [What is still tried by hand](#what-is-still-tried-by-hand)
   - [What GitHub checks](#what-github-checks)
   - [When a sample vault test fails](#when-a-sample-vault-test-fails)
@@ -584,7 +585,7 @@ There are two families of tests:
 | Family | What it runs | State |
 |---|---|---|
 | Rust and decoder | The engine, the command-line decoder, the assembly of the file, the sample vault. No browser | Written |
-| Page (end to end) | The built HTML file, in real browsers | Six scenarios written, more to come |
+| Page (end to end) | The built HTML file, in real browsers | Nine scenarios written, more to come |
 
 ### Rust and decoder
 
@@ -593,6 +594,7 @@ There are two families of tests:
 | `cargo test --workspace` | Everything in Rust |
 | `cargo test -p kinlight-core --test vault` | The life of a vault, through the public API |
 | `cargo test -p kinlight-core --test vectors` | The committed sample vault still opens |
+| `cargo test -p kinlight-core --test witness` | Files made by earlier versions still open and save, see [The witness vaults](#the-witness-vaults) |
 | `cargo test -p kinlight-cli` | The command-line decoder, run on the sample vault |
 | `cargo test -p kinlight-wasm` | The classes given to JavaScript, run natively |
 | `cargo test -p xtask` | The assembly of the HTML file |
@@ -612,7 +614,7 @@ node test-vectors/v1/js/decode.mjs
 
 ### The page
 
-**Today** eight scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, Mary imports a CSV file, an idle page locks, hides or forgets what it shows, and a page with a second language follows the browser and can be changed. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
+**Today** nine scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, Mary imports a CSV file, an idle page locks, hides or forgets what it shows, a page with a second language follows the browser and can be changed, and today's page updates the witness vaults of earlier versions. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 
@@ -654,6 +656,82 @@ On GitHub, the same tests run on Windows and Linux, after the other checks. No r
 **A test that fails now and then** is a bug, in the test or in the page. Tests are never retried automatically. Run it many times to reproduce it (`npx playwright test --repeat-each=20`) and fix the cause, without a fixed pause: wait for something visible. If it cannot be fixed at once, mark it `test.fixme` and open a GitHub issue.
 
 **Passphrases never appear in the output**, even the fake ones: the error of Playwright quotes what it types. Type them only with the function made for it, never assert the value of a secret field, and record no trace in the CI.
+
+### The witness vaults
+
+**Why.** An owner creates a vault, keeps the file for years, then one day opens it or updates it with a newer Kinlight.
+If a change broke this, we must learn it from a test, not from a family. A **witness** is a vault file made by one
+version of Kinlight, kept in the repository and **never changed again**. Every later version is tested against it.
+
+It is not the sample vault of `test-vectors/v1`:
+
+| | Sample vault (`test-vectors/v1`) | Witness (`test-vectors/witness`) |
+|---|---|---|
+| Holds | The encrypted JSON | The whole HTML file, as a person receives it |
+| When the format changes | Created again | Left as it is, another one is added |
+| Answers | Does the code still match the documented format? | Can today's code still use yesterday's files? |
+
+**Where.**
+
+```text
+test-vectors/witness/
+  0.1.0-beta.6/            the version that made the file
+    witness.html           page and vault
+    witness.expected.json  passphrases (public test values) and what each person sees
+```
+
+The vault is small and holds each case that can break once: an owner, two beneficiaries who see different entries, a
+third one (Zoë) who sees nothing, an entry with every field filled, one with accents, emoji, quotation marks and `<b>`,
+one with a long procedure, one with a title only.
+
+**What is checked**, for every folder found (a new witness needs no new test):
+
+| Test | What it does | Where |
+|---|---|---|
+| Open | Takes the vault out of the old file; each person sees the same entries, and the invitation codes are the same | `crates/kinlight-core/tests/witness.rs` |
+| Save | The owner saves it again with today's engine; nothing is lost | same file |
+| Update | Today's creator page takes the old file ("Update a vault I already have"), saves it, and each person opens the new one | `e2e/tests/witness.spec.js` |
+
+Only the fields that the witness knew are compared: a field added later is empty in an old vault, which is correct.
+
+**When it runs.** With `cargo test --workspace` and with the page tests, so before each commit and on GitHub at each
+push and pull request. Nothing special to start:
+
+```powershell
+cargo test -p kinlight-core --test witness
+cd e2e; npx playwright test witness; cd ..
+```
+
+**When it fails,** the code is wrong, not the witness. Fix the code. Never create a witness again to make a test pass.
+
+**When to add one:** at release `0.1.0`, then at each release that adds a field to the format (`FORMAT_REVISION`), or
+creates a new format such as `kinlight-v2` (the `v1` witnesses stay and are still tested). If a new format has to
+convert an old vault, that conversion needs its own test.
+
+**How to add one.** First make the example `make_witness.rs` fill what is new. Then, from the root, with the version of
+`Cargo.toml`:
+
+```powershell
+$folder = "test-vectors/witness/0.1.0"
+cargo run -p kinlight-core --example make_witness -- $folder   # refuses a folder that exists
+$page = cargo run -p xtask -- dist "$folder/witness.vault.json"
+Copy-Item $page "$folder/witness.html"
+Remove-Item "$folder/witness.vault.json"                       # it is inside the page now
+```
+
+For a version already tagged, the page must come from the tag. Replace the line `$page = ...` with:
+
+```powershell
+$source = "$env:TEMP\kinlight_witness\source"
+git worktree add $source v0.1.0-beta.6
+Copy-Item "$folder/witness.vault.json" $source
+Push-Location $source
+$page = cargo run -p xtask -- dist witness.vault.json
+Pop-Location
+```
+
+After the copy, `git worktree remove --force $source`. A `.gitattributes` rule stops git from changing the line ends
+of these files.
 
 ### What is still tried by hand
 
@@ -895,6 +973,8 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 3. `web/engine.js`: add it to the list of fields in `putEntry`, and to `readEntry`. **A field forgotten here is erased when the owner edits an entry in the page.**
 4. `web`: add it to `ENTRY_FIELDS` and `entryCard` in `app.js`, to the form in `index.html`, and its label to `strings.en-US.json`.
 5. Update `docs/FORMAT-v1.md`, `render.rs` in `kinlight-cli`, the two decoders of `test-vectors` if they have to know the field, the example that creates the sample vault, and the tests.
+6. In `make_witness.rs`, fill the new field, and add a witness at the next release (see
+   [The witness vaults](#the-witness-vaults)).
 
 **Add an action for the owner.** Add a method to `OwnerVault` in `owner.rs`, and a test in `tests/vault.rs`. To use it in the page, add the matching method in `crates/kinlight-wasm/src/owner.rs`, then an operation in `web/engine.js` that calls it, and in `app.js` the screen that sends the request with `askEngine`.
 

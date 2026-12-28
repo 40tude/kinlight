@@ -90,19 +90,21 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
+Next: choose the next line of the beta (`docs/open/ROADMAP.md`).
+
+Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
 
 CSV import is finished
 (`docs/archive/decisions.md`, "CSV import is validated").
 The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are published.
 
-0. Automated tests of the page (#6), run by the CI: seven scenarios are written in `e2e/`, the later ones are listed in the issue
-   (`docs/archive/page_tests.md`).
-1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
-   (tried on a PC only), above all finding the old file in the file picker.
-2. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
+1. Automated tests of the page (#6), run by the CI: nine scenarios are written in `e2e/`, the later ones are listed in
+   the issue (`docs/archive/page_tests.md`).
+2. To try on a phone: the update of a vault (tried on a PC only), above all finding the old file in the file picker.
+3. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
    week later).
+4. Last before the release `0.1.0`: the user guide in French.
 
 ## Decisions
 
@@ -244,6 +246,29 @@ shows SVG icons from version 26 only. The vault and the guide give the same draw
 written in the file (about 2 KB). Not sure: whether an older Safari shows any icon for a local file; the tester will
 say. Rejected: doing nothing (only looks, but the fix is small), a PNG alone (less sharp on recent screens).
 
+## Decided on 2026-12-28, the user guide in French comes last
+
+The translation of the guide is the last work of the beta, just before the release `0.1.0`: every other line that changes
+the guide is done first, so it is translated once.
+
+## Decided on 2026-12-28, the witness vault holds the whole file
+
+Example: in `0.5.0`, a change of the page no longer finds the vault inside an old file. Mary cannot update hers. A
+witness that is the whole HTML file (fake data, about 1.3 MB) lets a test see it first. Rejected: the encrypted JSON
+alone (a few KB, but nothing checks that a newer page can take it out of an older file).
+
+Content, a small vault with each case that can break once: Mary (owner), Bob and Han who see different entries, Zoë
+who sees nothing; one entry with every field filled; one with accents, emoji, quotation marks and `<b>`; one with a
+long procedure; one with a title only. No entry is hidden from every beneficiary: Kinlight refuses to save that. Rejected: the current sample vault (no accent, nobody
+without an entry, no hidden entry); 999 entries (limits are tested elsewhere, and the repository grows).
+
+## Decided on 2026-12-28, the first witness is made now, from the tag beta.6
+
+Example: during the beta a change breaks the reading of older vaults, and a tester with a `beta.6` file cannot update
+it. So `witness/0.1.0-beta.6/` is made now, with the page built from that tag: the one that testers have. `witness/0.1.0/`
+is added at the tag, then one at each release that adds a field. Rejected: waiting for `0.1.0` (no safety net until
+then); building from `main` (the file would say `beta.6` with another page).
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -261,6 +286,10 @@ say. Rejected: doing nothing (only looks, but the fix is small), a PNG alone (le
 
 ## Log
 
+- 2026-12-28: Witness vault done: `test-vectors/witness/0.1.0-beta.6/`, made with the page of that tag, two Rust tests
+  and a ninth page test. Each seen to fail with the code broken on purpose. Developer guide written. No tag.
+- 2026-12-28: Next line of the beta: the witness vault. The guide in French moved to the end of the roadmap table.
+  "Next" of this file cleaned up (eight page tests, stale lines removed).
 - 2026-12-28: Safari, refused download: nothing changes for now, problem and proposed solution in issue #9.
 - 2026-12-28: PNG icon for beta test 2, merged into `main` and published with the guide. To try on the Mac.
 - 2026-12-28: First screen: the name of the owner stays under it, as decided on 2026-12-22. The author sent a new
