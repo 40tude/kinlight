@@ -1,7 +1,7 @@
 // Scenario 3: with 5 entries, Mary edits then removes Bob. It ends in two ways: she gives the
 // entries that nobody else would see to Han, or she gives them to nobody (spec V-03, S-08).
 import { expect, test } from "@playwright/test";
-import { button, openVault, savedFile, samplePerson, STRINGS } from "./kinlight.js";
+import { button, filled, openVault, savedFile, samplePerson, STRINGS } from "./kinlight.js";
 
 // The sample vault has 3 entries: Bob and Han share the first, each of the others is for one of them.
 const SHARED = "Microsoft account (SAMPLE)";
@@ -13,10 +13,6 @@ const HAN_PHONE = "Phone (SAMPLE)";
 
 // A sentence writes a name "First LAST", a list "LAST, First" (spec V-08).
 const BOB = "Bob RAZOWSKI";
-
-/** A text of the page with its values, such as the name of a person. */
-const filled = (key, values) =>
-  Object.entries(values).reduce((result, [name, value]) => result.replace(`{${name}}`, value), STRINGS[key]);
 
 /** The row of a beneficiary, with its buttons. Entries have buttons with the same names. */
 const beneficiary = (page, name) => page.locator("#vault-screen .person").filter({ hasText: name });

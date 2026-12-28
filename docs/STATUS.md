@@ -254,6 +254,22 @@ Example: an Italian translation passes every check, and one sentence asks to sen
 - A reviewer is proposed by the translator, or asked for in an issue "Review wanted: Polish" (`help wanted`).
 - A language that gets too many complaints can be removed by deleting its files, with no list of languages elsewhere. Vaults already sent keep it; a vault updated afterwards shows English.
 
+## Decided on 2026-12-28, one branch per language
+
+`feat/localization_FR`, then `feat/localization_PL`..., so that several translations can go on side by side. To write in `docs/LOCALIZATION.md`.
+
+## Decided on 2026-12-28, one translation file per language
+
+Example: a Pole adds `web/strings.pl-PL.json` and nothing else. Each key holds `en` and `text`, the same field names in every language. Rejected: one file with every language (translators collide, removing one needs cutting); PO or XLIFF (a reader to write or add, for about 290 texts).
+
+## Decided on 2026-12-28, plurals
+
+Example: after an import, Polish needs 1 wiersz, 2 wiersze, 5 wierszy. The browser picks the form (`Intl.PluralRules`) and the file gives one sentence per form, `other` being required. Rejected: two keys, one and several (Polish cannot be written); no plural at all, such as "Lines read: 5" (stiff, and the English to rewrite).
+
+## Decided on 2026-12-28, safety texts
+
+A text is a safety text when a wrong translation can make somebody reveal a secret, let an intruder in, or lose data. Example: "never read it aloud". `docs/LOCALIZATION.md` lists their keys and the reviewer reads them first. Rejected: a mark in the English file (changes its format, and is forgotten as easily); no list.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -271,6 +287,9 @@ Example: an Italian translation passes every check, and one sentence asks to sen
 
 ## Log
 
+- 2026-12-28: Localization, step 2 coded on branch `feat/localization_FR`: several languages in the file, list on the first
+  screen, plurals, numbers, sorting, translations behind English left out (required for French). No French file yet.
+  Format, lints, tests, Node.js decoder and 84 page tests green on a PC. Not tried by hand.
 - 2026-12-28: Localization plan written (`docs/open/localization.md`), roadmap, spec and roadmap page of the guide follow.
 - 2026-12-28: Localization discussed, first decision: one file holds every language. No code.
 - 2026-12-28: First online assistant: outside contributions are expected, noted.

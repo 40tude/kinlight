@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : Step 2 coded in `feat/localization_FR`, not tried by hand.
 * 2026-12-28 : Initial document: decisions on languages, plan, points to settle. No code yet.
 
 ## Question
@@ -48,6 +49,16 @@ Full text in `docs/STATUS.md`, "Decided on 2026-12-28".
   `help wanted`. Without a reviewer, the language waits.
 - A language that gets too many complaints can be removed: deleting its files is enough, with no list of languages
   elsewhere. Vaults already sent keep it; a vault updated afterwards shows English.
+- One file per language, `web/strings.<code>.json`, found by the build. Each key holds the English sentence (`en`) and
+  the translated one (`text`); `language.name` is the name shown on the first screen. A browser set to `fr-CA` gets
+  French. `web/strings.en-US.json` stays the reference.
+- Plurals: a counted text holds one sentence per form of `Intl.PluralRules` (`one`, `few`, `many`, `other`...), in
+  `en` and in `text`; `other` is required and serves when a form is missing. `LOCALIZATION.md` lists the forms of each
+  language.
+- Safety texts, which the reviewer reads first: those where a wrong translation can make somebody reveal a secret,
+  let an intruder in, or lose data. `LOCALIZATION.md` lists their keys.
+- One branch per language, `feat/localization_FR`, `feat/localization_PL`..., so that translations can go on side by
+  side. The code common to every language is written in the French one.
 - `docs/LOCALIZATION.md` explains all of this, for the application and for the guide.
 
 ## Plan
@@ -68,4 +79,4 @@ Rejected: one branch for everything (the guide would keep it open for weeks); wr
 
 ## To settle
 
-With step 2: the layout of the translation files, the plural forms (Polish has three), the list of safety texts.
+Nothing for now.

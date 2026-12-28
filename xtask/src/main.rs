@@ -3,6 +3,7 @@
 
 mod engine;
 mod page;
+mod strings;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -11,7 +12,8 @@ use std::{env, fs};
 use anyhow::{Context, Result, anyhow};
 use kinlight_core::Vault;
 
-use crate::page::{Parts, Strings};
+use crate::page::Parts;
+use crate::strings::{REFERENCE, Strings};
 
 const USAGE: &str = "\
 Usage: cargo run -p xtask -- dist [VAULT.json]
@@ -61,7 +63,7 @@ fn dist(vault: Option<&Path>) -> Result<PathBuf> {
         app: web("app.js")?,
         engine: format!("{}\n{}", engine.glue, web("engine.js")?),
         wasm: engine.wasm,
-        strings: Strings::parse(&web("strings.en-US.json")?)?,
+        strings: read_strings(&root.join("web"))?,
         vault: vault.as_ref().map(Vault::to_json),
     })?;
 
@@ -70,6 +72,32 @@ fn dist(vault: Option<&Path>) -> Result<PathBuf> {
     let path = folder.join(name);
     fs::write(&path, html).with_context(|| format!("cannot write {}", path.display()))?;
     Ok(path)
+}
+
+/// Reads the English texts, then every `strings.<code>.json` beside them: adding a language is adding
+/// its file. What is wrong with a translation that may stay incomplete is said on the error output.
+fn read_strings(web: &Path) -> Result<Strings> {
+    let file = |code: &str| web.join(format!("strings.{code}.json"));
+    let mut strings = Strings::parse(&read(&file(REFERENCE))?)?;
+
+    let mut codes = Vec::new();
+    let entries = fs::read_dir(web).with_context(|| format!("cannot list {}", web.display()))?;
+    for entry in entries {
+        let name = entry?.file_name();
+        let code = name.to_str().and_then(|name| {
+            name.strip_prefix("strings.")
+                .and_then(|rest| rest.strip_suffix(".json"))
+        });
+        codes.extend(code.filter(|code| *code != REFERENCE).map(str::to_owned));
+    }
+    codes.sort_unstable();
+
+    for code in codes {
+        for problem in strings.translate(&code, &read(&file(&code))?)? {
+            eprintln!("warning: {problem}");
+        }
+    }
+    Ok(strings)
 }
 
 fn read_vault(path: &Path) -> Result<Vault> {

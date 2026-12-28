@@ -13,11 +13,36 @@ $("no-script").remove();
 
 // ---------- texts ----------
 
-const STRINGS = JSON.parse($("kinlight-strings").textContent);
+/** Every text, by language then by key. A language lacks the texts that are not translated yet. */
+const LANGUAGES = JSON.parse($("kinlight-strings").textContent);
+/** The language that has every text. */
+const REFERENCE = "en-US";
 
-/** Returns the text of a key, with its {placeholders} filled. */
+/** The first language of the browser that the file holds: the same, or else another of its family. */
+function browserLanguage() {
+  const codes = Object.keys(LANGUAGES);
+  const family = (code) => code.toLowerCase().split("-")[0];
+  for (const wanted of navigator.languages) {
+    const found = codes.find((code) => code.toLowerCase() === wanted.toLowerCase())
+      ?? codes.find((code) => family(code) === family(wanted));
+    if (found) return found;
+  }
+  return REFERENCE;
+}
+
+/** The language shown. Chosen for this visit only: a file does not remember it. */
+let language = browserLanguage();
+
+/**
+ * Returns the text of a key, with its {placeholders} filled. A text that counts something has one
+ * sentence per plural form, chosen by `values.count`. Numbers are written as the language does.
+ */
 function text(key, values = {}) {
-  return STRINGS[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const used = Object.hasOwn(LANGUAGES[language], key) ? language : REFERENCE;
+  let found = LANGUAGES[used][key];
+  if (typeof found !== "string") found = found[new Intl.PluralRules(used).select(values.count)] ?? found.other;
+  return found.replace(/\{(\w+)\}/g, (_, name) =>
+    typeof values[name] === "number" ? values[name].toLocaleString(used) : values[name]);
 }
 
 /** Shows a text. Words between two pairs of asterisks, such as **secret**, are shown in bold. Never HTML. */
@@ -26,8 +51,15 @@ function setText(node, key) {
   node.replaceChildren(...parts.map((part, index) => (index % 2 ? el("strong", {}, part) : part)));
 }
 
-for (const node of document.querySelectorAll("[data-text]")) setText(node, node.dataset.text);
-for (const node of document.querySelectorAll("[data-placeholder]")) node.placeholder = text(node.dataset.placeholder);
+/** Writes, in the language shown, the texts that do not depend on what the person does. */
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = text("app.title");
+  $("language").setAttribute("aria-label", text("language.label"));
+  for (const node of document.querySelectorAll("[data-text]")) setText(node, node.dataset.text);
+  for (const node of document.querySelectorAll("[data-placeholder]")) node.placeholder = text(node.dataset.placeholder);
+}
+applyLanguage();
 
 /** Text shown for each error code of the engine. Any other failure is unexpected. */
 const UNLOCK_ERRORS = {
@@ -87,6 +119,10 @@ function startWorker(code, wasm) {
 const engine = loadEngine();
 engine.catch(() => {}); // Reported when the person sends a form.
 
+/** The engine sorts the lists, in the order of the language shown. */
+const tellLanguage = () => engine.then((call) => call("setLanguage", language)).catch(() => {});
+tellLanguage();
+
 // ---------- limits ----------
 
 /** Share of a limit from which the count of a field is shown. */
@@ -125,8 +161,7 @@ function showCount(input) {
   note.hidden = count < max * COUNT_SHOWN_FROM;
   note.classList.toggle("error", over);
   note.classList.toggle("muted", !over);
-  const values = { count: count.toLocaleString("en-US"), max: max.toLocaleString("en-US") };
-  note.textContent = text(over ? "limit.over" : "limit.count", values);
+  note.textContent = text(over ? "limit.over" : "limit.count", { count, max });
   input.setAttribute("aria-invalid", String(over));
   return over;
 }
@@ -170,10 +205,10 @@ function setStatus(id, message, isError = false) {
 }
 
 /** Removes the message that asks for required fields as soon as they all hold something. */
-function clearOnceNamed(status, message, ...fields) {
+function clearOnceNamed(status, key, ...fields) {
   for (const field of fields) {
     field.addEventListener("input", () => {
-      if (status.textContent === message && fields.every(({ value }) => value.trim())) status.textContent = "";
+      if (status.textContent === text(key) && fields.every(({ value }) => value.trim())) status.textContent = "";
     });
   }
 }
@@ -337,7 +372,8 @@ function isNewerProgram(a, b) {
 function showUpdateRefusal(...paragraphs) {
   update = undefined;
   lock();
-  for (const id of ["lock-screen", "setup-screen", "about"]) $(id).hidden = true;
+  for (const id of ["lock-screen", "setup-screen"]) $(id).hidden = true;
+  hideAbout();
   $("update-message").replaceChildren(...paragraphs.map((paragraph) => el("p", {}, paragraph)));
   $("update-screen").hidden = false;
   $("update-message").focus();
@@ -431,7 +467,7 @@ function showStep(id) {
   $("name-notice").hidden = true;
   $("update-offer").hidden = id !== "name-step";
   if (id === "name-step") showAbout();
-  else $("about").hidden = true;
+  else hideAbout();
   $("setup-title").textContent = text(STEP_TITLES[id] ?? FLOWS[flow].title);
   if (STEP_TITLES[id]) $("setup-title").focus();
   // On a phone, only a returning guest gets the keyboard at once: the others have a text to read first.
@@ -619,7 +655,7 @@ async function unlock(event) {
     return;
   }
   $("lock-screen").hidden = true;
-  $("about").hidden = true;
+  hideAbout();
   // An update is not saved yet, even before the first edit.
   session = { view, search: "", chosen: undefined, peopleOpen: false, changed: Boolean(update), edited: false, update: update?.fileName, sent: fingerprints(view), saveStatus: el("div", { className: "save-status", tabIndex: -1 }) };
   session.saveStatus.setAttribute("role", "status");
@@ -1058,7 +1094,7 @@ function updatedParts(newFile, oldFile, people, clockBehind) {
   if (people.length) {
     const names = el("ul", { className: people.length >= DROPDOWN_FROM ? "options" : "" },
       ...people.map((person) => el("li", {}, listName(person))));
-    const summary = () => text("people.several", {
+    const summary = () => text("people.count", {
       count: people.length, names: people.slice(0, NAMES_SHOWN).map((person) => person.name).join(", ") + ", ...",
     });
     parts.push(el("p", { className: "warning" }, text("update.send")),
@@ -1145,7 +1181,7 @@ function foldedPeople(people) {
   const names = people.map(({ name }) => name);
   const summary = names.slice(0, NAMES_SHOWN).join(", ") + (names.length > NAMES_SHOWN ? ", ..." : "");
   const dropdown = el("details", { className: "picker", open: session.peopleOpen },
-    el("summary", {}, text("people.several", { count: people.length, names: summary })));
+    el("summary", {}, text("people.count", { count: people.length, names: summary })));
   dropdown.addEventListener("toggle", () => { session.peopleOpen = dropdown.open; });
   const below = el("div", {});
   let actions;
@@ -1220,7 +1256,7 @@ function askEdit(person, show) {
   };
   session.editing = changed;
   cancel.addEventListener("click", close);
-  clearOnceNamed(status, text("person.missing_name"), first, last);
+  clearOnceNamed(status, "person.missing_name", first, last);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!changed()) return close();
@@ -1321,9 +1357,7 @@ function peopleChoice(legend, people, ids, onChange = () => {}) {
   const summarize = () => {
     const chosen = people.filter(({ id }) => ticked.has(id)).map(({ name }) => name);
     const names = chosen.slice(0, NAMES_SHOWN).join(", ") + (chosen.length > NAMES_SHOWN ? ", ..." : "");
-    if (chosen.length === 0) summary.textContent = text("people.nobody");
-    else if (chosen.length === 1) summary.textContent = text("people.one", { names });
-    else summary.textContent = text("people.several", { count: chosen.length, names });
+    summary.textContent = chosen.length ? text("people.count", { count: chosen.length, names }) : text("people.nobody");
   };
   const checkbox = (person) => {
     const box = el("input", { type: "checkbox", value: person.id, checked: ticked.has(person.id) });
@@ -1676,19 +1710,6 @@ const IMPORT_FIELDS = [
 /** The file being imported: its name, first two lines and the columns chosen. Undefined outside an import. */
 let csv;
 
-/** The texts that count something: the one for 1, then the one for the other numbers. */
-const COUNTED = {
-  lines: ["import.lines_one", "import.lines"],
-  toAdd: ["import.to_add_one", "import.to_add"],
-  leftOut: ["import.left_out_one", "import.left_out"],
-  who: ["import.who_one", "import.who"],
-  add: ["import.add_one", "import.add"],
-  added: ["import.added_one", "import.added"],
-  doneLeftOut: ["import.done_left_out_one", "import.done_left_out"],
-};
-
-const count = (kind, number) => text(COUNTED[kind][number === 1 ? 0 : 1], { count: number.toLocaleString("en-US") });
-
 /** The text of each reason why a line cannot be imported. */
 const LEFT_OUT = { too_many_values: "import.too_many_values", too_long: "import.too_long", no_title: "import.no_title" };
 
@@ -1715,7 +1736,7 @@ async function readCsv({ target }) {
   } catch ({ message, line }) {
     if (!session) return;
     const key = Object.hasOwn(IMPORT_ERRORS, message) ? IMPORT_ERRORS[message] : "vault.unexpected";
-    showSaveStatus(true, text(key, { line }), ...(key === "import.not_utf8" ? [guideLink()] : []));
+    showSaveStatus(true, text(key, { line: String(line) }), ...(key === "import.not_utf8" ? [guideLink()] : []));
     return;
   }
   if (!session) return;
@@ -1816,7 +1837,8 @@ function showColumns() {
 /** The text of a line that cannot be imported. */
 function leftOutText({ line, reason, field, found, max }) {
   const label = field && text(IMPORT_FIELDS.find(([name]) => name === field)[1]);
-  const values = { line, field: label, found: found.toLocaleString("en-US"), max: max.toLocaleString("en-US") };
+  // A line number is a name, not a quantity: no thousands separator.
+  const values = { line: String(line), field: label, found, max };
   return text(LEFT_OUT[reason], values);
 }
 
@@ -1850,8 +1872,8 @@ async function showPreview() {
   const list = (items) => el("ul", {}, ...items.map((item) => el("li", {}, item)));
   const parts = [
     el("h2", {}, text("import.preview_title")),
-    el("p", {}, count("lines", plan.linesRead), el("br", {}), count("toAdd", added.length), el("br", {}),
-      text(beneficiaries.length && already ? "import.already_seen" : "import.already", { count: already.toLocaleString("en-US") })),
+    el("p", {}, text("import.lines", { count: plan.linesRead }), el("br", {}), text("import.to_add", { count: added.length }), el("br", {}),
+      text(beneficiaries.length && already ? "import.already_seen" : "import.already", { count: already })),
   ];
   const twins = added.filter(({ hasTwin }) => hasTwin);
   if (twins.length) parts.push(el("p", { className: "warning" }, text("import.twins")), list(twins.map(({ title }) => title)));
@@ -1861,7 +1883,7 @@ async function showPreview() {
     parts.push(el("p", {}, text("import.columns_left_out", { names: names.join(", ") })));
   }
   if (leftOut.length) {
-    parts.push(el("p", { className: "warning" }, count("leftOut", leftOut.length)), list(leftOut.map(leftOutText)));
+    parts.push(el("p", { className: "warning" }, text("import.left_out", { count: leftOut.length })), list(leftOut.map(leftOutText)));
   }
 
   if (added.length) {
@@ -1879,7 +1901,7 @@ async function showPreview() {
   const over = added.length > plan.freePlaces;
   if (over) {
     parts.push(el("p", { className: "error" },
-      text("import.over_limit", { count: added.length.toLocaleString("en-US"), free: plan.freePlaces })));
+      text("import.over_limit", { count: added.length, free: plan.freePlaces })));
   }
 
   // Ticks only matter when there is an entry to give.
@@ -1890,13 +1912,13 @@ async function showPreview() {
       csv.visibleTo = choice.ticked();
       nobody.hidden = csv.visibleTo.length > 0 || added.length === 0;
     };
-    const legend = added.length ? count("who", added.length) : text("import.who_none_new");
+    const legend = added.length ? text("import.who", { count: added.length }) : text("import.who_none_new");
     choice = peopleChoice(legend, beneficiaries, csv.visibleTo, () => choice && note());
     note();
     parts.push(choice, el("p", { className: "muted" }, text("import.who_later")), nobody);
   } else csv.visibleTo = [];
 
-  const add = button(added.length ? count("add", added.length) : text("import.finish"), () => addImported(plan), "");
+  const add = button(added.length ? text("import.add", { count: added.length }) : text("import.finish"), () => addImported(plan), "");
   add.disabled = over;
   const status = el("p", { id: "import-status", className: "status" });
   status.setAttribute("role", "status");
@@ -1917,10 +1939,10 @@ async function addImported({ linesRead, added, already, leftOut }) {
   }
   clearImport();
   const done = text("import.done", {
-    lines: count("lines", linesRead), added: count("added", added.length), already: already.toLocaleString("en-US"),
+    lines: text("import.lines", { count: linesRead }), added: text("import.added", { count: added.length }), already,
   });
   const parts = [el("p", {}, done)];
-  if (leftOut.length) parts.push(el("p", {}, count("doneLeftOut", leftOut.length)));
+  if (leftOut.length) parts.push(el("p", {}, text("import.done_left_out", { count: leftOut.length })));
   const twins = added.filter(({ hasTwin }) => hasTwin);
   if (twins.length) {
     parts.push(el("p", { className: "warning" }, text("import.twins")), el("ul", {}, ...twins.map(({ title }) => el("li", {}, title))));
@@ -2045,7 +2067,7 @@ function clearEntryForm() {
 /** Opens the form of a new entry, unless the vault is full. */
 function addEntry() {
   if (limits && session.view.entries.length >= limits.entries) {
-    showSaveStatus(true, text("entry.too_many", { max: limits.entries.toLocaleString("en-US") }));
+    showSaveStatus(true, text("entry.too_many", { max: limits.entries }));
     return;
   }
   editEntry();
@@ -2129,6 +2151,25 @@ function showAbout() {
   $("file-version").textContent = versionText(); // Empty without a vault.
   $("program-version").textContent = text("footer.program", { version });
   $("about").hidden = false;
+  $("language-bar").hidden = Object.keys(LANGUAGES).length < 2;
+}
+
+/** Leaves the first screens, where alone the language can be changed. */
+function hideAbout() {
+  for (const id of ["about", "language-bar"]) $(id).hidden = true;
+}
+
+/** Writes the first screen again in the language chosen. */
+function changeLanguage({ target }) {
+  language = target.value;
+  tellLanguage();
+  applyLanguage();
+  if (!$("lock-screen").hidden) showLockScreen();
+  else {
+    setFlow("create");
+    showStep("name-step");
+  }
+  target.focus();
 }
 
 /** The version is readable without a passphrase. A damaged vault may have none. */
@@ -2143,12 +2184,15 @@ function versionText() {
 
 // ---------- start ----------
 
+$("language").append(...Object.keys(LANGUAGES).map((code) => el("option", { value: code }, LANGUAGES[code]["language.name"])));
+$("language").value = language;
+$("language").addEventListener("change", changeLanguage);
 for (const id of ["passphrase", "copy", "hidden-passphrase"]) {
   $(`show-${id}`).addEventListener("change", (event) => setPassphraseVisible(id, event.target.checked));
 }
 $("name-step").addEventListener("submit", submitName);
-clearOnceNamed($("name-status"), text("create.missing_name"), $("first-name"), $("last-name"));
-clearOnceNamed($("details-status"), text("person.missing_name"), $("person-first-name"), $("person-last-name"));
+clearOnceNamed($("name-status"), "create.missing_name", $("first-name"), $("last-name"));
+clearOnceNamed($("details-status"), "person.missing_name", $("person-first-name"), $("person-last-name"));
 $("invite-start").addEventListener("click", startInvitation);
 $("prove-start").addEventListener("click", startProof);
 $("show-code").addEventListener("click", () => showStep("code-step"));
@@ -2174,7 +2218,7 @@ $("update-file").addEventListener("change", chooseOldFile);
 $("csv-file").addEventListener("change", readCsv);
 $("entry-form").addEventListener("submit", submitEntry);
 $("entry-url").addEventListener("change", checkAddress);
-clearOnceNamed($("entry-status"), text("entry.missing_title"), $("entry-title"));
+clearOnceNamed($("entry-status"), "entry.missing_title", $("entry-title"));
 $("entry-cancel").addEventListener("click", () => closeEntryForm());
 $("hidden-form").addEventListener("submit", showHiddenVault);
 for (const type of ACTIVITY) window.addEventListener(type, noteActivity, { capture: true, passive: true });
