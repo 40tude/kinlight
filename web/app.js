@@ -428,6 +428,7 @@ function showStep(id) {
   setStatus("check-status", "");
   setStatus("copy-status", "");
   $("setup-screen").hidden = false;
+  $("name-notice").hidden = true;
   $("update-offer").hidden = id !== "name-step";
   if (id === "name-step") showAbout();
   else $("about").hidden = true;
@@ -575,6 +576,9 @@ function clearSetup() {
 // ---------- lock screen ----------
 
 function showLockScreen() {
+  unveil();
+  $("idle-notice").hidden = true;
+  $("idle-notice").textContent = text("lock.idle");
   for (const id of ["setup-screen", "vault-screen", "entry-screen", "person-screen", "update-screen"]) $(id).hidden = true;
   clearImport();
   // To update a file, one only opens it: its guests do not use this page.
@@ -639,6 +643,106 @@ async function lock() {
   } catch {
     // The engine stopped: its memory is already gone.
   }
+}
+
+// ---------- automatic lock (E-07) ----------
+
+/** Idle time after which an open vault locks by itself. Change it here if testers ask. */
+const IDLE_LOCK_MINUTES = 5;
+/** How often the page looks at the clock. */
+const IDLE_CHECK_MS = 5000;
+/** What counts as something done. Not the mouse alone, which a desk can move. */
+const ACTIVITY = ["pointerdown", "keydown", "input", "wheel", "touchstart", "touchmove", "scroll"];
+
+let lastActivity = Date.now();
+/** Where the owner was when the vault got hidden. Undefined while it is not hidden. */
+let veiled;
+
+/** Compares clock times rather than counting: a computer that slept is late as soon as it wakes up. */
+function checkIdle() {
+  if (Date.now() - lastActivity < IDLE_LOCK_MINUTES * 60_000) return;
+  lastActivity = Date.now();
+  leaveIdleScreen();
+}
+
+/** The first move after a long time must not count before the time is checked. */
+function noteActivity() {
+  checkIdle();
+  lastActivity = Date.now();
+}
+
+/** Takes away from the screen what nobody should read on an unattended device. */
+function leaveIdleScreen() {
+  if (session) {
+    if (veiled) return resetPassphrase("hidden-passphrase");
+    if (hasUnsavedWork()) return hideVault();
+    lock();
+    $("idle-notice").hidden = false;
+  } else if (drawnPassphrase) {
+    removeDrawnWords();
+  } else if (!$("check-step").hidden && !$("setup-screen").hidden) {
+    showLockScreen(); // A returning guest typed their words and did not send them.
+  } else {
+    resetPassphrase("passphrase");
+  }
+}
+
+/** No vault and no code exist yet for these words: forgetting them loses nothing. */
+function removeDrawnWords() {
+  drawnPassphrase = "";
+  if (flow === "create") {
+    showStep("name-step");
+    $("name-notice").hidden = false;
+    return;
+  }
+  showLockScreen();
+  $("idle-notice").textContent = text("lock.words_removed");
+  $("idle-notice").hidden = false;
+}
+
+/** Hides the vault and keeps everything, because something is not saved. */
+function hideVault() {
+  veiled = { focused: document.activeElement, scroll: window.scrollY };
+  document.body.classList.add("veiled");
+  $("hidden-screen").hidden = false;
+  resetPassphrase("hidden-passphrase");
+  setStatus("hidden-status", "");
+  $("hidden-leave").replaceChildren(button(text("vault.lock_anyway"), (asked) => askBefore(asked, {
+    question: text("vault.lock_unsaved"), confirm: text("vault.lock_anyway"), keep: text("hidden.keep"), action: lock,
+  })));
+  $("hidden-title").focus();
+}
+
+function unveil() {
+  veiled = undefined;
+  document.body.classList.remove("veiled");
+  $("hidden-screen").hidden = true;
+  resetPassphrase("hidden-passphrase");
+}
+
+async function showHiddenVault(event) {
+  event.preventDefault();
+  setStatus("hidden-status", text("unlock.wait"));
+  const argument = { json: vaultJson, passphrase: $("hidden-passphrase").value };
+  let owner = false;
+  let failure = "wrong_passphrase";
+  try {
+    owner = await askEngine($("hidden-form"), "isOwnerPassphrase", argument);
+  } catch ({ message }) {
+    failure = message;
+  }
+  if (!veiled) return; // Locked in the meantime.
+  if (!owner) {
+    // No "Prove my identity" button here: the first advice only.
+    const key = failure === "wrong_passphrase" ? "unlock.wrong_passphrase_update" : "unlock.unexpected";
+    setStatus("hidden-status", text(key), true);
+    $("hidden-passphrase").select();
+    return;
+  }
+  const { focused, scroll } = veiled;
+  unveil();
+  focused.focus();
+  window.scrollTo(0, scroll);
 }
 
 // ---------- vault screen ----------
@@ -2039,7 +2143,7 @@ function versionText() {
 
 // ---------- start ----------
 
-for (const id of ["passphrase", "copy"]) {
+for (const id of ["passphrase", "copy", "hidden-passphrase"]) {
   $(`show-${id}`).addEventListener("change", (event) => setPassphraseVisible(id, event.target.checked));
 }
 $("name-step").addEventListener("submit", submitName);
@@ -2072,6 +2176,10 @@ $("entry-form").addEventListener("submit", submitEntry);
 $("entry-url").addEventListener("change", checkAddress);
 clearOnceNamed($("entry-status"), text("entry.missing_title"), $("entry-title"));
 $("entry-cancel").addEventListener("click", () => closeEntryForm());
+$("hidden-form").addEventListener("submit", showHiddenVault);
+for (const type of ACTIVITY) window.addEventListener(type, noteActivity, { capture: true, passive: true });
+document.addEventListener("visibilitychange", checkIdle);
+setInterval(checkIdle, IDLE_CHECK_MS);
 // The browser shows its own message before it closes or reloads the page.
 window.addEventListener("beforeunload", (event) => {
   if (hasUnsavedWork()) event.preventDefault();

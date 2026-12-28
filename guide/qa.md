@@ -145,6 +145,20 @@ If no copy exists, the content is lost. Nobody can rebuild it, not even Kinlight
 ## A problem
 
 <details markdown="1">
+<summary>My vault locked or got hidden by itself. Why?</summary>
+
+After **5 minutes** without a click, a key or a touch in Kinlight, it protects what is on the screen.
+
+- **Nothing to save:** the vault locks. Type your 6 words to open it again.
+- **Changes not saved** (owner): the vault is only hidden. Type your 6 words: you find everything as you left it. They
+  are not saved yet, so press **Save**.
+- **While you were writing down new words:** they are removed. Throw away that paper, new words will be drawn.
+
+Working in another tab or window counts as doing nothing in Kinlight.
+
+</details>
+
+<details markdown="1">
 <summary>Something does not work. Whom can I tell?</summary>
 
 Write to kinlight.help@gmail.com, or [open an issue on GitHub](https://github.com/40tude/kinlight/issues). An issue is public and needs a GitHub account.

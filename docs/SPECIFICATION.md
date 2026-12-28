@@ -463,7 +463,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 - **E-04 (M)** Readable on phone, tablet and computer; big buttons, high contrast.
 - **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `archive/decisions.md`).
 - **E-06 (S)** Personal welcome message from the owner. Not a feature (decided on 2026-12-27): the guided questions of the web site propose an entry per beneficiary, visible to this person only.
-- **E-07 (M)** The vault locks by itself after an idle time, without losing unsaved changes (decided on 2026-12-27). ??? Delay.
+- **E-07 (M)** The vault locks by itself after 5 minutes with no click, key, touch or scroll, without losing unsaved changes (decided on 2026-12-27). With nothing to lose, it locks as with "Lock" and the lock screen says why. With changes not saved, it is hidden and the passphrase of the owner shows it again as it was. The 6 words drawn at a creation or an invitation are removed, and new ones drawn later; a passphrase typed and not sent is emptied. No warning before, no setting.
 - ??? User tests: have a real relative open the prototype without help, and time it.
 
 **Constraints**

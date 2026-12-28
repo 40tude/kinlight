@@ -59,6 +59,17 @@ function startEngine(wasm) {
       } finally { vault.free(); }
     },
 
+    /** Tells whether this passphrase is the one of the owner. Changes nothing in what is opened. */
+    isOwnerPassphrase({ json, passphrase }) {
+      const vault = new wasm_bindgen.Vault(json);
+      try {
+        const view = vault.unlock(passphrase);
+        try {
+          return view.isOwner;
+        } finally { view.free(); }
+      } finally { vault.free(); }
+    },
+
     /** Wipes the opened vault from the memory of the engine. Changes not saved are lost. */
     lock,
 

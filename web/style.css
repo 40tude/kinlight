@@ -4,6 +4,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* An idle vault with changes not saved: nothing but the screen that asks for the passphrase (E-07). */
+.veiled main > section:not(#hidden-screen) { display: none !important; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

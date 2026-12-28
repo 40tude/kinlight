@@ -75,6 +75,7 @@ Read them in this order.
 | `tests/html_is_text.spec.js` | The fourth one: HTML pasted in every field, names included, stays text, also in the saved file |
 | `tests/limits.spec.js` | The fifth one: a name and notes above their limit are refused, and nothing is cut |
 | `tests/import.spec.js` | The sixth one: Mary imports a CSV file, looks at the preview, saves, and Bob sees what she gave him. Then the refusals |
+| `tests/idle.spec.js` | The seventh one: the clock of the page is moved forward. An idle vault locks, or is hidden when something is not saved, and the 6 words are removed |
 | `tests/kinlight.js` | What scenarios share: texts and buttons of the page, people of the sample vault, typing and writing down a passphrase, opening and saving a file |
 | `playwright.config.js` | The four configurations: Chromium on a computer and as a phone, Firefox, WebKit |
 | `guide/shots.spec.js` | Not a test: it takes the screenshots of the user guide, with `npm run shots` |

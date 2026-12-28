@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-27 : Automatic lock (E-07) decided and coded, to try by hand before it is done.
 * 2026-12-27 : CSV import validated, its tests by hand are closed.
 * 2026-12-27 : "Good practices" page of the guide written, its two lines moved to "Done so far (betas)".
 * 2026-12-27 : Three answers of the guide written (JSON file, in 20 years, after my death) and the roadmap page published, moved to "Done so far (betas)".
@@ -136,7 +137,7 @@ No feature left: see "Done so far (alphas)".
 
 Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`.
 
-* The vault locks by itself after an idle time, without losing unsaved changes (E-07)
+* The vault locks by itself after an idle time, without losing unsaved changes (E-07): coded and tried on a computer, to try on a phone
 
 ### Tests
 

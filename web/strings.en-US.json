@@ -1,6 +1,12 @@
 {
   "app.title": "Kinlight vault",
   "app.no_script": "This file cannot run here. Open it in a web browser on a computer (PC or Mac) or on an Android phone. Apple does not let an iPhone or iPad run it.",
+  "lock.idle": "Your vault was locked because nothing was done for a while.",
+  "lock.words_removed": "The 6 words were removed because nothing was done for a while. New words will be drawn: throw away the paper with the old ones.",
+  "hidden.title": "Your vault is hidden",
+  "hidden.intro": "Nothing was done for a while. Your changes are not saved yet.",
+  "hidden.show": "Show my vault",
+  "hidden.keep": "Cancel",
   "unlock.title": "Open the vault",
   "unlock.hint": "No passphrase yet? Press \"Send my invitation code\"",
   "unlock.or": "or",

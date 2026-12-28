@@ -12,7 +12,6 @@ change.
 ## With the first release
 
 - The screens in French.
-- A vault that locks by itself when nobody uses it.
 - A first online assistant, "If something happens to me": what to write down first for your loved ones.
 
 ## Then, one after the other

@@ -27,6 +27,7 @@
       <h1 data-text="app.title"></h1>
       <form id="unlock-form" autocomplete="off">
         <h2 id="unlock-title" data-text="unlock.title"></h2>
+        <p id="idle-notice" class="warning" role="status" hidden></p>
         <label for="passphrase" data-text="unlock.passphrase"></label>
         <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="passphrase-hint unlock-status" data-placeholder="unlock.hint">
         <p id="passphrase-hint" class="muted"></p>
@@ -54,6 +55,7 @@
 
     <form id="name-step" autocomplete="off" hidden>
       <p data-text="create.intro"></p>
+      <p id="name-notice" class="warning" role="status" data-text="lock.words_removed" hidden></p>
       <label for="first-name" data-text="create.first_name"></label>
       <input id="first-name" data-limit="firstName" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="name-status">
       <label for="last-name" data-text="create.last_name"></label>
@@ -139,6 +141,20 @@
   </section>
 
   <section id="vault-screen" hidden></section>
+
+  <!-- Over an idle vault with changes not saved (E-07): the other screens are kept, out of sight. -->
+  <section id="hidden-screen" class="card" hidden>
+    <h1 id="hidden-title" tabindex="-1" data-text="hidden.title"></h1>
+    <p data-text="hidden.intro"></p>
+    <form id="hidden-form" autocomplete="off">
+      <label for="hidden-passphrase" data-text="unlock.passphrase"></label>
+      <input id="hidden-passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="hidden-status">
+      <label class="check"><input id="show-hidden-passphrase" type="checkbox"> <span data-text="unlock.show"></span></label>
+      <button type="submit" data-text="hidden.show"></button>
+      <p id="hidden-status" class="status" role="status"></p>
+    </form>
+    <div id="hidden-leave" class="leave"></div>
+  </section>
 
   <!-- Why the chosen file cannot be updated. -->
   <section id="update-screen" class="card" hidden>

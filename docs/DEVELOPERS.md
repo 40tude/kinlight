@@ -70,7 +70,7 @@ The engine and a command-line decoder are written and tested. The browser interf
 | `xtask` | Builds the single HTML file | Working |
 | `web` | Browser interface | Creates a vault, opens it, lets the owner edit and save the entries, invites people |
 | `test-vectors` | Sample vault with fake data, independent decoders in JavaScript and Rust, CSV files to try the import | Working |
-| `e2e` | Tests of the page in real browsers | Six scenarios, more to come |
+| `e2e` | Tests of the page in real browsers | Seven scenarios, more to come |
 | `prototypes` | Earlier mockups, frozen | Reference only |
 
 `docs/STATUS.md` says what is done and what comes next. It is always more recent than this table.
@@ -490,6 +490,18 @@ The engine keeps the opened `OwnerVault` in the worker, with the changes that ar
 
 In `app.js`, `session` describes the opened vault. `session.changed` says that something is not saved: it shows the banner, and `hasUnsavedWork` also looks at the open form, of an entry, of a new beneficiary or of an edited one (`session.editing`). Both are used to warn before **Lock** and before the page is closed or reloaded. A phone can close a page in the background without this warning.
 
+### How the vault locks by itself
+
+The rule is E-07 of the spec; the section "automatic lock" of `app.js` holds it, and `IDLE_LOCK_MINUTES` is the delay.
+To change it, also change the spec, `guide/qa.md` and the two durations of `e2e/tests/idle.spec.js`. The page compares the time of the clock with the time of the last click, key, touch or scroll. It does not
+count seconds: a browser slows or stops the timers of a tab in the background, and a computer that sleeps stops them.
+For the same reason, the first move after a long time checks the delay before it counts as activity.
+
+What happens depends on the screen (`leaveIdleScreen`). A vault with nothing to lose is locked. A vault with changes
+(`hasUnsavedWork`) is only hidden: the class `veiled` keeps every screen as it is, out of sight, and `isOwnerPassphrase`
+in the engine checks the passphrase without opening the vault again. The secrets stay in memory meanwhile, which is
+accepted: this protects from someone who passes by.
+
 ### How a CSV file is imported
 
 The page reads the bytes of the file and gives them to the engine (`readCsv`), which keeps the table in the worker. The
@@ -577,7 +589,7 @@ node test-vectors/v1/js/decode.mjs
 
 ### The page
 
-**Today** six scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, and Mary imports a CSV file. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
+**Today** seven scenarios are written: Bob opens the sample vault, the whole story from the blank page to the new file that Bob opens, Mary edits then removes Bob in a vault of 5 entries, HTML pasted in every field stays text, a text above its limit is refused without being cut, Mary imports a CSV file, and an idle page locks, hides or forgets what it shows. The later ones (issue #6) are not: after a change in `web`, still build the file with `xtask` and try it in a browser, with a vault and without one. The reasons and the rejected options are in [page_tests.md](archive/page_tests.md).
 
 New to these tests? Start with [e2e/README.md](../e2e/README.md).
 
