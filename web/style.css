@@ -43,7 +43,8 @@ h1:focus, h2:focus, p:focus, div:focus, form:focus { outline: none; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 #language-bar { margin: 0 0 .75rem; text-align: right; }
 #language-bar select { width: auto; }
-#about p { margin: 0; overflow-wrap: anywhere; }
+/* A translated sentence may need two lines: of close lengths, rather than one word left alone. */
+#about p { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .about-program { margin-top: .75rem; }
 /* Two columns where both fit. */
 @media (min-width: 42rem) {
