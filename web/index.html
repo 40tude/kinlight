@@ -22,15 +22,21 @@
        removes it. -->
   <p id="no-script" class="card">{{no_script}}</p>
 
-  <!-- On the first screens only, and when the file holds several languages. app.js fills the list. -->
-  <p id="language-bar" hidden><select id="language"></select></p>
+  <!-- On the first screens only. The name of the product is the same in every language. The list shows when the
+       file holds several languages: app.js fills it. The drawing is the one of the icon above. -->
+  <header id="first-header" hidden>
+    <p class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#183b56"/><path d="M24 35A16 16 0 1 1 40 35L48 59H16Z" fill="#f5c842"/></svg>
+      <span translate="no">Kinlight</span>
+    </p>
+    <p id="language-bar" hidden><select id="language"></select></p>
+  </header>
 
   <!-- Two separate blocks: opening the vault, then a guest who has not received theirs. -->
   <section id="lock-screen" hidden>
     <div class="card">
-      <h1 data-text="app.title"></h1>
       <form id="unlock-form" autocomplete="off">
-        <h2 id="unlock-title" data-text="unlock.title"></h2>
+        <h1 id="unlock-title" data-text="unlock.title"></h1>
         <p id="idle-notice" class="warning" role="status" hidden></p>
         <label for="passphrase" data-text="unlock.passphrase"></label>
         <input id="passphrase" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="passphrase-hint unlock-status" data-placeholder="unlock.hint">
@@ -43,7 +49,7 @@
     </div>
     <p id="or-line" class="or" data-text="unlock.or"></p>
     <div id="identity-card" class="card">
-      <h2 class="first" data-text="invite.identity_title"></h2>
+      <h2 id="identity-title" data-text="invite.identity_title"></h2>
       <h3 data-text="invite.step_code"></h3>
       <button id="invite-start" type="button" class="secondary" data-text="invite.send_code"></button>
       <p id="invite-status" class="status" role="status"></p>

@@ -2147,16 +2147,19 @@ function stepList(procedure) {
 function showAbout() {
   const { version } = $("about").dataset;
   $("test-version").textContent = version.includes("-") ? text("footer.test_version") : "";
-  $("vault-owner").textContent = vaultOwner ? text("footer.vault_of", { name: vaultOwner }) : "";
+  // The name in bold, wherever the sentence of the language puts it. It is added as text, never read as marks.
+  const [before, after] = text("footer.vault_of", { name: "{name}" }).split("{name}");
+  $("vault-owner").replaceChildren(...(vaultOwner ? [before, el("strong", {}, vaultOwner), after] : []));
   $("file-version").textContent = versionText(); // Empty without a vault.
   $("program-version").textContent = text("footer.program", { version });
   $("about").hidden = false;
+  $("first-header").hidden = false;
   $("language-bar").hidden = Object.keys(LANGUAGES).length < 2;
 }
 
 /** Leaves the first screens, where alone the language can be changed. */
 function hideAbout() {
-  for (const id of ["about", "language-bar"]) $(id).hidden = true;
+  for (const id of ["about", "first-header"]) $(id).hidden = true;
 }
 
 /** Writes the first screen again in the language chosen. */

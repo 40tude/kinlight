@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : Mac tests: tests 1, 14 and 15 done; test 2 failed (no icon in Safari).
 * 2026-12-28 : `beta.6`: French screens and `docs/LOCALIZATION.md` released, moved to "Done so far (betas)".
 * 2026-12-28 : Localization: the French screens line becomes three lines, the guide in French is added.
 * 2026-12-28 : First online assistant: its subject, and outside contributors.
@@ -118,6 +119,7 @@ Status: open
 
 | # | Test done | Source |
 |---|---|---|
+| 1 | Mac, Safari 16.5.2: open a vault, edit an entry, save, open the new file | C-03 |
 | 3 | Computer, Chrome: create a vault, add an entry, invite a beneficiary, save, open the new file as this beneficiary | C-03 |
 | 4 | Computer, Edge: the same steps as with Chrome | C-03 |
 | 5 | Android phone, Chrome: open a vault received by mail, then the same file from "Downloads" | C-03 |
@@ -128,6 +130,8 @@ Status: open
 | 10 | Spouse in the same room, no help: invitation on two devices. Note the time, the mistakes, and whether the 6 words are read aloud | I-08, I-09 |
 | 11 | A person by phone, no help: invitation code, "Prove my identity", 4 control words. Note where they are stuck | I-08, I-09 |
 | 12 | The same person, when the new file arrives: they open the new one, not the first one | I-08 |
+| 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | I-08 |
+| 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | I-08, F-42 |
 | 16 | An owner sends the empty vault first, adds the beneficiary, then adds entries, ticks "Visible to" and sends the last version. The beneficiary sees these entries | I-08, V-02 |
 | 17 | Phone, size limits: paste a too long text in "Notes" of an entry. The count asks to shorten it and nothing is saved | F-50 |
 | 18 | Computer, size limits: rename a beneficiary with a first name of more than 100 characters. The name is refused | F-50 |
@@ -165,11 +169,8 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | # | Feature | State | Source |
 |---|---|---|---|
-| 1 | Mac, Safari: open a vault, edit an entry, save, open the new file | in progress | C-03 |
-| 2 | Mac, Safari: the icon shows in the tab, for the vault file and for the user guide | in progress | C-03 |
+| 2 | Mac, Safari: the icon shows in the tab, for the vault file and for the user guide. Tried on 2026-12-28 with Safari 16.5.2: no icon | in progress | C-03 |
 | 13 | The beneficiary, one week later: they open the vault with their paper and find one password | in progress | I-08 |
-| 14 | An owner who starts alone, with the user guide only: create a vault, add 5 entries, save | in progress | I-08 |
-| 15 | The same owner: invite one beneficiary, save, send the file. Check that they send the new one | in progress | I-08, F-42 |
 
 ## 0.1.0: first release
 

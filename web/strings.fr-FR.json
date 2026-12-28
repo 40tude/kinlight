@@ -40,8 +40,8 @@
     "text": "Annuler"
   },
   "unlock.title": {
-    "en": "Open the vault",
-    "text": "Ouvrir le coffre"
+    "en": "Open my vault",
+    "text": "J'accède à mon coffre"
   },
   "unlock.hint": {
     "en": "No passphrase yet? Press \"Send my invitation code\"",
@@ -224,8 +224,8 @@
     "text": "Ils ne sont pas secrets et ils n'ouvrent rien. Ce n'est pas la phrase de passe, qui ne doit jamais être lue à voix haute."
   },
   "invite.identity_title": {
-    "en": "Confirm your identity with the owner",
-    "text": "Confirmer votre identité auprès du titulaire"
+    "en": "I confirm my identity with the owner",
+    "text": "Je confirme mon identité auprès du titulaire"
   },
   "invite.step_code": {
     "en": "Step 1. The first time",

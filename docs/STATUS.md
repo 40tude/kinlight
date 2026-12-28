@@ -90,7 +90,13 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the feedback of the tests on a Mac (beta tests 1 and 2). CSV import is finished
+Next: the feedback of the tests on a Mac and the first screen, one by one:
+
+- Safari 16.5.2 shows no icon in the tab (beta test 2), for the vault and for the guide.
+- Safari asks to allow the download and names the file with empty quotation marks.
+- The first screen is to be simplified: the author sent a drawing. The title of the invitation block stays for now.
+
+CSV import is finished
 (`docs/archive/decisions.md`, "CSV import is validated").
 The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are published.
 
@@ -98,10 +104,8 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    (`docs/archive/page_tests.md`).
 1. `web/` UI + `xtask` producing one self-contained HTML. To try on a phone: the update of a vault
    (tried on a PC only), above all finding the old file in the file picker.
-2. Beta tests left (`docs/open/ROADMAP.md`): 1 and 2 (Safari on a Mac), 13 (the beneficiary opens the vault one week
-   later), 14 (an owner alone with the user guide).
-3. Beta test 15, the owner after a save: do they read the message, and which file do they send? It must be the new
-   one. The page cannot delete the old file, a browser forbids it.
+2. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
+   week later).
 
 ## Decisions
 
@@ -224,6 +228,18 @@ first written here in a "Decided on" section, and moves there at the next tag.
 | 2026-12-16 | language | US English everywhere, all texts in one file |
 | 2026-12-16 | V1 core | HPKE, X25519, 6 words, Argon2id 64 MiB and 3 passes, damaged entries |
 
+## Decided on 2026-12-28, first screen
+
+Example: Bob opens the file and sees two titles one under the other, "Kinlight vault" and "Open the vault", which say
+almost the same thing.
+
+- The icon and "Kinlight" sit above the cards, beside the list of languages, on the lock screen and on the screen that
+  creates a vault. The name of the product is not translated.
+- One title per card, both of the same size: "Open my vault" and "I confirm my identity with the owner".
+- The name of the owner stays under the screen (spec F-49), in bold. The title of the tab does not change.
+
+Rejected: removing the name of the owner, or showing it only once the vault is open.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -241,6 +257,11 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-28: First screen: the name of the owner stays under it, as decided on 2026-12-22. The author sent a new
+  drawing: header with logo and "Kinlight", one title per card. Coded on branch `feat/first_screen`, page tests pass.
+  Tried by the author.
+- 2026-12-28: Tests on a Mac with Safari 16.5.2: opening, editing and saving work, and an owner alone with the guide
+  succeeded (beta tests 1, 14 and 15). No icon in the tab (test 2). Test 13 is waiting.
 - 2026-12-28: Release `v0.1.0-beta.6` published by the author. Footer in French on two balanced lines, accepted.
 - 2026-12-28: Tag `v0.1.0-beta.6`: screens in French, `docs/LOCALIZATION.md` with its prompt for an AI, guide
   screenshots retaken. Pull request #8 merged. Decisions moved to the archive.
