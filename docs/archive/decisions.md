@@ -12,6 +12,90 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-28, translation with an AI
+
+Example: somebody asks a coding assistant to translate into Italian. `docs/LOCALIZATION.md` gives a prompt to paste,
+which sends the AI to the document itself instead of repeating its rules. The author reads every text before the pull
+request and says that an AI translated; an AI never counts as a reviewer. Rejected: rules copied in the prompt (they
+would drift apart), a chat window without access to the files (texts get lost).
+
+## Decided on 2026-12-28, walkthroughs of a reviewer
+
+Example: a sentence about the control words reads well alone, and is misunderstood during an invitation. A reviewer
+follows six journeys of `docs/LOCALIZATION.md` besides reading the texts, and says which ones; all of them are followed
+before the merge. Rejected: reading the sentences only.
+
+## Decided on 2026-12-28, the message without scripts
+
+Example: Jeanne opens the file on an iPhone, where no script runs and nobody can choose a language. `app.no_script` is
+written in every language, one below the other. The list of safety texts of `docs/LOCALIZATION.md` is validated. Rejected:
+English only (that is where the person is stuck).
+
+## Decided on 2026-12-28, safety texts
+
+A text is a safety text when a wrong translation can make somebody reveal a secret, let an intruder in, or lose data. Example: "never read it aloud". `docs/LOCALIZATION.md` lists their keys and the reviewer reads them first. Rejected: a mark in the English file (changes its format, and is forgotten as easily); no list.
+
+## Decided on 2026-12-28, plurals
+
+Example: after an import, Polish needs 1 wiersz, 2 wiersze, 5 wierszy. The browser picks the form (`Intl.PluralRules`) and the file gives one sentence per form, `other` being required. Rejected: two keys, one and several (Polish cannot be written); no plural at all, such as "Lines read: 5" (stiff, and the English to rewrite).
+
+## Decided on 2026-12-28, one translation file per language
+
+Example: a Pole adds `web/strings.pl-PL.json` and nothing else. Each key holds `en` and `text`, the same field names in every language. Rejected: one file with every language (translators collide, removing one needs cutting); PO or XLIFF (a reader to write or add, for about 290 texts).
+
+## Decided on 2026-12-28, one branch per language
+
+`feat/localization_FR`, then `feat/localization_PL`..., so that several translations can go on side by side. To write in `docs/LOCALIZATION.md`.
+
+## Decided on 2026-12-28, plan of the localization and reviewers
+
+- Plan in `docs/open/localization.md`: code in a branch, then `docs/LOCALIZATION.md` (application and guide), then the French screens made by following it to the letter; the French guide at the end of the beta, in another branch.
+- **No language is accepted without a reviewer** who reads it, other than its author. Example: no Polish reader shows up, Polish waits. This replaces the fallback of "a language that the author does not read" (comparison by machine translation back into English), which can help but no longer lets a language in.
+- Review by pull request: any GitHub account reviews and approves; several may share the work; merged when every screen text is approved, and every guide page offered; a text changed afterwards is approved again.
+- A reviewer is proposed by the translator, or asked for in an issue "Review wanted: Polish" (`help wanted`).
+- A language that gets too many complaints can be removed by deleting its files, with no list of languages elsewhere. Vaults already sent keep it; a vault updated afterwards shows English.
+
+## Decided on 2026-12-28, a language that the author does not read
+
+Example: an Italian translation passes every check, and one sentence asks to send the 6 words to the owner. A new language is accepted after a second person who reads it, other than its author, has reviewed the pull request. If nobody is found, the author compares the safety texts (6 words, control words, lost passphrase) with the English ones, by machine translation back into English. `LOCALIZATION.md` lists these texts. The same rule applies to later corrections. Rejected: trusting green checks (they see missing texts, not dangerous ones); always requiring a second reader (a rare language could wait for months); accepting only languages that the author reads.
+
+## Decided on 2026-12-28, a translation that falls behind English
+
+Example: a sentence of the owner page changes in English and the French one is forgotten.
+
+- **Guide, one page at a time:** a translated page holds the fingerprint of the English page it was made from (`translated_from`). Any change in the English page flags it.
+- **Application, one text at a time:** a translation file keeps the English sentence beside the translated one. A change of this sentence flags it.
+- **French:** behind or missing, the CI fails.
+- **Other languages:** the CI lists it. On a screen, the new English text shows, because an old safety advice may have become wrong. A guide page that is behind shows a banner saying that the English one is more recent; a missing page leads to the English one.
+- **Not watched:** the screenshots (the script takes them again) and `docs/`, which stays in English.
+- **Limit:** the check shows that somebody went back to the translation, not that it is right.
+
+Rejected: version numbers raised by hand; comparing file dates; a checklist in `LOCALIZATION.md`.
+
+## Decided on 2026-12-28, the user guide in French
+
+Example: Jeanne reads no English, and the link under the French screens must not lead to an English page. The guide exists in English and French; it is translated at the end of the beta, when the English text is stable; the French screens link to it. For another language the guide is optional. The command-line tool stays in English. This replaces, for the guide, the decision of 2026-12-27 (French in `0.1.0`). Rejected: an English guide only; translating now (twice the work); requiring the guide from every contributor.
+
+## Decided on 2026-12-28, a text missing in a language
+
+Example: a contributor adds Polish, then leaves; a new feature adds 5 texts. English and French must be complete, or the build fails. In another language a missing text shows in English, and the CI lists the missing ones. Rejected: blocking until Polish is complete (an absent contributor stops a release); removing the incomplete language (a Pole who updates the vault loses it); machine translation of the gaps (nobody reads it).
+
+## Decided on 2026-12-28, one file holds every language
+
+Example: Mary is French, her son Tom lives in London; both get the same vault. The file holds every language, follows the language of the browser (English by default), and the first screen lets the person change it. The 6 words and the control words stay in English. Rejected: one file per language (Mary would send two files at each change); a language chosen by the owner and saved in the vault (Tom could not choose).
+
+## Decided on 2026-12-28, the first assistant and outside contributions
+
+The first online assistant, "If something happens to me" (owner dead, phone destroyed), sets the format and the way of writing the next ones, with outside contributors in mind. Example: an expert of a phone carrier explains how to get back the number of a phone lost at sea. To settle when the format is defined: who wrote it, who checked it, when, for which country, under which license.
+
+## Decided on 2026-12-28, the format is frozen now
+
+`kinlight-v1` does not change any more before `0.1.0`: its line moves to "Done so far (betas)". The promise made to users still starts at `0.1.0`, so `README.md`, `docs/FORMAT-v1.md` and `docs/DEVELOPERS.md` stay as they are. The witness vault is still to make.
+
+## Decided on 2026-12-28, titles of the roadmap
+
+Everything to do before `0.1.0`, the freeze of the format included, is listed under "Toward 0.1.0: beta" in `docs/open/ROADMAP.md`. "0.1.0: first release" holds no task, only what the tag means. Example: French screens are coded and tried in a beta, then `v0.1.0` is tagged. Rejected: a "Toward 0.1.0: release" section, which suggests a phase that the tags do not have; a release candidate (`0.1.0-rc.1`), one more step with no use for one author.
+
 ## Decided on 2026-12-27 (automatic lock, E-07)
 
 Example: the owner added three entries, is typing a fourth one, and leaves for 30 minutes without saving.

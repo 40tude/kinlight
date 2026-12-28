@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : `beta.6`: French screens and `docs/LOCALIZATION.md` released, moved to "Done so far (betas)".
 * 2026-12-28 : Localization: the French screens line becomes three lines, the guide in French is added.
 * 2026-12-28 : First online assistant: its subject, and outside contributors.
 * 2026-12-28 : The format is frozen, moved to "Done so far (betas)".
@@ -107,6 +108,8 @@ Status: open
 | A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/archive/csv_import.md` |
 | The vault locks by itself after 5 idle minutes, without losing unsaved changes (`beta.5`) | E-07 |
+| Screens in several languages, French first; passphrases and control words stay in English (`beta.6`) | F-44, `docs/open/localization.md` |
+| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation (`beta.6`) | F-44 |
 | Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
@@ -147,8 +150,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| Screens in several languages, French first (passphrases and control words stay in English) | in progress | F-44, `docs/open/localization.md` |
-| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation | in progress | F-44, `docs/open/localization.md` |
 | User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
