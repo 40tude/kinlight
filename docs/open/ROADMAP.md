@@ -154,7 +154,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
@@ -164,6 +163,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
+| User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 
 ### Tests
 
