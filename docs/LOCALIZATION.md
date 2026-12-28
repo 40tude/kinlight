@@ -54,16 +54,26 @@ At the root of the repository, replace `pl-PL` with your code and run:
 node -e "const fs=require('fs');const en=JSON.parse(fs.readFileSync('web/strings.en-US.json','utf8'));const empty=v=>typeof v==='string'?'':Object.fromEntries(Object.keys(v).map(f=>[f,'']));fs.writeFileSync('web/strings.pl-PL.json',JSON.stringify(Object.fromEntries(Object.entries(en).map(([k,v])=>[k,{en:v,text:empty(v)}])),null,2)+'\n',{flag:'wx'})"
 ```
 
-It never overwrites a file that exists. Each key now holds the English text in `en` and an empty `text`:
+The command prints nothing. It creates one new file, `web/strings.pl-PL.json`, next to the English one,
+`web/strings.en-US.json`. **This is the only file that you work on.** It never overwrites a file that exists.
+
+The new file lists every text of the screens, each one under its key, with the English sentence in `en` and an empty
+`text` for your translation:
 
 ```json
-"vault.save": {
-  "en": "Save",
-  "text": ""
+{
+  "language.name": {
+    "en": "English",
+    "text": ""
+  },
+  "vault.save": {
+    "en": "Save",
+    "text": ""
+  }
 }
 ```
 
-That is the whole change: no list of languages exists anywhere else.
+The real file holds a few hundred of them. That is the whole change: no list of languages exists anywhere else.
 
 ## Step 3: translate
 
