@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : Localization: the French screens line becomes three lines, the guide in French is added.
 * 2026-12-28 : First online assistant: its subject, and outside contributors.
 * 2026-12-28 : The format is frozen, moved to "Done so far (betas)".
 * 2026-12-28 : What is left before `0.1.0` moved under "Toward 0.1.0: beta"; "0.1.0: first release" only says what the tag means.
@@ -146,7 +147,9 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| Screens in French, as the sample case for other languages (passphrases and control words stay in English) | planned | F-44 |
+| Screens in several languages, French first (passphrases and control words stay in English) | planned | F-44, `docs/open/localization.md` |
+| `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation | planned | F-44, `docs/open/localization.md` |
+| User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |

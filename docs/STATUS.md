@@ -217,6 +217,43 @@ Everything to do before `0.1.0`, the freeze of the format included, is listed un
 
 The first online assistant, "If something happens to me" (owner dead, phone destroyed), sets the format and the way of writing the next ones, with outside contributors in mind. Example: an expert of a phone carrier explains how to get back the number of a phone lost at sea. To settle when the format is defined: who wrote it, who checked it, when, for which country, under which license.
 
+## Decided on 2026-12-28, one file holds every language
+
+Example: Mary is French, her son Tom lives in London; both get the same vault. The file holds every language, follows the language of the browser (English by default), and the first screen lets the person change it. The 6 words and the control words stay in English. Rejected: one file per language (Mary would send two files at each change); a language chosen by the owner and saved in the vault (Tom could not choose).
+
+## Decided on 2026-12-28, a text missing in a language
+
+Example: a contributor adds Polish, then leaves; a new feature adds 5 texts. English and French must be complete, or the build fails. In another language a missing text shows in English, and the CI lists the missing ones. Rejected: blocking until Polish is complete (an absent contributor stops a release); removing the incomplete language (a Pole who updates the vault loses it); machine translation of the gaps (nobody reads it).
+
+## Decided on 2026-12-28, the user guide in French
+
+Example: Jeanne reads no English, and the link under the French screens must not lead to an English page. The guide exists in English and French; it is translated at the end of the beta, when the English text is stable; the French screens link to it. For another language the guide is optional. The command-line tool stays in English. This replaces, for the guide, the decision of 2026-12-27 (French in `0.1.0`). Rejected: an English guide only; translating now (twice the work); requiring the guide from every contributor.
+
+## Decided on 2026-12-28, a translation that falls behind English
+
+Example: a sentence of the owner page changes in English and the French one is forgotten.
+
+- **Guide, one page at a time:** a translated page holds the fingerprint of the English page it was made from (`translated_from`). Any change in the English page flags it.
+- **Application, one text at a time:** a translation file keeps the English sentence beside the translated one. A change of this sentence flags it.
+- **French:** behind or missing, the CI fails.
+- **Other languages:** the CI lists it. On a screen, the new English text shows, because an old safety advice may have become wrong. A guide page that is behind shows a banner saying that the English one is more recent; a missing page leads to the English one.
+- **Not watched:** the screenshots (the script takes them again) and `docs/`, which stays in English.
+- **Limit:** the check shows that somebody went back to the translation, not that it is right.
+
+Rejected: version numbers raised by hand; comparing file dates; a checklist in `LOCALIZATION.md`.
+
+## Decided on 2026-12-28, a language that the author does not read
+
+Example: an Italian translation passes every check, and one sentence asks to send the 6 words to the owner. A new language is accepted after a second person who reads it, other than its author, has reviewed the pull request. If nobody is found, the author compares the safety texts (6 words, control words, lost passphrase) with the English ones, by machine translation back into English. `LOCALIZATION.md` lists these texts. The same rule applies to later corrections. Rejected: trusting green checks (they see missing texts, not dangerous ones); always requiring a second reader (a rare language could wait for months); accepting only languages that the author reads.
+
+## Decided on 2026-12-28, plan of the localization and reviewers
+
+- Plan in `docs/open/localization.md`: code in a branch, then `docs/LOCALIZATION.md` (application and guide), then the French screens made by following it to the letter; the French guide at the end of the beta, in another branch.
+- **No language is accepted without a reviewer** who reads it, other than its author. Example: no Polish reader shows up, Polish waits. This replaces the fallback of "a language that the author does not read" (comparison by machine translation back into English), which can help but no longer lets a language in.
+- Review by pull request: any GitHub account reviews and approves; several may share the work; merged when every screen text is approved, and every guide page offered; a text changed afterwards is approved again.
+- A reviewer is proposed by the translator, or asked for in an issue "Review wanted: Polish" (`help wanted`).
+- A language that gets too many complaints can be removed by deleting its files, with no list of languages elsewhere. Vaults already sent keep it; a vault updated afterwards shows English.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -234,6 +271,8 @@ The first online assistant, "If something happens to me" (owner dead, phone dest
 
 ## Log
 
+- 2026-12-28: Localization plan written (`docs/open/localization.md`), roadmap, spec and roadmap page of the guide follow.
+- 2026-12-28: Localization discussed, first decision: one file holds every language. No code.
 - 2026-12-28: First online assistant: outside contributions are expected, noted.
 - 2026-12-28: Format `kinlight-v1` frozen ahead of `0.1.0`.
 - 2026-12-28: Roadmap: the tasks of "0.1.0: first release" moved under "Toward 0.1.0: beta".
