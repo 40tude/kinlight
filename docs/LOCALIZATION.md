@@ -413,7 +413,7 @@ choose the words that only the web site uses. Here is what was decided for Frenc
 | passphrase / password | phrase de passe / mot de passe | From the screens. Never the same word for both |
 | invitation code / control words | code d'invitation / mots de contrôle | From the screens |
 | email | courriel | A screen already said it; "e-mail" was the other choice |
-| digital legacy vault | coffre numérique à transmettre | Not word for word: what it is for |
+| digital legacy vault | coffre d'héritage numérique | "vault" stays « coffre », as on the screens |
 | For the people you love | Pour ceux que vous aimez | The title of the home page: agree on it with your reviewer |
 | your loved ones | vos proches | |
 | Good practices / Questions and answers | Bonnes pratiques / Questions et réponses | |

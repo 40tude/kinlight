@@ -1,5 +1,5 @@
 ---
-last_modified_date: 2026-12-29 11:52:36
+last_modified_date: 2026-12-29 15:09:25
 translated_from: 2026-12-29 10:48:13
 ---
 
@@ -9,7 +9,7 @@ translated_from: 2026-12-29 10:48:13
 
 <img class="hero" src="../assets/art/family.svg" alt="Une famille autour d'une table, devant un ordinateur">
 
-Kinlight est un **coffre numérique à transmettre** : un seul fichier chiffré qui garde à l'abri les mots de passe, les
+Kinlight est un **coffre d'héritage numérique** : un seul fichier chiffré qui garde à l'abri les mots de passe, les
 procédures et les notes dont vos proches auront besoin un jour.
 
 Pas d'application, pas de serveur, pas d'abonnement. Seulement un fichier qui s'ouvre sans connexion, pendant des

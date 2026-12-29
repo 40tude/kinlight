@@ -249,6 +249,10 @@ first written here in a "Decided on" section, and moves there at the next tag.
 | 2026-12-16 | language | US English everywhere, all texts in one file |
 | 2026-12-16 | V1 core | HPKE, X25519, 6 words, Argon2id 64 MiB and 3 passes, damaged entries |
 
+## Decided on 2026-12-29, the French name of a digital legacy vault
+
+"coffre d'héritage numérique", not "coffre numérique à transmettre". The interface keeps « coffre » alone.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -268,6 +272,7 @@ first written here in a "Decided on" section, and moves there at the next tag.
 
 ## Log
 
+- 2026-12-29: French guide: "digital legacy vault" is now "coffre d'héritage numérique".
 - 2026-12-29: Tag `v0.1.0-beta.7`: user guide in French, one folder per language, screenshots in the language of the
   page, new addresses of the guide. Page tests green (92) on a PC. Decisions moved to the archive.
 - 2026-12-29: Branch `feat/guide_layout`: one folder per language in `guide/`, screenshots in French. Tried locally by the
