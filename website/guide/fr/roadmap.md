@@ -1,7 +1,7 @@
 ---
 title: Ce qui pourrait venir
-last_modified_date: 2026-12-29 15:51:20
-translated_from: 2026-12-29 15:51:20
+last_modified_date: 2026-12-29 17:34:58
+translated_from: 2026-12-29 17:34:58
 ---
 
 # Ce qui pourrait venir
@@ -13,7 +13,8 @@ l'ordre peuvent changer.
 
 ## Avec la première version
 
-- Un premier assistant en ligne, « S'il m'arrive quelque chose » : ce qu'il faut écrire en premier pour vos proches.
+- Les premiers assistants en ligne : ce qu'il faut écrire pour que vos proches puissent entrer dans votre
+  ordinateur, puis dans votre téléphone.
 
 ## Ensuite, l'une après l'autre
 

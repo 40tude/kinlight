@@ -2,7 +2,7 @@
 
 An assistant helps the owner of a vault decide what to write in it. Decisions: `docs/open/assistants.md`.
 
-One folder per language, as in `guide/`:
+One folder per language, as in `website/guide/`:
 
 ```text
 assistants/

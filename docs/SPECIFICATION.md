@@ -196,7 +196,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.2 Per-service templates
 
-> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions_from_status.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think".
 
 - **F-01 (S)** One template per common service (Microsoft, Google, Apple, Amazon, AWS, GitHub, banks, Coinbase, Ledger, Android phone, iPhone) asks the right questions: possible 2FA methods, where to find the recovery codes, whether a native legacy contact exists.
 - **F-02 (S)** Each template points out what is missing: "recovery codes not entered", "biometrics without backup code".
@@ -239,7 +239,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.7 Guided assistants for the owner
 
-> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions_from_status.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think".
 
 **Not in v0.** To be handled once the entries and procedures for passwords work.
 
@@ -263,16 +263,18 @@ The owner does not fill in an empty form: assistants ask the questions in order,
 | Papers and contacts | Where are the family record book, the contracts, the will; notary, lawyer, accountant |
 | Wishes | Accounts to close, to memorialize, photos to pass on, messages |
 
-Proposed inventory order: 1. administrations (taxes, unemployment agency, social security, pension); 2. banks and insurance; 3. online accounts; 4. computer and connected hardware (phone, tablet, PC, NAS, cameras, alarm, internet box); 5. daily life (entry codes, the neighbor's door code, keys, mailbox). ??? List to complete and to adapt per country.
+Inventory order (the first two decided on 2026-12-29): 1. the owner's computer, which gives access to the sites, the phone carrier's first; 2. the phone and its line; 3. administrations (taxes, unemployment agency, social security, pension); 4. banks and insurance; 5. online accounts; 6. other connected hardware (tablet, NAS, cameras, alarm, internet box); 7. daily life (entry codes, the neighbor's door code, keys, mailbox). ??? List to complete and to adapt per country.
 
 ### 4.8 Built-in emergency procedure: owner deceased, phone destroyed
 
-> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/archive/decisions_from_status.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions_from_status.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/archive/decisions_from_status.md`, "the emergency procedure is the first quick sheet".
 
 Content of the assistant, for the worst case:
 
+Order decided on 2026-12-29: first turn on the owner's computer, which gives access to the phone carrier's site, then get the phone back. The assistants of the family "Keys to everything" cover this procedure.
+
 1. **Do not cancel the mobile line.** As long as it exists, SMS codes remain possible. ??? To verify carrier by carrier: one source claims that a new SIM with the same number can be obtained with the death certificate; [another](https://memomori.fr/2fa-authenticator-totp-apres-deces/) says that keeping the line is rare and goes through a reasoned request from the notary.
-2. **Look for a device that is already signed in.** A computer, tablet or browser at home still open on email, cloud or the password manager: it often avoids 2FA.
+2. **Turn on the owner's computer, or find another device that is already signed in.** A computer, tablet or browser at home still open on email, cloud or the password manager: it often avoids 2FA.
 3. **Open the vault** and follow the entries of the critical accounts (recovery codes, backup codes).
 4. **Notify the bank** to freeze individual accounts and stop direct debits.
 5. **Accounts with no access: official procedures**, with the death certificate and proof of relationship:

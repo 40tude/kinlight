@@ -16,5 +16,6 @@ Sujet de cette session : <à compléter, ou supprimer cette ligne>
 - Mettre à jour DEVELOPERS.md afin qu'un nouveau developpeur comprenne pourquoi et ce qui a été fait, pourquoi et comment.
 
 ## Pour finir
-- Mettre à jour STATUS.md, DEVELOPERS.md et ROADMAP.md, et vérifier les .drawio de docs/assets/.
+- Mettre à jour STATUS.md, DEVELOPERS.md, ROADMAP.md et LOCALIZATION.md le cas échéant
+- Vérifier si les .drawio de docs/assets/ sont à jour
 - Me proposer le message de commit. Ne commite et ne pousse que si je le demande.

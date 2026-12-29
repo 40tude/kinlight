@@ -1,6 +1,6 @@
 ---
 title: What may come next
-last_modified_date: 2026-12-29 15:51:20
+last_modified_date: 2026-12-29 17:34:58
 ---
 
 # What may come next
@@ -12,7 +12,8 @@ change.
 
 ## With the first release
 
-- A first online assistant, "If something happens to me": what to write down first for your loved ones.
+- First online assistants: what to write down so that your loved ones can get into your computer, then your
+  phone.
 
 ## Then, one after the other
 

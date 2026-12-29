@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : "If something happens to me" is no longer one assistant: the assistants of "Keys to everything" cover it, computer first, then phone.
 * 2026-12-29 : Web site reorganized in one folder per language, screenshots in the language of the page (`beta.7`).
 * 2026-12-29 : The languages of the web site are done, moved to "Done so far (betas)".
 * 2026-12-29 : The user guide in French is done, moved to "Done so far (betas)".
@@ -123,7 +124,7 @@ Status: open
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `website/guide/en/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `website/guide/en/qa.md` |
 | Guide, "Questions" page: "Can my family open it only after my death?" | `website/guide/en/qa.md` |
-| The web site holds several languages: translations in `i18n/`, choice of the language, English when a page is missing | F-44, `docs/open/assistants.md` |
+| The web site holds several languages: one folder per language, choice of the language, English when a page is missing | F-44, `docs/open/assistants.md` |
 | User guide translated into French, a model for the other languages | F-44, `docs/LOCALIZATION.md` |
 | Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `website/guide/en/good_practices.md` |
 
@@ -164,10 +165,10 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
+| First online assistants of the web site, family "Keys to everything": turn on the owner's computer, then get the phone back (owner dead, phone destroyed). Facts checked; they set the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
-| Legal warning about the account of a deceased person, in the guide and the emergency assistant (which says it is for France) | planned | 5.2, 10 |
+| Legal warning about the account of a deceased person, in the guide and these first assistants (which say it is for France) | planned | 5.2, 10 |
 | Guide: where to keep the most recent file, and saving from a phone | planned | section 6, #5 |
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
@@ -209,12 +210,12 @@ No version number. Their first version is writing, not code: simple pages that a
 
 | Content | State | Source |
 |---|---|---|
-| "If something happens to me", the first red entry to write (the phone first). Due for `0.1.0`, model for the next assistants | planned | 4.8 |
+| "Keys to everything": the first red entries to write (the computer first, then the phone). Due for `0.1.0`, model for the next assistants | planned | 4.8 |
 | Assistants per service (what to write down for Google, Apple, Microsoft, a bank) | planned | F-01 to F-03, F-05 |
 | Ready-made procedures to paste ("Rebuild the phone" among them) | planned | F-23, B-04 |
 | Guided questions to take stock, step by step. They propose a personal message for each beneficiary | planned | W-01, W-02, E-06 |
 | How to document passkeys, physical keys and hardware wallets | planned | 5.2 |
-| The emergency assistant for countries other than France | planned | 4.8 |
+| These first assistants for countries other than France | planned | 4.8 |
 | How to generate the recovery codes of the main services, and a "first power-on of the phone" procedure | planned | 5.2 |
 
 ## Not planned

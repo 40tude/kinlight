@@ -67,6 +67,15 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
 
+## Decided on 2026-12-29: the first assistants
+
+Example: Mary dies and her phone is broken. Her son first turns on her computer, reaches the carrier's site, then
+gets the phone back.
+
+- "If something happens to me" is not one assistant of its own: the assistants of the family "Keys to everything"
+  cover it (family name not final).
+- Order: the computer first, then the phone (spec 4.7 and 4.8).
+
 ## Decided on 2026-12-29: layout of the assistants
 
 Example: Piotr translates the Orange assistant into Polish. He creates `assistants/pl/phone_orange_fr/index.md` and
@@ -97,6 +106,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-29 | the first assistants | Those of "Keys to everything"; the computer first, then the phone |
 | 2026-12-29 | layout of the assistants | One folder per language, as the guide; images fall back to English |
 | 2026-12-29 | the French name of a digital legacy vault | "coffre d'héritage numérique"; the interface keeps « coffre » |
 | 2026-12-29 | screenshots in the language of the page | Taken by the script in each language; English when one is missing |
@@ -117,7 +127,6 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 | 2026-12-28 | the first witness is made now, from the tag beta.6 | Then one at each release that adds a field |
 | 2026-12-28 | the witness vault holds the whole file | The whole HTML file, not the JSON alone |
 | 2026-12-28 | the user guide in French comes last | Replaced on 2026-12-29 |
-| 2026-12-28 | a PNG icon for older browsers | PNG beside the SVG |
 
 ## Backlog
 
