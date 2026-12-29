@@ -431,6 +431,16 @@ says so. The other lines (`category`, `country`, `checked`...) are read from the
 `sheet: true` if it is there, and **remove** the line `permalink:` with its comment. Add the same two dates as for an
 assistant: `last_modified_date` (today) and `translated_from` (copy `last_modified_date` of the English file).
 
+**If you work with Git on your computer** rather than in the browser, turn on the hook of the project, once per clone:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+At each commit, it then writes `last_modified_date` in the pages that you commit. It does not choose `translated_from`
+for you: copy it by hand. (It sets it only when the English page is part of the same commit.) In the browser, there is
+no hook: write both dates yourself.
+
 #### The text
 
 | Translate | Never change |
