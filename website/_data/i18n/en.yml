@@ -16,32 +16,62 @@ checked: Facts checked on
 tour: 360° guided tour
 not_sorted: Not sorted
 nothing_yet: No assistant yet.
+levels:
+  start: Start here
+  important: Important
+  later: Can wait
 families:
   keys: Keys to everything
   digital: Digital life
-  money: Financial and administrative
-  physical: Physical assets
-  personal: Personal transmission
+  money: Money and administration
+  home: Home and devices
 categories:
+  computers: Computers
   phone_lines: Phone lines and internet
+  smartphones: Smartphones and tablets
+  main_accounts: Main accounts
+  email: Email
   signin_security: Sign-in and security
-  computers_phones: Computers and smartphones
-  email_messaging: Email and messaging
   cloud_photos: Cloud storage and photos
-  domains_hosting: Domains and hosting
+  messaging: Messaging
   social_networks: Social networks
-  software_subscriptions: Software subscriptions
-  banking: Banking and investments
-  insurance: Insurance contracts
-  tax_admin: Tax and administrative accounts
-  recurring_payments: Recurring payments
-  nas_backup: NAS and backup devices
+  online_subscriptions: Online subscriptions
+  websites_domains: Websites and domains
+  banking: Banks and payments
+  household_bills: Household bills
+  insurance: Insurance
+  public_services: Taxes and public services
+  savings: Savings, investments and crypto
+  online_shopping: Online shopping
+  alarms_cameras: Alarms and cameras
+  home_network: Home network and Wi-Fi
+  nas_backup: NAS and backups
+  connected_home: Connected home
   vehicles: Vehicles
-  home_equipment: Connected home equipment
-  beneficiaries: Beneficiaries identified
-  contacts: Important contacts
-  instructions: Personal instructions
-  documents: Documents and procedures
+# Shown by the 360 degree tour under each category. Keep the quotation marks.
+hints:
+  computers: "Turn on the computer, unlock the disk."
+  phone_lines: "Get the line back, PIN and PUK codes, internet subscription."
+  smartphones: "Unlock them, do not erase them."
+  main_accounts: "Microsoft, Apple, Google, Samsung: they hold the keys of the computer and the phone. Legacy contacts."
+  email: "The mailbox that resets everything else."
+  signin_security: "Password manager, code application, recovery codes."
+  cloud_photos: "Photos, files, scanned documents."
+  messaging: "WhatsApp, Signal."
+  social_networks: "Facebook, LinkedIn: close or memorialize."
+  online_subscriptions: "Netflix, Medium, software."
+  websites_domains: "Domain names, blog, code."
+  banking: "Banks, online banks, PayPal."
+  household_bills: "Energy, water: customer areas."
+  insurance: "Insurers, health insurance."
+  public_services: "Taxes, health insurance, unemployment, pension."
+  savings: "Broker, crypto platform or wallet."
+  online_shopping: "Amazon, Vinted: orders, saved card."
+  alarms_cameras: "Alarm, cameras, smart lock."
+  home_network: "Router, Wi-Fi password."
+  nas_backup: "NAS, backup disks, encrypted USB sticks."
+  connected_home: "Heating, shutters, TV, Chromecast, Alexa and other speakers."
+  vehicles: "Application of the car, charging point."
 # The practice entry typed in the screenshots of the guide: the words of its example. Keep the quotation marks.
 shot_title: "Wi-Fi at home"
 shot_password: "blue-teapot-42"

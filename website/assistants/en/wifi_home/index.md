@@ -2,10 +2,10 @@
 published: true
 title: "Home Wi-Fi: let your family back in"
 description: "Fake content, to test the layout."
-category: home_equipment
+category: home_network
 author: 40tude
 date: 2026-12-29 10:00:00
-last_modified_date: 2026-12-29 15:51:20
+last_modified_date: 2026-12-29 18:34:32
 checked: 2026-12-29
 ---
 

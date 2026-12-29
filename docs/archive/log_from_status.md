@@ -11,6 +11,15 @@ Status: decided
 
 Newest first. The 10 newest are in `docs/STATUS.md`.
 
+- 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got
+  `last_modified_date`, so that a translation behind shows its banner.
+- 2026-12-29: Online assistants and languages of the web site, on branch `feat/assistants`: decisions taken one by one,
+  then a skeleton with fake content (`docs/open/assistants.md`). Built with the Jekyll image of GitHub and checked in a
+  browser. Not tried by hand. Left: the cut French menu on a phone, three choices to confirm.
+- 2026-12-28: Witness vault done: `test-vectors/witness/0.1.0-beta.6/`, made with the page of that tag, two Rust tests
+  and a ninth page test. Each seen to fail with the code broken on purpose. Developer guide written. No tag.
+- 2026-12-28: Next line of the beta: the witness vault. The guide in French moved to the end of the roadmap table.
+  "Next" of this file cleaned up (eight page tests, stale lines removed).
 - 2026-12-28: Safari, refused download: nothing changes for now, problem and proposed solution in issue #9.
 - 2026-12-28: PNG icon for beta test 2, merged into `main` and published with the guide. To try on the Mac.
 - 2026-12-28: First screen: the name of the owner stays under it, as decided on 2026-12-22. The author sent a new

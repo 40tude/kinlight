@@ -1,6 +1,7 @@
 {%- comment -%}
 The assistants, by family and category. An assistant is an English page under assistants/en/ with a category.
-include.all: also show the families and categories that hold nothing (the 360° tour).
+include.all: the 360° tour. Also show the families and categories that hold nothing, a drawing per family and a hint
+per category.
 {%- endcomment -%}
 {%- include lang.html -%}
 {%- assign with_category = site.pages | where_exp: "p", "p.category != nil" -%}
@@ -10,7 +11,9 @@ include.all: also show the families and categories that hold nothing (the 360° 
 {%- capture list -%}
 {%- for group in site.data.categories -%}
   {%- capture family_html -%}
-    {%- for category in group.categories -%}
+    {%- for entry in group.categories -%}
+      {%- assign category = entry.id -%}
+      {%- case entry.level -%}{%- when "start" -%}{%- assign dot = "🔴" -%}{%- when "important" -%}{%- assign dot = "🟠" -%}{%- else -%}{%- assign dot = "🟢" -%}{%- endcase -%}
       {%- assign known = known | append: " " | append: category | append: " " -%}
       {%- assign here = all | where: "category", category -%}
       {%- assign shown = "" | split: "" -%}
@@ -21,7 +24,8 @@ include.all: also show the families and categories that hold nothing (the 360° 
       {%- endfor -%}
       {%- assign shown = shown | sort: "title" -%}
       {%- if shown.size > 0 or include.all -%}
-        <h3>{{ t.categories[category] | escape }}</h3>
+        <h3><span aria-hidden="true">{{ dot }}</span> {{ t.categories[category] | escape }} <span class="level">{{ t.levels[entry.level] | escape }}</span></h3>
+        {%- if include.all and t.hints[category] -%}<p class="hint">{{ t.hints[category] | escape }}</p>{%- endif -%}
         {%- if shown.size > 0 -%}
           <ul>
           {%- for one in shown -%}
@@ -39,6 +43,7 @@ include.all: also show the families and categories that hold nothing (the 360° 
   {%- endcapture -%}
   {%- if family_html != "" -%}
     <h2>{{ t.families[group.family] | escape }}</h2>
+    {%- if include.all -%}<img class="art" src="../../assets/art/family-{{ group.family }}.svg" alt="">{%- endif -%}
     {{ family_html }}
   {%- endif -%}
 {%- endfor -%}

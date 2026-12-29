@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : New tree (4 families, 22 categories), colors, drawings, scope, first text of the tour.
 * 2026-12-29 : One folder per language for the assistants too; the list and the tour move there; images fall back to
   English.
 * 2026-12-29 : The web site is in `website/`, the user guide in `website/guide/` (`docs/STATUS.md`).
@@ -30,6 +31,11 @@ request that only adds one folder. Another one later adds its Polish translation
 * English is the only language that an assistant must have. The guide and the screens keep their rule (French complete).
 * The work starts with a skeleton that holds fake content, on the branch `feat/assistants`.
 
+## Scope (2026-12-29)
+
+The assistants cover what is digital. Example: a Medium subscription yes, a motorbike magazine on paper no; no
+will, no paper documents. An owner may still write any entry they want.
+
 ## Layout
 
 Changed on 2026-12-29: the same shape as the user guide, one folder per language. Example: Anna copies what she wants of
@@ -53,22 +59,34 @@ The list and the tour left `guide/<code>/`: all about the assistants is in one p
 
 ## Order of the list (2026-12-29)
 
-Three levels on screen: family, category, assistant. Example: Mary looks for her phone carrier under "Keys to
-everything", "Phone lines and internet".
+Three levels on screen: family, category, assistant. These are the words to use everywhere (rejected: class and
+instance, category and subcategory). Example: Mary looks for her phone carrier under "Keys to everything", "Phone lines
+and internet".
+
+The tree is `website/_data/categories.yml`, in the order in which a loved one needs things. The colors: red "Start
+here", orange "Important", green "Can wait".
 
 | Family | Categories |
 |---|---|
-| Keys to everything | Phone lines and internet; Sign-in and security; Computers and smartphones |
-| Digital life | Email and messaging; Cloud storage and photos; Domains and hosting; Social networks; Software subscriptions |
-| Financial and administrative | Banking and investments; Insurance contracts; Tax and administrative accounts; Recurring payments |
-| Physical assets | NAS and backup devices; Vehicles; Connected home equipment |
-| Personal transmission | Beneficiaries identified; Important contacts; Personal instructions; Documents and procedures |
+| Keys to everything | 🔴 Computers; 🔴 Phone lines and internet; 🔴 Smartphones and tablets; 🔴 Main accounts; 🔴 Email; 🔴 Sign-in and security |
+| Digital life | 🟠 Cloud storage and photos; 🟠 Messaging; 🟢 Social networks; 🟢 Online subscriptions; 🟢 Websites and domains |
+| Money and administration | 🔴 Banks and payments; 🟠 Household bills; 🟠 Insurance; 🟠 Taxes and public services; 🟠 Savings, investments and crypto; 🟢 Online shopping |
+| Home and devices | 🔴 Alarms and cameras; 🟠 Home network and Wi-Fi; 🟠 NAS and backups; 🟢 Connected home; 🟢 Vehicles |
 
+* **Where a subject goes:** the families are read from the top. What opens the access to something else is in "Keys to
+  everything"; the rest is sorted by what the loved one wants to do. A device goes where it is, the account it uses
+  stays where it is. The internet subscription is a phone line, the network in the house is not.
+* **Main accounts** (Microsoft, Apple, Google, Samsung) have their own category: they block the computer, the phone
+  and more. The assistants of the devices say which of them they depend on; legacy contacts are there. Gmail stays
+  in "Email". Rejected: inside "Sign-in and security" (hidden); repeated under computers and phones; first.
+* Every assistant about an account asks what to do with it afterwards (close, keep, transfer): no family of wishes.
 * One file holds this tree. An assistant only names its category; its family follows.
 * Folders stay flat inside a language: moving a category changes no address.
 * The list shows only the families and categories that hold an assistant. In a category, assistants are sorted by
-  title. The 360° tour follows the same tree and shows all of it.
-* Rejected: one alphabetical list; order by folder name; an order number per assistant; grouping by country.
+  title. The 360° tour follows the same tree and shows all of it, with one drawing per family and one hint per category.
+* Rejected: one alphabetical list; order by folder name; an order number per assistant; grouping by country; a family
+  "Health" or "People and wishes" (almost nothing digital); a color without its word; a color per assistant; one drawing
+  per category.
 
 ## Names of the folders (2026-12-29)
 
@@ -171,6 +189,9 @@ Choices made while coding, to confirm:
 Settled on 2026-12-29: on a phone, the French menu was cut ("Accu...", "Propriéta...") because the list of languages
 took room on its first line. The list now sits in a header of its own, with the logo and the name, as in the vault
 (`docs/STATUS.md`).
+
+The French tour (`fr/tour.md`) is written once "Keys to everything" is stable, not necessarily complete (2026-12-29).
+Until then a French reader gets the English page.
 
 Before `0.1.0`: remove or finish the fake assistants.
 

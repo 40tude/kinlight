@@ -39,8 +39,8 @@ update it (and commit) at the end.
 ## In progress
 
 - Online assistants (`docs/open/assistants.md`): skeleton with fake content, published with "under construction"
-  banners. Left: the assistants in English, then in French. To settle: three choices made while coding, the fake
-  assistants.
+  banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). Left:
+  the assistants in English, then in French. To settle: three choices made while coding, the fake assistants.
 - User guide (#3) in `website/guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -51,7 +51,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the content of the 360 degree tour in English (`website/assistants/en/tour.md`, `docs/open/assistants.md`).
+Next: the first assistants of "Keys to everything" (computer, then phone), in English; once this family is stable,
+the French tour.
 
 Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
@@ -66,6 +67,77 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 3. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
+
+## Decided on 2026-12-29: a category "Main accounts"
+
+Example: Windows asks Mary's son for the BitLocker recovery key, then her iPhone is locked by the Apple account.
+
+- "Main accounts" (Microsoft, Apple, Google, Samsung) in "Keys to everything", after the smartphones, before the
+  email; red. Legacy contacts are there. Gmail stays in "Email". Specific assistants, one per account.
+- Rejected: inside "Sign-in and security"; repeated under computers and phones; first.
+
+## Decided on 2026-12-29: French words of the tree, and the French tour
+
+- "Keys to everything" is « Les clés d'accès » in French; the other French names are validated.
+- The French tour (`website/assistants/fr/tour.md`) is written once "Keys to everything" is stable, not
+  necessarily complete.
+
+## Decided on 2026-12-29: the assistants cover what is digital
+
+Kinlight is a digital legacy vault, not a list of everything. Example: a Medium subscription is covered, a
+motorbike magazine on paper is not. A will, the papers of a notary or of a bank are not covered. Nothing stops an
+owner from writing an entry with no login and no password (where the keys of the country house are), but the
+assistants do not aim at it. The names of the five families below are to be checked against this.
+
+## Decided on 2026-12-29: where a subject goes
+
+Example: a contributor writes about the mailbox and hesitates between two families. The families are read from the
+top: what opens the access to something else goes to "Keys to everything" (email included); the rest is sorted by
+what the loved one wants to do, not by technology.
+
+- Rejected: one assistant in two places; a family "Other".
+
+## Decided on 2026-12-29: a color and a word per category of assistants
+
+Example: Mary has one hour. The tour shows her at once where to start.
+
+- Red "Start here", orange "Important", green "Can wait": the words planned for the entries in `0.3.0`. A color is an
+  advice; the owner judges as they want.
+- Red: the five categories of "Keys to everything", Banks and payments, Alarms and cameras. Green: Social networks,
+  Online subscriptions, Websites and domains, Online shopping, Connected home, Vehicles. Orange: all the others.
+- Rejected: the color without the word (color blindness, black and white printing); a color per assistant.
+
+## Decided on 2026-12-29: four families of assistants
+
+Example: Mary wants her Facebook page to become a memorial page. The Facebook assistant asks this there, not in a
+family of its own.
+
+- Keys to everything; Digital life; Money and administration; Home and devices.
+- Every assistant about an account also asks what to do with it afterwards (close, keep, transfer).
+- Categories of "Keys to everything", in the order of need: Computers; Phone lines and internet; Smartphones and
+  tablets; Email (was in "Digital life"); Sign-in and security. Rejected: "Computers and smartphones" as one category;
+  "Sign-in and security" first.
+- Categories of "Digital life", what cannot be replaced first: Cloud storage and photos; Messaging; Social networks;
+  Online subscriptions; Websites and domains. Rejected: a category "Games"; messaging with social networks.
+- Categories of "Money and administration", the most urgent first: Banks and payments; Household bills; Insurance;
+  Taxes and public services; Savings, investments and crypto; Online shopping. A name of one country (Ameli) goes in the
+  title of an assistant, not in the tree. Rejected: a category "Crypto"; a category "Work".
+- Categories of "Home and devices", what blocks first: Alarms and cameras; Home network and Wi-Fi; NAS and backups;
+  Connected home (TV, Chromecast, Alexa and other speakers); Vehicles. The device goes here, the account it uses stays
+  where it is. The internet subscription is in "Phone lines and internet", the network in the house is here. Rejected:
+  one category "Connected home"; the Wi-Fi with the internet line.
+- The tree is complete (22 categories, "Main accounts" included, see above).
+- Rejected: five families chosen earlier the same day ("Family, health and wishes" or "People and wishes" held almost
+  nothing digital); a family "Health".
+
+## Decided on 2026-12-29: the words of the tree of the assistants
+
+Example: a contributor adds "Orange: get your phone line back". The family "Keys to everything" holds the category
+"Phone lines and internet", which holds this assistant.
+
+- Family, category, assistant: the words that the code and the documents already use.
+- Rejected: class and instance (in programming an instance is one object of a class, not a sub-group); category and
+  subcategory ("category" would change its meaning).
 
 ## Decided on 2026-12-29: the first assistants
 
@@ -106,6 +178,11 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-29 | the assistants cover what is digital | No will, no paper documents |
+| 2026-12-29 | where a subject goes | Keys first, else by what the loved one wants to do |
+| 2026-12-29 | a color and a word per category | Start here, Important, Can wait |
+| 2026-12-29 | four families of assistants | Keys, digital life, money and administration, home and devices |
+| 2026-12-29 | the words of the tree of the assistants | Family, category, assistant |
 | 2026-12-29 | the first assistants | Those of "Keys to everything"; the computer first, then the phone |
 | 2026-12-29 | layout of the assistants | One folder per language, as the guide; images fall back to English |
 | 2026-12-29 | the French name of a digital legacy vault | "coffre d'héritage numérique"; the interface keeps « coffre » |
@@ -121,12 +198,6 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 | 2026-12-29 | template of an assistant | Mandatory sections, entry title with a prefix |
 | 2026-12-29 | names of the folders of the assistants | `subject_provider`, country only when needed |
 | 2026-12-29 | order of the list of assistants | Family, category, assistant |
-| 2026-12-28 | translations of the web site | No translation shows English, one behind shows a banner |
-| 2026-12-28 | assistants: a guided tour and specialized ones, the architecture first | Fake content first; one folder adds one |
-| 2026-12-28 | the assistants are reached from the web site only | No link in the vault |
-| 2026-12-28 | the first witness is made now, from the tag beta.6 | Then one at each release that adds a field |
-| 2026-12-28 | the witness vault holds the whole file | The whole HTML file, not the JSON alone |
-| 2026-12-28 | the user guide in French comes last | Replaced on 2026-12-29 |
 
 ## Backlog
 
@@ -149,6 +220,10 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-29: Branch `feat/assistants_tree`: tree of the assistants decided one point at a time (4 families, 22
+  categories, colors, drawings, digital only), then coded with a first text of the 360 degree tour. Seen in Chrome
+  with a local Jekyll (WSL), no overflow at 360 px. Tried by the author, French names
+  validated, category "Main accounts" added, merged.
 - 2026-12-29: Branch `feat/assistants_layout`: assistants in one folder per language, images fall back to English. Built
   with Jekyll in WSL, links checked, a Polish copy without images tried in a temporary folder. Tried by the
   author, merged.
@@ -166,12 +241,3 @@ The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
   and anchors added.
 - 2026-12-29: Header of the web site as in the vault, tried locally by the author. Printing the vault shows a password in clear:
   issue #10, to fix before `0.1.0`.
-- 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got
-  `last_modified_date`, so that a translation behind shows its banner.
-- 2026-12-29: Online assistants and languages of the web site, on branch `feat/assistants`: decisions taken one by one,
-  then a skeleton with fake content (`docs/open/assistants.md`). Built with the Jekyll image of GitHub and checked in a
-  browser. Not tried by hand. Left: the cut French menu on a phone, three choices to confirm.
-- 2026-12-28: Witness vault done: `test-vectors/witness/0.1.0-beta.6/`, made with the page of that tag, two Rust tests
-  and a ninth page test. Each seen to fail with the code broken on purpose. Developer guide written. No tag.
-- 2026-12-28: Next line of the beta: the witness vault. The guide in French moved to the end of the roadmap table.
-  "Next" of this file cleaned up (eight page tests, stale lines removed).

@@ -19,6 +19,10 @@ a { color: #183b56; }
 h1 { font-size: 1.7rem; line-height: 1.2; color: #183b56; }
 h2 { font-size: 1.3rem; margin-top: 2rem; border-top: 1px solid #ccc; padding-top: 1rem; }
 h3 { font-size: 1.1rem; }
+/* The word beside the colored dot of a category: the color never says it alone. */
+.level { font-size: .8rem; font-weight: 400; color: #666; white-space: nowrap; }
+.level::before { content: "· "; }
+.hint { margin: -.6rem 0 .5rem; color: #555; font-size: .9rem; }
 .notice { color: #666; font-size: .85rem; }
 .warning { border-left: .35rem solid #b00020; padding: .1rem .75rem; background: #fdf0f2; }
 .choices { display: grid; gap: .75rem; margin-bottom: 2rem; }

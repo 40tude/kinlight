@@ -1,12 +1,33 @@
-# The tree of the online assistants, in the order of the screen. Their names are in _data/i18n/.
+# The tree of the online assistants, in the order of the screen: what a loved one needs first comes first.
+# Names and hints are in _data/i18n/. level: start (red), important (orange), later (green).
 # An assistant names one category in its header. Its folder does not follow this tree.
 - family: keys
-  categories: [phone_lines, signin_security, computers_phones]
+  categories:
+    - { id: computers, level: start }
+    - { id: phone_lines, level: start }
+    - { id: smartphones, level: start }
+    - { id: main_accounts, level: start }
+    - { id: email, level: start }
+    - { id: signin_security, level: start }
 - family: digital
-  categories: [email_messaging, cloud_photos, domains_hosting, social_networks, software_subscriptions]
+  categories:
+    - { id: cloud_photos, level: important }
+    - { id: messaging, level: important }
+    - { id: social_networks, level: later }
+    - { id: online_subscriptions, level: later }
+    - { id: websites_domains, level: later }
 - family: money
-  categories: [banking, insurance, tax_admin, recurring_payments]
-- family: physical
-  categories: [nas_backup, vehicles, home_equipment]
-- family: personal
-  categories: [beneficiaries, contacts, instructions, documents]
+  categories:
+    - { id: banking, level: start }
+    - { id: household_bills, level: important }
+    - { id: insurance, level: important }
+    - { id: public_services, level: important }
+    - { id: savings, level: important }
+    - { id: online_shopping, level: later }
+- family: home
+  categories:
+    - { id: alarms_cameras, level: start }
+    - { id: home_network, level: important }
+    - { id: nas_backup, level: important }
+    - { id: connected_home, level: later }
+    - { id: vehicles, level: later }

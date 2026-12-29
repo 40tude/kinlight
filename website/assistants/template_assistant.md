@@ -31,6 +31,7 @@ Translation: see docs/LOCALIZATION.md, "Translating the web site".
 On paper, never a password. One line for each `[...]` of the procedure.
 
 - [...]
+- For an account: what to do with it afterwards (close, keep or transfer).
 
 ## Copy into your vault
 
@@ -49,6 +50,7 @@ Phone - [name of the phone]
 ### Notes
 
 ```text
+Afterwards: [close, keep or transfer this account]
 [...]
 ```
 

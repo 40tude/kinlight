@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img"><title>A bunch of keys</title>
+<rect x="0" y="0" width="400" height="260" rx="24" fill="#f5f2e9"/>
+<circle cx="150" cy="86" r="40" fill="none" stroke="#c9c4b8" stroke-width="9"/>
+<g transform="translate(178 124) rotate(8)"><circle cx="0" cy="0" r="24" fill="none" stroke="#f5c842" stroke-width="12"/><path d="M24 0 H112 M86 0 V22 M106 0 V18" fill="none" stroke="#f5c842" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(166 140) rotate(42)"><circle cx="0" cy="0" r="24" fill="none" stroke="#183b56" stroke-width="12"/><path d="M24 0 H112 M86 0 V22 M106 0 V18" fill="none" stroke="#183b56" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(142 148) rotate(82)"><circle cx="0" cy="0" r="24" fill="none" stroke="#d9795d" stroke-width="12"/><path d="M24 0 H112 M86 0 V22 M106 0 V18" fill="none" stroke="#d9795d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

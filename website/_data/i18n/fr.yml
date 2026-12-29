@@ -15,32 +15,62 @@ checked: Faits vérifiés le
 tour: Tour guidé à 360°
 not_sorted: Non classés
 nothing_yet: Pas encore d'assistant.
+levels:
+  start: Commencer ici
+  important: Important
+  later: Peut attendre
 families:
-  keys: Les clés de tout le reste
+  keys: Les clés d'accès
   digital: Vie numérique
-  money: Finances et administration
-  physical: Biens matériels
-  personal: Transmission personnelle
+  money: Argent et administration
+  home: Maison et appareils
 categories:
+  computers: Ordinateurs
   phone_lines: Lignes téléphoniques et internet
+  smartphones: Smartphones et tablettes
+  main_accounts: Comptes principaux
+  email: Courriel
   signin_security: Connexion et sécurité
-  computers_phones: Ordinateurs et téléphones
-  email_messaging: Courrier et messagerie
   cloud_photos: Stockage en ligne et photos
-  domains_hosting: Noms de domaine et hébergement
+  messaging: Messageries
   social_networks: Réseaux sociaux
-  software_subscriptions: Abonnements logiciels
-  banking: Banques et placements
-  insurance: Contrats d'assurance
-  tax_admin: Impôts et comptes administratifs
-  recurring_payments: Paiements réguliers
+  online_subscriptions: Abonnements en ligne
+  websites_domains: Sites web et noms de domaine
+  banking: Banques et paiements
+  household_bills: Factures de la maison
+  insurance: Assurances
+  public_services: Impôts et services publics
+  savings: Épargne, placements et crypto
+  online_shopping: Achats en ligne
+  alarms_cameras: Alarmes et caméras
+  home_network: Réseau et Wi-Fi de la maison
   nas_backup: NAS et sauvegardes
+  connected_home: Maison connectée
   vehicles: Véhicules
-  home_equipment: Équipements connectés de la maison
-  beneficiaries: Bénéficiaires désignés
-  contacts: Contacts importants
-  instructions: Consignes personnelles
-  documents: Documents et démarches
+# Shown by the 360 degree tour under each category. Keep the quotation marks.
+hints:
+  computers: "Allumer l'ordinateur, déchiffrer le disque."
+  phone_lines: "Récupérer la ligne, codes PIN et PUK, abonnement internet."
+  smartphones: "Les déverrouiller, ne pas les effacer."
+  main_accounts: "Microsoft, Apple, Google, Samsung : ils détiennent les clés de l'ordinateur et du téléphone. Contacts légataires."
+  email: "La boîte qui réinitialise tout le reste."
+  signin_security: "Gestionnaire de mots de passe, application de codes, codes de secours."
+  cloud_photos: "Photos, fichiers, documents numérisés."
+  messaging: "WhatsApp, Signal."
+  social_networks: "Facebook, LinkedIn : fermer ou mettre en mémorial."
+  online_subscriptions: "Netflix, Medium, logiciels."
+  websites_domains: "Noms de domaine, blog, code."
+  banking: "Banques, banques en ligne, PayPal."
+  household_bills: "Énergie, eau : espaces clients."
+  insurance: "Assureurs, mutuelle."
+  public_services: "Impôts, assurance maladie, chômage, retraite."
+  savings: "Courtier, plateforme ou portefeuille crypto."
+  online_shopping: "Amazon, Vinted : commandes, carte enregistrée."
+  alarms_cameras: "Alarme, caméras, serrure connectée."
+  home_network: "Routeur, mot de passe Wi-Fi."
+  nas_backup: "NAS, disques de sauvegarde, clés USB chiffrées."
+  connected_home: "Chauffage, volets, télé, Chromecast, Alexa et autres enceintes."
+  vehicles: "Application de la voiture, borne de recharge."
 # The practice entry typed in the screenshots of the guide: the words of its example. Keep the quotation marks.
 shot_title: "Wi-Fi de la maison"
 shot_password: "theiere-bleue-42"

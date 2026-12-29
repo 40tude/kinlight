@@ -818,6 +818,14 @@ website/
     <code>/<subject_provider>/  one assistant: index.md, images/
 ```
 
+- **The tree** is `_data/categories.yml`: families, then categories, each with a `level` (`start`, `important`,
+  `later`), in the order in which a loved one needs them. It covers what is digital only: an account, a device or a
+  file. The words (names, levels, one hint per category) are in `_data/i18n/<code>.yml`, so a new category is one
+  line in the tree and two lines per language. The level shows as a colored dot **and** a word, because some readers
+  do not tell red from green, and paper may be black and white.
+- **The 360 degree tour** shows the whole tree, empty categories included, with a drawing per family
+  (`assets/art/family-<family>.svg`, written by `docs/assets/guide_art.mjs`) and the hint of each category: reading
+  it must give ideas. The list shows only what holds an assistant, without drawings and hints.
 - **Nothing is registered.** Jekyll walks all the pages: an assistant is a page under `assistants/en/` with a `category`,
   and a language of the site is a file in `_data/i18n/` and a folder of pages. `_includes/assistant_list.html` builds the list.
 - **The language of a page** comes from its path: a folder named after a language. The English page is the same path

@@ -331,6 +331,47 @@ const habits = svg(400, 260, "A person ticks a list of good habits",
   hand(206, 200, C.skin2), path("M210 194 L232 196", "none", C.yellow, 10),
 );
 
+// ---------- 360 degree tour: one drawing per family of assistants ----------
+
+/** A key; (0, 0) is the middle of its ring. */
+const key = (x, y, angle, fill) => `<g transform="translate(${x} ${y}) rotate(${angle})">${[
+  circle(0, 0, 24, "none", ` stroke="${fill}" stroke-width="12"`),
+  path("M24 0 H112 M86 0 V22 M106 0 V18", "none", fill, 12),
+].join("")}</g>`;
+
+const family_keys = svg(400, 260, "A bunch of keys",
+  ...backdrop(400, 260),
+  circle(150, 86, 40, "none", ` stroke="${C.grey}" stroke-width="9"`),
+  key(178, 124, 8, C.yellow), key(166, 140, 42, C.blue), key(142, 148, 82, C.coral),
+);
+
+const family_digital = svg(400, 260, "Photos and messages",
+  ...backdrop(400, 260),
+  rect(60, 76, 150, 116, C.white, 10, ` stroke="${C.blue}" stroke-width="5" transform="rotate(-10 135 134)"`),
+  rect(88, 62, 160, 124, C.white, 10, ` stroke="${C.blue}" stroke-width="5"`),
+  circle(212, 94, 15, C.yellow), path("M100 172 L148 108 L180 148 L198 128 L236 172 Z", C.green),
+  rect(236, 132, 120, 62, C.blue, 18), path("M330 190 L346 218 L304 192 Z", C.blue),
+  ...[0, 1, 2].map((i) => circle(268 + i * 28, 163, 7, C.white)),
+);
+
+const family_money = svg(400, 260, "A bank card and a bill on a screen",
+  ...backdrop(400, 260),
+  rect(150, 34, 200, 164, C.blue, 12), rect(160, 44, 180, 144, C.white, 6),
+  rect(178, 62, 90, 14, C.yellow, 6),
+  ...[0, 1, 2].map((i) => rect(178, 94 + i * 24, 100, 10, C.grey, 5) + rect(296, 94 + i * 24, 28, 10, C.grey, 5)),
+  path("M230 198 h40 l8 24 h-56 Z", C.grey),
+  rect(46, 122, 148, 94, C.coral, 12), rect(46, 140, 148, 18, C.ink), rect(62, 176, 30, 22, C.yellow, 5),
+  rect(104, 190, 72, 8, C.white, 4),
+);
+
+const family_home = svg(400, 260, "A house with its Wi-Fi",
+  ...backdrop(400, 260),
+  path("M112 128 L200 52 L288 128 V220 H112 Z", C.white, C.blue, 6),
+  path("M92 140 L200 46 L308 140", "none", C.coral, 14),
+  path("M164 156 q36 -32 72 0 M180 174 q20 -18 40 0", "none", C.blue, 8), circle(200, 192, 7, C.blue),
+  group(70, 220, 0.55, plant()), group(336, 220, 0.55, plant()),
+);
+
 const out = fileURLToPath(new URL("../../website/assets/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
-for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets, habits })) writeFileSync(`${out}${name}.svg`, content);
+for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets, habits, "family-keys": family_keys, "family-digital": family_digital, "family-money": family_money, "family-home": family_home })) writeFileSync(`${out}${name}.svg`, content);
