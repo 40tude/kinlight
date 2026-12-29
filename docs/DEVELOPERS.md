@@ -785,6 +785,8 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
   `web/strings.fr-FR.json`, search the guide.
 - The guide is in English and in French (`guide/i18n/fr/`): change both in the same commit. No check holds it, the
   French page only shows a banner. How to translate: [LOCALIZATION.md](LOCALIZATION.md).
+- A link that takes the reader away in the middle of steps (download, advice) opens a new tab:
+  `{:target="_blank" rel="noopener"}`.
 - A link to a title (`#owner`) needs the same name in every language: a translated title carries `{: #owner}`.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
   `guide/shots.spec.js` and writes `guide/images/auto/`. The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.

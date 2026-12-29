@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : The languages of the web site are done, moved to "Done so far (betas)".
 * 2026-12-29 : The user guide in French is done, moved to "Done so far (betas)".
 * 2026-12-29 : The French translation of the user guide starts now, no longer at the end of the beta.
 * 2026-12-29 : Printing must never put a password on paper (issue #10), added to the beta.
@@ -121,6 +122,7 @@ Status: open
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
 | Guide, "Questions" page: "Can my family open it only after my death?" | `guide/qa.md` |
+| The web site holds several languages: translations in `i18n/`, choice of the language, English when a page is missing | F-44, `docs/open/assistants.md` |
 | User guide translated into French, a model for the other languages | F-44, `docs/LOCALIZATION.md` |
 | Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `guide/good_practices.md` |
 
@@ -161,7 +163,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| The web site can hold several languages: translations in `i18n/`, choice of the language, English when a page is missing | planned | F-44, `docs/open/assistants.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |

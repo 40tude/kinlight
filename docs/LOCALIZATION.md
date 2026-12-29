@@ -41,6 +41,7 @@ cannot read every language. See [Review](#review).
   - [Step 3: translate a page or an assistant](#step-3-translate-a-page-or-an-assistant)
   - [Step 4: check](#step-4-check-1)
   - [Step 5: send your work](#step-5-send-your-work)
+  - [The web site with an AI](#the-web-site-with-an-ai)
   - [For the reviewer](#for-the-reviewer-1)
   - [When the English page changes](#when-the-english-page-changes)
   - [French](#french-1)
@@ -406,6 +407,9 @@ choose the words that only the web site uses. Here is what was decided for Frenc
 | For the people you love | Pour ceux que vous aimez | The title of the home page: agree on it with your reviewer |
 | your loved ones | vos proches | |
 | Good practices / Questions and answers | Bonnes pratiques / Questions et réponses | |
+| Q&A (in the menu) | Q&R | Short: the menu has two lines only, and cuts long words on a phone |
+| I own this vault | C'est mon coffre | A title said aloud, not word for word |
+| tap (iPhone) | toucher | The word of Apple in French |
 | online assistant | assistant en ligne | |
 | to draw (words) | tirer au sort | |
 | recovery codes / sign-in codes | codes de secours / codes de connexion | |
@@ -582,6 +586,32 @@ a phone. If you cannot do this, say so in your pull request: it is fine.
 4. Press **Create pull request**.
 
 To correct something afterwards, change your files in the same branch: the pull request follows.
+
+### The web site with an AI
+
+An AI may translate for you. It needs to read the files of the repository and to run commands on your computer, as a
+coding assistant does. Do step 1, get your branch on your computer with Git (see
+[step 1 of the screens](#step-1-get-the-code-and-create-your-branch)), then paste this prompt, with your language and
+your code:
+
+```text
+You are helping me translate the web site of Kinlight into <LANGUAGE> (code <xx>).
+Read docs/LOCALIZATION.md first and follow "Translating the web site" step by step.
+The French pages in guide/i18n/fr/ are an example.
+- Translate the user guide only, not the assistants.
+- Before translating, propose the glossary, list what you need me to check,
+  and wait for my approval.
+- Create or change files under guide/i18n/<xx>/ and guide/_data/i18n/<xx>.yml only.
+  Never change an English page.
+- Use exactly the names of the buttons of web/strings.<xx-XX>.json.
+- Check every link, image and anchor on the built site, and each page at 360 px.
+- Tell me which names of other software you could not check.
+- Report every place where the document was unclear or missing something.
+- Do not commit or push. I read everything first.
+```
+
+The translation is yours: read every page before you open the pull request, and say there that an AI translated. An AI
+never counts as a reviewer.
 
 ### For the reviewer
 

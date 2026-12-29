@@ -93,7 +93,7 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: choose the next line of the beta (`docs/open/ROADMAP.md`).
+Next: the online assistants in English (`docs/open/assistants.md`), in a session of their own.
 
 Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
@@ -377,6 +377,10 @@ person. The screens win: "titulaire" everywhere. "courriel" for email, as a scre
 French" leaves the page of ideas, in both languages.
 
 Rejected: "propriétaire"; "e-mail".
+
+Decided while reviewing the French pages: the owner page is titled "C'est mon coffre" (rejected: "Ce coffre est à moi",
+"Ce coffre est le mien", "Je possède ce coffre"); the menu says "Q&R" where English says "Q&A"; in both languages, the
+download link and the link from "write your words on paper" open a new tab, so that the reader keeps their place.
 
 ## Backlog
 
