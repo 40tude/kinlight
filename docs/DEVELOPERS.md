@@ -517,7 +517,7 @@ In `app.js`, `session` describes the opened vault. `session.changed` says that s
 ### How the vault locks by itself
 
 The rule is E-07 of the spec; the section "automatic lock" of `app.js` holds it, and `IDLE_LOCK_MINUTES` is the delay.
-To change it, also change the spec, `guide/qa.md` and the two durations of `e2e/tests/idle.spec.js`. The page compares the time of the clock with the time of the last click, key, touch or scroll. It does not
+To change it, also change the spec, `website/guide/en/qa.md` and the two durations of `e2e/tests/idle.spec.js`. The page compares the time of the clock with the time of the last click, key, touch or scroll. It does not
 count seconds: a browser slows or stops the timers of a tab in the background, and a computer that sleeps stops them.
 For the same reason, the first move after a long time checks the delay before it counts as activity.
 
@@ -776,23 +776,23 @@ From release `0.1.0`, the `kinlight-v1` format must not change any more (see "Ve
 
 ## The user guide
 
-For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub Pages
-(`.github/workflows/pages.yml`). Files, images and local preview: [guide/README.md](../guide/README.md).
+For the people who use Kinlight, in `website/`: a Jekyll site (the user guide in `website/guide/`, the online assistants in `website/assistants/`) published by GitHub Pages
+(`.github/workflows/pages.yml`). Files, images and local preview: [website/README.md](../website/README.md).
 
-- `guide/roadmap.md` ("What may come next") is a shorter copy of [open/ROADMAP.md](open/ROADMAP.md), without version
+- `website/guide/en/roadmap.md` ("What may come next") is a shorter copy of [open/ROADMAP.md](open/ROADMAP.md), without version
   numbers or dates: keep it in step by hand.
 - The words of the interface are copied by hand: after a change in `web/strings.en-US.json` or
   `web/strings.fr-FR.json`, search the guide.
-- The guide is in English and in French (`guide/en/`, `guide/fr/`): change both in the same commit. No check holds it, the
+- The guide is in English and in French (`website/guide/en/`, `website/guide/fr/`): change both in the same commit. No check holds it, the
   French page only shows a banner. How to translate: [LOCALIZATION.md](LOCALIZATION.md).
 - A link that takes the reader away in the middle of steps (download, advice) opens a new tab:
   `{:target="_blank" rel="noopener"}`.
 - A link to a title (`#owner`) needs the same name in every language: a translated title carries `{: #owner}`.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
-  `guide/shots.spec.js` and writes `guide/<language>/images/auto/`, in English and in each language that has screens
+  `e2e/guide/shots.spec.js` and writes `website/guide/<language>/images/auto/`, in English and in each language that has screens
   and a guide (`e2e/guide/languages.js`). The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.
 - The drawings come from `docs/assets/guide_art.mjs` (`node docs/assets/guide_art.mjs`), which writes
-  `guide/assets/art/`. They are original: never take an image from the web.
+  `website/assets/art/`. They are original: never take an image from the web.
 
 ### Languages and online assistants
 
@@ -804,12 +804,12 @@ One rule: **a thing is a folder, and inside it there is one folder per language*
 copies `en` to `pl` and changes no link: every language is at the same depth.
 
 ```text
-guide/
+website/
   _data/i18n/<code>.yml       a language of the site: its name, the menu, the categories, the words of the screenshots
   _data/categories.yml        the tree of the assistants: families and categories
   _includes/lang.html         the language of a page, read from the folder named after a language
   index.html, 404.html        the entry of the site; a missing translation is sent to English
-  <code>/                     en, fr: the pages, assistants.md, tour.md, images/auto/, images/manual/
+  guide/<code>/               en, fr: the pages, assistants.md, tour.md, images/auto/, images/manual/
   assets/                     style, icon, drawings without words
   assistants/
     template_assistant.md     what a contributor copies, not published
@@ -832,7 +832,7 @@ guide/
   does not move by itself, else English could not be chosen.
 - **A translation behind English** says so: its `translated_from` holds the `last_modified_date` of the English page it
   was made from, and the layout shows a banner when the two differ.
-- **`last_modified_date`** is filled by `.githooks/pre-commit` for every staged page of `guide/` that has the line. Turn
+- **`last_modified_date`** is filled by `.githooks/pre-commit` for every staged page of `website/` that has the line. Turn
   it on once per clone: `git config core.hooksPath .githooks`. A translation committed with its English page also gets
   that date as `translated_from`.
 - **Not done yet:** no check of pull requests. A wrong `category` puts the assistant under "Not sorted" at the bottom
@@ -866,9 +866,9 @@ Decided on 2026-12-24. Example: Mary creates her vault with `0.1.0-alpha.12`. Si
 cannot know it, and she does not think of looking on GitHub.
 
 - Under the version of the program, on the first screen, the link "Is there a newer version of Kinlight?" leads to
-  `https://40tude.github.io/kinlight/version/?v=<program version>`.
+  `https://40tude.github.io/kinlight/guide/en/version.html?v=<program version>`.
 - **The file checks nothing by itself.** The person clicks. The rule that forbids every network request stays.
-- **A page of the guide in the middle** (`guide/en/version.md`), not a direct link to the releases: the address in a sent
+- **A page of the guide in the middle** (`website/guide/en/version.md`), not a direct link to the releases: the address in a sent
   file never changes, but this page can. It says in plain words what to do, then links to `releases/latest`.
 - **The program version is in the address.** The page shows it, so nobody has to go back to read it. One day the page
   can warn the people who run a version with a serious flaw. It had to be there from the start: a sent file cannot add
@@ -999,7 +999,7 @@ With Outlook instead of Gmail, create the address at [signup.live.com](https://s
 - [ ] **Answer from the new account, not from your own mailbox:** an answer sent from your mailbox shows your own address. On a phone with both accounts in the Gmail app, the message is in both: open the one in the Kinlight mailbox and check the "From" field.
 - [ ] Gmail does not forward spam: look at the spam folder of the new account from time to time.
 - [ ] Sign in to the new account at least once a year. Google and Microsoft may delete an account unused for two years.
-- [ ] If the address changes, change it in `.github/release-notes.md`, `guide/qa.md` and here.
+- [ ] If the address changes, change it in `.github/release-notes.md`, `website/guide/en/qa.md` and here.
 
 ### Why it is done this way
 
@@ -1043,7 +1043,7 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 - A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
 - The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule. It allows images
   written in the file itself (`img-src data:`), for the icon: nothing is fetched. The same drawing is in
-  `web/index.html` and in `guide/assets/`, each time as an SVG and as a 64 pixel PNG for the browsers that show no
+  `web/index.html` and in `website/assets/`, each time as an SVG and as a 64 pixel PNG for the browsers that show no
   SVG icon (Safari before version 26): change the four.
 - Put decrypted content in the page as text, never as HTML.
 - Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions_from_status.md`. If one is missing, ask instead of guessing.

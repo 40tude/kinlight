@@ -119,13 +119,13 @@ Status: open
 | Screens in several languages, French first; passphrases and control words stay in English (`beta.6`) | F-44, `docs/open/localization.md` |
 | `docs/LOCALIZATION.md`: how to add a language, review included; proven by the French translation (`beta.6`) | F-44 |
 | A witness vault that never changes, the first one made by `beta.6`, and tests that open, save and update it with every later version | `docs/DEVELOPERS.md`, "The witness vaults" |
-| Roadmap page of the web site, "What may come next", published; keep it in step with this file | `guide/roadmap.md` |
-| Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
-| Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
-| Guide, "Questions" page: "Can my family open it only after my death?" | `guide/qa.md` |
+| Roadmap page of the web site, "What may come next", published; keep it in step with this file | `website/guide/en/roadmap.md` |
+| Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `website/guide/en/qa.md` |
+| Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `website/guide/en/qa.md` |
+| Guide, "Questions" page: "Can my family open it only after my death?" | `website/guide/en/qa.md` |
 | The web site holds several languages: translations in `i18n/`, choice of the language, English when a page is missing | F-44, `docs/open/assistants.md` |
 | User guide translated into French, a model for the other languages | F-44, `docs/LOCALIZATION.md` |
-| Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `guide/good_practices.md` |
+| Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `website/guide/en/good_practices.md` |
 
 | # | Test done | Source |
 |---|---|---|

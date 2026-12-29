@@ -1691,7 +1691,7 @@ function closePersonForm() {
 // ---------- import of a CSV file ----------
 
 /** The page of the user guide about CSV files. Written in every file for good, as the other links. */
-const CSV_GUIDE = "https://40tude.github.io/kinlight/en/prepare_csv.html";
+const CSV_GUIDE = "https://40tude.github.io/kinlight/guide/en/prepare_csv.html";
 
 const IMPORT_ERRORS = {
   csv_too_large: "import.too_large",

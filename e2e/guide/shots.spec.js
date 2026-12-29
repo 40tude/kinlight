@@ -11,7 +11,8 @@ const PLACEHOLDER = "WORD-WORD-WORD-WORD-WORD-WORD";
 /** The pictures taken on a computer, the recommended device. All the others are taken on a phone. */
 const ON_A_COMPUTER = new Set(["owner-1-start", "owner-2a-check", "owner-3-entry", "owner-3a-send-invite", "owner-4-add", "owner-5-saved", "beneficiary-2-code", "beneficiary-4-vault"]);
 
-const guide = (path) => fileURLToPath(new URL(`../../guide/${path}`, import.meta.url));
+const guide = (path) => fileURLToPath(new URL(`../../website/guide/${path}`, import.meta.url));
+const website = (path) => fileURLToPath(new URL(`../../website/${path}`, import.meta.url));
 
 /** Saves the screen as <language>/images/auto/<name>.png. `circled`, when given, is brought in view and circled in yellow. */
 async function shot(page, name, circled) {
@@ -123,5 +124,5 @@ test("screenshots of the user guide", async ({ page }) => {
   await page.locator("#vault-screen details[data-id] > summary").click();
   await shot(page, "beneficiary-4-vault");
 
-  writeFileSync(guide("_data/version.yml"), `# Written by e2e/guide/shots.spec.js.\nkinlight: "${version}"\n`);
+  writeFileSync(website("_data/version.yml"), `# Written by e2e/guide/shots.spec.js.\nkinlight: "${version}"\n`);
 });

@@ -41,7 +41,7 @@ update it (and commit) at the end.
 - Online assistants (`docs/open/assistants.md`): skeleton with fake content, published with "under construction"
   banners. Left: the assistants in English, then in French. To settle: three choices made while coding, the fake
   assistants.
-- User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
+- User guide (#3) in `website/guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
   the main feedback is that it was "a bit frightening".
@@ -66,6 +66,18 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 3. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
+
+## Decided on 2026-12-29: layout of the web site
+
+The folder of the web site, `guide/`, holds more than the guide, and its language folders were mixed with everything
+else: with 42 languages it could not be read. It is now `website/`, with the pages of the guide in `website/guide/<code>/`,
+the assistants in `website/assistants/`, and `assets/` and the machinery beside them. A new language adds nothing at the
+root of `website/`.
+
+- `assistants.md` and `tour.md` stay in `guide/<code>/` for now: the assistants get a session of their own.
+- The addresses change (`/kinlight/guide/en/owner.html`), the two links of the vault file included. Nothing is kept for
+  the old ones, so these two links are dead in the vaults of `v0.1.0-beta.7` and before (testers only).
+- Rejected: `site/` (too close to `_site`); `user_guide/` (longer address); a redirection in `404.html`.
 
 ## Decisions
 
@@ -116,6 +128,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-29: Branch `refactor/website_layout`: `guide/` is now `website/`, the pages of the guide are in
+  `website/guide/<code>/`. New addresses, links of the page and documents updated.
 - 2026-12-29: STATUS.md kept short: at each tag, 10 log entries and 20 decision lines stay; older log entries are in
   `docs/archive/log_from_status.md`.
 - 2026-12-29: French guide: "digital legacy vault" is now "coffre d'héritage numérique".

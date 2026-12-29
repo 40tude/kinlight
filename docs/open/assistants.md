@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : The web site is in `website/`, the user guide in `website/guide/` (`docs/STATUS.md`).
 * 2026-12-28 : Initial document: what is decided, the layout of `guide/`, the plan.
 
 ## Question
@@ -29,11 +30,12 @@ request that only adds one folder. Another one later adds its Polish translation
 
 ## Layout
 
-Changed on 2026-12-29: one folder per language, English included (`docs/STATUS.md`).
+Changed on 2026-12-29: one folder per language, English included, then `guide/` became `website/`, with the pages of the
+guide in `website/guide/` (`docs/STATUS.md`).
 
 ```text
-guide/
-  en/  fr/                        the pages of the guide, assistants.md (the list) and tour.md, per language
+website/
+  guide/en/  fr/                  the pages of the guide, assistants.md (the list) and tour.md, per language
   assistants/
     phone_orange_fr/
       images/                     optional, shared by all languages
@@ -139,7 +141,7 @@ The web site behaves as the vault. Example: Jeanne reads French only and arrives
 | 3 | Languages: `i18n/` folders, choice of the language in the menu, fall back to English, tried on one existing page |
 | 4 | "Assistants" page and tour, two fake assistants (`phone_orange_fr` in English and French, `authenticator_microsoft`), list built by Jekyll |
 | 5 | Add a third one, `wifi_home`, to check that its folder is enough |
-| 6 | Preview with the Jekyll image of GitHub (`guide/README.md`), then tries by the author |
+| 6 | Preview with the Jekyll image of GitHub (`website/README.md`), then tries by the author |
 | 7 | Later, after the skeleton: checks on pull requests, instructions for contributors, real content, merge |
 
 Merged into `main` on 2026-12-29 with the fake pages, decided by the author: there is no user outside the testers.
@@ -150,8 +152,8 @@ the list are followed, the banner shows on an old translation.
 
 Choices made while coding, to confirm:
 
-* The names of the families and categories are in `guide/_data/i18n/<code>.yml`, so that a new language is one file.
-  `guide/_data/categories.yml` holds the tree only.
+* The names of the families and categories are in `website/_data/i18n/<code>.yml`, so that a new language is one file.
+  `website/_data/categories.yml` holds the tree only.
 * `translated_from` holds the `last_modified_date` of the English page, not a fingerprint as noted for the guide:
   Jekyll cannot compute one.
 * The `relative-links` plugin that GitHub turns on is disabled: it rewrote the paths of the images.
@@ -176,7 +178,7 @@ Before `0.1.0`: remove or finish the fake assistants.
 Layout of the translations:
 
 * **Next to the English file** (`owner.fr.md`): hundreds of files mixed in one folder with many languages.
-* **One tree per language** (`guide/fr/...`, noted earlier for the guide): an assistant is spread over many folders.
+* **One tree per language** (`website/guide/fr/...`, noted earlier for the guide): an assistant is spread over many folders.
 * **`i18n/<code>/` next to the English file** (chosen): an assistant stays in one folder, English stays visible. Cost:
   longer paths from a translated page to the images.
 

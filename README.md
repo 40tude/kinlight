@@ -3,7 +3,7 @@
 **Digital legacy vault**: your passwords and the procedures your loved ones will need,
 in **one self-contained encrypted HTML file** that opens offline, for decades, in a web browser. A computer or an
 Android phone opens it directly; an iPhone or iPad needs a
-[detour that is not simple yet](https://40tude.github.io/kinlight/en/qa.html#iphone-and-ipad).
+[detour that is not simple yet](https://40tude.github.io/kinlight/guide/en/qa.html#iphone-and-ipad).
 
 - One file, many views: each beneficiary opens the same file with their own passphrase
   and only sees what the owner shared with them.
@@ -11,8 +11,8 @@ Android phone opens it directly; an iPhone or iPad needs a
 - Standard cryptography only (Argon2id, AES-256-GCM, X25519), documented open format.
 
 **Take a quick tour** in the [user guide](https://40tude.github.io/kinlight/):
-[I own a vault](https://40tude.github.io/kinlight/en/owner.html) or
-[I am a beneficiary](https://40tude.github.io/kinlight/en/beneficiary.html).
+[I own a vault](https://40tude.github.io/kinlight/guide/en/owner.html) or
+[I am a beneficiary](https://40tude.github.io/kinlight/guide/en/beneficiary.html).
 
 [Why you can trust it, what it cannot do, and how to use it with care](docs/WHY_TRUST.md).
 
@@ -111,7 +111,7 @@ crates/kinlight-cli    native command-line tool (independent decoder)
 xtask/                 build helper: wasm + web/ -> one self-contained HTML
 web/                   browser UI source (plain HTML/CSS/JS)
 e2e/                   tests of the page in real browsers (Playwright)
-guide/                 user guide, a Jekyll site
+website/               user guide and online assistants, a Jekyll site
 docs/                  specification, file format, developer guide, status
 test-vectors/          sample vault, independent decoders, CSV files to import (fake data only)
 prototypes/            frozen prototypes v-1 (StatiCrypt) and v0 (JS mockup)

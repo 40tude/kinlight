@@ -8,7 +8,7 @@ Kinlight has two things to translate:
 | What | Where | Open to translations |
 |---|---|---|
 | The screens of the application, that is of the vault file | `web/strings.<code>.json` | Yes |
-| The web site: user guide and online assistants | `guide/` | Yes, see [Translating the web site](#translating-the-web-site-user-guide-and-assistants) |
+| The web site: user guide and online assistants | `website/` | Yes, see [Translating the web site](#translating-the-web-site-user-guide-and-assistants) |
 
 The two are translated separately: [Translating the application](#translating-the-application-the-vault-file) is for the screens, and [Translating the web site](#translating-the-web-site-user-guide-and-assistants) has its own steps.
 
@@ -361,12 +361,12 @@ translates into Polish; replace `pl` with your language.
 ### What there is to translate
 
 The web site has one rule: **a thing is a folder, and inside it there is one folder per language.** You copy the
-`en` folder to `pl`, with the same file names.
+`guide/en` folder to `guide/pl`, with the same file names.
 
 ```text
-guide/
-  en/  owner.md, qa.md, ...   the pages of the user guide, in English
-  pl/  owner.md, qa.md, ...   yours
+website/
+  guide/en/  owner.md, ...    the pages of the user guide, in English
+  guide/pl/  owner.md, ...    yours
   assistants/
     phone_orange_fr/          one assistant ("fr" is its country, France, not a language)
       images/                 shared by all the languages
@@ -376,11 +376,11 @@ guide/
 
 | What | English file (never change it) | Your Polish file (you create it) |
 |---|---|---|
-| A page of the user guide | `guide/en/owner.md` | `guide/pl/owner.md` |
-| The home page | `guide/en/index.md` | `guide/pl/index.md` |
-| The list of the assistants | `guide/en/assistants.md` | `guide/pl/assistants.md` |
-| The 360° tour | `guide/en/tour.md` | `guide/pl/tour.md` |
-| One assistant | `guide/assistants/phone_orange_fr/en/index.md` | `guide/assistants/phone_orange_fr/pl/index.md` |
+| A page of the user guide | `website/guide/en/owner.md` | `website/guide/pl/owner.md` |
+| The home page | `website/guide/en/index.md` | `website/guide/pl/index.md` |
+| The list of the assistants | `website/guide/en/assistants.md` | `website/guide/pl/assistants.md` |
+| The 360° tour | `website/guide/en/tour.md` | `website/guide/pl/tour.md` |
+| One assistant | `website/assistants/phone_orange_fr/en/index.md` | `website/assistants/phone_orange_fr/pl/index.md` |
 
 You do not have to translate everything. One page or one assistant alone is welcome. A page that you did not translate
 shows in English.
@@ -435,7 +435,7 @@ guesses whether a person is a woman or a man.
 
 - **Are the screens translated?** If `web/strings.<code>-<COUNTRY>.json` does not exist, keep the English names of the
   buttons, or translate the screens first.
-- **One word everywhere:** the screens, the menu (`guide/_data/i18n/<code>.yml`) and the pages. Read the menu file even
+- **One word everywhere:** the screens, the menu (`website/_data/i18n/<code>.yml`) and the pages. Read the menu file even
   if it already exists.
 - **The words of the screenshots:** the four `shot_` lines of your menu file (step 2).
 - **Names in other software.** The guide names menus and buttons of Excel, LibreOffice, Numbers and Shortcuts (iPhone).
@@ -455,11 +455,11 @@ guesses whether a person is a woman or a man.
 
 ### Step 2: add your language (only once per language)
 
-If `guide/_data/i18n/pl.yml` exists, go to step 3.
+If `website/_data/i18n/pl.yml` exists, go to step 3.
 
-1. Open `guide/_data/i18n/en.yml` and press the button **Copy raw file**.
+1. Open `website/_data/i18n/en.yml` and press the button **Copy raw file**.
 2. Go back to the first page of your copy, check that your branch is shown, then **Add file**, **Create new file**.
-3. In the name box, type `guide/_data/i18n/pl.yml`. Each `/` makes a folder.
+3. In the name box, type `website/_data/i18n/pl.yml`. Each `/` makes a folder.
 4. Paste, and translate **what is after each colon**. Never change what is before it.
 
 ```yaml
@@ -533,7 +533,7 @@ no hook: write both dates yourself.
 #### Links and images
 
 **Change none of them.** Your file is as deep in the folders as the English one, so `](owner.html)`,
-`](../assets/art/family.svg)` and `](../images/steps.png)` work as they are. A link to a page that nobody translated
+`](../../assets/art/family.svg)` and `](../images/steps.png)` work as they are. A link to a page that nobody translated
 leads to the English page.
 
 One thing to add, the **names of the anchors**. Some links point to a place in a page, such as
@@ -559,14 +559,14 @@ To find them, search the English pages for `#` in the links. Today: `## Owner` a
 - The diagrams of the assistants use numbers, explained by the text under them: translate that text.
 
 You **may** give your own picture when one holds words that the script does not take: the two captures of Excel
-(`guide/en/images/manual/`), or a capture of an assistant.
+(`website/guide/en/images/manual/`), or a capture of an assistant.
 
 1. Give it the same name. PNG or WebP, 500 KB at most.
 2. GitHub uploads into an existing folder only. Create it first: **Add file**, **Create new file**, name it
-   `guide/pl/images/manual/.gitkeep` (an empty file that just holds the folder), and **Commit changes**. Then open that
+   `website/guide/pl/images/manual/.gitkeep` (an empty file that just holds the folder), and **Commit changes**. Then open that
    folder, **Add file**, **Upload files**, and drop your image.
 3. For a capture of Excel, the page needs no change. For an assistant, put your image in
-   `guide/assistants/<name>/pl/images/` and write `](images/steps.png)` instead of `](../images/steps.png)`.
+   `website/assistants/<name>/pl/images/` and write `](images/steps.png)` instead of `](../images/steps.png)`.
 
 Hide every real number, name and address before you upload a capture.
 
@@ -581,7 +581,7 @@ Read your page once on GitHub: open your file, it shows the text laid out. Links
 - [ ] No real data.
 
 To see the real page, install [Docker Desktop](https://www.docker.com/products/docker-desktop/), download your branch
-(**Code**, **Download ZIP**), unzip it, and follow [guide/README.md](../guide/README.md), "Preview on your computer".
+(**Code**, **Download ZIP**), unzip it, and follow [website/README.md](../website/README.md), "Preview on your computer".
 Then choose your language in the list at the top right, click every link, and look at the page in a narrow window, as on
 a phone. If you cannot do this, say so in your pull request: it is fine.
 
@@ -606,11 +606,11 @@ your code:
 ```text
 You are helping me translate the web site of Kinlight into <LANGUAGE> (code <xx>).
 Read docs/LOCALIZATION.md first and follow "Translating the web site" step by step.
-The French pages in guide/fr/ are an example.
+The French pages in website/guide/fr/ are an example.
 - Translate the user guide only, not the assistants.
 - Before translating, propose the glossary, list what you need me to check,
   and wait for my approval.
-- Create or change files under guide/<xx>/ and guide/_data/i18n/<xx>.yml only.
+- Create or change files under website/guide/<xx>/ and website/_data/i18n/<xx>.yml only.
   Never change an English page.
 - Use exactly the names of the buttons of web/strings.<xx-XX>.json.
 - Check every link, image and anchor on the built site, and each page at 360 px.
@@ -641,7 +641,7 @@ Whoever changes an English page of the guide should change the French one in the
 ## Removing a language
 
 A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
-`guide/_data/i18n/<code>.yml`, the folder `guide/<code>/` and the `<code>/` folder of each assistant. Vaults already sent keep it; a vault updated afterwards
+`website/_data/i18n/<code>.yml`, the folder `website/guide/<code>/` and the `<code>/` folder of each assistant. Vaults already sent keep it; a vault updated afterwards
 shows English.
 
 ## Why it works this way

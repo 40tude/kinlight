@@ -1,0 +1,82 @@
+{%- include lang.html -%}
+<!DOCTYPE html>
+<html lang="{{ page_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ root }}assets/icon.png">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}assets/icon.svg">
+  <link rel="stylesheet" href="{{ root }}assets/style.css">
+</head>
+<body{% if page.sheet %} class="sheet"{% endif %}>
+  <!-- Drawn as the first screen of the vault. The name is not a link: "Home" is just below. -->
+  <header>
+    <p class="brand"><img src="{{ root }}assets/icon.svg" alt=""><span translate="no">Kinlight</span></p>
+    <!-- Hidden without scripts: it could do nothing. -->
+    <select id="language" aria-label="{{ t.language }}" hidden>
+      {%- assign codes = "en" -%}
+      {%- for pair in site.data.i18n -%}{%- if pair[0] != "en" -%}{%- assign codes = codes | append: " " | append: pair[0] -%}{%- endif -%}{%- endfor -%}
+      {%- assign codes = codes | split: " " -%}
+      {%- for code in codes -%}
+        {%- assign want = en_path -%}{%- include translated.html -%}
+        {%- assign href = "" -%}
+        {%- if found -%}{%- assign target = found -%}{%- include href.html -%}{%- endif %}
+      <option value="{{ code }}" data-href="{{ href }}"{% if code == page_lang %} selected{% endif %}>{{ site.data.i18n[code].name | escape }}</option>
+      {%- endfor %}
+    </select>
+  </header>
+  <nav>
+    <!-- Always two lines: who I am, then where to find help. -->
+    <div>
+      {% include menu_link.html path="guide/en/index.md" key="home" %}
+      {% include menu_link.html path="guide/en/owner.md" key="owner" %}
+      {% include menu_link.html path="guide/en/beneficiary.md" key="beneficiary" %}
+    </div>
+    <div>
+      {% include menu_link.html path="guide/en/qa.md" key="qa" %}
+      {% include menu_link.html path="guide/en/good_practices.md" key="good_practices" %}
+      {% include menu_link.html path="guide/en/assistants.md" key="assistants" %}
+    </div>
+  </nav>
+  <main>
+    <p class="notice">{{ t.notice }}</p>
+    {%- if page_lang != "en" and page.translated_from and page.translated_from != english.last_modified_date %}
+    {%- assign target = english -%}{%- include href.html %}
+    <div class="warning"><p>{{ t.behind }} <a href="{{ href }}">{{ t.read_english }}</a></p></div>
+    {%- endif %}
+    {%- if english.category %}
+    <h1>{{ page.title | escape }}</h1>
+    <p class="notice">{% if english.country %}{{ t.country }} {{ english.country | escape }} · {% endif %}{{ t.checked }} {{ english.checked | date: "%Y-%m-%d" }}</p>
+    {%- endif %}
+    {{ content }}
+  </main>
+  <script>
+    // The language of the browser is followed, and a choice in the list is remembered. Nothing is sent anywhere.
+    (() => {
+      const list = document.querySelector("#language");
+      const href = new Map([...list.options].map((o) => [o.value, o.dataset.href]));
+      const here = document.documentElement.lang;
+      let stored = null;
+      let canStore = true;
+      try {
+        stored = localStorage.getItem("kinlight-language");
+        localStorage.setItem("kinlight-language-probe", "");
+      } catch {
+        canStore = false;
+      }
+      const fromBrowser = navigator.languages.map((l) => l.split("-")[0].toLowerCase()).find((c) => href.has(c));
+      const wanted = href.has(stored) ? stored : (fromBrowser ?? "en");
+      const go = (code) => location.replace(href.get(code) + location.search + location.hash);
+      list.hidden = false;
+      // Without storage, moving by itself would make English impossible to choose.
+      list.value = canStore ? wanted : here;
+      if (canStore && wanted !== here && href.get(wanted)) go(wanted);
+      list.addEventListener("change", () => {
+        if (canStore) localStorage.setItem("kinlight-language", list.value);
+        if (href.get(list.value)) go(list.value);
+      });
+    })();
+  </script>
+</body>
+</html>

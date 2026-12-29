@@ -126,5 +126,5 @@ test("a file that is not UTF-8 is refused, with a link to the guide", async ({ p
   await chooseFile(page, Buffer.from("title\nCaf\xe9", "latin1"));
   await expect(page.locator("#vault-screen")).toContainText(STRINGS["import.not_utf8"]);
   await expect(page.getByRole("link", { name: STRINGS["import.how"] })).toHaveAttribute(
-    "href", "https://40tude.github.io/kinlight/en/prepare_csv.html");
+    "href", "https://40tude.github.io/kinlight/guide/en/prepare_csv.html");
 });

@@ -1,0 +1,29 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <noscript><meta http-equiv="refresh" content="0; url=guide/en/index.html"></noscript>
+</head>
+<body>
+  <p><a href="guide/en/index.html">{{ site.title }}</a></p>
+  <script>
+    // The entry of the site: to the language chosen before, else that of the browser, else English.
+    (() => {
+      const languages = [{% for pair in site.data.i18n %}{% assign home = "guide/" | append: pair[0] | append: "/index.md" %}{% assign found = site.pages | where: "path", home | first %}{% if found %}"{{ pair[0] }}",{% endif %}{% endfor %}];
+      let stored = null;
+      try {
+        stored = localStorage.getItem("kinlight-language");
+      } catch {}
+      const fromBrowser = navigator.languages.map((l) => l.split("-")[0].toLowerCase()).find((c) => languages.includes(c));
+      const code = languages.includes(stored) ? stored : (fromBrowser ?? "en");
+      location.replace("guide/" + code + "/index.html" + location.search + location.hash);
+    })();
+  </script>
+</body>
+</html>

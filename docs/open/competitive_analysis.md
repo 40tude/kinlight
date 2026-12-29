@@ -65,7 +65,7 @@ State: `v0.1.0-alpha.14`, fake data only.
 
 | Weakness | Consequence |
 |---|---|
-| iPhone and iPad: a detour to read | The file preview of Apple runs no JavaScript. The Shortcuts detour of the [Q&A](../../guide/qa.md) works to read a vault (tried on 2026-12-24), but asks for 4 actions to build. The invitation is not covered |
+| iPhone and iPad: a detour to read | The file preview of Apple runs no JavaScript. The Shortcuts detour of the [Q&A](../../website/guide/en/qa.md) works to read a vault (tried on 2026-12-24), but asks for 4 actions to build. The invitation is not covered |
 | Immediate access | Bob reads what Mary shares as soon as he has the new file. Many competitors add a delay or ask for a proof of death |
 | Copies sent again by hand | Copies grow old, and nothing reminds the owner |
 | An `.html` attachment | A common phishing vehicle: about [31% of phishing payloads in March 2026](https://www.gblock.app/articles/microsoft-q1-2026-phishing-83-billion-qr), according to a secondary source. Kinlight asks people to open one and type a secret in it |

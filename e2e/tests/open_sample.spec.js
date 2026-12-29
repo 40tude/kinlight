@@ -10,7 +10,7 @@ test("Bob opens the sample vault and sees only his entries", async ({ page }) =>
   const version = await page.locator("#about").getAttribute("data-version");
   await expect(page.getByRole("link", { name: STRINGS["footer.newer"] })).toHaveAttribute(
     "href",
-    `https://40tude.github.io/kinlight/en/version.html?v=${version}`,
+    `https://40tude.github.io/kinlight/guide/en/version.html?v=${version}`,
   );
 
   // Act: Bob types his passphrase and opens.

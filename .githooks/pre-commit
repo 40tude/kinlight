@@ -3,7 +3,7 @@
 # Turn it on once per clone: git config core.hooksPath .githooks
 now=$(date '+%Y-%m-%d %H:%M:%S')
 
-git diff --cached --name-only --diff-filter=AM -- 'guide/*.md' | while IFS= read -r file; do
+git diff --cached --name-only --diff-filter=AM -- 'website/*.md' | while IFS= read -r file; do
     # Only the header counts, and the template keeps its own dates.
     [ "${file##*/}" = template_assistant.md ] && continue
     awk 'NR==1 && !/^---/{exit 1} NR>1 && /^---/{exit 1} /^last_modified_date:/{exit 0} END{if (NR==0) exit 1}' "$file" || continue
@@ -17,9 +17,9 @@ git diff --cached --name-only --diff-filter=AM -- 'guide/*.md' | while IFS= read
 done
 
 # A translation committed with its English page is up to date: it takes the date that the page just got.
-git diff --cached --name-only --diff-filter=AM -- 'guide/*.md' \
-    | grep -E '^guide/(assistants/[^/]+/)?[a-z]{2}/' | grep -vE '^guide/(assistants/[^/]+/)?en/' | while IFS= read -r file; do
-    english=$(printf '%s\n' "$file" | sed -E 's#^(guide/(assistants/[^/]+/)?)[a-z]{2}/#\1en/#')
+git diff --cached --name-only --diff-filter=AM -- 'website/*.md' \
+    | grep -E '^website/(guide|assistants/[^/]+)/[a-z]{2}/' | grep -vE '^website/(guide|assistants/[^/]+)/en/' | while IFS= read -r file; do
+    english=$(printf '%s\n' "$file" | sed -E 's#^(website/(guide|assistants/[^/]+))/[a-z]{2}/#\1/en/#')
     git diff --cached --quiet -- "$english" && continue
     git diff --quiet -- "$file" || continue
     sed -i "1,/^---[[:space:]]*\$/!b; s/^translated_from:.*/translated_from: $now/" "$file"
