@@ -90,7 +90,7 @@ Status: open
 | Plain text only, web address warning, damaged entries, late clock | F-47, F-48, S-14, A-04 |
 | iPhone and iPad: the file says to use a computer or an Android phone | C-03 |
 | No "Copy" button next to a password (decided on 2026-12-22) | E-05 |
-| One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/archive/decisions.md`, "vault and file" |
+| One vocabulary in the screens: "vault" inside Kinlight, "file" outside | `docs/archive/decisions_from_status.md`, "vault and file" |
 | Under the first screen: program version, test notice, name of the owner | F-49 |
 | Sample data in English | #1 |
 | Update a vault to a newer page, from the creator page | A-10 |
@@ -103,7 +103,7 @@ Status: open
 | The link "How to use Kinlight" under the first screen (`alpha.11`) | #3 |
 | A GitHub release holds `kinlight_creator.html` and its checksum, with a way to report a problem (`alpha.12`) | `docs/DEVELOPERS.md`, "Releases" |
 | "Is there a newer version of Kinlight?": a link under the first screen to a page of the guide (`alpha.13`) | A-10 |
-| An icon in the browser tab: vault, creator file and user guide (`alpha.13`) | `docs/archive/decisions.md`, "icon" |
+| An icon in the browser tab: vault, creator file and user guide (`alpha.13`) | `docs/archive/decisions_from_status.md`, "icon" |
 | Size limits: every field of an entry, the names, 999 entries (`alpha.14`) | F-50 |
 
 ## Done so far (betas)
@@ -112,8 +112,8 @@ Status: open
 |---|---|
 | The product is named Kinlight (decided on 2026-12-24) | `docs/archive/product_naming.md` |
 | A final address for the user guide: `40tude.github.io/kinlight/` | #3, `docs/DEVELOPERS.md` |
-| The format `kinlight-v1` is frozen: what this covers was decided on 2026-12-26, and it does not change before `0.1.0` (2026-12-28) | `docs/archive/decisions.md`, "Decided on 2026-12-26" |
-| A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions.md`, "decoders" |
+| The format `kinlight-v1` is frozen: what this covers was decided on 2026-12-26, and it does not change before `0.1.0` (2026-12-28) | `docs/archive/decisions_from_status.md`, "Decided on 2026-12-26" |
+| A second independent decoder, in Rust; each decoder folder runs on its own | `docs/archive/decisions_from_status.md`, "decoders" |
 | Import from CSV (a password manager), with its page in the user guide (`beta.2`) | F-45, `docs/archive/csv_import.md` |
 | The vault locks by itself after 5 idle minutes, without losing unsaved changes (`beta.5`) | E-07 |
 | Screens in several languages, French first; passphrases and control words stay in English (`beta.6`) | F-44, `docs/open/localization.md` |
@@ -205,7 +205,7 @@ Order decided on 2026-12-27: first what protects real data, then what helps a be
 
 ### Web site: online assistants to prepare a vault
 
-No version number. Their first version is writing, not code: simple pages that ask the right questions. Later, if there are many users, they could be connected to an AI. The site helps the owner to think and to prepare what to copy into the vault. A beneficiary never needs it (decided on 2026-12-27, `docs/archive/decisions.md`).
+No version number. Their first version is writing, not code: simple pages that ask the right questions. Later, if there are many users, they could be connected to an AI. The site helps the owner to think and to prepare what to copy into the vault. A beneficiary never needs it (decided on 2026-12-27, `docs/archive/decisions_from_status.md`).
 
 | Content | State | Source |
 |---|---|---|
@@ -240,13 +240,13 @@ A promise, not a date. Proposed criteria, to complete:
 * An owner can move any older vault to the newest page.
 * The user guide is complete, and real people used the tool with it.
 * Real people have used real vaults for some time, and nobody lost data.
-* An independent review of the cryptography and of the page was done (`docs/open/robustness_checked.md`). It does not block `0.1.0`. If it changes the format, a new version is published and the owners update their vault (limits in `docs/archive/decisions.md`, "independent review").
+* An independent review of the cryptography and of the page was done (`docs/open/robustness_checked.md`). It does not block `0.1.0`. If it changes the format, a new version is published and the owners update their vault (limits in `docs/archive/decisions_from_status.md`, "independent review").
 * Open points of the spec that touch safety are settled: threat model (section 7), legal warning.
 
 ## Open questions
 
 1. Beta without a user guide: no, a preliminary one is required (decided on 2026-12-23).
-2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed; the cryptography and the container are frozen as they are (`docs/archive/decisions.md`, "Decided on 2026-12-26"). No field is added before (all decided on 2026-12-26).
+2. What does the freeze of the format at `0.1.0` cover? Settled: fields may be added later, none is removed; the cryptography and the container are frozen as they are (`docs/archive/decisions_from_status.md`, "Decided on 2026-12-26"). No field is added before (all decided on 2026-12-26).
 3. Update of a vault to a newer page: done in `alpha.9` (A-10).
 4. Is the order after `0.1.0` right? Settled on 2026-12-27; the automatic lock comes before it, in the beta.
 5. Where does each line of "To place" go? All placed or not planned (2026-12-27).

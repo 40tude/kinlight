@@ -98,7 +98,7 @@ Waiting: the answer of the tester about the icon in Safari (beta test 2), now th
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
 
 CSV import is finished
-(`docs/archive/decisions.md`, "CSV import is validated").
+(`docs/archive/decisions_from_status.md`, "CSV import is validated").
 The roadmap page of the guide is published. The answers "I have a JSON file", "in 20 years" and "only after my death" are published.
 
 1. Automated tests of the page (#6), run by the CI: nine scenarios are written in `e2e/`, the later ones are listed in
@@ -110,7 +110,7 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 
 ## Decisions
 
-Full text, with examples and rejected options: `docs/archive/decisions.md`, under the same titles. A new decision is
+Full text, with examples and rejected options: `docs/archive/decisions_from_status.md`, under the same titles. A new decision is
 first written here in a "Decided on" section, and moves there at the next tag. Only the 20 newest lines stay here.
 
 | Date | Topic | In short |
@@ -159,10 +159,10 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 ## Log
 
-The 10 newest entries. Older ones: `docs/archive/log.md`.
+The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
 - 2026-12-29: STATUS.md kept short: at each tag, 10 log entries and 20 decision lines stay; older log entries are in
-  `docs/archive/log.md`.
+  `docs/archive/log_from_status.md`.
 - 2026-12-29: French guide: "digital legacy vault" is now "coffre d'héritage numérique".
 - 2026-12-29: Tag `v0.1.0-beta.7`: user guide in French, one folder per language, screenshots in the language of the
   page, new addresses of the guide. Page tests green (92) on a PC. Decisions moved to the archive.

@@ -162,7 +162,7 @@ Online publishing: abandoned. A non-technical owner needs no account (GitHub or 
 - V0: Immediate access. The beneficiaries are trusted and hold their passphrase and a copy of the file right now.
 - In Vn the owner will be able to choose immediate access, after a delay, after presentation of a death certificate...
 - In Vn+1: Deferred access via a copy and a passphrase left with a notary.
-- Decided on 2026-12-27: no deferred access in Kinlight. The guide explains how to leave the new file with a notary instead of sending it (`docs/archive/decisions.md`, "opening only after the death of the owner").
+- Decided on 2026-12-27: no deferred access in Kinlight. The guide explains how to leave the new file with a notary instead of sending it (`docs/archive/decisions_from_status.md`, "opening only after the death of the owner").
 
 ## 4. Functional requirements
 
@@ -196,7 +196,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.2 Per-service templates
 
-> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Templates (F-01 to F-05) become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions_from_status.md`).
 
 - **F-01 (S)** One template per common service (Microsoft, Google, Apple, Amazon, AWS, GitHub, banks, Coinbase, Ledger, Android phone, iPhone) asks the right questions: possible 2FA methods, where to find the recovery codes, whether a native legacy contact exists.
 - **F-02 (S)** Each template points out what is missing: "recovery codes not entered", "biometrics without backup code".
@@ -239,7 +239,7 @@ In V0, a single entry type, typed by hand in the editor: title, URL, identifier,
 
 ### 4.7 Guided assistants for the owner
 
-> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. Guided assistants (W-01 to W-06), without score (W-04) or reminders (W-03), become online assistants on the web site, which help the owner to prepare; what matters is copied into the vault, so that a beneficiary never needs the site. Why: `docs/archive/decisions_from_status.md`, "the vault keeps, the web site helps to think" (later `docs/archive/decisions_from_status.md`).
 
 **Not in v0.** To be handled once the entries and procedures for passwords work.
 
@@ -267,7 +267,7 @@ Proposed inventory order: 1. administrations (taxes, unemployment agency, social
 
 ### 4.8 Built-in emergency procedure: owner deceased, phone destroyed
 
-> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/archive/decisions.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions.md`).
+> Decided on 2026-12-27: not a feature of Kinlight. The procedure is an online assistant on the web site, which the owner copies into a red entry placed first. Due for `0.1.0`, after its facts are checked. Why: `docs/archive/decisions_from_status.md`, "the emergency procedure is the first quick sheet" (later `docs/archive/decisions_from_status.md`).
 
 Content of the assistant, for the worst case:
 
@@ -461,7 +461,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 - **E-02 (M)** "Start here": the red entries (K-01) come first, in the order of the owner (F-22). 3 to 5 are advised.
 - **E-03 (M)** Non-technical vocabulary; no term such as WASM, Argon2, JSON, hash.
 - **E-04 (M)** Readable on phone, tablet and computer; big buttons, high contrast.
-- **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `archive/decisions.md`).
+- **E-05 (S)** Each password is hidden by default. No "Copy" button: the page never puts a secret in the clipboard by itself (decided on 2026-12-22, see `archive/decisions_from_status.md`).
 - **E-06 (S)** Personal welcome message from the owner. Not a feature (decided on 2026-12-27): the guided questions of the web site propose an entry per beneficiary, visible to this person only.
 - **E-07 (M)** The vault locks by itself after 5 minutes with no click, key, touch or scroll, without losing unsaved changes (decided on 2026-12-27). With nothing to lose, it locks as with "Lock" and the lock screen says why. With changes not saved, it is hidden and the passphrase of the owner shows it again as it was. The 6 words drawn at a creation or an invitation are removed, and new ones drawn later; a passphrase typed and not sent is emptied. No warning before, no setting.
 - ??? User tests: have a real relative open the prototype without help, and time it.
@@ -470,7 +470,7 @@ A copy of the vault must be openable in 20 or 30 years, alone, by someone who ha
 
 - **C-01 (M)** Free for the owner and the beneficiaries.
 - **C-02 (M)** No native app to install.
-- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `archive/decisions.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox on Windows 11 tried by hand on 2026-12-23. Safari not tested. On Android, Chrome or Edge: Firefox for Android does not offer to open a local file and is not supported (decided on 2026-12-23). ??? Minimum version to set.
+- **C-03 (M)** Recent browsers: Chrome, Edge, Firefox, Safari. iPhone and iPad are not supported in V1: their file preview runs no JavaScript (see `archive/decisions_from_status.md`). Tested in V0: Chrome and Edge on PC, Chrome mobile, a browser under Linux from a USB stick. Firefox on Windows 11 tried by hand on 2026-12-23. Safari not tested. On Android, Chrome or Edge: Firefox for Android does not offer to open a local file and is not supported (decided on 2026-12-23). ??? Minimum version to set.
 - **C-04 (S)** Open source. ??? License to choose (MIT, Apache-2.0, GPL).
 
 ## 9. Comparison of existing tools

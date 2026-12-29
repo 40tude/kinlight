@@ -148,7 +148,7 @@ Newest first. The 10 newest are in `docs/STATUS.md`.
 - 2026-12-23: The pitch moved to `docs/WHY_TRUST.md`, reviewed and linked from `README.md`.
 - 2026-12-23: Seven guiding principles validated, `docs/PRINCIPLES.md`.
 - 2026-12-23: Developer guide checked against the code: six gaps fixed, above all the steps to add a field to an entry.
-- 2026-12-23: Past decisions moved to `docs/archive/decisions.md`, one line each kept here.
+- 2026-12-23: Past decisions moved to `docs/archive/decisions_from_status.md`, one line each kept here.
 - 2026-12-23: README rewritten for a visitor of the repository. Stale notes of this file fixed.
 - 2026-12-23: Table of contents in the developer guide. Guiding principles: own document, draft in `docs/open/`, none validated yet.
 - 2026-12-22: The first four page tests run. `page_tests.md` archived.

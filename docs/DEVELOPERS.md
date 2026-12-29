@@ -240,7 +240,7 @@ Three traps for a developer:
 - **The page of Bob saves nothing.** If he closes it before he wrote down his 6 words, he starts again, with another passphrase and another code.
 - **A file that was sent cannot be taken back.** Unticking an entry only changes the next files.
 
-All the decisions are in [decisions.md](archive/decisions.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
+All the decisions are in [decisions_from_status.md](archive/decisions_from_status.md), "invitation screens". The exact algorithms are in [FORMAT-v1.md](FORMAT-v1.md). You do not need them to work on the interface.
 
 ### Who calls whom
 
@@ -756,7 +756,7 @@ Two workflows in `.github/workflows` check the code. They run on a push to `main
 | `checks.yml` | On Windows and Linux, with the latest stable Rust and Node.js LTS: the four commands above, the Rust decoder (format, lints, run), then the blank page, the page with the sample vault and the tests of the page. A third job, on Linux, runs the tests, both decoders and both builds with the minimum versions |
 | `audit.yml` | `cargo audit`: known flaws in the dependencies, of the workspace and of the Rust decoder. It also runs once a week |
 
-A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token, except for `release.yml` (see "Releases"). The reasons are in `docs/archive/decisions.md`, "CI".
+A red run warns and blocks nothing. Compiled dependencies and `cargo-audit` are cached between runs. The built pages are thrown away. The workflows only use the official actions of GitHub, with a read-only token, except for `release.yml` (see "Releases"). The reasons are in `docs/archive/decisions_from_status.md`, "CI".
 
 The minimum versions are written in three places, to change together: "Get started", `rust-version` in `Cargo.toml` and the "minimum" job of `checks.yml`.
 
@@ -913,7 +913,7 @@ A suffix says which release the program leads to: `0.1.0-alpha.8` is an alpha of
 
 - The version is written once, in `Cargo.toml`. It is the version being prepared. Change it before the commit that you tag, and run `cargo build --workspace` so that `Cargo.lock` follows.
 - A tag is the name of the version with a `v` in front, on the commit that carries it. Tags are annotated.
-- Each tag has a line in the log of `docs/STATUS.md`, later moved to `docs/archive/log.md`.
+- Each tag has a line in the log of `docs/STATUS.md`, later moved to `docs/archive/log_from_status.md`.
 
 ```powershell
 git tag -a v0.1.0-alpha.12 -m "alpha.12: what changed in one line"
@@ -1003,7 +1003,7 @@ With Outlook instead of Gmail, create the address at [signup.live.com](https://s
 
 ### Why it is done this way
 
-Decided on 2026-12-24. The full text, with examples and rejected options, is in [decisions.md](archive/decisions.md).
+Decided on 2026-12-24. The full text, with examples and rejected options, is in [decisions_from_status.md](archive/decisions_from_status.md).
 
 - **GitHub builds the file, not your PC.** It is built from a clean copy of one commit. A change that you did not commit cannot slip into it, and there is no build command to remember.
 - **A draft first.** The file that you try is exactly the file that people get.
@@ -1046,7 +1046,7 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
   `web/index.html` and in `guide/assets/`, each time as an SVG and as a 64 pixel PNG for the browsers that show no
   SVG icon (Safari before version 26): change the four.
 - Put decrypted content in the page as text, never as HTML.
-- Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions.md`. If one is missing, ask instead of guessing.
+- Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions_from_status.md`. If one is missing, ask instead of guessing.
 
 ## Other documents
 
@@ -1054,7 +1054,7 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 |---|---|
 | [PRINCIPLES.md](PRINCIPLES.md) | Know the rules that guide the project |
 | [STATUS.md](STATUS.md) | Know what is done, decided and next |
-| [decisions.md](archive/decisions.md) | Know why a past decision was taken, and what was rejected |
+| [decisions_from_status.md](archive/decisions_from_status.md) | Know why a past decision was taken, and what was rejected |
 | [FORMAT-v1.md](FORMAT-v1.md) | Understand every byte of the file, or write a decoder |
 | [SPECIFICATION.md](SPECIFICATION.md) | Know what the product must do |
 | [README.md](README.md) | Find a document and know where to file a new one |

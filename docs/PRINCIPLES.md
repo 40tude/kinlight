@@ -1,7 +1,7 @@
 # Guiding principles
 
 The few rules that guide Kinlight. A new idea is judged against them first. The detailed decisions are in
-[STATUS.md](STATUS.md) and [archive/decisions.md](archive/decisions.md).
+[STATUS.md](STATUS.md) and [archive/decisions_from_status.md](archive/decisions_from_status.md).
 
 Example: somebody proposes a button "Send the file by mail" that goes through a small server. Principle 1 answers: no
 server.

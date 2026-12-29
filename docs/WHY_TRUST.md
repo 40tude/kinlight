@@ -19,7 +19,7 @@ Kinlight is in alpha: use fake data only for now.
   their passphrase.
 - **Built for decades.** The file needs no installed program: a web browser is enough, even offline. A computer or an
   Android phone opens it directly. On an iPhone or iPad it takes a detour, because the file preview of iOS runs no
-  JavaScript: [the Shortcuts app can open it in Safari](archive/decisions.md#iphone-findings-of-2026-12-20), but it is
+  JavaScript: [the Shortcuts app can open it in Safari](archive/decisions_from_status.md#iphone-findings-of-2026-12-20), but it is
   not simple yet.
 
 ## What it cannot do
