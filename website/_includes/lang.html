@@ -2,7 +2,7 @@
 Reads the language of the current page from its path, and finds its English version.
 Sets: page_lang, en_path, english (the English page), t (the words of the language), root (way back to the root).
 {%- endcomment -%}
-{%- comment -%} A folder named after a language: guide/fr/owner.md, assistants/<name>/fr/index.md. {%- endcomment -%}
+{%- comment -%} A folder named after a language: guide/fr/owner.md, assistants/fr/<name>/index.md. {%- endcomment -%}
 {%- assign slashed = "/" | append: page.path -%}
 {%- assign page_lang = "en" -%}
 {%- for pair in site.data.i18n -%}

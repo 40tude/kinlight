@@ -18,8 +18,8 @@ done
 
 # A translation committed with its English page is up to date: it takes the date that the page just got.
 git diff --cached --name-only --diff-filter=AM -- 'website/*.md' \
-    | grep -E '^website/(guide|assistants/[^/]+)/[a-z]{2}/' | grep -vE '^website/(guide|assistants/[^/]+)/en/' | while IFS= read -r file; do
-    english=$(printf '%s\n' "$file" | sed -E 's#^(website/(guide|assistants/[^/]+))/[a-z]{2}/#\1/en/#')
+    | grep -E '^website/(guide|assistants)/[a-z]{2}/' | grep -vE '^website/(guide|assistants)/en/' | while IFS= read -r file; do
+    english=$(printf '%s\n' "$file" | sed -E 's#^(website/(guide|assistants))/[a-z]{2}/#\1/en/#')
     git diff --cached --quiet -- "$english" && continue
     git diff --quiet -- "$file" || continue
     sed -i "1,/^---[[:space:]]*\$/!b; s/^translated_from:.*/translated_from: $now/" "$file"

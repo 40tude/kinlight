@@ -12,7 +12,7 @@ translated_from: 2026-12-29 15:51:20
 
 *Faux contenu.* Lorem ipsum dolor sit amet : sans la ligne, les codes reçus par SMS sont perdus.
 
-![Trois étapes, numérotées de 1 à 3](images/steps.png)
+{% include pic.html file="steps.png" alt="Trois étapes, numérotées de 1 à 3" %}
 
 1. Lorem ipsum.
 2. Dolor sit amet.

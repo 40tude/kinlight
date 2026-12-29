@@ -51,7 +51,7 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the online assistants in English (`docs/open/assistants.md`), in a session of their own.
+Next: the content of the 360 degree tour in English (`website/assistants/en/tour.md`, `docs/open/assistants.md`).
 
 Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
@@ -67,6 +67,17 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
 
+## Decided on 2026-12-29: layout of the assistants
+
+Example: Piotr translates the Orange assistant into Polish. He creates `assistants/pl/phone_orange_fr/index.md` and
+copies no image: the Polish page shows the captures of the English one.
+
+- `website/assistants/<code>/`: the list (`index.md`), the tour (`tour.md`), and one folder per assistant with its
+  `images/`. English holds them all and is still mandatory. The list and the tour left `guide/<code>/`.
+- An image is written `{% include pic.html file="x.png" alt="..." %}`: the one of the language if it exists, else the
+  English one.
+- Rejected: `<assistant>/<code>/` (chosen on 2026-12-28); images copied in each language; one file per assistant.
+
 ## Decided on 2026-12-29: layout of the web site
 
 The folder of the web site, `guide/`, holds more than the guide, and its language folders were mixed with everything
@@ -74,7 +85,7 @@ else: with 42 languages it could not be read. It is now `website/`, with the pag
 the assistants in `website/assistants/`, and `assets/` and the machinery beside them. A new language adds nothing at the
 root of `website/`.
 
-- `assistants.md` and `tour.md` stay in `guide/<code>/` for now: the assistants get a session of their own.
+- `assistants.md` and `tour.md` stayed in `guide/<code>/` until the session of the assistants (see above).
 - The addresses change (`/kinlight/guide/en/owner.html`), the two links of the vault file included. Nothing is kept for
   the old ones, so these two links are dead in the vaults of `v0.1.0-beta.7` and before (testers only).
 - Rejected: `site/` (too close to `_site`); `user_guide/` (longer address); a redirection in `404.html`.
@@ -86,6 +97,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-29 | layout of the assistants | One folder per language, as the guide; images fall back to English |
 | 2026-12-29 | the French name of a digital legacy vault | "coffre d'héritage numérique"; the interface keeps « coffre » |
 | 2026-12-29 | screenshots in the language of the page | Taken by the script in each language; English when one is missing |
 | 2026-12-29 | one folder per language | English too; new addresses, nothing kept for the old ones |
@@ -128,6 +140,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-29: Branch `feat/assistants_layout`: assistants in one folder per language, images fall back to English. Built
+  with Jekyll in WSL, links checked, a Polish copy without images tried in a temporary folder. Not tried by hand.
 - 2026-12-29: Branch `refactor/website_layout`: `guide/` is now `website/`, the pages of the guide are in
   `website/guide/<code>/`. New addresses, links of the page and documents updated.
 - 2026-12-29: STATUS.md kept short: at each tag, 10 log entries and 20 decision lines stay; older log entries are in

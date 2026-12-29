@@ -801,7 +801,8 @@ add one, or a translation, by adding files only. Decisions, with examples and re
 [open/assistants.md](open/assistants.md). The assistants hold fake content for now: this is a test of the layout.
 
 One rule: **a thing is a folder, and inside it there is one folder per language**, English included. So a translator
-copies `en` to `pl` and changes no link: every language is at the same depth.
+copies `en` to `pl` and changes no link: every language is at the same depth. The user guide and the assistants have the
+same shape.
 
 ```text
 website/
@@ -809,14 +810,15 @@ website/
   _data/categories.yml        the tree of the assistants: families and categories
   _includes/lang.html         the language of a page, read from the folder named after a language
   index.html, 404.html        the entry of the site; a missing translation is sent to English
-  guide/<code>/               en, fr: the pages, assistants.md, tour.md, images/auto/, images/manual/
+  guide/<code>/               en, fr: the pages, images/auto/, images/manual/
   assets/                     style, icon, drawings without words
   assistants/
     template_assistant.md     what a contributor copies, not published
-    <subject_provider>/       one assistant: images/, <code>/index.md
+    <code>/index.md, tour.md  the list and the 360 degree tour
+    <code>/<subject_provider>/  one assistant: index.md, images/
 ```
 
-- **Nothing is registered.** Jekyll walks all the pages: an assistant is a page under `assistants/` with a `category`,
+- **Nothing is registered.** Jekyll walks all the pages: an assistant is a page under `assistants/en/` with a `category`,
   and a language of the site is a file in `_data/i18n/` and a folder of pages. `_includes/assistant_list.html` builds the list.
 - **The language of a page** comes from its path: a folder named after a language. The English page is the same path
   with `en` in its place. A contributor writes no `lang`, no layout and no path to the style sheet: the layout
@@ -830,6 +832,8 @@ website/
 - **A screenshot** is taken from the folder of the language of the page when it is there, else from `en`
   (`_includes/shot.html`). When the browser forbids storage, it
   does not move by itself, else English could not be chosen.
+- **An image of an assistant** works the same way (`_includes/pic.html`): a translator copies no image, only the ones
+  made again. A missing English image is not detected.
 - **A translation behind English** says so: its `translated_from` holds the `last_modified_date` of the English page it
   was made from, and the layout shows a banner when the two differ.
 - **`last_modified_date`** is filled by `.githooks/pre-commit` for every staged page of `website/` that has the line. Turn

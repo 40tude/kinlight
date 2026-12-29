@@ -7,8 +7,8 @@ One rule: **a thing is a folder, and inside it there is one folder per language.
 
 | Path | What it is |
 |---|---|
-| `guide/en/`, `guide/fr/`, ... | The pages of the user guide, the list of the assistants and the tour. Same file names in every language |
-| `assistants/<name>/` | One online assistant: `en/index.md`, its translations, and `images/` shared by all. Copied from `template_assistant.md`. The list builds itself |
+| `guide/en/`, `guide/fr/`, ... | The pages of the user guide. Same file names in every language |
+| `assistants/en/`, `assistants/fr/`, ... | The list of the assistants, the 360 degree tour, and one folder per assistant with its images: [assistants/README.md](assistants/README.md) |
 | `guide/<language>/images/auto/` | Screenshots written by a script. Never edit them by hand |
 | `guide/<language>/images/manual/` | Your own images. A language without one shows the English one |
 | `assets/` | The style sheet, the icon, and the drawings in `art/`, written by `docs/assets/guide_art.mjs`: edit the script, not the files |

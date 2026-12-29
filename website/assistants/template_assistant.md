@@ -11,15 +11,14 @@ checked: 2026-12-29                      # day you checked the facts
 ---
 
 <!--
-Copy this file to website/assistants/<subject_provider>[_<country>]/en/index.md, for example phone_orange_fr.
+Copy this file to website/assistants/en/<subject_provider>[_<country>]/index.md, for example en/phone_orange_fr/.
 Every section is mandatory. No title with "#": the page shows the one of the header.
-Images: PNG or WebP, 500 KB at most, in the images/ folder of the assistant, written ../images/x.png, with a
-description. No real data.
+Images: PNG or WebP, 500 KB at most, in the images/ folder next to your index.md. No real data. Show one with
+this line, and a description (not the Markdown ![...](...) form):
+{% raw %}{% include pic.html file="x.png" alt="What the image shows" %}{% endraw %}
 Date: with the hook (git config core.hooksPath .githooks), last_modified_date is written at your next commit.
 Without it, for example on the web site of GitHub, change it yourself.
-Translation: copy en/index.md to <code>/index.md, with title, description, last_modified_date and translated_from
-(the last_modified_date of the English page you translated). ../images/x.png stays the shared image; for your own,
-put it in <code>/images/ and write images/x.png.
+Translation: see docs/LOCALIZATION.md, "Translating the web site".
 -->
 
 <h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>

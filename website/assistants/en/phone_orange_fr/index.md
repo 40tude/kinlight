@@ -16,7 +16,7 @@ checked: 2026-12-29
 
 *Fake content.* Lorem ipsum dolor sit amet: without the phone line, the codes sent by text message are lost.
 
-![Three steps, numbered 1 to 3](../images/steps.png)
+{% include pic.html file="steps.png" alt="Three steps, numbered 1 to 3" %}
 
 1. Lorem ipsum.
 2. Dolor sit amet.

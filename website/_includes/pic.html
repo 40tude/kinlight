@@ -1,0 +1,12 @@
+{%- comment -%}
+An image of an assistant, from the images/ folder next to the page. A translation shows its own image when it has one
+under the same name, else the English one, so a translator copies only what they made again.
+{%- endcomment -%}
+{%- include lang.html -%}
+{%- assign file = page.dir | append: "images/" | append: include.file -%}
+{%- assign has_own = site.static_files | where: "path", file | first -%}
+{%- unless has_own -%}
+  {%- assign folder = "/" | append: page_lang | append: "/" -%}
+  {%- assign file = file | replace: folder, "/en/" -%}
+{%- endunless -%}
+<img src="{{ root }}{{ file | remove_first: "/" }}" alt="{{ include.alt | escape }}">

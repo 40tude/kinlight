@@ -4,6 +4,7 @@ title: How to use Kinlight
 lang: en-US
 exclude:
   - README.md
+  - assistants/README.md
   - assistants/template_assistant.md
 defaults:
   - scope:

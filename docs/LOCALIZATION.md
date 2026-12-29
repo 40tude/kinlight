@@ -360,27 +360,28 @@ translates into Polish; replace `pl` with your language.
 
 ### What there is to translate
 
-The web site has one rule: **a thing is a folder, and inside it there is one folder per language.** You copy the
-`guide/en` folder to `guide/pl`, with the same file names.
+The web site has one rule: **a part of the site is a folder, and inside it there is one folder per language.** You copy the
+`guide/en` folder to `guide/pl`, and what you translate of `assistants/en` to `assistants/pl`, with the same names.
 
 ```text
 website/
   guide/en/  owner.md, ...    the pages of the user guide, in English
   guide/pl/  owner.md, ...    yours
   assistants/
-    phone_orange_fr/          one assistant ("fr" is its country, France, not a language)
-      images/                 shared by all the languages
-      en/index.md             English
-      pl/index.md             yours
+    en/  index.md, tour.md    the list and the 360 degree tour, in English
+         phone_orange_fr/     one assistant ("fr" is its country, France, not a language)
+           index.md
+           images/
+    pl/                       yours, with the same names
 ```
 
 | What | English file (never change it) | Your Polish file (you create it) |
 |---|---|---|
 | A page of the user guide | `website/guide/en/owner.md` | `website/guide/pl/owner.md` |
 | The home page | `website/guide/en/index.md` | `website/guide/pl/index.md` |
-| The list of the assistants | `website/guide/en/assistants.md` | `website/guide/pl/assistants.md` |
-| The 360° tour | `website/guide/en/tour.md` | `website/guide/pl/tour.md` |
-| One assistant | `website/assistants/phone_orange_fr/en/index.md` | `website/assistants/phone_orange_fr/pl/index.md` |
+| The list of the assistants | `website/assistants/en/index.md` | `website/assistants/pl/index.md` |
+| The 360° tour | `website/assistants/en/tour.md` | `website/assistants/pl/tour.md` |
+| One assistant | `website/assistants/en/phone_orange_fr/index.md` | `website/assistants/pl/phone_orange_fr/index.md` |
 
 You do not have to translate everything. One page or one assistant alone is welcome. A page that you did not translate
 shows in English.
@@ -518,10 +519,10 @@ no hook: write both dates yourself.
 | Translate | Never change |
 |---|---|
 | Titles, sentences, lists | The signs of the layout: `#`, `*`, `-`, `1.`, `|` |
-| The description of an image, `alt="..."` or `![...]` | File names, web addresses |
+| The description of an image, `alt="..."` or `![...]` | File names, `file="..."`, web addresses |
 | The words between `[...]` in the blocks to copy | `<a id="...">`, `class="..."`, `markdown="1"` |
 | The text inside the blocks between three backquotes | The three backquotes themselves |
-| The `alt="..."` of `{% include shot.html ... %}` | The rest of that line |
+| The `alt="..."` of `{% include shot.html ... %}` and `{% include pic.html ... %}` | The rest of that line |
 | | The marks `{: ... }`, on their own line such as `{: .step}` or right after a link such as `{:target="_blank" rel="noopener"}`, and everything from `<script>` to `</script>` |
 
 - Buttons and words of Kinlight: use **exactly** those of the screens in your language
@@ -533,7 +534,7 @@ no hook: write both dates yourself.
 #### Links and images
 
 **Change none of them.** Your file is as deep in the folders as the English one, so `](owner.html)`,
-`](../../assets/art/family.svg)` and `](../images/steps.png)` work as they are. A link to a page that nobody translated
+`](../../assets/art/family.svg)` and `file="steps.png"` work as they are. A link to a page that nobody translated
 leads to the English page.
 
 One thing to add, the **names of the anchors**. Some links point to a place in a page, such as
@@ -557,6 +558,7 @@ To find them, search the English pages for `#` in the links. Today: `## Owner` a
 - The screenshots of the user guide are taken by a script, in your language, from your screens and your `shot_`
   words. The author of Kinlight runs it after your work is merged; until then your pages show the English pictures.
 - The diagrams of the assistants use numbers, explained by the text under them: translate that text.
+- The images of an assistant are taken from the English folder. **Do not copy them.**
 
 You **may** give your own picture when one holds words that the script does not take: the two captures of Excel
 (`website/guide/en/images/manual/`), or a capture of an assistant.
@@ -565,8 +567,22 @@ You **may** give your own picture when one holds words that the script does not 
 2. GitHub uploads into an existing folder only. Create it first: **Add file**, **Create new file**, name it
    `website/guide/pl/images/manual/.gitkeep` (an empty file that just holds the folder), and **Commit changes**. Then open that
    folder, **Add file**, **Upload files**, and drop your image.
-3. For a capture of Excel, the page needs no change. For an assistant, put your image in
-   `website/assistants/<name>/pl/images/` and write `](images/steps.png)` instead of `](../images/steps.png)`.
+3. The page needs no change: your image is shown in your language, the English one everywhere else. For an assistant,
+   the folder is `website/assistants/pl/<name>/images/`.
+
+#### Example: translating an assistant
+
+Piotr translates `phone_orange_fr` into Polish. The English assistant shows captures of the French web site of Orange.
+Piotr has no Orange account, and these captures are good enough.
+
+- **In the browser:** create `website/assistants/pl/phone_orange_fr/index.md`, paste the English text, translate it.
+  Create no `images` folder.
+- **On a computer:** copy the folder `assistants/en/phone_orange_fr` to `assistants/pl/phone_orange_fr`, **delete the
+  copied `images` folder**, translate `index.md`. A copied image left there would hide the English one, and stay old
+  when the English one changes.
+
+The Polish page then shows the Polish text and the French captures. If Piotr later makes one capture again, say
+`steps.png`, only that file goes into `pl/phone_orange_fr/images/`; the other images stay the English ones.
 
 Hide every real number, name and address before you upload a capture.
 
@@ -641,7 +657,7 @@ Whoever changes an English page of the guide should change the French one in the
 ## Removing a language
 
 A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
-`website/_data/i18n/<code>.yml`, the folder `website/guide/<code>/` and the `<code>/` folder of each assistant. Vaults already sent keep it; a vault updated afterwards
+`website/_data/i18n/<code>.yml` and the folders `website/guide/<code>/` and `website/assistants/<code>/`. Vaults already sent keep it; a vault updated afterwards
 shows English.
 
 ## Why it works this way

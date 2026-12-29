@@ -4,6 +4,8 @@ Status: open
 
 ## History
 
+* 2026-12-29 : One folder per language for the assistants too; the list and the tour move there; images fall back to
+  English.
 * 2026-12-29 : The web site is in `website/`, the user guide in `website/guide/` (`docs/STATUS.md`).
 * 2026-12-28 : Initial document: what is decided, the layout of `guide/`, the plan.
 
@@ -23,27 +25,31 @@ request that only adds one folder. Another one later adds its Polish translation
 * "Assistants" ends the second line of the menu of the web site. The vault gets no link.
 * Two kinds of pages: one 360° guided tour (followed first, and again later), and many specialized assistants.
 * Adding an assistant is dropping one folder at the right place: nothing else to edit.
-* English stays where it is. Translations go in `i18n/<code>/`, next to the English file, with the same file name.
+* One folder per language, English included, with the same file names (changed on 2026-12-29).
 * A translation that does not exist shows the English page. One that is behind English shows a banner.
 * English is the only language that an assistant must have. The guide and the screens keep their rule (French complete).
 * The work starts with a skeleton that holds fake content, on the branch `feat/assistants`.
 
 ## Layout
 
-Changed on 2026-12-29: one folder per language, English included, then `guide/` became `website/`, with the pages of the
-guide in `website/guide/` (`docs/STATUS.md`).
+Changed on 2026-12-29: the same shape as the user guide, one folder per language. Example: Anna copies what she wants of
+`assistants/en/` to `assistants/pl/` and translates it.
 
 ```text
-website/
-  guide/en/  fr/                  the pages of the guide, assistants.md (the list) and tour.md, per language
-  assistants/
+website/assistants/
+  README.md
+  template_assistant.md
+  en/                         every assistant; English is mandatory
+    index.md                  the list
+    tour.md                   the 360 degree tour
+    images/                   images of the list and the tour
     phone_orange_fr/
-      images/                     optional, shared by all languages
-      en/index.md                 English, mandatory
-      fr/index.md
-    authenticator_microsoft/
-      en/index.md
+      index.md
+      images/
+  fr/                         the same names, for what is translated
 ```
+
+The list and the tour left `guide/<code>/`: all about the assistants is in one place.
 
 ## Order of the list (2026-12-29)
 
@@ -59,7 +65,7 @@ everything", "Phone lines and internet".
 | Personal transmission | Beneficiaries identified; Important contacts; Personal instructions; Documents and procedures |
 
 * One file holds this tree. An assistant only names its category; its family follows.
-* Folders stay flat: moving a category changes no address.
+* Folders stay flat inside a language: moving a category changes no address.
 * The list shows only the families and categories that hold an assistant. In a category, assistants are sorted by
   title. The 360° tour follows the same tree and shows all of it.
 * Rejected: one alphabetical list; order by folder name; an order number per assistant; grouping by country.
@@ -113,10 +119,14 @@ Phone - [name of the phone]
 
 Example: an assistant shows a capture of a customer area, with a real phone number and French text.
 
-* Optional, in `images/` of the assistant, PNG or WebP, 500 KB at most, with a description (alternative text) that is
+* Optional, in `images/` next to `index.md`, PNG or WebP, 500 KB at most, with a description (alternative text) that is
   translated with the page. A diagram is an image like any other (drawio, exported as PNG).
 * A diagram holds numbers rather than words, with the legend under it, so that nothing is redrawn per language.
-* A translated image is `<code>/images/<same name>`, written `images/x.png` in the page instead of `../images/x.png`.
+* Written `{% include pic.html file="x.png" alt="..." %}`. A translation shows its own image of the same name, else the
+  English one: Piotr translates the Orange assistant into Polish, copies no image, and the captures of the French site
+  show. Cost: not the Markdown form, so the image does not show when the file is read on GitHub.
+* Rejected: images copied in each language (they grow with each language and stay old); one `images/` folder outside the
+  languages.
 * No real data (numbers, addresses, names). Only drawings and captures of one's own, no logo alone.
 * Rejected: SVG (it can hold code that runs on the domain when the image is opened alone); Mermaid (needs a script);
   no images; images hosted elsewhere.
@@ -178,9 +188,11 @@ Before `0.1.0`: remove or finish the fake assistants.
 Layout of the translations:
 
 * **Next to the English file** (`owner.fr.md`): hundreds of files mixed in one folder with many languages.
-* **One tree per language** (`website/guide/fr/...`, noted earlier for the guide): an assistant is spread over many folders.
-* **`i18n/<code>/` next to the English file** (chosen): an assistant stays in one folder, English stays visible. Cost:
-  longer paths from a translated page to the images.
+* **One folder per language in each assistant** (chosen on 2026-12-28, replaced): a translator visits every assistant.
+* **One tree per language** (chosen on 2026-12-29): as the user guide, one place for a translator, one folder to remove
+  with a language. Cost: renaming or removing an assistant touches every language.
+* **One file per assistant, images outside the languages**: an assistant would not be one folder.
+* **A folder `topics/` for the assistants, beside `home/` and `tour/`**: not the shape of the guide.
 
 ## Decision
 
