@@ -1,6 +1,6 @@
 ---
 title: I own this vault
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 10:48:13
 ---
 
 # I own this vault
@@ -25,13 +25,13 @@ happen. A mistake, or your words lost? Just start again.
 
 <img class="art" src="images/art/words.svg" alt="">
 
-[Download Kinlight](https://github.com/40tude/kinlight/releases/latest): take the file `kinlight_creator.html`.
+[Download Kinlight](https://github.com/40tude/kinlight/releases/latest){:target="_blank" rel="noopener"}: take the file `kinlight_creator.html`.
 
 Open `kinlight_creator.html`. Type your name. It cannot be changed later. Press **Continue**.
 
 {% include shot.html file="auto/owner-1-start.png" wide=true alt="Type your name, then Continue" %}
 
-Write your **6 words on paper**, exactly as shown, then press **I have written it down**.
+Write your [**6 words on paper**](good_practices.html#words){:target="_blank" rel="noopener"}, exactly as shown, then press **I have written it down**.
 
 {% include shot.html file="auto/owner-2-passphrase.png" alt="Your 6 words, hidden in this picture" %}
 
@@ -166,7 +166,7 @@ Press **Remove**, then invite them again.
 <details markdown="1">
 <summary>I want to remove someone</summary>
 
-The copy they already have still opens. After a divorce, change your passwords at the bank and elsewhere **first**.
+The copy they already have still opens. For example, after a divorce, change your passwords at the bank and elsewhere **first**.
 Then update your vault, remove them, save and send.
 
 </details>

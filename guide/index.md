@@ -1,5 +1,5 @@
 ---
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 10:48:13
 ---
 
 # For the people you love
@@ -12,7 +12,7 @@ Kinlight is a **digital legacy vault**: one encrypted file that keeps safe the p
 
 No app, no server, no subscription. Simply a file that opens offline, for decades, in a web browser.
 
-**To create your vault,** [download](https://github.com/40tude/kinlight/releases/latest) `kinlight_creator.html`.
+**To create your vault,** [download](https://github.com/40tude/kinlight/releases/latest){:target="_blank" rel="noopener"} `kinlight_creator.html`.
 
 <!-- If someone sent you a file (`kinlight_vault_...`), read the [Beneficiary](beneficiary.html) section. -->
 

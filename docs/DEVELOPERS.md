@@ -781,7 +781,11 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
 
 - `guide/roadmap.md` ("What may come next") is a shorter copy of [open/ROADMAP.md](open/ROADMAP.md), without version
   numbers or dates: keep it in step by hand.
-- The words of the interface are copied by hand: after a change in `web/strings.en-US.json`, search the guide.
+- The words of the interface are copied by hand: after a change in `web/strings.en-US.json` or
+  `web/strings.fr-FR.json`, search the guide.
+- The guide is in English and in French (`guide/i18n/fr/`): change both in the same commit. No check holds it, the
+  French page only shows a banner. How to translate: [LOCALIZATION.md](LOCALIZATION.md).
+- A link to a title (`#owner`) needs the same name in every language: a translated title carries `{: #owner}`.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
   `guide/shots.spec.js` and writes `guide/images/auto/`. The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.
 - The drawings come from `docs/assets/guide_art.mjs` (`node docs/assets/guide_art.mjs`), which writes
@@ -791,7 +795,7 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
 
 Why: an online assistant helps the owner decide what to write in the vault, and people we do not know must be able to
 add one, or a translation, by adding files only. Decisions, with examples and rejected options:
-[open/assistants.md](open/assistants.md). The content is fake for now: this is a test of the layout.
+[open/assistants.md](open/assistants.md). The assistants hold fake content for now: this is a test of the layout.
 
 ```text
 guide/

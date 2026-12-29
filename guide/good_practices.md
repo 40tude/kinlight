@@ -1,6 +1,6 @@
 ---
 title: Good practices
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 10:48:13
 ---
 
 # Good practices
@@ -93,6 +93,8 @@ Send them the file by email: they only have to keep your messages in one folder.
 
 <details markdown="1">
 <summary>Keep your 6 words on paper, in two places</summary>
+
+<a id="words-beneficiary"></a>
 
 One paper can burn. Write your words twice: keep one at hand, and one in another home, for example at your parents',
 in a sealed envelope.

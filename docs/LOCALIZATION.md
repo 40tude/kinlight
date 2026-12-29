@@ -35,6 +35,7 @@ cannot read every language. See [Review](#review).
 - **[Translating the web site (user guide and assistants)](#translating-the-web-site-user-guide-and-assistants)**
   - [What there is to translate](#what-there-is-to-translate)
   - [Before you start](#before-you-start)
+  - [Prepare before you translate](#prepare-before-you-translate)
   - [Step 1: make your copy of the project](#step-1-make-your-copy-of-the-project)
   - [Step 2: add your language (only once per language)](#step-2-add-your-language-only-once-per-language)
   - [Step 3: translate a page or an assistant](#step-3-translate-a-page-or-an-assistant)
@@ -121,6 +122,9 @@ screen lists the languages with it, and nothing builds without it.
 
 Before translating anything else, choose one translation for each of these, use it everywhere, and list your choices in
 the pull request: the reviewer checks them first.
+
+The web site uses the same words: [Prepare before you translate](#prepare-before-you-translate) shows the choices made
+for French, a model to follow for your own list.
 
 | English | Meaning |
 |---|---|
@@ -363,6 +367,8 @@ translates into Polish; replace `pl` with your language.
 | The list of the assistants | `guide/assistants/index.md` | `guide/assistants/i18n/pl/index.md` |
 | The 360° tour | `guide/assistants/tour.md` | `guide/assistants/i18n/pl/tour.md` |
 
+The pages of the user guide are the `.md` files directly in `guide/`, except `README.md`, which is for developers.
+
 One rule: **in the folder of the English file, add `i18n/pl/`, and keep the same file name.**
 
 You do not have to translate everything. One assistant alone is welcome. A page that you did not translate shows in
@@ -376,6 +382,54 @@ English.
 - **A second person who reads Polish must review your work.** Look for one now, or write in your issue that you need one.
 - The code of a language on the web site has **two letters**: `pl`, `fr`, `it`. (The screens of the application use
   `pl-PL`: that is another file.)
+
+### Prepare before you translate
+
+Do this before the first sentence, and write it in your issue, so that your reviewer agrees **before** you write
+thousands of words. Changing one word afterwards means reading every page again.
+
+#### 1. The words
+
+Start from the screens in your language, `web/strings.<code>.json`: their words are already chosen and reviewed. Then
+choose the words that only the web site uses. Here is what was decided for French, as an example:
+
+| English | French | Note |
+|---|---|---|
+| vault / file | coffre / fichier | From the screens |
+| entry | fiche | From the screens |
+| owner | titulaire | From the screens. The menu of the site said "Propriétaire": one person must have one name everywhere |
+| beneficiary | bénéficiaire | From the screens |
+| passphrase / password | phrase de passe / mot de passe | From the screens. Never the same word for both |
+| invitation code / control words | code d'invitation / mots de contrôle | From the screens |
+| email | courriel | A screen already said it; "e-mail" was the other choice |
+| digital legacy vault | coffre numérique à transmettre | Not word for word: what it is for |
+| For the people you love | Pour ceux que vous aimez | The title of the home page: agree on it with your reviewer |
+| your loved ones | vos proches | |
+| Good practices / Questions and answers | Bonnes pratiques / Questions et réponses | |
+| online assistant | assistant en ligne | |
+| to draw (words) | tirer au sort | |
+| recovery codes / sign-in codes | codes de secours / codes de connexion | |
+| password manager / spreadsheet | gestionnaire de mots de passe / tableur | |
+| trash / USB key | corbeille / clé USB | |
+
+#### 2. The style
+
+Choose once. For French: the formal "you" (vous), quotation marks « », a space before `: ; ? !`, and no word that
+guesses whether a person is a woman or a man.
+
+#### 3. What to check
+
+- **Are the screens translated?** If `web/strings.<code>-<COUNTRY>.json` does not exist, keep the English names of the
+  buttons, or translate the screens first.
+- **One word everywhere:** the screens, the menu (`guide/_data/i18n/<code>.yml`) and the pages. Read the menu file even
+  if it already exists.
+- **Names in other software.** The guide names menus and buttons of Excel, LibreOffice, Numbers and Shortcuts (iPhone).
+  Use the names that this software shows in your language. Look on a real one; when you cannot, say in the pull request
+  which names you did not check.
+- **Sentences that your translation makes false**, such as "This guide in French" in the ideas for the future: report
+  them in your issue.
+- **A reviewer:** find one now.
+- **A preview:** can you run it on your computer (step 4)? If not, say so in the pull request.
 
 ### Step 1: make your copy of the project
 
@@ -427,8 +481,8 @@ translated_from: 2026-12-29 10:00:00      # copy last_modified_date of the Engli
 `translated_from` says which English version you translated. When the English page changes, yours shows a banner that
 says so. The other lines (`category`, `country`, `checked`...) are read from the English file: remove them.
 
-**For a page of the user guide, the list of the assistants and the tour**, keep `title` (translated) and
-`sheet: true` if it is there, and **remove** the line `permalink:` with its comment. Add the same two dates as for an
+**For a page of the user guide, the list of the assistants and the tour**, keep `title` (translated) if there is one
+and `sheet: true` if it is there, and **remove** the line `permalink:` with its comment. Add the same two dates as for an
 assistant: `last_modified_date` (today) and `translated_from` (copy `last_modified_date` of the English file).
 
 **If you work with Git on your computer** rather than in the browser, turn on the hook of the project, once per clone:
@@ -450,6 +504,7 @@ no hook: write both dates yourself.
 | The words between `[...]` in the blocks to copy | `<a id="...">`, `class="..."`, `markdown="1"` |
 | The text inside the blocks between three backquotes | The three backquotes themselves |
 | The `alt="..."` of `{% include shot.html ... %}` | The rest of that line |
+| | The marks `{: ... }`, on their own line such as `{: .step}` or right after a link such as `{:target="_blank" rel="noopener"}`, and everything from `<script>` to `</script>` |
 
 - Buttons and words of Kinlight: use **exactly** those of the screens in your language
   (`web/strings.pl-PL.json`). If the screens are not translated, keep the English names of the buttons.
@@ -470,6 +525,18 @@ another file of the site.**
 | `](images/steps.png)` | `](../../images/steps.png)` |
 
 Leave as they are: addresses that start with `https://` or `#`, and the lines `{% include shot.html ... %}`.
+
+**Keep the names of the anchors.** Some links point to a place in a page, such as `good_practices.html#owner`. That
+name comes from the English title "Owner": once you translate the title, the place is lost, and the link lands at the top
+of the page. So, under each translated title that a link points to, add a line with the English name:
+
+```markdown
+## Titulaire
+{: #owner}
+```
+
+To find them, search the English pages for `#` in the links. Today: `## Owner` and `## Beneficiary` in
+`good_practices.md` and `qa.md`. A place written `<a id="..."></a>` needs nothing: keep that line.
 
 Link to the English page even when a Polish one exists: the site then takes a Polish reader to the Polish page.
 
@@ -496,6 +563,7 @@ Read your page once on GitHub: open your file, it shows the text laid out. Links
 
 - [ ] Nothing is left in English, except names of products.
 - [ ] Every link and image of another file starts with `../../`.
+- [ ] Every link that ends with `#something` lands on the right place.
 - [ ] The header holds what is said above.
 - [ ] No real data.
 
@@ -528,7 +596,8 @@ Your page shows a banner. Change your text, then set `translated_from` to the ne
 
 ### French
 
-French is not held complete on the web site by any check yet. The user guide is translated at the end of the beta.
+The user guide is translated into French. No check holds it complete yet: a page behind English shows its banner.
+Whoever changes an English page of the guide should change the French one in the same commit.
 
 ## Removing a language
 

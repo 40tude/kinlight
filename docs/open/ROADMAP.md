@@ -4,6 +4,8 @@ Status: open
 
 ## History
 
+* 2026-12-29 : The user guide in French is done, moved to "Done so far (betas)".
+* 2026-12-29 : The French translation of the user guide starts now, no longer at the end of the beta.
 * 2026-12-29 : Printing must never put a password on paper (issue #10), added to the beta.
 * 2026-12-28 : The French guide line is split: the languages of the web site now, the translation at the end.
 * 2026-12-28 : The witness vault is made and tested, moved to "Done so far (betas)".
@@ -119,6 +121,7 @@ Status: open
 | Guide, "Questions" page: "I have a JSON file (or another format), not a CSV file. What do I do?" | `guide/qa.md` |
 | Guide, "Questions" page: "How will this file be opened in 20 years?" | L-03, `guide/qa.md` |
 | Guide, "Questions" page: "Can my family open it only after my death?" | `guide/qa.md` |
+| User guide translated into French, a model for the other languages | F-44, `docs/LOCALIZATION.md` |
 | Guide, "Good practices" page: review every 6 months, the 6 words, a copy of the file, titles, few beneficiaries | `guide/good_practices.md` |
 
 | # | Test done | Source |
@@ -167,7 +170,6 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
-| User guide translated into French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 | Printing the vault never puts a password on paper | planned | #10 |
 
 ### Tests

@@ -30,8 +30,7 @@ update it (and commit) at the end.
   the whole life of a vault was also checked by hand in WebAssembly, under Node.js,
   and the saved file was read by the independent decoder.
 - Screens in French (F-44) and `docs/LOCALIZATION.md`, released in `v0.1.0-beta.6`: eighth page test, tried by the
-  author on a computer and a phone. The user guide in French is left, at the end of the beta
-  (`docs/open/localization.md`).
+  author on a computer and a phone.
 - Automatic lock (E-07), released in `v0.1.0-beta.5`: seventh page test, tried by hand on a computer and a phone.
 - CSV import (F-45), released in `v0.1.0-beta.2`: engine, screens, guide page, automated tests. Test files for the
   tries by hand in `test-vectors/import/`.
@@ -39,9 +38,9 @@ update it (and commit) at the end.
 ## In progress
 
 - Online assistants and languages of the web site (`docs/open/assistants.md`): skeleton with fake content, merged into
-  `main` and published with "under construction" banners. To try by hand (2026-12-29), then some documentation, then
-  `beta.7`. To settle: the French menu cut on a phone, three choices made while coding, the fake pages and the test
-  home page in French.
+  `main` and published with "under construction" banners. The user guide is translated into French and was tried by the
+  author (2026-12-29). Left: the assistants in English, then in French, then `beta.7`. To settle: three choices made
+  while coding, the fake assistants.
 - User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -108,7 +107,7 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 2. To try on a phone: the update of a vault (tried on a PC only), above all finding the old file in the file picker.
 3. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
    week later).
-4. Last before the release `0.1.0`: the user guide in French.
+4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
 
 ## Decisions
 
@@ -361,6 +360,24 @@ beneficiary page could need a second sheet).
 Example: Mary shows a password, presses Ctrl+P, and it stays in the printer. The vault must not allow that, and this is
 fixed before `0.1.0` (issue #10). How, and whether the 6 words drawn at creation are blocked too, is still open.
 
+## Decided on 2026-12-29, the user guide is translated into French now
+
+Example: Jeanne reads French only, clicks "How to use Kinlight" in her vault and lands on a test home page. The French
+guide is also the way to check that `docs/LOCALIZATION.md` can be followed to the letter. This replaces "the user guide
+in French comes last" (2026-12-28). Cost: a later change of an English page is done again in French; meanwhile the page
+shows a banner. The assistants are left for later.
+
+Rejected: removing the test home page and waiting; translating the home and beneficiary pages only.
+
+## Decided on 2026-12-29, the French words of the web site
+
+Example: the menu of the site said "Propriétaire" and the screens "titulaire": a beneficiary reads two words for one
+person. The screens win: "titulaire" everywhere. "courriel" for email, as a screen already says. The whole list is in
+`docs/LOCALIZATION.md`, "Prepare before you translate", as a model for other translators. The line "This guide in
+French" leaves the page of ideas, in both languages.
+
+Rejected: "propriétaire"; "e-mail".
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -380,6 +397,9 @@ fixed before `0.1.0` (issue #10). How, and whether the 6 words drawn at creation
 
 ## Log
 
+- 2026-12-29: User guide translated into French (8 pages), reviewed and tried locally by
+  the author. `LOCALIZATION.md`: preparation
+  and anchors added.
 - 2026-12-29: Header of the web site as in the vault, tried locally by the author. Printing the vault shows a password in clear:
   issue #10, to fix before `0.1.0`.
 - 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got

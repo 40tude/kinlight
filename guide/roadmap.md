@@ -1,6 +1,6 @@
 ---
 title: What may come next
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 10:48:13
 ---
 
 # What may come next
@@ -12,7 +12,6 @@ change.
 
 ## With the first release
 
-- This guide in French. The screens already are.
 - A first online assistant, "If something happens to me": what to write down first for your loved ones.
 
 ## Then, one after the other

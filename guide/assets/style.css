@@ -8,7 +8,7 @@ header { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-bet
 header select { margin-left: auto; min-height: 2.9rem; padding: .5rem .75rem; font: inherit; color: #1d1d1f; border: 1px solid #8a8882; border-radius: .5rem; background: #fff; }
 /* The menu: two lines on every screen. A screen too narrow cuts the words short, it never adds a line. */
 nav { padding-top: .75rem; }
-nav div { display: flex; gap: 1rem; }
+nav div { display: flex; gap: .75rem; }
 nav a { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: .15rem 0; text-decoration: none; }
 nav a:hover, nav a:focus-visible { text-decoration: underline; }
 nav a[aria-current] { font-weight: 700; }

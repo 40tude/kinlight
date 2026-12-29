@@ -161,7 +161,7 @@ Settled on 2026-12-29: on a phone, the French menu was cut ("Accu...", "Proprié
 took room on its first line. The list now sits in a header of its own, with the logo and the name, as in the vault
 (`docs/STATUS.md`).
 
-Before `0.1.0`: remove or finish the fake assistants and the test home page in French.
+Before `0.1.0`: remove or finish the fake assistants.
 
 ## Open points
 
