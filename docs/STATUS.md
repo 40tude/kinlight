@@ -68,6 +68,30 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
 
+## Decided on 2026-12-29: a decision tree on the 360 degree tour
+
+Example: Mary reads the tour and sees that, with her computer lost and her phone line closed, only the recovery codes in
+her vault are left to her son.
+
+- A tree, drawn with drawio, shows where a loved one starts. It is published now: the product is in beta, and the site
+  may show work in progress.
+- It sits in the family "Keys to everything", after its drawing: two or three lines that introduce it, then the tree,
+  then the categories. The loved one has their passphrase and the vault. Its questions: their computer, then their
+  phone; each answer leads to its own detailed path.
+- The lines above the tree state the goal of the family: be at a computer, able to sign in and to confirm the second
+  step with a phone. Without their computer, use another one; without their phone, set up another one.
+- The tree holds little text: numbers, explained under it; a number leads to an assistant (to be refined). A new SIM
+  card does not bring the code application back: say so.
+- Number 1 leads to an assistant "the owner's computer", number 2 to an assistant "another computer". An assistant may
+  be short. When the subject is broad (get a phone working again), a number leads to a category, where the owner
+  chooses their case.
+- First assistants, in this order: `computer_owner` (number 1) and `computer_other` (number 2), both short, then
+  `computer_windows` and `computer_mac` for the details.
+- The images of the trees used in the tour are in `website/assistants/en/images/`; the resources of the tour, the
+  drawio sources among them, in `website/assistants/assets/`.
+- Rejected: publishing it once the computer assistants are written.
+- The same idea may later serve the other families; nothing is done for them now.
+
 ## Decided on 2026-12-29: a category "Main accounts"
 
 Example: Windows asks Mary's son for the BitLocker recovery key, then her iPhone is locked by the Apple account.
@@ -178,6 +202,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-29 | a decision tree on the 360 degree tour | Where a loved one starts; drawio, published during the beta |
 | 2026-12-29 | the assistants cover what is digital | No will, no paper documents |
 | 2026-12-29 | where a subject goes | Keys first, else by what the loved one wants to do |
 | 2026-12-29 | a color and a word per category | Start here, Important, Can wait |
@@ -211,6 +236,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
   show an SVG icon). Firefox on a computer tried on 2026-12-23.
 
 ## Open decisions
+
+- Assistants: a decision tree inside a broad category (for example an iPhone at Free). Idea still vague, not now.
 
 - Printing (issue #10): how to block it, and whether the 6 words drawn at creation are blocked too.
 - Web site: the three choices made while coding (`docs/open/assistants.md`), the emoji of the "under construction"
