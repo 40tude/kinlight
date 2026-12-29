@@ -1,6 +1,11 @@
 /* Readable on a phone, printable. No external font or script. */
 body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #272727; background: #fff; }
-nav, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header, nav, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+/* Logo and name, then the list of languages: the sizes of the vault. */
+header { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; padding-top: 1.25rem; }
+.brand { display: flex; gap: .6rem; align-items: center; margin: 0; font-size: 1.6rem; font-weight: 700; color: #1d1d1f; }
+.brand img { width: 2.75rem; height: 2.75rem; }
+header select { margin-left: auto; min-height: 2.9rem; padding: .5rem .75rem; font: inherit; color: #1d1d1f; border: 1px solid #8a8882; border-radius: .5rem; background: #fff; }
 /* The menu: two lines on every screen. A screen too narrow cuts the words short, it never adds a line. */
 nav { padding-top: .75rem; }
 nav div { display: flex; gap: 1rem; }
@@ -46,7 +51,7 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
 .strip { display: none; }
 
 @media print {
-  nav { display: none; }
+  header, nav { display: none; }
   body { font-size: 10pt; line-height: 1.35; }
   nav, main { max-width: none; padding: 0; }
   h1 { margin: 0 0 .3rem; font-size: 1.3rem; }
@@ -72,8 +77,6 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
   details p { display: inline; }
 }
 pre { overflow-x: auto; }
-/* The list of languages, at the end of the first line of the menu. */
-nav select { margin-left: auto; flex: none; max-width: 8rem; font: inherit; font-size: .85rem; color: #183b56; border: 1px solid #ccc; border-radius: .4rem; background: #fff; }
 main img { max-width: 100%; }
 /* The blocks to copy must be read whole on a phone. */
 main pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .5rem .75rem; border-radius: .5rem; background: #f5f2e9; }

@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
-**Last update:** 2026-12-28
+**Last update:** 2026-12-29
 **Current phase:** V1 beta (last tag `v0.1.0-beta.6`), CSV import (F-45), the automatic lock (E-07) and the French screens (F-44) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -346,6 +346,21 @@ the site; the language of the browser is followed, a choice is remembered on the
 translated shows in English. It takes a small script. Rejected: a list without script; detection without a list;
 "EN | FR".
 
+## Decided on 2026-12-29, the header of the web site
+
+Example: on a phone in French, the list of languages took the room of the first line of the menu: "Accu...",
+"Propriéta...". As in the vault, the logo, "Kinlight" and the list of languages now have their own line, on every
+screen, above the menu. The logo and the name are not links ("Home" is just below). The menu keeps its two lines. Only
+the header is copied from the vault, not its colors or cards. On paper, the header is hidden like the menu.
+
+Rejected: the list on its own line on a phone only; a logo that leads home; printing the logo and the name (the
+beneficiary page could need a second sheet).
+
+## Decided on 2026-12-29, a password is never printed
+
+Example: Mary shows a password, presses Ctrl+P, and it stays in the printer. The vault must not allow that, and this is
+fixed before `0.1.0` (issue #10). How, and whether the 6 words drawn at creation are blocked too, is still open.
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -359,10 +374,14 @@ translated shows in English. It takes a small script. Rejected: a list without s
 
 ## Open decisions
 
-- None for now.
+- Printing (issue #10): how to block it, and whether the 6 words drawn at creation are blocked too.
+- Web site: the three choices made while coding (`docs/open/assistants.md`), the emoji of the "under construction"
+  banner.
 
 ## Log
 
+- 2026-12-29: Header of the web site as in the vault, tried locally by the author. Printing the vault shows a password in clear:
+  issue #10, to fix before `0.1.0`.
 - 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got
   `last_modified_date`, so that a translation behind shows its banner.
 - 2026-12-29: Online assistants and languages of the web site, on branch `feat/assistants`: decisions taken one by one,

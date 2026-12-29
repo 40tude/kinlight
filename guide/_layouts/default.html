@@ -10,24 +10,28 @@
   <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
 <body{% if page.sheet %} class="sheet"{% endif %}>
+  <!-- Drawn as the first screen of the vault. The name is not a link: "Home" is just below. -->
+  <header>
+    <p class="brand"><img src="{{ root }}images/icon.svg" alt=""><span translate="no">Kinlight</span></p>
+    <!-- Hidden without scripts: it could do nothing. -->
+    <select id="language" aria-label="{{ t.language }}" hidden>
+      {%- assign codes = "en" -%}
+      {%- for pair in site.data.i18n -%}{%- if pair[0] != "en" -%}{%- assign codes = codes | append: " " | append: pair[0] -%}{%- endif -%}{%- endfor -%}
+      {%- assign codes = codes | split: " " -%}
+      {%- for code in codes -%}
+        {%- assign want = en_path -%}{%- include translated.html -%}
+        {%- assign href = "" -%}
+        {%- if found -%}{%- assign target = found -%}{%- include href.html -%}{%- endif %}
+      <option value="{{ code }}" data-href="{{ href }}"{% if code == page_lang %} selected{% endif %}>{{ site.data.i18n[code].name | escape }}</option>
+      {%- endfor %}
+    </select>
+  </header>
   <nav>
     <!-- Always two lines: who I am, then where to find help. -->
     <div>
       {% include menu_link.html path="index.md" key="home" %}
       {% include menu_link.html path="owner.md" key="owner" %}
       {% include menu_link.html path="beneficiary.md" key="beneficiary" %}
-      <!-- Hidden without scripts: it could do nothing. -->
-      <select id="language" aria-label="{{ t.language }}" hidden>
-        {%- assign codes = "en" -%}
-        {%- for pair in site.data.i18n -%}{%- if pair[0] != "en" -%}{%- assign codes = codes | append: " " | append: pair[0] -%}{%- endif -%}{%- endfor -%}
-        {%- assign codes = codes | split: " " -%}
-        {%- for code in codes -%}
-          {%- assign want = en_path -%}{%- include translated.html -%}
-          {%- assign href = "" -%}
-          {%- if found -%}{%- assign target = found -%}{%- include href.html -%}{%- endif %}
-        <option value="{{ code }}" data-href="{{ href }}"{% if code == page_lang %} selected{% endif %}>{{ site.data.i18n[code].name | escape }}</option>
-        {%- endfor %}
-      </select>
     </div>
     <div>
       {% include menu_link.html path="qa.md" key="qa" %}

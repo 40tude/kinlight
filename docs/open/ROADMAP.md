@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : Printing must never put a password on paper (issue #10), added to the beta.
 * 2026-12-28 : The French guide line is split: the languages of the web site now, the translation at the end.
 * 2026-12-28 : The witness vault is made and tested, moved to "Done so far (betas)".
 * 2026-12-28 : Mac tests: tests 1, 14 and 15 done; test 2 failed (no icon in Safari).
@@ -167,6 +168,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
 | User guide translated into French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
+| Printing the vault never puts a password on paper | planned | #10 |
 
 ### Tests
 

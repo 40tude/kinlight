@@ -157,8 +157,9 @@ Choices made while coding, to confirm:
   Jekyll cannot compute one.
 * The `relative-links` plugin that GitHub turns on is disabled: it rewrote the paths of the images.
 
-To settle: on a 360 px screen, the French menu is cut ("Acc...", "Propriét...") because the list of languages takes
-room on its first line.
+Settled on 2026-12-29: on a phone, the French menu was cut ("Accu...", "Propriéta...") because the list of languages
+took room on its first line. The list now sits in a header of its own, with the logo and the name, as in the vault
+(`docs/STATUS.md`).
 
 Before `0.1.0`: remove or finish the fake assistants and the test home page in French.
 

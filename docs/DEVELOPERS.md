@@ -810,6 +810,9 @@ guide/
 - **The language of a page** comes from its path: `i18n/<code>/` means `<code>`, else English. The English page is the
   same path without that part. A contributor writes no `lang`, no layout and no path to the style sheet: the layout
   computes the way back to the root from the address.
+- **The header** (logo, name, list of languages) is drawn as the first screen of the vault, with its sizes copied in
+  `assets/style.css`. It has its own line so that the menu keeps the whole width: with a longer language than English,
+  the list beside the menu cut the words on a phone. The logo is not a link, and the header is not printed.
 - **The list of languages** is the only part that needs a script (end of `_layouts/default.html`). It follows the
   browser and remembers a choice. A page without translation stays in English. When the browser forbids storage, it
   does not move by itself, else English could not be chosen.
