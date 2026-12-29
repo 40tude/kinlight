@@ -8,9 +8,9 @@ Kinlight has two things to translate:
 | What | Where | Open to translations |
 |---|---|---|
 | The screens of the application, that is of the vault file | `web/strings.<code>.json` | Yes |
-| The web site: user guide and online assistants | `guide/` | Yes, see [The web site](#the-web-site-user-guide-and-assistants) |
+| The web site: user guide and online assistants | `guide/` | Yes, see [Translating the web site](#translating-the-web-site-user-guide-and-assistants) |
 
-The two are translated separately: the steps 1 to 4 below are for the screens, and [The web site](#the-web-site-user-guide-and-assistants) has its own.
+The two are translated separately: [Translating the application](#translating-the-application-the-vault-file) is for the screens, and [Translating the web site](#translating-the-web-site-user-guide-and-assistants) has its own steps.
 
 English is the reference. Every other language is translated from it.
 
@@ -21,31 +21,18 @@ cannot read every language. See [Review](#review).
 ## Table of contents
 
 - [What is never translated](#what-is-never-translated)
-- [What you need](#what-you-need)
-- [Step 1: get the code and create your branch](#step-1-get-the-code-and-create-your-branch)
-- [Step 2: create your file](#step-2-create-your-file)
-- [Step 3: translate](#step-3-translate)
-  - [Words to keep consistent](#words-to-keep-consistent)
-  - [How to speak to the reader](#how-to-speak-to-the-reader)
-  - [Names of buttons and fields](#names-of-buttons-and-fields)
-  - [Marks](#marks)
-  - [Numbers and plurals](#numbers-and-plurals)
-- [Step 4: check](#step-4-check)
-- [Translation with an AI](#translation-with-an-ai)
-- [Review](#review)
-  - [For the reviewer](#for-the-reviewer)
-  - [Safety texts](#safety-texts)
-- [Walkthroughs](#walkthroughs)
-  - [1. Invite a beneficiary](#1-invite-a-beneficiary)
-  - [2. The control words differ](#2-the-control-words-differ)
-  - [3. Create a vault](#3-create-a-vault)
-  - [4. Save and send](#4-save-and-send)
-  - [5. Remove a beneficiary](#5-remove-a-beneficiary)
-  - [6. Import, and update](#6-import-and-update)
-- [When the English text changes](#when-the-english-text-changes)
-- [French](#french)
-- [Removing a language](#removing-a-language)
-- [The web site: user guide and assistants](#the-web-site-user-guide-and-assistants)
+- **[Translating the application (the vault file)](#translating-the-application-the-vault-file)**
+  - [What you need](#what-you-need)
+  - [Step 1: get the code and create your branch](#step-1-get-the-code-and-create-your-branch)
+  - [Step 2: create your file](#step-2-create-your-file)
+  - [Step 3: translate](#step-3-translate)
+  - [Step 4: check](#step-4-check)
+  - [Translation with an AI](#translation-with-an-ai)
+  - [Review](#review)
+  - [Walkthroughs](#walkthroughs)
+  - [When the English text changes](#when-the-english-text-changes)
+  - [French](#french)
+- **[Translating the web site (user guide and assistants)](#translating-the-web-site-user-guide-and-assistants)**
   - [What there is to translate](#what-there-is-to-translate)
   - [Before you start](#before-you-start)
   - [Step 1: make your copy of the project](#step-1-make-your-copy-of-the-project)
@@ -56,6 +43,7 @@ cannot read every language. See [Review](#review).
   - [For the reviewer](#for-the-reviewer-1)
   - [When the English page changes](#when-the-english-page-changes)
   - [French](#french-1)
+- [Removing a language](#removing-a-language)
 - [Why it works this way](#why-it-works-this-way)
 
 ## What is never translated
@@ -65,14 +53,18 @@ cannot read every language. See [Review](#review).
 - The command-line tool.
 - `Kinlight`, `CSV UTF-8`, file names.
 
-## What you need
+## Translating the application (the vault file)
+
+One file per language, `web/strings.<code>.json`. You need Git and a few commands.
+
+### What you need
 
 - A GitHub account.
 - Git, and Node.js to create your file.
 - To try your translation on your computer: Rust, installed as described in [DEVELOPERS.md](DEVELOPERS.md), and
   `rustup target add wasm32-unknown-unknown`.
 
-## Step 1: get the code and create your branch
+### Step 1: get the code and create your branch
 
 Fork https://github.com/40tude/kinlight on GitHub, then:
 
@@ -85,7 +77,7 @@ git switch -c feat/localization_PL
 One branch per language, named after it: `feat/localization_FR`, `feat/localization_PL`. Several translations can then
 go on side by side.
 
-## Step 2: create your file
+### Step 2: create your file
 
 The name of the file holds the code of the language and of a country, such as `fr-FR`, `pl-PL` or `it-IT`. A browser
 set to another country of the same language, such as `fr-CA`, gets your translation too.
@@ -117,7 +109,7 @@ The new file lists every text of the screens, each one under its key, with the E
 
 The real file holds a few hundred of them. That is the whole change: no list of languages exists anywhere else.
 
-## Step 3: translate
+### Step 3: translate
 
 Fill each `text`. **Never change `en` or the key.** `en` records what you translated: when the English sentence changes
 later, the difference shows that your text is behind.
@@ -125,7 +117,7 @@ later, the difference shows that your text is behind.
 Start with `language.name`: the name of your language, written in your language (`Français`, `Polski`). The first
 screen lists the languages with it, and nothing builds without it.
 
-### Words to keep consistent
+#### Words to keep consistent
 
 Before translating anything else, choose one translation for each of these, use it everywhere, and list your choices in
 the pull request: the reviewer checks them first.
@@ -145,26 +137,26 @@ the pull request: the reviewer checks them first.
 A reader must never confuse the 4 control words with the 6 words of the passphrase. Never use "page" to name the vault
 or the file, and add no word about cryptography.
 
-### How to speak to the reader
+#### How to speak to the reader
 
 - If your language has a formal and an informal "you", choose one and keep it. French uses the formal one.
 - Kinlight does not know whether `{name}` is a woman or a man. Turn the sentence so that no word agrees with the
   person: "{name} is removed" becomes in French "Le retrait de {name}...".
 - Read each text as somebody with no technical skill, on a hard day: short sentences, everyday words.
 
-### Names of buttons and fields
+#### Names of buttons and fields
 
 Some sentences name a button or a field between quotes, such as "Prove my identity", "Send my invitation code" or
 "Visible to". Use **exactly** the words you gave to that button or field, between the quotation marks of your language.
 No check can see this: read your file again.
 
-### Marks
+#### Marks
 
 - `{name}`, `{count}` and the like are replaced by Kinlight. Keep them as they are. You may move them.
 - `**words**` are shown in bold. Keep the two pairs of asterisks around the matching words.
 - Use the punctuation and spacing habits of your language.
 
-### Numbers and plurals
+#### Numbers and plurals
 
 A text that counts something has one sentence per **plural form**:
 
@@ -184,7 +176,7 @@ node -e "console.log(new Intl.PluralRules('pl-PL').resolvedOptions().pluralCateg
 It answers `one, few, many, other` for Polish. Add to `text` the forms that the script of step 2 did not create.
 `other` is required; a form that is missing shows `other`. A form may leave `{count}` out ("1 person").
 
-## Step 4: check
+### Step 4: check
 
 ```powershell
 cargo run -p xtask -- dist test-vectors/v1/family.vault.json
@@ -213,7 +205,7 @@ every language one below the other.
 Without Rust on your computer, skip this step: GitHub builds the file of your pull request. Say in the pull request
 that you did not try it.
 
-## Translation with an AI
+### Translation with an AI
 
 An AI may translate for you. It needs to read the files of the repository and to run commands on your computer, as a
 coding assistant does. With a chat window only, hundreds of texts copied by hand easily end with some missing.
@@ -239,7 +231,7 @@ The translation is yours:
 - An AI never counts as a reviewer. The [review](#review) by a person stays required.
 - The translation back into English helps you to see a wrong meaning. It does not replace the reviewer.
 
-## Review
+### Review
 
 1. Open a pull request from your branch to `main`. Commit title: `feat: add Polish screens`.
 2. Find a reviewer who reads your language. If you know nobody, open an issue titled "Review wanted: Polish", with the
@@ -252,14 +244,14 @@ The translation is yours:
 
 The same rules apply to later corrections.
 
-### For the reviewer
+#### For the reviewer
 
 You do not need to install anything. Reading a sentence alone is not enough: the walkthroughs show whether somebody who
 meets it in the middle of an action understands what to do. Read the English sentence in `en`, then the translation in `text`. Read the
 safety texts first: they are where a mistake costs the most. Then read the rest. Check too that the names of buttons
 quoted in sentences match the buttons.
 
-### Safety texts
+#### Safety texts
 
 A wrong translation of these can make somebody reveal a secret, let an intruder in, or lose data.
 
@@ -282,7 +274,7 @@ It never writes over an existing sheet: delete the old one to get a new one. A c
 
 Whoever adds such a text to Kinlight adds its key here.
 
-## Walkthroughs
+### Walkthroughs
 
 Six journeys where a misunderstanding costs the most. A reading of the sentences does not replace them.
 
@@ -294,7 +286,7 @@ of the repository. Buttons are named here in English: the screen shows their tra
 One person can play two parts, with the same file open in two tabs, one for the owner and one for the beneficiary.
 **At each screen, do only what the text says.** Wherever you hesitate, the text is to improve.
 
-### 1. Invite a beneficiary
+#### 1. Invite a beneficiary
 
 1. Beneficiary: open the sample vault, "Send my invitation code", write the 6 words down, type them back, copy the code.
 2. Owner (Mary): open the sample vault, "Add a beneficiary", paste the code.
@@ -306,25 +298,25 @@ One person can play two parts, with the same file open in two tabs, one for the 
 Check: is it clear that the 6 words are secret, never read aloud nor sent? That the 4 control words are read aloud,
 in order, and open nothing? That the owner calls, at a number already known?
 
-### 2. The control words differ
+#### 2. The control words differ
 
 Do steps 1 to 3 above, then press "The words are different".
 
 Check: is it clear what to try, and that the person must **not** be added if the words stay different?
 
-### 3. Create a vault
+#### 3. Create a vault
 
 On the blank file, create a vault until "Your vault is saved". On the way, type the 6 words wrong once.
 
 Check: is it clear that losing the passphrase loses the vault, which file to keep, and which one may be deleted?
 
-### 4. Save and send
+#### 4. Save and send
 
 In the sample vault, as Mary, change an entry that Bob sees, then "Save".
 
 Check: is it clear which file is now the good one, and whom to send it to?
 
-### 5. Remove a beneficiary
+#### 5. Remove a beneficiary
 
 In the sample vault, as Mary, press "Remove" beside Bob, read, then remove them and give the entries that nobody else
 would see to Han, or to nobody, and "Save".
@@ -332,7 +324,7 @@ would see to Han, or to nobody, and "Save".
 Check: is it clear that copies which Bob already has still open, and that changing the passwords themselves is the only
 protection?
 
-### 6. Import, and update
+#### 6. Import, and update
 
 As Mary, import a file of `test-vectors/import/`. Then, on the blank file, press "Update a vault I already have" and
 choose a vault saved in walkthrough 3 or 4.
@@ -340,7 +332,7 @@ choose a vault saved in walkthrough 3 or 4.
 Check: is it clear that the CSV file holds passwords in clear and must be deleted, and that a file received from
 somebody else must never be updated?
 
-## When the English text changes
+### When the English text changes
 
 The build says which translations are behind. In a language other than French, the screen shows the new English
 sentence until somebody translates it: an old safety advice could have become wrong. Nobody is blocked.
@@ -348,7 +340,7 @@ sentence until somebody translates it: an old safety advice could have become wr
 To catch up: run the command of step 4, and for each `behind the English text`, copy the new sentence into `en` and
 correct `text`. For keys that are new, add them with their `en` and `text`.
 
-## French
+### French
 
 French is maintained by the author of Kinlight, and is complete at all times: a French text missing or behind stops the
 build. Whoever changes an English text changes the French one in the same commit. Its words: coffre (vault), fiche
@@ -356,13 +348,7 @@ build. Whoever changes an English text changes the French one in the same commit
 mots de contrôle. The languages held to this are listed
 in `COMPLETE`, in `xtask/src/strings.rs`.
 
-## Removing a language
-
-A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
-`guide/_data/i18n/<code>.yml` with every `i18n/<code>/` folder. Vaults already sent keep it; a vault updated afterwards
-shows English.
-
-## The web site: user guide and assistants
+## Translating the web site (user guide and assistants)
 
 This part is written for somebody who has never used Git. Everything can be done in a web browser. The example
 translates into Polish; replace `pl` with your language.
@@ -533,6 +519,12 @@ Your page shows a banner. Change your text, then set `translated_from` to the ne
 ### French
 
 French is not held complete on the web site by any check yet. The user guide is translated at the end of the beta.
+
+## Removing a language
+
+A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
+`guide/_data/i18n/<code>.yml` with every `i18n/<code>/` folder. Vaults already sent keep it; a vault updated afterwards
+shows English.
 
 ## Why it works this way
 

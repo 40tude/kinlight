@@ -14,7 +14,7 @@ if (!code) {
 
 const read = (path) => readFileSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)), "utf8");
 const texts = JSON.parse(read(`web/strings.${code}.json`));
-const table = read("docs/LOCALIZATION.md").split(/^### Safety texts/m)[1].split(/^## /m)[0];
+const table = read("docs/LOCALIZATION.md").split(/^#### Safety texts/m)[1].split(/^#{2,3} /m)[0];
 // A text that counts something has one sentence per plural form.
 const show = (value) => (typeof value === "string" ? value : Object.values(value).join(" / "));
 
