@@ -141,7 +141,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
 - 2026-12-29: Branch `feat/assistants_layout`: assistants in one folder per language, images fall back to English. Built
-  with Jekyll in WSL, links checked, a Polish copy without images tried in a temporary folder. Not tried by hand.
+  with Jekyll in WSL, links checked, a Polish copy without images tried in a temporary folder. Tried by the
+  author, merged.
 - 2026-12-29: Branch `refactor/website_layout`: `guide/` is now `website/`, the pages of the guide are in
   `website/guide/<code>/`. New addresses, links of the page and documents updated.
 - 2026-12-29: STATUS.md kept short: at each tag, 10 log entries and 20 decision lines stay; older log entries are in

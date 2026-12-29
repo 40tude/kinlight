@@ -16,7 +16,8 @@ assistants/
   fr/                       the same names, for what is translated
 ```
 
-- **A new assistant:** copy `template_assistant.md` to `en/<subject_provider>[_<country>]/index.md`. English comes
-  first. The name is the address of the page: it does not change after publication.
+- **A new assistant must be written in English**, even if its subject matters to one country only. An assistant in
+  another language alone is not listed. Copy `template_assistant.md` to `en/<subject_provider>[_<country>]/index.md`.
+  The name is the address of the page: it does not change after publication. Translations are optional and come after.
 - **A translation:** `docs/LOCALIZATION.md`, "Translating the web site". An image that you do not make again is taken
   from the English folder.

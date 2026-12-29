@@ -570,6 +570,8 @@ You **may** give your own picture when one holds words that the script does not 
 3. The page needs no change: your image is shown in your language, the English one everywhere else. For an assistant,
    the folder is `website/assistants/pl/<name>/images/`.
 
+Hide every real number, name and address before you upload a capture.
+
 #### Example: translating an assistant
 
 Piotr translates `phone_orange_fr` into Polish. The English assistant shows captures of the French web site of Orange.
@@ -583,8 +585,6 @@ Piotr has no Orange account, and these captures are good enough.
 
 The Polish page then shows the Polish text and the French captures. If Piotr later makes one capture again, say
 `steps.png`, only that file goes into `pl/phone_orange_fr/images/`; the other images stay the English ones.
-
-Hide every real number, name and address before you upload a capture.
 
 ### Step 4: check
 
