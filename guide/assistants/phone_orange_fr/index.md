@@ -6,9 +6,11 @@ category: phone_lines
 country: FR
 author: 40tude
 date: 2026-12-29 10:00:00
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 01:10:17
 checked: 2026-12-29
 ---
+
+<h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>
 
 ## Why it matters
 

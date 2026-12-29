@@ -18,6 +18,46 @@ English is the reference. Every other language is translated from it.
 translation. A wrong translation can make somebody reveal a secret or lose their data, and the author of Kinlight
 cannot read every language. See [Review](#review).
 
+## Table of contents
+
+- [What is never translated](#what-is-never-translated)
+- [What you need](#what-you-need)
+- [Step 1: get the code and create your branch](#step-1-get-the-code-and-create-your-branch)
+- [Step 2: create your file](#step-2-create-your-file)
+- [Step 3: translate](#step-3-translate)
+  - [Words to keep consistent](#words-to-keep-consistent)
+  - [How to speak to the reader](#how-to-speak-to-the-reader)
+  - [Names of buttons and fields](#names-of-buttons-and-fields)
+  - [Marks](#marks)
+  - [Numbers and plurals](#numbers-and-plurals)
+- [Step 4: check](#step-4-check)
+- [Translation with an AI](#translation-with-an-ai)
+- [Review](#review)
+  - [For the reviewer](#for-the-reviewer)
+  - [Safety texts](#safety-texts)
+- [Walkthroughs](#walkthroughs)
+  - [1. Invite a beneficiary](#1-invite-a-beneficiary)
+  - [2. The control words differ](#2-the-control-words-differ)
+  - [3. Create a vault](#3-create-a-vault)
+  - [4. Save and send](#4-save-and-send)
+  - [5. Remove a beneficiary](#5-remove-a-beneficiary)
+  - [6. Import, and update](#6-import-and-update)
+- [When the English text changes](#when-the-english-text-changes)
+- [French](#french)
+- [Removing a language](#removing-a-language)
+- [The web site: user guide and assistants](#the-web-site-user-guide-and-assistants)
+  - [What there is to translate](#what-there-is-to-translate)
+  - [Before you start](#before-you-start)
+  - [Step 1: make your copy of the project](#step-1-make-your-copy-of-the-project)
+  - [Step 2: add your language (only once per language)](#step-2-add-your-language-only-once-per-language)
+  - [Step 3: translate a page or an assistant](#step-3-translate-a-page-or-an-assistant)
+  - [Step 4: check](#step-4-check-1)
+  - [Step 5: send your work](#step-5-send-your-work)
+  - [For the reviewer](#for-the-reviewer-1)
+  - [When the English page changes](#when-the-english-page-changes)
+  - [French](#french-1)
+- [Why it works this way](#why-it-works-this-way)
+
 ## What is never translated
 
 - The **6 words** of a passphrase and the **4 control words**. They are English words, part of the file format.
