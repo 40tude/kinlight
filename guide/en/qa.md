@@ -1,6 +1,6 @@
 ---
 title: Questions and answers
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 12:13:05
 ---
 
 # Questions and answers
@@ -31,8 +31,7 @@ Kinlight imports one format only: **CSV in UTF-8**. It does not read JSON, Excel
 - **Best: export again, as CSV.** If the file comes from a password manager, go back to it and choose **CSV**. A CSV
   export may leave things out (Bitwarden leaves out cards and identities): add them by hand.
 - **No CSV export? Use a spreadsheet on your computer**, then save as **CSV UTF-8**. It works, but it is fiddly. In
-  Excel for Windows: **Data**, **Get Data**, **From File**, **From JSON**. In this French Excel: **Données**,
-  **Obtenir des données**, **À partir d'un fichier**, **À partir de JSON**.
+  Excel for Windows: **Data**, **Get Data**, **From File**, **From JSON**.
 
   {% include shot.html file="manual/open_json.png" wide=true alt="The Excel menu Get Data, From File, with From JSON" caption="Excel: where to find From JSON" %}
 

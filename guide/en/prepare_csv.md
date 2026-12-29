@@ -1,6 +1,6 @@
 ---
 title: Prepare your CSV file
-last_modified_date: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 12:13:05
 ---
 
 # Prepare your CSV file
@@ -49,8 +49,7 @@ opening it in a spreadsheet first.
 language settings, Excel writes semicolons instead of commas: that is fine.
 
 **UTF-8 is not always easy to find.** In Excel, only the type chosen in the list counts: choosing UTF-8 with
-**Tools**, then **Web Options**, does not change a CSV file. In this French Excel, take **CSV UTF-8 (délimité par des
-virgules)**, not **CSV (séparateur : point-virgule)**.
+**Tools**, then **Web Options**, does not change a CSV file.
 
 {% include shot.html file="manual/excel-csv-utf8.png" wide=true alt="The list of file types, with CSV UTF-8" caption="Excel: the type CSV UTF-8 in the list" %}
 

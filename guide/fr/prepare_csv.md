@@ -1,7 +1,7 @@
 ---
 title: Préparez votre fichier CSV
-last_modified_date: 2026-12-29 10:48:13
-translated_from: 2026-12-29 01:06:01
+last_modified_date: 2026-12-29 12:13:05
+translated_from: 2026-12-29 12:13:05
 ---
 
 # Préparez votre fichier CSV
