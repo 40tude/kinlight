@@ -34,6 +34,7 @@ update it (and commit) at the end.
 - Automatic lock (E-07), released in `v0.1.0-beta.5`: seventh page test, tried by hand on a computer and a phone.
 - CSV import (F-45), released in `v0.1.0-beta.2`: engine, screens, guide page, automated tests. Test files for the
   tries by hand in `test-vectors/import/`.
+- `web/` UI: every V1 screen. How each one was checked: `docs/archive/log_from_status.md`.
 
 ## In progress
 
@@ -45,48 +46,6 @@ update it (and commit) at the end.
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
   the main feedback is that it was "a bit frightening".
   The link "How to use Kinlight" is under the first screen (`v0.1.0-alpha.11`).
-- `web/` UI. Done: one strings file (`web/strings.en-US.json`), lock screen, view of the
-  entries, "Create my vault" screen (F-43), editing by the owner (F-40, F-41), "Visible to" checkboxes
-  (V-01 to V-03), save (F-42), invitation of a guest and addition by the owner (I-01 to I-04, I-06, I-09, V-08 for
-  the addition, V-09), editing and removing a beneficiary (V-08, S-08), dropdown and folded list of people (V-10), lists and search for many
-  entries (V-11, F-46 titles only), check of the invitation code (I-10), damaged entries (S-14), engine in a Web Worker, network requests forbidden by the
-  page itself. `cargo run -p xtask -- dist <vault.json>` builds the single HTML file; without a vault,
-  it builds a blank page that offers to create one.
-- Opening was checked by hand in Chrome and Edge on a PC, and on an old Galaxy (4 GB): typing and
-  pasting the 6 words, locking, then opening as another person all work.
-- Creation was checked in headless Chrome with a phone-sized screen, from the blank page to the
-  downloaded file, which opens in the page, in `kinlight-cli` and in `decode.mjs`. Then tried by the author
-  on a Galaxy S25 (see below).
-- Editing and saving were checked the same way on 2026-12-16: add, edit, delete, several saves in a row,
-  "Visible to" and a refused entry, the view of each beneficiary, a damaged entry, unsaved changes, a
-  device with a late clock, a browser without workers, and HTML in every field. Each saved file opens in
-  the page, in `kinlight-cli` and in `decode.mjs`. Automated tests of the page since 2026-12-22 (`e2e/`).
-- The invitation was checked the same way on 2026-12-17: the whole story from the creation to the guest who
-  opens the new file, a guest who closes the page and comes back, a wrong word typed back, a damaged code,
-  a code of another vault, a name already used, a code used twice, a second guest, 11 beneficiaries, a refused
-  clipboard, unsaved changes while adding a person, a browser without workers, a damaged vault. Each saved
-  file opens in the page, in `kinlight-cli` and in `decode.mjs`.
-- Tried by hand on a Galaxy S25 on 2026-12-17 (night): the link in a mail opens in Chrome and in Edge, a saved
-  attachment opens, a guest opens the new vault, and all of it worked. The two weak points are not about the page:
-  the saved attachment is hard to find again, and a page cannot be installed as an app (see "Decided on 2026-12-17,
-  phone"). Later tries, with a relative and a remote person too: beta tests 3 to 12 and 16 to 18 in
-  `docs/open/ROADMAP.md`.
-- Renaming, removing and the dropdown were checked in headless Chrome on 360 px on 2026-12-18: duplicate name,
-  cancel, removal with and without an heir, a saved and an unsaved person, the refused save, 7 and 13
-  beneficiaries, search, and the saved file opened by a removed and a remaining person.
-- Fixed on 2026-12-20, after alpha.7: "Edit" on a beneficiary did nothing from 5 entries (`askEdit` read the list of
-  entries before it existed). The check of 2026-12-18 had not covered that case. Reproduced and checked in headless
-  Chrome with 3, 4 and 5 entries, then tried by hand. A file saved before the fix keeps the bug: it carries its own
-  page.
-
-- Changes for alpha.5 (feedback F1 to F9) are coded and were checked in headless Chrome, on a computer and on a
-  360 px screen, on 2026-12-18. Tagged `v0.1.0-alpha.5`. Hand tests to do are listed in
-  `docs/tests/20261218_test_alpha_v4.md`.
-- On 2026-12-20, after alpha.5: new lock screen with "Prove my identity", and the entries shown as a list from 5.
-  Checked in headless Chrome (computer and 360 px). The list was tried by hand on a PC and adjusted (5 rows, a new
-  entry arrives closed, search). The new guest screens were tried by hand and accepted. The last screen of the
-  creation is shorter ("Your vault is saved"). The iPhone message was tried on an iPhone, and the search of the list
-  by hand on a PC. Tagged `v0.1.0-alpha.6`.
 
 ## Next (V1)
 
@@ -115,6 +74,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-29 | the French name of a digital legacy vault | "coffre d'héritage numérique"; the interface keeps « coffre » |
 | 2026-12-29 | screenshots in the language of the page | Taken by the script in each language; English when one is missing |
 | 2026-12-29 | one folder per language | English too; new addresses, nothing kept for the old ones |
 | 2026-12-29 | the French words of the web site | titulaire, courriel, Q&R; the list in `LOCALIZATION.md` |
@@ -134,11 +94,6 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 | 2026-12-28 | the witness vault holds the whole file | The whole HTML file, not the JSON alone |
 | 2026-12-28 | the user guide in French comes last | Replaced on 2026-12-29 |
 | 2026-12-28 | a PNG icon for older browsers | PNG beside the SVG |
-| 2026-12-28 | first screen | Logo above the cards, one title per card, owner name kept |
-
-## Decided on 2026-12-29, the French name of a digital legacy vault
-
-"coffre d'héritage numérique", not "coffre numérique à transmettre". The interface keeps « coffre » alone.
 
 ## Backlog
 

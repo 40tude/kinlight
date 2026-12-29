@@ -12,6 +12,10 @@ The decisions of the project, newest first, with their examples and rejected opt
 line each. A later decision can replace an earlier one. "Open decisions", when quoted below, is the list in
 `docs/STATUS.md`.
 
+## Decided on 2026-12-29, the French name of a digital legacy vault
+
+"coffre d'héritage numérique", not "coffre numérique à transmettre". The interface keeps « coffre » alone.
+
 ## Decided on 2026-12-29, screenshots in the language of the page
 
 Example: Jeanne reads "Appuyez sur Continuer" and saw a button "Continue". The script takes the screenshots in each
