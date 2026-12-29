@@ -1,6 +1,6 @@
 ---
-last_modified_date: 2026-12-29 11:52:19
-translated_from: 2026-12-29 11:52:19
+last_modified_date: 2026-12-29 11:52:36
+translated_from: 2026-12-29 10:48:13
 ---
 
 # Pour ceux que vous aimez
