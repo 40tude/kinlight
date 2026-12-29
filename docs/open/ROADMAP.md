@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-29 : Web site reorganized in one folder per language, screenshots in the language of the page (`beta.7`).
 * 2026-12-29 : The languages of the web site are done, moved to "Done so far (betas)".
 * 2026-12-29 : The user guide in French is done, moved to "Done so far (betas)".
 * 2026-12-29 : The French translation of the user guide starts now, no longer at the end of the beta.
