@@ -913,7 +913,7 @@ A suffix says which release the program leads to: `0.1.0-alpha.8` is an alpha of
 
 - The version is written once, in `Cargo.toml`. It is the version being prepared. Change it before the commit that you tag, and run `cargo build --workspace` so that `Cargo.lock` follows.
 - A tag is the name of the version with a `v` in front, on the commit that carries it. Tags are annotated.
-- Each tag has a line in the log of `docs/STATUS.md`.
+- Each tag has a line in the log of `docs/STATUS.md`, later moved to `docs/archive/log.md`.
 
 ```powershell
 git tag -a v0.1.0-alpha.12 -m "alpha.12: what changed in one line"
