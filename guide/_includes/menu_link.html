@@ -1,0 +1,5 @@
+{%- comment -%} A link of the menu: the page in the language of the reader when it exists, else in English. {%- endcomment -%}
+{%- assign want = include.path -%}{%- assign code = page_lang -%}{%- include translated.html -%}
+{%- if found == nil -%}{%- assign found = site.pages | where: "path", include.path | first -%}{%- endif -%}
+{%- assign target = found -%}{%- include href.html -%}
+<a href="{{ href }}"{% if en_path == include.path %} aria-current="page"{% endif %}>{{ t[include.key] | escape }}</a>

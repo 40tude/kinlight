@@ -1,0 +1,44 @@
+# Words of the site in English. A new language is a copy of this file, named after its code.
+name: English
+home: Home
+owner: Owner
+beneficiary: Beneficiary
+qa: Q&A
+good_practices: Good practices
+assistants: Assistants
+language: Language
+notice: Test version of Kinlight. Do not store real passwords.
+behind: The English page is newer than this translation.
+read_english: Read it in English
+in_english: English
+country: "Country:"
+checked: Facts checked on
+tour: 360° guided tour
+not_sorted: Not sorted
+nothing_yet: No assistant yet.
+families:
+  keys: Keys to everything
+  digital: Digital life
+  money: Financial and administrative
+  physical: Physical assets
+  personal: Personal transmission
+categories:
+  phone_lines: Phone lines and internet
+  signin_security: Sign-in and security
+  computers_phones: Computers and smartphones
+  email_messaging: Email and messaging
+  cloud_photos: Cloud storage and photos
+  domains_hosting: Domains and hosting
+  social_networks: Social networks
+  software_subscriptions: Software subscriptions
+  banking: Banking and investments
+  insurance: Insurance contracts
+  tax_admin: Tax and administrative accounts
+  recurring_payments: Recurring payments
+  nas_backup: NAS and backup devices
+  vehicles: Vehicles
+  home_equipment: Connected home equipment
+  beneficiaries: Beneficiaries identified
+  contacts: Important contacts
+  instructions: Personal instructions
+  documents: Documents and procedures

@@ -1,0 +1,19 @@
+{%- comment -%}
+Reads the language of the current page from its path, and finds its English version.
+Sets: page_lang, en_path, english (the English page), t (the words of the language), root (way back to the root).
+{%- endcomment -%}
+{%- assign parts = page.path | split: "i18n/" -%}
+{%- if parts.size > 1 -%}
+  {%- assign page_lang = parts[1] | split: "/" | first -%}
+  {%- assign marker = "i18n/" | append: page_lang | append: "/" -%}
+  {%- assign en_path = page.path | remove: marker -%}
+{%- else -%}
+  {%- assign page_lang = "en" -%}
+  {%- assign en_path = page.path -%}
+{%- endif -%}
+{%- assign english = site.pages | where: "path", en_path | first -%}
+{%- assign t = site.data.i18n[page_lang] | default: site.data.i18n.en -%}
+{%- comment -%} "/a/b/" is two levels down: the root is "../../". {%- endcomment -%}
+{%- assign levels = page.url | append: "x" | split: "/" | size | minus: 2 -%}
+{%- assign root = "" -%}
+{%- for i in (1..10) -%}{%- if i <= levels -%}{%- assign root = root | append: "../" -%}{%- endif -%}{%- endfor -%}

@@ -1,0 +1,11 @@
+{%- comment -%}
+In: want (path of an English page), code (language). Out: found (that page in this language, or nothing).
+{%- endcomment -%}
+{%- if code == "en" -%}
+  {%- assign candidate = want -%}
+{%- else -%}
+  {%- assign file = want | split: "/" | last -%}
+  {%- assign dir = want | remove: file -%}
+  {%- assign candidate = dir | append: "i18n/" | append: code | append: "/" | append: file -%}
+{%- endif -%}
+{%- assign found = site.pages | where: "path", candidate | first -%}

@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-28 : The French guide line is split: the languages of the web site now, the translation at the end.
 * 2026-12-28 : The witness vault is made and tested, moved to "Done so far (betas)".
 * 2026-12-28 : Mac tests: tests 1, 14 and 15 done; test 2 failed (no icon in Safari).
 * 2026-12-28 : `beta.6`: French screens and `docs/LOCALIZATION.md` released, moved to "Done so far (betas)".
@@ -156,6 +157,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
+| The web site can hold several languages: translations in `i18n/`, choice of the language, English when a page is missing | planned | F-44, `docs/open/assistants.md` |
 | First online assistant of the web site, "If something happens to me" (owner dead, phone destroyed): facts checked; it sets the format of the next ones, open to outside contributors | planned | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
@@ -164,7 +166,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 | Complete user guide, tested by people who follow it alone | planned | #3 |
 | Minimum browser versions written | planned | C-03 |
 | Real people succeed again on the final screens | planned | I-08 |
-| User guide in French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
+| User guide translated into French, at the end of the beta | planned | F-44, `docs/open/localization.md` |
 
 ### Tests
 

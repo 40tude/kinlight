@@ -787,6 +787,40 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
 - The drawings come from `docs/assets/guide_art.mjs` (`node docs/assets/guide_art.mjs`), which writes
   `guide/images/art/`. They are original: never take an image from the web.
 
+### Languages and online assistants
+
+Why: an online assistant helps the owner decide what to write in the vault, and people we do not know must be able to
+add one, or a translation, by adding files only. Decisions, with examples and rejected options:
+[open/assistants.md](open/assistants.md). The content is fake for now: this is a test of the layout.
+
+```text
+guide/
+  _data/i18n/<code>.yml       a language of the site: its name, the menu, the names of the categories
+  _data/categories.yml        the tree of the assistants: families and categories
+  _includes/lang.html         the language of a page, read from its path
+  i18n/<code>/index.md        translation of a page: same file name as the English one
+  assistants/
+    index.md, tour.md         the list and the 360° tour, both built from the tree
+    template_assistant.md     what a contributor copies, not published
+    <subject_provider>/       one assistant: index.md, images/, i18n/<code>/index.md
+```
+
+- **Nothing is registered.** Jekyll walks all the pages: an assistant is a page under `assistants/` with a `category`,
+  and a language of the site is a file in `_data/i18n/`. `_includes/assistant_list.html` builds the list.
+- **The language of a page** comes from its path: `i18n/<code>/` means `<code>`, else English. The English page is the
+  same path without that part. A contributor writes no `lang`, no layout and no path to the style sheet: the layout
+  computes the way back to the root from the address.
+- **The list of languages** is the only part that needs a script (end of `_layouts/default.html`). It follows the
+  browser and remembers a choice. A page without translation stays in English. When the browser forbids storage, it
+  does not move by itself, else English could not be chosen.
+- **A translation behind English** says so: its `translated_from` holds the `last_modified_date` of the English page it
+  was made from, and the layout shows a banner when the two differ.
+- **`last_modified_date`** is filled by `.githooks/pre-commit` for every staged page of `guide/` that has the line. Turn
+  it on once per clone: `git config core.hooksPath .githooks`. A translation committed with its English page also gets
+  that date as `translated_from`.
+- **Not done yet:** no check of pull requests. A wrong `category` puts the assistant under "Not sorted" at the bottom
+  of the list; a forgotten date is not seen.
+
 ### Which address is written in the vault
 
 **One site, two addresses:**

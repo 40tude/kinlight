@@ -1,0 +1,43 @@
+name: Français
+home: Accueil
+owner: Propriétaire
+beneficiary: Bénéficiaire
+qa: Questions
+good_practices: Bonnes pratiques
+assistants: Assistants
+language: Langue
+notice: Version d'essai de Kinlight. N'y mettez pas de vrais mots de passe.
+behind: La page anglaise est plus récente que cette traduction.
+read_english: La lire en anglais
+in_english: en anglais
+country: "Pays :"
+checked: Faits vérifiés le
+tour: Tour guidé à 360°
+not_sorted: Non classés
+nothing_yet: Pas encore d'assistant.
+families:
+  keys: Les clés de tout le reste
+  digital: Vie numérique
+  money: Finances et administration
+  physical: Biens matériels
+  personal: Transmission personnelle
+categories:
+  phone_lines: Lignes téléphoniques et internet
+  signin_security: Connexion et sécurité
+  computers_phones: Ordinateurs et téléphones
+  email_messaging: Courrier et messagerie
+  cloud_photos: Stockage en ligne et photos
+  domains_hosting: Noms de domaine et hébergement
+  social_networks: Réseaux sociaux
+  software_subscriptions: Abonnements logiciels
+  banking: Banques et placements
+  insurance: Contrats d'assurance
+  tax_admin: Impôts et comptes administratifs
+  recurring_payments: Paiements réguliers
+  nas_backup: NAS et sauvegardes
+  vehicles: Véhicules
+  home_equipment: Équipements connectés de la maison
+  beneficiaries: Bénéficiaires désignés
+  contacts: Contacts importants
+  instructions: Consignes personnelles
+  documents: Documents et démarches

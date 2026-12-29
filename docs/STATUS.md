@@ -38,6 +38,10 @@ update it (and commit) at the end.
 
 ## In progress
 
+- Online assistants and languages of the web site (`docs/open/assistants.md`): skeleton with fake content, merged into
+  `main` and published with "under construction" banners. To try by hand (2026-12-29), then some documentation, then
+  `beta.7`. To settle: the French menu cut on a phone, three choices made while coding, the fake pages and the test
+  home page in French.
 - User guide (#3) in `guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -269,6 +273,79 @@ it. So `witness/0.1.0-beta.6/` is made now, with the page built from that tag: t
 is added at the tag, then one at each release that adds a field. Rejected: waiting for `0.1.0` (no safety net until
 then); building from `main` (the file would say `beta.6` with another page).
 
+## Decided on 2026-12-28, the assistants are reached from the web site only
+
+Example: Mary does not know what to write about her phone. She opens the web site, where "Assistants" ends the second
+line of the menu, next to "Good practices" (as decided on 2026-12-27). The vault gets no link to the assistants.
+Rejected: an owner-only link next to "Add an entry" (help at the right moment, but one more text and link in the vault).
+
+## Decided on 2026-12-28, assistants: a guided tour and specialized ones, the architecture first
+
+Example: Mary opens "Assistants", follows the 360° tour to find what she has to write down, then opens the assistant
+of her phone carrier. The tour is followed first and again later; the specialized assistants are many.
+
+- First a skeleton with fake content, to test the architecture: the "Assistants" page, the tour, two assistants
+  (`AA_Orange`, `ZZ_MS_Authenticator`), then a third one (`CC_Wifi_Maison`) to check that adding one is enough.
+- Adding an assistant is dropping one folder at the right place, possibly by pull request: nothing else to edit.
+
+## Decided on 2026-12-28, translations of the web site
+
+Example: a contributor translates the assistant of a phone carrier into Polish, but not the others. The plan and the
+layout are in `docs/open/assistants.md`.
+
+- English stays where it is. Translations go in `i18n/<code>/` next to the English file, with the same name. This
+  replaces "under `guide/fr/`" for the user guide.
+- No translation: the English page shows. Translation behind English: it shows, with a banner and a link to English.
+  A pull request is never refused for a partial translation.
+- An assistant must have English only, not even French. The guide and the screens keep their rule.
+- The mechanism comes now; the guide is still translated at the end of the beta.
+
+Rejected: `owner.fr.md` next to the English file (hundreds of files in one folder with many languages); one tree per
+language (an assistant spread over many folders); empty French pages; machine translation.
+
+## Decided on 2026-12-29, order of the list of assistants
+
+Example: with 25 assistants, Mary looks for her phone carrier among banks and accounts. The list has three levels:
+family, category, assistant, in the order given in `docs/open/assistants.md` (family "Keys to everything" first). Folders
+stay flat, an assistant only names its category, assistants are sorted by title, and empty categories are not shown.
+Rejected: one alphabetical list; order by folder name; an order number per assistant; grouping by country.
+
+## Decided on 2026-12-29, names of the folders of the assistants
+
+Example: a contributor adds Orange France, another Orange Spain: `phone_orange_fr`, `phone_orange_es`. The rule is
+`subject_provider`, lower case, with the country code only when the assistant depends on a country; folders about one
+subject sit together. The name is the address of the page and does not change after publication. Rejected: free names;
+`provider_subject`; the category in the name; a country code on every name. These names replace `AA_Orange`,
+`ZZ_MS_Authenticator` and `CC_Wifi_Maison` in the skeleton.
+
+## Decided on 2026-12-29, template of an assistant
+
+Example: somebody who knows a phone carrier fills `template_assistant.md`. Header and sections are given in
+`docs/open/assistants.md`: all sections mandatory, "What to collect" before "Copy into your vault", `date`,
+`last_modified_date` (always written in the file, `YYYY-MM-DD HH:MM:SS`) and `checked`, and an entry title that starts
+with the prefix of its subject (`Phone -`), so that the owner gives all of them to one person at once. Rejected: a free
+article; a form on the site; optional sections; a date computed only at publication; `TEL-` prefixes.
+
+## Decided on 2026-12-29, who fills `last_modified_date`
+
+Example: a contributor fixes a step on GitHub and forgets the date. The author's `pre-commit` hook fills the date on
+their computer; a contributor writes it by hand, and the check of pull requests refuses a changed file whose date did
+not change. Rejected: the hook alone; a robot that writes in the pull request; a date computed only at publication.
+
+## Decided on 2026-12-29, images of the assistants
+
+Example: a contributor adds a capture with a real phone number and French text. Images are optional, PNG or WebP,
+500 KB at most, with a translated description; diagrams hold numbers rather than words; a translated image is optional
+and the English one shows without it; no real data, only one's own drawings and captures. Rejected: SVG (it can run
+code), Mermaid (needs a script), images hosted elsewhere, no images.
+
+## Decided on 2026-12-29, the web site chooses the language as the vault does
+
+Example: Jeanne reads French only and arrives on the English home page. A list at the top right holds every language of
+the site; the language of the browser is followed, a choice is remembered on the device, and a page that is not
+translated shows in English. It takes a small script. Rejected: a list without script; detection without a list;
+"EN | FR".
+
 ## Backlog
 
 - User guide, CSV import (2026-12-26): one import per person or per group of people; remove duplicates before.
@@ -286,6 +363,11 @@ then); building from `main` (the file would say `beta.6` with another page).
 
 ## Log
 
+- 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got
+  `last_modified_date`, so that a translation behind shows its banner.
+- 2026-12-29: Online assistants and languages of the web site, on branch `feat/assistants`: decisions taken one by one,
+  then a skeleton with fake content (`docs/open/assistants.md`). Built with the Jekyll image of GitHub and checked in a
+  browser. Not tried by hand. Left: the cut French menu on a phone, three choices to confirm.
 - 2026-12-28: Witness vault done: `test-vectors/witness/0.1.0-beta.6/`, made with the page of that tag, two Rust tests
   and a ninth page test. Each seen to fail with the code broken on purpose. Developer guide written. No tag.
 - 2026-12-28: Next line of the beta: the witness vault. The guide in French moved to the end of the roadmap table.

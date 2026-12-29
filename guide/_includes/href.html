@@ -1,0 +1,5 @@
+{%- comment -%} In: target (a page), root. Out: href, relative, so that a local preview works too. {%- endcomment -%}
+{%- assign href = target.url | remove_first: "/" -%}
+{%- assign last_char = target.url | slice: -1 -%}
+{%- if last_char == "/" -%}{%- assign href = href | append: "index.html" -%}{%- endif -%}
+{%- assign href = root | append: href -%}

@@ -8,7 +8,9 @@ Kinlight has two things to translate:
 | What | Where | Open to translations |
 |---|---|---|
 | The screens of the application, that is of the vault file | `web/strings.<code>.json` | Yes |
-| The user guide (the web site) | `guide/` | Not yet, see [The user guide](#the-user-guide) |
+| The web site: user guide and online assistants | `guide/` | Yes, see [The web site](#the-web-site-user-guide-and-assistants) |
+
+The two are translated separately: the steps 1 to 4 below are for the screens, and [The web site](#the-web-site-user-guide-and-assistants) has its own.
 
 English is the reference. Every other language is translated from it.
 
@@ -316,16 +318,183 @@ in `COMPLETE`, in `xtask/src/strings.rs`.
 
 ## Removing a language
 
-A language that gets too many complaints is removed by deleting its file (and, later, its folder of the guide). Vaults
-already sent keep it; a vault updated afterwards shows English.
+A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
+`guide/_data/i18n/<code>.yml` with every `i18n/<code>/` folder. Vaults already sent keep it; a vault updated afterwards
+shows English.
 
-## The user guide
+## The web site: user guide and assistants
 
-Not open to translations yet: French comes first, at the end of the beta, and the tools for it are not written. The
-rules are decided: the French guide goes in `guide/fr/`, each translated page records the fingerprint of the English
-page it was made from (`translated_from`), a page that is behind says that the English one is more recent, and a missing
-page leads to the English one. A guide is optional for a language: the screens alone are welcome.
+This part is written for somebody who has never used Git. Everything can be done in a web browser. The example
+translates into Polish; replace `pl` with your language.
+
+### What there is to translate
+
+| What | English file (never change it) | Your Polish file (you create it) |
+|---|---|---|
+| A page of the user guide | `guide/owner.md` | `guide/i18n/pl/owner.md` |
+| The home page | `guide/index.md` | `guide/i18n/pl/index.md` |
+| One assistant | `guide/assistants/phone_orange_fr/index.md` | `guide/assistants/phone_orange_fr/i18n/pl/index.md` |
+| The list of the assistants | `guide/assistants/index.md` | `guide/assistants/i18n/pl/index.md` |
+| The 360° tour | `guide/assistants/tour.md` | `guide/assistants/i18n/pl/tour.md` |
+
+One rule: **in the folder of the English file, add `i18n/pl/`, and keep the same file name.**
+
+You do not have to translate everything. One assistant alone is welcome. A page that you did not translate shows in
+English.
+
+### Before you start
+
+- You need a [GitHub](https://github.com) account. It is free.
+- Open an [issue](https://github.com/40tude/kinlight/issues) titled, for example, "Polish: the assistant for Orange".
+  Nobody else then does the same work, and you learn whether the English text is about to change.
+- **A second person who reads Polish must review your work.** Look for one now, or write in your issue that you need one.
+- The code of a language on the web site has **two letters**: `pl`, `fr`, `it`. (The screens of the application use
+  `pl-PL`: that is another file.)
+
+### Step 1: make your copy of the project
+
+1. Open https://github.com/40tude/kinlight and press **Fork**, then **Create fork**. You now have your own copy. You
+   cannot break anything.
+2. In your copy, press the button that says **main**, type `feat/localization_PL`, and choose **Create branch**. A
+   branch is a place for your changes, apart from the rest.
+
+### Step 2: add your language (only once per language)
+
+If `guide/_data/i18n/pl.yml` exists, go to step 3.
+
+1. Open `guide/_data/i18n/en.yml` and press the button **Copy raw file**.
+2. Go back to the first page of your copy, check that your branch is shown, then **Add file**, **Create new file**.
+3. In the name box, type `guide/_data/i18n/pl.yml`. Each `/` makes a folder.
+4. Paste, and translate **what is after each colon**. Never change what is before it.
+
+```yaml
+name: Polski                 # was: name: English
+home: Strona główna          # "home" stays, "Home" is translated
+country: "Kraj:"             # keep the quotation marks when the text holds a colon
+```
+
+`name` is the name of your language, written in your language. Press **Commit changes**, which saves the file.
+
+### Step 3: translate a page or an assistant
+
+1. Open the English file and press **Copy raw file**.
+2. **Add file**, **Create new file**, type the name of your file from the table above, and paste.
+3. Fix the header, then translate the text.
+4. Fix the links and the images.
+5. **Commit changes**.
+
+#### The header
+
+The header is the part at the top, between the two lines `---`.
+
+**For an assistant**, keep these four lines only:
+
+```yaml
+---
+title: "Orange: odzyskaj swoją linię"
+description: "Translate this sentence."
+last_modified_date: 2026-12-30 18:00:00   # today, the time you write
+translated_from: 2026-12-29 10:00:00      # copy last_modified_date of the English file
+---
+```
+
+`translated_from` says which English version you translated. When the English page changes, yours shows a banner that
+says so. The other lines (`category`, `country`, `checked`...) are read from the English file: remove them.
+
+**For a page of the user guide, the list of the assistants and the tour**, keep `title` (translated) and
+`sheet: true` if it is there, and **remove** the line `permalink:` with its comment. Add the same two dates as for an
+assistant: `last_modified_date` (today) and `translated_from` (copy `last_modified_date` of the English file).
+
+#### The text
+
+| Translate | Never change |
+|---|---|
+| Titles, sentences, lists | The signs of the layout: `#`, `*`, `-`, `1.`, `|` |
+| The description of an image, `alt="..."` or `![...]` | File names, web addresses |
+| The words between `[...]` in the blocks to copy | `<a id="...">`, `class="..."`, `markdown="1"` |
+| The text inside the blocks between three backquotes | The three backquotes themselves |
+| The `alt="..."` of `{% include shot.html ... %}` | The rest of that line |
+
+- Buttons and words of Kinlight: use **exactly** those of the screens in your language
+  (`web/strings.pl-PL.json`). If the screens are not translated, keep the English names of the buttons.
+- Keep the warnings as strong as in English. "Never" is not "you should avoid".
+- The prefix of a title to copy (`Phone -`) is translated, the same way in every assistant: `Telefon -`.
+- Put no real password, phone number, name or address anywhere.
+
+#### Links and images
+
+Your file is deeper in the folders than the English one. **Add `../../` in front of every link and image that points to
+another file of the site.**
+
+| In English | In your file |
+|---|---|
+| `](owner.html)` | `](../../owner.html)` |
+| `href="qa.html#iphone"` | `href="../../qa.html#iphone"` |
+| `src="images/art/family.svg"` | `src="../../images/art/family.svg"` |
+| `](images/steps.png)` | `](../../images/steps.png)` |
+
+Leave as they are: addresses that start with `https://` or `#`, and the lines `{% include shot.html ... %}`.
+
+Link to the English page even when a Polish one exists: the site then takes a Polish reader to the Polish page.
+
+#### Images and diagrams
+
+**You have nothing to draw.** The English images show on your page. The drawings of the guide hold no words, and the
+diagrams of the assistants use numbers, explained by the text under them: translate that text.
+
+Only when an image of an assistant holds words, such as a screen capture, you may give your own:
+
+1. Name it like the English one, for example `steps.png`. PNG or WebP, 500 KB at most.
+2. GitHub uploads into an existing folder only. Create it first: **Add file**, **Create new file**, name it
+   `guide/assistants/phone_orange_fr/i18n/pl/images/.gitkeep` (an empty file that just holds the folder), and
+   **Commit changes**. Then open that folder, **Add file**, **Upload files**, and drop your image.
+3. In your page, write `](images/steps.png)`, without `../../`.
+
+Hide every real number, name and address before you upload a capture.
+
+The screenshots of the user guide are made by a script and stay in English.
+
+### Step 4: check
+
+Read your page once on GitHub: open your file, it shows the text laid out. Links and images do not work there.
+
+- [ ] Nothing is left in English, except names of products.
+- [ ] Every link and image of another file starts with `../../`.
+- [ ] The header holds what is said above.
+- [ ] No real data.
+
+To see the real page, install [Docker Desktop](https://www.docker.com/products/docker-desktop/), download your branch
+(**Code**, **Download ZIP**), unzip it, and follow [guide/README.md](../guide/README.md), "Preview on your computer".
+Then choose your language in the list at the top right, click every link, and look at the page in a narrow window, as on
+a phone. If you cannot do this, say so in your pull request: it is fine.
+
+### Step 5: send your work
+
+1. In your copy, press **Contribute**, then **Open pull request**. A pull request asks to take your changes into
+   Kinlight.
+2. Check the four names: `40tude/kinlight`, `main`, your copy, `feat/localization_PL`.
+3. Title: `feat: add Polish assistant for Orange`. In the description, say what you translated, whether you saw it in a
+   preview, whether an AI helped, and who reviews.
+4. Press **Create pull request**.
+
+To correct something afterwards, change your files in the same branch: the pull request follows.
+
+### For the reviewer
+
+In the tab **Files changed**, open the English file beside the translation. Comment on a line with the `+` that appears
+at its left. Read first the steps to copy and the warnings. Then **Review changes**, **Approve**, and say what you read.
+A text changed after your approval is approved again. An AI never counts as a reviewer.
+
+### When the English page changes
+
+Your page shows a banner. Change your text, then set `translated_from` to the new
+`last_modified_date` of the English file, and your `last_modified_date` to today. Nothing is blocked meanwhile.
+
+### French
+
+French is not held complete on the web site by any check yet. The user guide is translated at the end of the beta.
 
 ## Why it works this way
 
-Decisions and rejected options: [open/localization.md](open/localization.md).
+Decisions and rejected options: [open/localization.md](open/localization.md) for the screens,
+[open/assistants.md](open/assistants.md) for the web site.

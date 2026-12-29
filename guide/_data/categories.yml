@@ -1,0 +1,12 @@
+# The tree of the online assistants, in the order of the screen. Their names are in _data/i18n/.
+# An assistant names one category in its header. Its folder does not follow this tree.
+- family: keys
+  categories: [phone_lines, signin_security, computers_phones]
+- family: digital
+  categories: [email_messaging, cloud_photos, domains_hosting, social_networks, software_subscriptions]
+- family: money
+  categories: [banking, insurance, tax_admin, recurring_payments]
+- family: physical
+  categories: [nas_backup, vehicles, home_equipment]
+- family: personal
+  categories: [beneficiaries, contacts, instructions, documents]

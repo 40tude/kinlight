@@ -2,7 +2,7 @@
 title: Is there a newer version?
 # Written for good in the vault files: never move this page.
 permalink: /version/
-root: ../
+last_modified_date: 2026-12-29 01:06:01
 ---
 
 # Is there a newer version of Kinlight?

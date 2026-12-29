@@ -4,8 +4,12 @@ title: How to use Kinlight
 lang: en-US
 exclude:
   - README.md
+  - assistants/template_assistant.md
 defaults:
   - scope:
       path: ""
     values:
       layout: default
+# GitHub turns this plugin on: it would rewrite the paths of the images. Keep them as written.
+relative_links:
+  enabled: false

@@ -2,6 +2,7 @@
 title: Prepare your CSV file
 # The import screen of the vault files links here: never move this page.
 permalink: /prepare_csv.html
+last_modified_date: 2026-12-29 01:06:01
 ---
 
 # Prepare your CSV file

@@ -1,0 +1,56 @@
+{%- comment -%}
+The assistants, by family and category. An assistant is an English page under assistants/ with a category.
+include.all: also show the families and categories that hold nothing (the 360° tour).
+{%- endcomment -%}
+{%- include lang.html -%}
+{%- assign all = site.pages | where_exp: "p", "p.category != nil" -%}
+{%- assign known = "" -%}
+{%- comment -%} In one line at the end: Markdown would show indented HTML as code. {%- endcomment -%}
+{%- capture list -%}
+{%- for group in site.data.categories -%}
+  {%- capture family_html -%}
+    {%- for category in group.categories -%}
+      {%- assign known = known | append: " " | append: category | append: " " -%}
+      {%- assign here = all | where: "category", category -%}
+      {%- assign shown = "" | split: "" -%}
+      {%- for one in here -%}
+        {%- assign want = one.path -%}{%- assign code = page_lang -%}{%- include translated.html -%}
+        {%- if found == nil -%}{%- assign found = one -%}{%- endif -%}
+        {%- assign shown = shown | push: found -%}
+      {%- endfor -%}
+      {%- assign shown = shown | sort: "title" -%}
+      {%- if shown.size > 0 or include.all -%}
+        <h3>{{ t.categories[category] | escape }}</h3>
+        {%- if shown.size > 0 -%}
+          <ul>
+          {%- for one in shown -%}
+            {%- assign target = one -%}{%- include href.html -%}
+            <li><a href="{{ href }}">{{ one.title | escape }}</a>
+            {%- if page_lang != "en" -%}{%- unless one.path contains "i18n/" %} ({{ t.in_english }}){% endunless -%}{%- endif -%}
+            </li>
+          {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <p class="notice">{{ t.nothing_yet }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if family_html != "" -%}
+    <h2>{{ t.families[group.family] | escape }}</h2>
+    {{ family_html }}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%} A mistyped category must not make an assistant vanish. {%- endcomment -%}
+{%- assign lost = "" -%}
+{%- for one in all -%}
+  {%- assign word = " " | append: one.category | append: " " -%}
+  {%- unless known contains word -%}
+    {%- assign target = one -%}{%- include href.html -%}
+    {%- capture item %}<li><a href="{{ href }}">{{ one.title | escape }}</a> ({{ one.category | escape }})</li>{% endcapture -%}
+    {%- assign lost = lost | append: item -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- if lost != "" -%}<h2>{{ t.not_sorted }}</h2><ul>{{ lost }}</ul>{%- endif -%}
+{%- endcapture %}
+<div>{{ list | strip_newlines }}</div>

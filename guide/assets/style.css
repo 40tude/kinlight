@@ -72,3 +72,8 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
   details p { display: inline; }
 }
 pre { overflow-x: auto; }
+/* The list of languages, at the end of the first line of the menu. */
+nav select { margin-left: auto; flex: none; max-width: 8rem; font: inherit; font-size: .85rem; color: #183b56; border: 1px solid #ccc; border-radius: .4rem; background: #fff; }
+main img { max-width: 100%; }
+/* The blocks to copy must be read whole on a phone. */
+main pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .5rem .75rem; border-radius: .5rem; background: #f5f2e9; }

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Writes the date of the commit in `last_modified_date` of every staged page of the web site that has this line.
+# Turn it on once per clone: git config core.hooksPath .githooks
+now=$(date '+%Y-%m-%d %H:%M:%S')
+
+git diff --cached --name-only --diff-filter=AM -- 'guide/*.md' | while IFS= read -r file; do
+    # Only the header counts, and the template keeps its own dates.
+    [ "${file##*/}" = template_assistant.md ] && continue
+    awk 'NR==1 && !/^---/{exit 1} NR>1 && /^---/{exit 1} /^last_modified_date:/{exit 0} END{if (NR==0) exit 1}' "$file" || continue
+    # `git add` below would also stage the lines that were left out on purpose.
+    if ! git diff --quiet -- "$file"; then
+        echo "pre-commit: $file is only partly staged: stage all of it, or set its date by hand." >&2
+        exit 1
+    fi
+    sed -i "1,/^---[[:space:]]*\$/!b; s/^last_modified_date:.*/last_modified_date: $now/" "$file"
+    git add -- "$file"
+done
+
+# A translation committed with its English page is up to date: it takes the date that the page just got.
+git diff --cached --name-only --diff-filter=AM -- 'guide/*.md' | grep '/i18n/' | while IFS= read -r file; do
+    english=$(printf '%s\n' "$file" | sed 's#/i18n/[^/]*/#/#')
+    git diff --cached --quiet -- "$english" && continue
+    git diff --quiet -- "$file" || continue
+    sed -i "1,/^---[[:space:]]*\$/!b; s/^translated_from:.*/translated_from: $now/" "$file"
+    git add -- "$file"
+done
