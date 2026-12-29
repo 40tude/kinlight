@@ -42,3 +42,8 @@ categories:
   contacts: Important contacts
   instructions: Personal instructions
   documents: Documents and procedures
+# The practice entry typed in the screenshots of the guide: the words of its example. Keep the quotation marks.
+shot_title: "Wi-Fi at home"
+shot_password: "blue-teapot-42"
+shot_procedure: "Look under the router.\nChoose the network \"Home\"."
+shot_notes: "The router is in the hall."

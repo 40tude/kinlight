@@ -29,19 +29,18 @@ request that only adds one folder. Another one later adds its Polish translation
 
 ## Layout
 
+Changed on 2026-12-29: one folder per language, English included (`docs/STATUS.md`).
+
 ```text
 guide/
-  owner.md, qa.md, ...            unchanged: vault files already sent link to these addresses
-  i18n/<code>/owner.md            translations of the pages of the guide
+  en/  fr/                        the pages of the guide, assistants.md (the list) and tour.md, per language
   assistants/
-    index.md                      "Assistants": short text, the tour, then the list (built by itself)
-    tour.md                       360° guided tour
     phone_orange_fr/
-      index.md                    English, mandatory
-      i18n/fr/index.md
       images/                     optional, shared by all languages
+      en/index.md                 English, mandatory
+      fr/index.md
     authenticator_microsoft/
-      index.md
+      en/index.md
 ```
 
 ## Order of the list (2026-12-29)
@@ -115,7 +114,7 @@ Example: an assistant shows a capture of a customer area, with a real phone numb
 * Optional, in `images/` of the assistant, PNG or WebP, 500 KB at most, with a description (alternative text) that is
   translated with the page. A diagram is an image like any other (drawio, exported as PNG).
 * A diagram holds numbers rather than words, with the legend under it, so that nothing is redrawn per language.
-* A translated image is `i18n/<code>/images/<same name>`; without it, the English one shows.
+* A translated image is `<code>/images/<same name>`, written `images/x.png` in the page instead of `../images/x.png`.
 * No real data (numbers, addresses, names). Only drawings and captures of one's own, no logo alone.
 * Rejected: SVG (it can hold code that runs on the domain when the image is opened alone); Mermaid (needs a script);
   no images; images hosted elsewhere.

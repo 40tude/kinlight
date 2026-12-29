@@ -783,15 +783,16 @@ For the people who use Kinlight, in `guide/`: a Jekyll site published by GitHub 
   numbers or dates: keep it in step by hand.
 - The words of the interface are copied by hand: after a change in `web/strings.en-US.json` or
   `web/strings.fr-FR.json`, search the guide.
-- The guide is in English and in French (`guide/i18n/fr/`): change both in the same commit. No check holds it, the
+- The guide is in English and in French (`guide/en/`, `guide/fr/`): change both in the same commit. No check holds it, the
   French page only shows a banner. How to translate: [LOCALIZATION.md](LOCALIZATION.md).
 - A link that takes the reader away in the middle of steps (download, advice) opens a new tab:
   `{:target="_blank" rel="noopener"}`.
 - A link to a title (`#owner`) needs the same name in every language: a translated title carries `{: #owner}`.
 - After a change of screen or of version, run `npm run shots` in `e2e/`. It plays the story of Mary and Bob with
-  `guide/shots.spec.js` and writes `guide/images/auto/`. The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.
+  `guide/shots.spec.js` and writes `guide/<language>/images/auto/`, in English and in each language that has screens
+  and a guide (`e2e/guide/languages.js`). The story is played on a phone and on a computer; `ON_A_COMPUTER` in the script says which pictures come from the computer (`wide=true` in the page). It is not a test, and `npx playwright test` leaves it out.
 - The drawings come from `docs/assets/guide_art.mjs` (`node docs/assets/guide_art.mjs`), which writes
-  `guide/images/art/`. They are original: never take an image from the web.
+  `guide/assets/art/`. They are original: never take an image from the web.
 
 ### Languages and online assistants
 
@@ -799,28 +800,35 @@ Why: an online assistant helps the owner decide what to write in the vault, and 
 add one, or a translation, by adding files only. Decisions, with examples and rejected options:
 [open/assistants.md](open/assistants.md). The assistants hold fake content for now: this is a test of the layout.
 
+One rule: **a thing is a folder, and inside it there is one folder per language**, English included. So a translator
+copies `en` to `pl` and changes no link: every language is at the same depth.
+
 ```text
 guide/
-  _data/i18n/<code>.yml       a language of the site: its name, the menu, the names of the categories
+  _data/i18n/<code>.yml       a language of the site: its name, the menu, the categories, the words of the screenshots
   _data/categories.yml        the tree of the assistants: families and categories
-  _includes/lang.html         the language of a page, read from its path
-  i18n/<code>/index.md        translation of a page: same file name as the English one
+  _includes/lang.html         the language of a page, read from the folder named after a language
+  index.html, 404.html        the entry of the site; a missing translation is sent to English
+  <code>/                     en, fr: the pages, assistants.md, tour.md, images/auto/, images/manual/
+  assets/                     style, icon, drawings without words
   assistants/
-    index.md, tour.md         the list and the 360° tour, both built from the tree
     template_assistant.md     what a contributor copies, not published
-    <subject_provider>/       one assistant: index.md, images/, i18n/<code>/index.md
+    <subject_provider>/       one assistant: images/, <code>/index.md
 ```
 
 - **Nothing is registered.** Jekyll walks all the pages: an assistant is a page under `assistants/` with a `category`,
-  and a language of the site is a file in `_data/i18n/`. `_includes/assistant_list.html` builds the list.
-- **The language of a page** comes from its path: `i18n/<code>/` means `<code>`, else English. The English page is the
-  same path without that part. A contributor writes no `lang`, no layout and no path to the style sheet: the layout
+  and a language of the site is a file in `_data/i18n/` and a folder of pages. `_includes/assistant_list.html` builds the list.
+- **The language of a page** comes from its path: a folder named after a language. The English page is the same path
+  with `en` in its place. A contributor writes no `lang`, no layout and no path to the style sheet: the layout
   computes the way back to the root from the address.
 - **The header** (logo, name, list of languages) is drawn as the first screen of the vault, with its sizes copied in
   `assets/style.css`. It has its own line so that the menu keeps the whole width: with a longer language than English,
   the list beside the menu cut the words on a phone. The logo is not a link, and the header is not printed.
 - **The list of languages** is the only part that needs a script (end of `_layouts/default.html`). It follows the
-  browser and remembers a choice. A page without translation stays in English. When the browser forbids storage, it
+  browser and remembers a choice. A page without translation stays in English: a link to it gets `404.html`, whose
+  script loads the `en` one.
+- **A screenshot** is taken from the folder of the language of the page when it is there, else from `en`
+  (`_includes/shot.html`). When the browser forbids storage, it
   does not move by itself, else English could not be chosen.
 - **A translation behind English** says so: its `translated_from` holds the `last_modified_date` of the English page it
   was made from, and the layout shows a banner when the two differ.
@@ -860,7 +868,7 @@ cannot know it, and she does not think of looking on GitHub.
 - Under the version of the program, on the first screen, the link "Is there a newer version of Kinlight?" leads to
   `https://40tude.github.io/kinlight/version/?v=<program version>`.
 - **The file checks nothing by itself.** The person clicks. The rule that forbids every network request stays.
-- **A page of the guide in the middle** (`guide/version.md`), not a direct link to the releases: the address in a sent
+- **A page of the guide in the middle** (`guide/en/version.md`), not a direct link to the releases: the address in a sent
   file never changes, but this page can. It says in plain words what to do, then links to `releases/latest`.
 - **The program version is in the address.** The page shows it, so nobody has to go back to read it. One day the page
   can warn the people who run a version with a serious flaw. It had to be there from the start: a sent file cannot add
@@ -1035,7 +1043,7 @@ Decided on 2026-12-24. The full text, with examples and rejected options, is in 
 - A wrong passphrase gives one message, always the same, whatever was typed. In the page, it advises to check that there is no space before or after the passphrase. It says nothing else about the expected form, and the input is never trimmed: a space stays an error.
 - The page never uses the network, and a rule in `index.html` forbids it. Do not relax this rule. It allows images
   written in the file itself (`img-src data:`), for the icon: nothing is fetched. The same drawing is in
-  `web/index.html` and in `guide/images/`, each time as an SVG and as a 64 pixel PNG for the browsers that show no
+  `web/index.html` and in `guide/assets/`, each time as an SVG and as a 64 pixel PNG for the browsers that show no
   SVG icon (Safari before version 26): change the four.
 - Put decrypted content in the page as text, never as HTML.
 - Product decisions are recorded in `docs/STATUS.md`, and the older ones in `docs/archive/decisions.md`. If one is missing, ask instead of guessing.

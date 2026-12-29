@@ -1,0 +1,22 @@
+---
+layout: null
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - {{ site.title }}</title>
+</head>
+<body>
+  <p>This page does not exist. <a href="{{ site.baseurl }}/">{{ site.title }}</a></p>
+  <script>
+    // A page that nobody translated yet: the same address in English.
+    (() => {
+      const english = location.pathname.replace(/\/(?!en\/)[a-z]{2}\//, "/en/");
+      if (english !== location.pathname) location.replace(english + location.search + location.hash);
+    })();
+  </script>
+</body>
+</html>

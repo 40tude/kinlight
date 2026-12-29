@@ -1,8 +1,13 @@
 {%- comment -%}
 An image with the Kinlight version it shows. `version` is only given for a manual image.
-`wide` marks a picture taken on a computer.
+`wide` marks a picture taken on a computer. `caption` replaces the text and the version under a manual image.
+The picture of the language of the page is shown when it exists, else the English one.
 The figure stays on one line, so that it can be indented inside a list item without breaking the list.
 {%- endcomment -%}
 {%- include lang.html -%}
 {%- assign version = include.version | default: site.data.version.kinlight -%}
-<figure class="shot{% if include.wide %} wide{% endif %}"><img src="{{ root }}images/{{ include.file }}" alt="{{ include.alt }}"><figcaption>{{ include.alt }} (Kinlight {{ version }})</figcaption></figure>
+{%- assign own = "/" | append: page_lang | append: "/images/" | append: include.file -%}
+{%- assign has_own = site.static_files | where: "path", own | first -%}
+{%- if has_own -%}{%- assign from = page_lang -%}{%- else -%}{%- assign from = "en" -%}{%- endif -%}
+{%- if include.caption -%}{%- assign caption = include.caption -%}{%- else -%}{%- assign caption = include.alt | append: " (Kinlight " | append: version | append: ")" -%}{%- endif -%}
+<figure class="shot{% if include.wide %} wide{% endif %}"><img src="{{ root }}{{ from }}/images/{{ include.file }}" alt="{{ include.alt }}"><figcaption>{{ caption }}</figcaption></figure>

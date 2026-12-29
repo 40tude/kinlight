@@ -41,3 +41,8 @@ categories:
   contacts: Contacts importants
   instructions: Consignes personnelles
   documents: Documents et démarches
+# The practice entry typed in the screenshots of the guide: the words of its example. Keep the quotation marks.
+shot_title: "Wi-Fi de la maison"
+shot_password: "theiere-bleue-42"
+shot_procedure: "Regardez sous la box.\nChoisissez le réseau « Maison »."
+shot_notes: "La box est dans l'entrée."

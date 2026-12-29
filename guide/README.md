@@ -3,23 +3,24 @@
 Written for the people who use Kinlight, not for developers. Published by GitHub Pages from this folder.
 Decisions: `docs/STATUS.md`.
 
+One rule: **a thing is a folder, and inside it there is one folder per language.**
+
 | Path | What it is |
 |---|---|
-| `index.md`, `beneficiary.md`, `owner.md`, `qa.md` | The pages |
-| `good_practices.md` | Advice for both roles. An advice is written in full here only; the other pages say it in one line and link |
-| `assistants/` | The online assistants: one folder each, copied from `template_assistant.md`. The list builds itself |
-| `i18n/<code>/`, `_data/i18n/` | Translations of the pages, and the words of the menu. See `docs/DEVELOPERS.md`, "Languages and online assistants" |
-| `version.md` | Where the vault sends "Is there a newer version of Kinlight?". Its address must never change |
-| `prepare_csv.md` | Where the import screen sends "How to prepare your CSV file". Its address must never change |
-| `roadmap.md` | "What may come next", linked from the home page. A shorter copy of `docs/open/ROADMAP.md`, without version numbers or dates: update it by hand when the roadmap changes |
-| `images/auto/` | Screenshots written by a script. Never edit them by hand |
-| `images/art/` | The drawings, written by `docs/assets/guide_art.mjs`. Edit the script, not the files |
-| `images/manual/` | Your own images |
-| `_data/version.yml` | Version of the screenshots, written by the script |
+| `en/`, `fr/`, ... | The pages of the user guide, the list of the assistants and the tour. Same file names in every language |
+| `assistants/<name>/` | One online assistant: `en/index.md`, its translations, and `images/` shared by all. Copied from `template_assistant.md`. The list builds itself |
+| `<language>/images/auto/` | Screenshots written by a script. Never edit them by hand |
+| `<language>/images/manual/` | Your own images. A language without one shows the English one |
+| `assets/` | The style sheet, the icon, and the drawings in `art/`, written by `docs/assets/guide_art.mjs`: edit the script, not the files |
+| `_data/`, `_includes/`, `_layouts/` | The machinery. `_data/i18n/<code>.yml` holds the words of the menu and of the screenshots |
+| `index.html`, `404.html` | The entry, which leads to the language of the reader, and the page that sends a missing translation to English |
 
-- **Words of the interface:** copy them exactly from `web/strings.en-US.json`, and check them before publishing.
-- **New screenshots:** `cd e2e`, then `npm run shots`.
-- **Your own image:** put it in `images/manual/`, then add in the page:
+- `en/version.html` and `en/prepare_csv.html` are linked from the vault files: never move them.
+- `en/good_practices.md` holds each advice in full; the other pages say it in one line and link.
+- `en/roadmap.md`, "What may come next", is a shorter copy of `docs/open/ROADMAP.md`, without version numbers or dates.
+- **Words of the interface:** copy them exactly from `web/strings.<code>.json`, and check them before publishing.
+- **New screenshots, in every language:** `cd e2e`, then `npm run shots`.
+- **Your own image:** put it in `en/images/manual/`, then add in the page:
 
 ```liquid
 {% include shot.html file="manual/open-with.png" alt="Choose Chrome" version="0.1.0-beta.1" %}

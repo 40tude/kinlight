@@ -1,9 +1,10 @@
 {%- comment -%}
-The assistants, by family and category. An assistant is an English page under assistants/ with a category.
+The assistants, by family and category. An assistant is an English page under assistants/<name>/en/ with a category.
 include.all: also show the families and categories that hold nothing (the 360° tour).
 {%- endcomment -%}
 {%- include lang.html -%}
-{%- assign all = site.pages | where_exp: "p", "p.category != nil" -%}
+{%- assign with_category = site.pages | where_exp: "p", "p.category != nil" -%}
+{%- assign all = with_category | where_exp: "p", "p.path contains '/en/'" -%}
 {%- assign known = "" -%}
 {%- comment -%} In one line at the end: Markdown would show indented HTML as code. {%- endcomment -%}
 {%- capture list -%}
@@ -26,7 +27,7 @@ include.all: also show the families and categories that hold nothing (the 360° 
           {%- for one in shown -%}
             {%- assign target = one -%}{%- include href.html -%}
             <li><a href="{{ href }}">{{ one.title | escape }}</a>
-            {%- if page_lang != "en" -%}{%- unless one.path contains "i18n/" %} ({{ t.in_english }}){% endunless -%}{%- endif -%}
+            {%- if page_lang != "en" and one.path contains "/en/" %} ({{ t.in_english }}){% endif -%}
             </li>
           {%- endfor -%}
           </ul>

@@ -1,6 +1,6 @@
 // Source of the drawings of the user guide: original flat figures, one palette for every page.
 // Usage, from the root of the repository: node docs/assets/guide_art.mjs
-// Writes guide/images/art/*.svg. Edit this file, never the SVG files.
+// Writes guide/assets/art/*.svg. Edit this file, never the SVG files.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -331,6 +331,6 @@ const habits = svg(400, 260, "A person ticks a list of good habits",
   hand(206, 200, C.skin2), path("M210 194 L232 196", "none", C.yellow, 10),
 );
 
-const out = fileURLToPath(new URL("../../guide/images/art/", import.meta.url));
+const out = fileURLToPath(new URL("../../guide/assets/art/", import.meta.url));
 mkdirSync(out, { recursive: true });
 for (const [name, content] of Object.entries({ family, write, send, open, list, words, secret, entries, invite, "id-check": id_check, save, later, devices, start, questions, "table-in": table_in, clear, check, trash, ahead, sheets, habits })) writeFileSync(`${out}${name}.svg`, content);

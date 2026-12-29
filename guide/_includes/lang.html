@@ -2,15 +2,15 @@
 Reads the language of the current page from its path, and finds its English version.
 Sets: page_lang, en_path, english (the English page), t (the words of the language), root (way back to the root).
 {%- endcomment -%}
-{%- assign parts = page.path | split: "i18n/" -%}
-{%- if parts.size > 1 -%}
-  {%- assign page_lang = parts[1] | split: "/" | first -%}
-  {%- assign marker = "i18n/" | append: page_lang | append: "/" -%}
-  {%- assign en_path = page.path | remove: marker -%}
-{%- else -%}
-  {%- assign page_lang = "en" -%}
-  {%- assign en_path = page.path -%}
-{%- endif -%}
+{%- comment -%} A folder named after a language: fr/owner.md, assistants/<name>/fr/index.md. {%- endcomment -%}
+{%- assign slashed = "/" | append: page.path -%}
+{%- assign page_lang = "en" -%}
+{%- for pair in site.data.i18n -%}
+  {%- assign folder = "/" | append: pair[0] | append: "/" -%}
+  {%- if slashed contains folder -%}{%- assign page_lang = pair[0] -%}{%- endif -%}
+{%- endfor -%}
+{%- assign folder = "/" | append: page_lang | append: "/" -%}
+{%- assign en_path = slashed | replace: folder, "/en/" | remove_first: "/" -%}
 {%- assign english = site.pages | where: "path", en_path | first -%}
 {%- assign t = site.data.i18n[page_lang] | default: site.data.i18n.en -%}
 {%- comment -%} "/a/b/" is two levels down: the root is "../../". {%- endcomment -%}

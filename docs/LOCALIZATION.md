@@ -360,20 +360,30 @@ translates into Polish; replace `pl` with your language.
 
 ### What there is to translate
 
+The web site has one rule: **a thing is a folder, and inside it there is one folder per language.** You copy the
+`en` folder to `pl`, with the same file names.
+
+```text
+guide/
+  en/  owner.md, qa.md, ...   the pages of the user guide, in English
+  pl/  owner.md, qa.md, ...   yours
+  assistants/
+    phone_orange_fr/          one assistant ("fr" is its country, France, not a language)
+      images/                 shared by all the languages
+      en/index.md             English
+      pl/index.md             yours
+```
+
 | What | English file (never change it) | Your Polish file (you create it) |
 |---|---|---|
-| A page of the user guide | `guide/owner.md` | `guide/i18n/pl/owner.md` |
-| The home page | `guide/index.md` | `guide/i18n/pl/index.md` |
-| One assistant | `guide/assistants/phone_orange_fr/index.md` | `guide/assistants/phone_orange_fr/i18n/pl/index.md` |
-| The list of the assistants | `guide/assistants/index.md` | `guide/assistants/i18n/pl/index.md` |
-| The 360° tour | `guide/assistants/tour.md` | `guide/assistants/i18n/pl/tour.md` |
+| A page of the user guide | `guide/en/owner.md` | `guide/pl/owner.md` |
+| The home page | `guide/en/index.md` | `guide/pl/index.md` |
+| The list of the assistants | `guide/en/assistants.md` | `guide/pl/assistants.md` |
+| The 360° tour | `guide/en/tour.md` | `guide/pl/tour.md` |
+| One assistant | `guide/assistants/phone_orange_fr/en/index.md` | `guide/assistants/phone_orange_fr/pl/index.md` |
 
-The pages of the user guide are the `.md` files directly in `guide/`, except `README.md`, which is for developers.
-
-One rule: **in the folder of the English file, add `i18n/pl/`, and keep the same file name.**
-
-You do not have to translate everything. One assistant alone is welcome. A page that you did not translate shows in
-English.
+You do not have to translate everything. One page or one assistant alone is welcome. A page that you did not translate
+shows in English.
 
 ### Before you start
 
@@ -427,6 +437,7 @@ guesses whether a person is a woman or a man.
   buttons, or translate the screens first.
 - **One word everywhere:** the screens, the menu (`guide/_data/i18n/<code>.yml`) and the pages. Read the menu file even
   if it already exists.
+- **The words of the screenshots:** the four `shot_` lines of your menu file (step 2).
 - **Names in other software.** The guide names menus and buttons of Excel, LibreOffice, Numbers and Shortcuts (iPhone).
   Use the names that this software shows in your language. Look on a real one; when you cannot, say in the pull request
   which names you did not check.
@@ -459,13 +470,16 @@ country: "Kraj:"             # keep the quotation marks when the text holds a co
 
 `name` is the name of your language, written in your language. Press **Commit changes**, which saves the file.
 
+The four lines that start with `shot_` are what is typed in the screenshots of the guide: a made-up entry. Translate
+them, and use **the same words** in the example of the page `owner.md`. Keep the quotation marks; `\n` starts a new
+line.
+
 ### Step 3: translate a page or an assistant
 
 1. Open the English file and press **Copy raw file**.
 2. **Add file**, **Create new file**, type the name of your file from the table above, and paste.
 3. Fix the header, then translate the text.
-4. Fix the links and the images.
-5. **Commit changes**.
+4. **Commit changes**.
 
 #### The header
 
@@ -486,7 +500,7 @@ translated_from: 2026-12-29 10:00:00      # copy last_modified_date of the Engli
 says so. The other lines (`category`, `country`, `checked`...) are read from the English file: remove them.
 
 **For a page of the user guide, the list of the assistants and the tour**, keep `title` (translated) if there is one
-and `sheet: true` if it is there, and **remove** the line `permalink:` with its comment. Add the same two dates as for an
+and `sheet: true` if it is there. Add the same two dates as for an
 assistant: `last_modified_date` (today) and `translated_from` (copy `last_modified_date` of the English file).
 
 **If you work with Git on your computer** rather than in the browser, turn on the hook of the project, once per clone:
@@ -518,21 +532,14 @@ no hook: write both dates yourself.
 
 #### Links and images
 
-Your file is deeper in the folders than the English one. **Add `../../` in front of every link and image that points to
-another file of the site.**
+**Change none of them.** Your file is as deep in the folders as the English one, so `](owner.html)`,
+`](../assets/art/family.svg)` and `](../images/steps.png)` work as they are. A link to a page that nobody translated
+leads to the English page.
 
-| In English | In your file |
-|---|---|
-| `](owner.html)` | `](../../owner.html)` |
-| `href="qa.html#iphone"` | `href="../../qa.html#iphone"` |
-| `src="images/art/family.svg"` | `src="../../images/art/family.svg"` |
-| `](images/steps.png)` | `](../../images/steps.png)` |
-
-Leave as they are: addresses that start with `https://` or `#`, and the lines `{% include shot.html ... %}`.
-
-**Keep the names of the anchors.** Some links point to a place in a page, such as `good_practices.html#owner`. That
-name comes from the English title "Owner": once you translate the title, the place is lost, and the link lands at the top
-of the page. So, under each translated title that a link points to, add a line with the English name:
+One thing to add, the **names of the anchors**. Some links point to a place in a page, such as
+`good_practices.html#owner`. That name comes from the English title "Owner": once you translate the title, the place is
+lost, and the link lands at the top of the page. So, under each translated title that a link points to, add a line with
+the English name:
 
 ```markdown
 ## Titulaire
@@ -542,31 +549,33 @@ of the page. So, under each translated title that a link points to, add a line w
 To find them, search the English pages for `#` in the links. Today: `## Owner` and `## Beneficiary` in
 `good_practices.md` and `qa.md`. A place written `<a id="..."></a>` needs nothing: keep that line.
 
-Link to the English page even when a Polish one exists: the site then takes a Polish reader to the Polish page.
-
 #### Images and diagrams
 
-**You have nothing to draw.** The English images show on your page. The drawings of the guide hold no words, and the
-diagrams of the assistants use numbers, explained by the text under them: translate that text.
+**You have nothing to draw and nothing to capture.**
 
-Only when an image of an assistant holds words, such as a screen capture, you may give your own:
+- The drawings hold no words.
+- The screenshots of the user guide are taken by a script, in your language, from your screens and your `shot_`
+  words. The author of Kinlight runs it after your work is merged; until then your pages show the English pictures.
+- The diagrams of the assistants use numbers, explained by the text under them: translate that text.
 
-1. Name it like the English one, for example `steps.png`. PNG or WebP, 500 KB at most.
+You **may** give your own picture when one holds words that the script does not take: the two captures of Excel
+(`guide/en/images/manual/`), or a capture of an assistant.
+
+1. Give it the same name. PNG or WebP, 500 KB at most.
 2. GitHub uploads into an existing folder only. Create it first: **Add file**, **Create new file**, name it
-   `guide/assistants/phone_orange_fr/i18n/pl/images/.gitkeep` (an empty file that just holds the folder), and
-   **Commit changes**. Then open that folder, **Add file**, **Upload files**, and drop your image.
-3. In your page, write `](images/steps.png)`, without `../../`.
+   `guide/pl/images/manual/.gitkeep` (an empty file that just holds the folder), and **Commit changes**. Then open that
+   folder, **Add file**, **Upload files**, and drop your image.
+3. For a capture of Excel, the page needs no change. For an assistant, put your image in
+   `guide/assistants/<name>/pl/images/` and write `](images/steps.png)` instead of `](../images/steps.png)`.
 
 Hide every real number, name and address before you upload a capture.
-
-The screenshots of the user guide are made by a script and stay in English.
 
 ### Step 4: check
 
 Read your page once on GitHub: open your file, it shows the text laid out. Links and images do not work there.
 
 - [ ] Nothing is left in English, except names of products.
-- [ ] Every link and image of another file starts with `../../`.
+- [ ] No link and no image was changed.
 - [ ] Every link that ends with `#something` lands on the right place.
 - [ ] The header holds what is said above.
 - [ ] No real data.
@@ -597,11 +606,11 @@ your code:
 ```text
 You are helping me translate the web site of Kinlight into <LANGUAGE> (code <xx>).
 Read docs/LOCALIZATION.md first and follow "Translating the web site" step by step.
-The French pages in guide/i18n/fr/ are an example.
+The French pages in guide/fr/ are an example.
 - Translate the user guide only, not the assistants.
 - Before translating, propose the glossary, list what you need me to check,
   and wait for my approval.
-- Create or change files under guide/i18n/<xx>/ and guide/_data/i18n/<xx>.yml only.
+- Create or change files under guide/<xx>/ and guide/_data/i18n/<xx>.yml only.
   Never change an English page.
 - Use exactly the names of the buttons of web/strings.<xx-XX>.json.
 - Check every link, image and anchor on the built site, and each page at 360 px.
@@ -632,7 +641,7 @@ Whoever changes an English page of the guide should change the French one in the
 ## Removing a language
 
 A language that gets too many complaints is removed by deleting its file for the screens, and for the web site
-`guide/_data/i18n/<code>.yml` with every `i18n/<code>/` folder. Vaults already sent keep it; a vault updated afterwards
+`guide/_data/i18n/<code>.yml`, the folder `guide/<code>/` and the `<code>/` folder of each assistant. Vaults already sent keep it; a vault updated afterwards
 shows English.
 
 ## Why it works this way

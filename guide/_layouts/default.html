@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="{{ root }}images/icon.png">
-  <link rel="icon" type="image/svg+xml" href="{{ root }}images/icon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ root }}assets/icon.png">
+  <link rel="icon" type="image/svg+xml" href="{{ root }}assets/icon.svg">
   <link rel="stylesheet" href="{{ root }}assets/style.css">
 </head>
 <body{% if page.sheet %} class="sheet"{% endif %}>
   <!-- Drawn as the first screen of the vault. The name is not a link: "Home" is just below. -->
   <header>
-    <p class="brand"><img src="{{ root }}images/icon.svg" alt=""><span translate="no">Kinlight</span></p>
+    <p class="brand"><img src="{{ root }}assets/icon.svg" alt=""><span translate="no">Kinlight</span></p>
     <!-- Hidden without scripts: it could do nothing. -->
     <select id="language" aria-label="{{ t.language }}" hidden>
       {%- assign codes = "en" -%}
@@ -29,14 +29,14 @@
   <nav>
     <!-- Always two lines: who I am, then where to find help. -->
     <div>
-      {% include menu_link.html path="index.md" key="home" %}
-      {% include menu_link.html path="owner.md" key="owner" %}
-      {% include menu_link.html path="beneficiary.md" key="beneficiary" %}
+      {% include menu_link.html path="en/index.md" key="home" %}
+      {% include menu_link.html path="en/owner.md" key="owner" %}
+      {% include menu_link.html path="en/beneficiary.md" key="beneficiary" %}
     </div>
     <div>
-      {% include menu_link.html path="qa.md" key="qa" %}
-      {% include menu_link.html path="good_practices.md" key="good_practices" %}
-      {% include menu_link.html path="assistants/index.md" key="assistants" %}
+      {% include menu_link.html path="en/qa.md" key="qa" %}
+      {% include menu_link.html path="en/good_practices.md" key="good_practices" %}
+      {% include menu_link.html path="en/assistants.md" key="assistants" %}
     </div>
   </nav>
   <main>
