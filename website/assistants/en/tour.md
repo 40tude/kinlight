@@ -1,6 +1,6 @@
 ---
 title: 360° guided tour
-last_modified_date: 2026-12-30 10:40:42
+last_modified_date: 2026-12-30 10:53:12
 ---
 
 <h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>
@@ -27,7 +27,11 @@ assets may never reach them.
 
 Follow the arrows. Each number says what your beneficiary must be able to do, and what **you** do today so that it works.
 
-<div class="tree">{% include pic.html file="keys_where_to_start.png" alt="Decision tree: does your beneficiary have your computer, then your phone. The numbers are explained below." %}</div>
+<div class="tree">{% include pic.html file="keys_where_to_start.png" alt="Decision tree: can your beneficiary open your computer, then unlock your phone. The numbers are explained below." %}</div>
+
+First question: can they open your computer? Second: can they unlock your phone? Having the device is not enough.
+This is the usual path, not the only one: a carrier or an application may first ask for your email or your main
+account.
 
 1. [Open your computer](computer_owner/). Your beneficiary signs in to it, without resetting it.<br>
    **TODO:** create an entry with your user name and your password or PIN. If you usually sign in with your face or
@@ -49,8 +53,8 @@ Follow the arrows. Each number says what your beneficiary must be able to do, an
    of your accounts in your vault too: each one replaces the application once.
 6. [Sign in to your main accounts](#main_accounts), with the entries of your vault, and confirm with the phone.<br>
    **TODO:** check that each entry says where its code arrives: text message, application or email.
-7. [Read your email](#email). Optional: your mailbox is private. But some accounts send their codes by email, and your
-   beneficiary then needs that mailbox.<br>
+7. [Read your email](#email). Prepare your main mailbox if other accounts depend on it: they send it codes and reset
+   links. Your other mailboxes are your choice.<br>
    **TODO:** create one entry for each mailbox you want to give, and say in the notes which address is the main one.
 {% endcapture %}
 

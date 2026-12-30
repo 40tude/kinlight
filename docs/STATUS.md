@@ -69,6 +69,26 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
    week later).
 4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
 
+## Decided on 2026-12-30: the rule to place an assistant
+
+Example: GitHub asks for an email and a phone, but it only gives access to code: it does not go to "Keys to
+everything".
+
+1. Without it, is the loved one kept out of several other things? Then "Keys to everything".
+2. Else, what does the loved one want to do? Choose the family, then the category.
+3. One place only. What the assistant depends on is written inside it, with a link.
+
+- It replaces the test of 2026-12-29, "what opens the access to something else": almost everything opens something.
+- Rejected: families by type of resource ("Accounts & services" would hold almost everything, proposed by another AI);
+  a second classification beside the tree of the screen.
+- The category "Websites and domains" becomes "Websites, domains and code" (« Sites web, noms de domaine et code »):
+  a writer of "GitHub" finds its place. The identifier stays `websites_domains`. Rejected: a category "Developer
+  platforms" (empty for almost every owner); the hint alone.
+- One short page per intention. Example: Microsoft gives three assistants, the account ("Main accounts"), "keep or stop
+  Microsoft 365" ("Online subscriptions"), "get the files of OneDrive back" ("Cloud storage and photos"), which link to
+  each other; written one at a time. Same for Apple and Google. Rejected: everything under "Main accounts"; one long
+  page; one page shown in three categories.
+
 ## Decided on 2026-12-29: a decision tree on the 360 degree tour
 
 Example: Mary reads the tour and sees that, with her computer lost and her phone line closed, only the recovery codes in
@@ -89,6 +109,8 @@ her vault are left to her son.
 - Under the tree, the legend speaks to the owner: what the loved one must be able to do, then what the owner does today.
   Number 4: the loved one signs in to the carrier account in the owner's name and orders a new SIM card (lost phone).
   Number 7 (email) is optional: privacy, but some accounts send their codes by email.
+- The questions of the tree are "can they open your computer, unlock your phone"; the path is the usual one, not the
+  only one; the main mailbox is to prepare when other accounts depend on it (the word "Optional" is gone).
 - What the owner has to do is marked **TODO:**, in capitals and in bold (2026-12-30, `docs/ASSISTANTS.md`).
 - First assistants, in this order: `computer_owner` (number 1) and `computer_other` (number 2), both short, then
   `computer_windows` and `computer_mac` for the details.
@@ -207,6 +229,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 | Date | Topic | In short |
 |---|---|---|
+| 2026-12-30 | the rule to place an assistant | Keys only if several things depend on it; else by what the loved one wants to do |
 | 2026-12-29 | a decision tree on the 360 degree tour | Where a loved one starts; drawio, published during the beta |
 | 2026-12-29 | the assistants cover what is digital | No will, no paper documents |
 | 2026-12-29 | where a subject goes | Keys first, else by what the loved one wants to do |

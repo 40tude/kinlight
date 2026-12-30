@@ -70,13 +70,14 @@ here", orange "Important", green "Can wait".
 | Family | Categories |
 |---|---|
 | Keys to everything | 🔴 Computers; 🔴 Phone lines and internet; 🔴 Smartphones and tablets; 🔴 Main accounts; 🔴 Email; 🔴 Sign-in and security |
-| Digital life | 🟠 Cloud storage and photos; 🟠 Messaging; 🟢 Social networks; 🟢 Online subscriptions; 🟢 Websites and domains |
+| Digital life | 🟠 Cloud storage and photos; 🟠 Messaging; 🟢 Social networks; 🟢 Online subscriptions; 🟢 Websites, domains and code |
 | Money and administration | 🔴 Banks and payments; 🟠 Household bills; 🟠 Insurance; 🟠 Taxes and public services; 🟠 Savings, investments and crypto; 🟢 Online shopping |
 | Home and devices | 🔴 Alarms and cameras; 🟠 Home network and Wi-Fi; 🟠 NAS and backups; 🟢 Connected home; 🟢 Vehicles |
 
-* **Where a subject goes:** the families are read from the top. What opens the access to something else is in "Keys to
-  everything"; the rest is sorted by what the loved one wants to do. A device goes where it is, the account it uses
-  stays where it is. The internet subscription is a phone line, the network in the house is not.
+* **Where a subject goes (2026-12-30):** 1. without it, is the loved one kept out of several other things? Then "Keys to
+  everything". 2. Else, choose by what the loved one wants to do. 3. One place only, dependencies written inside the
+  assistant, with a link. A device goes where it is, the account it uses stays where it is. The internet subscription is
+  a phone line, the network in the house is not.
 * **Main accounts** (Microsoft, Apple, Google, Samsung) have their own category: they block the computer, the phone
   and more. The assistants of the devices say which of them they depend on; legacy contacts are there. Gmail stays
   in "Email". Rejected: inside "Sign-in and security" (hidden); repeated under computers and phones; first.

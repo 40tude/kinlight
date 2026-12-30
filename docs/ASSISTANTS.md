@@ -61,8 +61,15 @@ Keys to everything                 family
 
 - There are four families, in `website/_data/categories.yml`, in the order in which a loved one needs things.
 - Each category has a priority: `start` (red, "Start here"), `important` (orange), `later` (green, "Can wait").
-- **Where does my subject go?** Read the families from the top. What opens the access to something else goes to "Keys
-  to everything" (email included). The rest is sorted by what the loved one wants to do, not by technology.
+- **Where does my subject go?**
+  1. Without it, is the loved one kept out of several other things? Then "Keys to everything" (email included).
+  2. Else, what does the loved one want to do? Choose the family, then the category. Do not sort by technology.
+  3. One place only. What your assistant depends on is written inside it, with a link.
+
+  Example: GitHub asks for an email and a phone, but it only gives access to code, so it is not a key to everything.
+- **One short page per intention**, even for one company: the Microsoft account goes to "Main accounts", "keep or stop
+  Microsoft 365" to "Online subscriptions", "get the files of OneDrive back" to "Cloud storage and photos". The pages
+  link to each other instead of repeating the sign-in.
 - The names of the families and categories are in `website/_data/i18n/<code>.yml`, one file per language.
 - Inside a category, assistants are sorted by title.
 
