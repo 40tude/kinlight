@@ -3,7 +3,7 @@
 Single source of truth for progress. Read it at the start of every work session,
 update it (and commit) at the end.
 
-**Last update:** 2026-12-29
+**Last update:** 2026-12-30
 **Current phase:** V1 beta (last tag `v0.1.0-beta.7`), CSV import (F-45), the automatic lock (E-07) and the French screens (F-44) released in the beta, tests left in `docs/open/ROADMAP.md`, fake data only: Rust core and CLI decoder done, WASM bindings done, the page creates a vault, opens it, lets the owner edit and save the entries, and invites a person from start to finish.
 
 ## Done
@@ -39,8 +39,9 @@ update it (and commit) at the end.
 ## In progress
 
 - Online assistants (`docs/open/assistants.md`): skeleton with fake content, published with "under construction"
-  banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). Left:
-  the assistants in English, then in French. To settle: three choices made while coding, the fake assistants.
+  banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). On the branch
+  `feat/keys_tree`, to try: decision tree in the tour, `computer_owner`, `computer_other`, `docs/ASSISTANTS.md`. Left:
+  `computer_windows`, `computer_mac` and the other assistants in English, then in French. To settle: three choices made while coding, the fake assistants.
 - User guide (#3) in `website/guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -51,8 +52,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the first assistants of "Keys to everything" (computer, then phone), in English; once this family is stable,
-the French tour.
+Next: the author tries the branch `feat/keys_tree`; then `computer_windows` and `computer_mac`; once "Keys to
+everything" is stable, the French tour. To verify: a new SIM card with the number of the owner after a death (Orange).
 
 Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
@@ -85,6 +86,9 @@ her vault are left to her son.
 - Number 1 leads to an assistant "the owner's computer", number 2 to an assistant "another computer". An assistant may
   be short. When the subject is broad (get a phone working again), a number leads to a category, where the owner
   chooses their case.
+- Under the tree, the legend speaks to the owner: what the loved one must be able to do, then what the owner does today.
+  Number 4: the loved one signs in to the carrier account in the owner's name and orders a new SIM card (lost phone).
+  Number 7 (email) is optional: privacy, but some accounts send their codes by email.
 - First assistants, in this order: `computer_owner` (number 1) and `computer_other` (number 2), both short, then
   `computer_windows` and `computer_mac` for the details.
 - The images of the trees used in the tour are in `website/assistants/en/images/`; the resources of the tour, the
@@ -111,7 +115,7 @@ Example: Windows asks Mary's son for the BitLocker recovery key, then her iPhone
 Kinlight is a digital legacy vault, not a list of everything. Example: a Medium subscription is covered, a
 motorbike magazine on paper is not. A will, the papers of a notary or of a bank are not covered. Nothing stops an
 owner from writing an entry with no login and no password (where the keys of the country house are), but the
-assistants do not aim at it. The names of the five families below are to be checked against this.
+assistants do not aim at it. The names of the families are to be checked against this.
 
 ## Decided on 2026-12-29: where a subject goes
 
@@ -247,6 +251,9 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-30: Branch `feat/keys_tree`: decision tree in the 360 degree tour (pictograms and numbers, drawio),
+  assistants `computer_owner` and `computer_other`, guide `docs/ASSISTANTS.md`. Built with Jekyll in WSL, no overflow
+  at 360 px. Not yet tried by the author.
 - 2026-12-29: Branch `feat/assistants_tree`: tree of the assistants decided one point at a time (4 families, 22
   categories, colors, drawings, digital only), then coded with a first text of the 360 degree tour. Seen in Chrome
   with a local Jekyll (WSL), no overflow at 360 px. Tried by the author, French names

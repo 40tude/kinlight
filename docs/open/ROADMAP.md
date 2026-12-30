@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-30 : First assistants of "Keys to everything" started: decision tree in the tour, two computer assistants.
 * 2026-12-29 : "If something happens to me" is no longer one assistant: the assistants of "Keys to everything" cover it, computer first, then phone.
 * 2026-12-29 : Web site reorganized in one folder per language, screenshots in the language of the page (`beta.7`).
 * 2026-12-29 : The languages of the web site are done, moved to "Done so far (betas)".
@@ -165,7 +166,7 @@ Fake data only, given to people whom nobody helps. Tag `0.1.0-beta.N`. Everythin
 
 | Feature | State | Source |
 |---|---|---|
-| First online assistants of the web site, family "Keys to everything": turn on the owner's computer, then get the phone back (owner dead, phone destroyed). Facts checked; they set the format of the next ones, open to outside contributors | planned | 4.8 |
+| First online assistants of the web site, family "Keys to everything": turn on the owner's computer, then get the phone back (owner dead, phone destroyed). Facts checked; they set the format of the next ones, open to outside contributors | in progress | 4.8 |
 | Dependencies copied into the repository with their licenses | planned | L-06 |
 | Check the trademark and the domain of the name Kinlight | planned | section 11, `docs/archive/product_naming.md` |
 | Legal warning about the account of a deceased person, in the guide and these first assistants (which say it is for France) | planned | 5.2, 10 |
@@ -210,7 +211,7 @@ No version number. Their first version is writing, not code: simple pages that a
 
 | Content | State | Source |
 |---|---|---|
-| "Keys to everything": the first red entries to write (the computer first, then the phone). Due for `0.1.0`, model for the next assistants | planned | 4.8 |
+| "Keys to everything": the first red entries to write (the computer first, then the phone). Due for `0.1.0`, model for the next assistants | in progress | 4.8 |
 | Assistants per service (what to write down for Google, Apple, Microsoft, a bank) | planned | F-01 to F-03, F-05 |
 | Ready-made procedures to paste ("Rebuild the phone" among them) | planned | F-23, B-04 |
 | Guided questions to take stock, step by step. They propose a personal message for each beneficiary | planned | W-01, W-02, E-06 |

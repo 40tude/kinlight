@@ -1,12 +1,14 @@
 # Online assistants
 
-An assistant helps the owner of a vault decide what to write in it. Decisions: `docs/open/assistants.md`.
+An assistant helps the owner of a vault decide what to write in it. **Start with the guide: `docs/ASSISTANTS.md`.**
+Decisions: `docs/open/assistants.md`.
 
 One folder per language, as in `website/guide/`:
 
 ```text
 assistants/
   template_assistant.md     copy it to start an assistant
+  assets/                   working files: the drawing of the decision tree
   en/                       every assistant, in English
     index.md                the list, built by itself
     tour.md                 the 360 degree tour

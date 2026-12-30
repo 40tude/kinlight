@@ -797,8 +797,9 @@ For the people who use Kinlight, in `website/`: a Jekyll site (the user guide in
 ### Languages and online assistants
 
 Why: an online assistant helps the owner decide what to write in the vault, and people we do not know must be able to
-add one, or a translation, by adding files only. Decisions, with examples and rejected options:
-[open/assistants.md](open/assistants.md). The assistants hold fake content for now: this is a test of the layout.
+add one, or a translation, by adding files only. Writing an assistant, the tour and its decision tree:
+[ASSISTANTS.md](ASSISTANTS.md). Decisions, with examples and rejected options: [open/assistants.md](open/assistants.md).
+Some assistants still hold fake content, to test the layout.
 
 One rule: **a thing is a folder, and inside it there is one folder per language**, English included. So a translator
 copies `en` to `pl` and changes no link: every language is at the same depth. The user guide and the assistants have the
@@ -814,6 +815,7 @@ website/
   assets/                     style, icon, drawings without words
   assistants/
     template_assistant.md     what a contributor copies, not published
+    assets/                   working files: the drawio of the decision tree of the tour
     <code>/index.md, tour.md  the list and the 360 degree tour
     <code>/<subject_provider>/  one assistant: index.md, images/
 ```

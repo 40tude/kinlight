@@ -559,6 +559,8 @@ To find them, search the English pages for `#` in the links. Today: `## Owner` a
   words. The author of Kinlight runs it after your work is merged; until then your pages show the English pictures.
 - The diagrams of the assistants use numbers, explained by the text under them: translate that text.
 - The images of an assistant are taken from the English folder. **Do not copy them.**
+- The decision tree of the tour holds no word: translate the numbered list under it, and keep its link targets
+  (`computer_owner/`, `#phone_lines`) as they are.
 
 You **may** give your own picture when one holds words that the script does not take: the two captures of Excel
 (`website/guide/en/images/manual/`), or a capture of an assistant.

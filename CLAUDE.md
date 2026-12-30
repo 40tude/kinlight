@@ -18,9 +18,10 @@ self-contained encrypted HTML file** that opens offline, in any browser, for dec
 
 ## Key references
 
-- `docs/README.md`: map of `docs/`. Filing rule: reference docs (PRINCIPLES, WHY_TRUST, STATUS, DEVELOPERS, FORMAT-v1, spec) stay at the root of `docs/`. Every new document starts in `docs/open/` (copy `docs/open/TEMPLATE.md`, `Status:` line `open`, `decided` or `abandoned`) or in `docs/tests/`; when settled, record the decision in `STATUS.md` and `git mv` it to `docs/archive/`. Binaries go in `docs/assets/`. Write new docs in US English.
+- `docs/README.md`: map of `docs/`. Filing rule: reference docs (PRINCIPLES, WHY_TRUST, STATUS, DEVELOPERS, ASSISTANTS, FORMAT-v1, spec) stay at the root of `docs/`. Every new document starts in `docs/open/` (copy `docs/open/TEMPLATE.md`, `Status:` line `open`, `decided` or `abandoned`) or in `docs/tests/`; when settled, record the decision in `STATUS.md` and `git mv` it to `docs/archive/`. Binaries go in `docs/assets/`. Write new docs in US English.
 - `docs/PRINCIPLES.md`: the seven guiding principles; judge a new idea against them.
 - `docs/DEVELOPERS.md`: guide for a developer new to the project; keep it true when the code moves.
+- `docs/ASSISTANTS.md`: guide to the online assistants (onboarding, writing one); keep it true when they move.
 - `docs/SPECIFICATION.md`: full specification, the only version: edit it here. Sections 4.9 (views) and
   4.10 (invitation procedure) are the most relevant for V1.
 - `docs/FORMAT-v1.md`: the V1 format `kinlight-v1`.

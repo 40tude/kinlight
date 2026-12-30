@@ -2,6 +2,7 @@
 The assistants, by family and category. An assistant is an English page under assistants/en/ with a category.
 include.all: the 360° tour. Also show the families and categories that hold nothing, a drawing per family and a hint
 per category.
+include.tree: Markdown shown in the family "keys", under its drawing: the decision tree of the tour.
 {%- endcomment -%}
 {%- include lang.html -%}
 {%- assign with_category = site.pages | where_exp: "p", "p.category != nil" -%}
@@ -24,7 +25,7 @@ per category.
       {%- endfor -%}
       {%- assign shown = shown | sort: "title" -%}
       {%- if shown.size > 0 or include.all -%}
-        <h3><span aria-hidden="true">{{ dot }}</span> {{ t.categories[category] | escape }} <span class="level">{{ t.levels[entry.level] | escape }}</span></h3>
+        <h3 id="{{ category }}"><span aria-hidden="true">{{ dot }}</span> {{ t.categories[category] | escape }} <span class="level">{{ t.levels[entry.level] | escape }}</span></h3>
         {%- if include.all and t.hints[category] -%}<p class="hint">{{ t.hints[category] | escape }}</p>{%- endif -%}
         {%- if shown.size > 0 -%}
           <ul>
@@ -44,6 +45,8 @@ per category.
   {%- if family_html != "" -%}
     <h2>{{ t.families[group.family] | escape }}</h2>
     {%- if include.all -%}<img class="art" src="../../assets/art/family-{{ group.family }}.svg" alt="">{%- endif -%}
+    {%- comment -%} One line, so that Markdown keeps the block around it whole. {%- endcomment -%}
+    {%- if include.tree and group.family == "keys" -%}{{ include.tree | markdownify | normalize_whitespace }}{%- endif -%}
     {{ family_html }}
   {%- endif -%}
 {%- endfor -%}

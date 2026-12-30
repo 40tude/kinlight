@@ -4,6 +4,7 @@ Status: open
 
 ## History
 
+* 2026-12-30 : Decision tree in the tour, first two real assistants, guide `docs/ASSISTANTS.md`.
 * 2026-12-29 : New tree (4 families, 22 categories), colors, drawings, scope, first text of the tour.
 * 2026-12-29 : One folder per language for the assistants too; the list and the tour move there; images fall back to
   English.
@@ -148,6 +149,19 @@ Example: an assistant shows a capture of a customer area, with a real phone numb
 * No real data (numbers, addresses, names). Only drawings and captures of one's own, no logo alone.
 * Rejected: SVG (it can hold code that runs on the domain when the image is opened alone); Mermaid (needs a script);
   no images; images hosted elsewhere.
+
+## Decision tree of the tour (2026-12-30)
+
+Example: Mary's son has neither her computer nor her phone. The tree sends him to another computer, then to a new SIM
+card, then to the code application, which the SIM card does not bring back.
+
+* In "Keys to everything", under its drawing: the goal in a few lines, the tree, its numbered legend.
+* Goal: be at a computer, able to sign in and to confirm the second step with a phone.
+* The drawing holds pictograms and numbers, no word: one image for all languages.
+* Number 1 leads to `computer_owner`, 2 to `computer_other`; a broad subject leads to a category.
+* Then `computer_windows` and `computer_mac` for the details.
+* Rejected: publishing later; boxes full of text (unreadable on a phone); questions that both lead to the same place;
+  one assistant per pair of carrier and phone.
 
 ## Choice of the language (2026-12-29)
 

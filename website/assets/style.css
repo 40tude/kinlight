@@ -80,6 +80,8 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
   summary::-webkit-details-marker { display: none; }
   details p { display: inline; }
 }
+/* The decision tree of the tour: no wider than a phone, so that its numbers stay large. */
+.tree img { display: block; width: 100%; max-width: 18rem; margin: 0 auto; }
 pre { overflow-x: auto; }
 main img { max-width: 100%; }
 /* The blocks to copy must be read whole on a phone. */
