@@ -76,7 +76,8 @@ here", orange "Important", green "Can wait".
 
 * **Where a subject goes (2026-12-30):** 1. without it, is the loved one kept out of several other things? Then "Keys to
   everything". 2. Else, choose by what the loved one wants to do. 3. One place only, dependencies written inside the
-  assistant, with a link. A device goes where it is, the account it uses stays where it is. The internet subscription is
+  assistant, with a link. A device is placed by what it is used for (a Ledger goes to
+  "Savings, investments and crypto"), the account it uses stays where it is. The internet subscription is
   a phone line, the network in the house is not.
 * **Main accounts** (Microsoft, Apple, Google, Samsung) have their own category: they block the computer, the phone
   and more. The assistants of the devices say which of them they depend on; legacy contacts are there. Gmail stays

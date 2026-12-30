@@ -47,7 +47,7 @@
     {%- endif %}
     {%- if english.category %}
     <h1>{{ page.title | escape }}</h1>
-    <p class="notice">{% if english.country %}{{ t.country }} {{ english.country | escape }} · {% endif %}{{ t.checked }} {{ english.checked | date: "%Y-%m-%d" }}</p>
+    <p class="notice">{% if english.country %}{{ t.country }} {{ english.country | escape }} · {% endif %}{% if english.checked %}{{ t.checked }} {{ english.checked | date: "%Y-%m-%d" }}{% endif %}</p>
     {%- endif %}
     {{ content }}
   </main>

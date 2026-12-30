@@ -67,6 +67,8 @@ Keys to everything                 family
   3. One place only. What your assistant depends on is written inside it, with a link.
 
   Example: GitHub asks for an email and a phone, but it only gives access to code, so it is not a key to everything.
+- **A device is placed by what it is used for.** Example: a Ledger looks like an encrypted USB stick, which is in "NAS
+  and backups", but the family wants to get the crypto money back: it goes to "Savings, investments and crypto".
 - **One short page per intention**, even for one company: the Microsoft account goes to "Main accounts", "keep or stop
   Microsoft 365" to "Online subscriptions", "get the files of OneDrive back" to "Cloud storage and photos". The pages
   link to each other instead of repeating the sign-in.
@@ -120,6 +122,12 @@ Example: you know Free, a French phone carrier.
 Without it, for example on the web site of GitHub, change it by hand.
 
 To translate an assistant: [LOCALIZATION.md](LOCALIZATION.md), "Translating the web site".
+
+## Announce an assistant
+
+To say that a page will come, publish it with its header, the "under construction" banner, one sentence on what it will
+tell, and the empty sections. **Leave out the line `checked`**: nothing has been checked, so no date shows. Example:
+`wallet_ledger`.
 
 ## The parts of an assistant
 

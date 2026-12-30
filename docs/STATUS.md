@@ -78,6 +78,9 @@ everything".
 2. Else, what does the loved one want to do? Choose the family, then the category.
 3. One place only. What the assistant depends on is written inside it, with a link.
 
+- A device is placed by what it is used for. Example: a Ledger goes to "Savings, investments and crypto", not beside
+  the encrypted USB sticks. It replaces "a device goes where it is" (2026-12-29).
+- A page to come may be announced by an empty assistant, without the line `checked`. First one: `wallet_ledger`.
 - It replaces the test of 2026-12-29, "what opens the access to something else": almost everything opens something.
 - Rejected: families by type of resource ("Accounts & services" would hold almost everything, proposed by another AI);
   a second classification beside the tree of the screen.
