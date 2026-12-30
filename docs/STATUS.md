@@ -89,6 +89,7 @@ her vault are left to her son.
 - Under the tree, the legend speaks to the owner: what the loved one must be able to do, then what the owner does today.
   Number 4: the loved one signs in to the carrier account in the owner's name and orders a new SIM card (lost phone).
   Number 7 (email) is optional: privacy, but some accounts send their codes by email.
+- What the owner has to do is marked **TODO:**, in capitals and in bold (2026-12-30, `docs/ASSISTANTS.md`).
 - First assistants, in this order: `computer_owner` (number 1) and `computer_other` (number 2), both short, then
   `computer_windows` and `computer_mac` for the details.
 - The images of the trees used in the tour are in `website/assistants/en/images/`; the resources of the tour, the

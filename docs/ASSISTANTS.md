@@ -31,6 +31,9 @@ Three rules follow from this:
 - **Her son never needs the site.** Everything he needs is copied into the vault, which works offline, for decades.
 - **It covers what is digital only:** an account, a device or a file. A will or a paper contract is out.
 
+What the owner has to do starts with **TODO:**, in capitals and in bold, as in the comments of a program:
+`**TODO:** create an entry...`. Not "To do". A translation may use its own word, also in capitals and bold.
+
 An assistant may be **short**. One page on one subject is better than a long one that nobody finishes.
 
 ## Who reads what

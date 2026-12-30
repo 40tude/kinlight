@@ -1,6 +1,6 @@
 ---
 title: 360° guided tour
-last_modified_date: 2026-12-30 01:15:08
+last_modified_date: 2026-12-30 10:40:42
 ---
 
 <h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>
@@ -30,28 +30,28 @@ Follow the arrows. Each number says what your beneficiary must be able to do, an
 <div class="tree">{% include pic.html file="keys_where_to_start.png" alt="Decision tree: does your beneficiary have your computer, then your phone. The numbers are explained below." %}</div>
 
 1. [Open your computer](computer_owner/). Your beneficiary signs in to it, without resetting it.<br>
-   **To do:** create an entry with your user name and your password or PIN. If you usually sign in with your face or
+   **TODO:** create an entry with your user name and your password or PIN. If you usually sign in with your face or
    your finger (Windows Hello, Touch ID), they cannot: say how to sign in without them.
 2. [Or use another computer](computer_other/), typically their own, to sign in to your accounts.<br>
-   **To do:** read "Main accounts" below, and create one entry for each of yours (Microsoft, Apple, Google...).
+   **TODO:** read "Main accounts" below, and create one entry for each of yours (Microsoft, Apple, Google...).
 3. [Unlock your phone](#smartphones), without erasing it.<br>
-   **To do:** create an entry with its unlock code and the PIN of its SIM card.
+   **TODO:** create an entry with its unlock code and the PIN of its SIM card.
 4. [Or get your number back on another phone](#phone_lines). Your beneficiary signs in to your account on your
    carrier's website, in your name, says that the phone is lost, and orders a new SIM card. The codes sent by text
    message then arrive again. Until then, they must not cancel the line.<br>
-   **To do:** create an entry with the address of that website, your login, your password and your PUK code. Find out
+   **TODO:** create an entry with the address of that website, your login, your password and your PUK code. Find out
    what your carrier asks for a new card. If it sends a code to the lost phone, the website will not be enough: choose
    codes by email if you can, and write what to do at the shop.
 5. [Get your code application back](#signin_security). Some accounts do not send a text message: an application on your
    phone shows the code, such as Microsoft Authenticator or Google Authenticator. On a new phone, this application is
    empty, even with your number.<br>
-   **To do:** turn on the backup of the application, and write in your vault how to restore it. Put the recovery codes
+   **TODO:** turn on the backup of the application, and write in your vault how to restore it. Put the recovery codes
    of your accounts in your vault too: each one replaces the application once.
 6. [Sign in to your main accounts](#main_accounts), with the entries of your vault, and confirm with the phone.<br>
-   **To do:** check that each entry says where its code arrives: text message, application or email.
+   **TODO:** check that each entry says where its code arrives: text message, application or email.
 7. [Read your email](#email). Optional: your mailbox is private. But some accounts send their codes by email, and your
    beneficiary then needs that mailbox.<br>
-   **To do:** create one entry for each mailbox you want to give, and say in the notes which address is the main one.
+   **TODO:** create one entry for each mailbox you want to give, and say in the notes which address is the main one.
 {% endcapture %}
 
 {% include assistant_list.html all=true tree=tree %}
