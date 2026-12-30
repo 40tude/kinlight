@@ -39,9 +39,10 @@ update it (and commit) at the end.
 ## In progress
 
 - Online assistants (`docs/open/assistants.md`): skeleton with fake content, published with "under construction"
-  banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). On the branch
-  `feat/keys_tree`, to try: decision tree in the tour, `computer_owner`, `computer_other`, `docs/ASSISTANTS.md`. Left:
-  `computer_windows`, `computer_mac` and the other assistants in English, then in French. To settle: three choices made while coding, the fake assistants.
+  banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). Decision tree in
+  the tour, `computer_owner`, `computer_other`, the announced `wallet_ledger` and `docs/ASSISTANTS.md` merged and
+  published (2026-12-30). Left: `computer_windows`, `computer_mac` and the other assistants in English, then in French.
+  To settle: three choices made while coding, the fake assistants.
 - User guide (#3) in `website/guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -52,8 +53,9 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: the author tries the branch `feat/keys_tree`; then `computer_windows` and `computer_mac`; once "Keys to
-everything" is stable, the French tour. To verify: a new SIM card with the number of the owner after a death (Orange).
+Next: `computer_windows` and `computer_mac`; once "Keys to everything" is stable, the French tour. A test sheet (10
+situations, 3 testers) to check the families was proposed. To verify: a new SIM card with the number of the owner after
+a death (Orange).
 
 Waiting: the answer of the tester about the icon in Safari (beta test 2), now that a PNG icon is there. The question of
 Safari with empty quotation marks, and the refused download behind it, waits in issue #9: nothing changes for now.
@@ -278,6 +280,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-30: `feat/keys_tree` merged into `main` and published: rule to place an assistant, short pages per
+  intention, category "Websites, domains and code", Ledger announced.
 - 2026-12-30: Branch `feat/keys_tree`: decision tree in the 360 degree tour (pictograms and numbers, drawio),
   assistants `computer_owner` and `computer_other`, guide `docs/ASSISTANTS.md`. Built with Jekyll in WSL, no overflow
   at 360 px. Not yet tried by the author.
