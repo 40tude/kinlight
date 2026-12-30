@@ -167,7 +167,8 @@ than words**, and put the legend in the text: nobody has to redraw anything.
 
 ## The 360 degree tour and its decision tree
 
-The tour (`en/tour.md`) shows the whole tree, empty categories included, so that the owner gets ideas.
+The tour (`en/tour.md`) shows the whole tree, empty categories included, so that the owner gets ideas. Under its first
+lines, `{% include family_toc.html %}` links to each family: the links are built from the tree, never typed.
 
 In the family "Keys to everything", a decision tree shows where a loved one starts. The goal: **be at a computer, able
 to sign in, and able to confirm the second step with a phone.** Without the owner's computer, use another one; without

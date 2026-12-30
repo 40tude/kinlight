@@ -280,6 +280,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-30: 360 degree tour: links to the families built from the tree, and a new introduction by the author (look
+  around first, then decide what to leave), merged and published.
 - 2026-12-30: `feat/keys_tree` merged into `main` and published: rule to place an assistant, short pages per
   intention, category "Websites, domains and code", Ledger announced.
 - 2026-12-30: Branch `feat/keys_tree`: decision tree in the 360 degree tour (pictograms and numbers, drawio),

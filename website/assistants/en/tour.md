@@ -1,23 +1,48 @@
 ---
 title: 360° guided tour
-last_modified_date: 2026-12-30 10:53:12
+last_modified_date: 2026-12-30 12:19:55
 ---
 
 <h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>
 
 # 360° guided tour
 
-Go through this page slowly and ask yourself, for each line: **do I have this?** It covers what is digital: what your
-loved ones must sign in to, switch on or open. Your will and your papers are not here.
+{% include family_toc.html %}
 
-Think of a serious accident as much as of death: somebody must then keep your life running until you come back.
+## Intro
 
-- Take a sheet of paper. Write on it **what you have to look up, never a password**.
-- The families and their lines are in the order in which your loved ones will need them.
+Imagine... Imagine you are sitting with a friend, listing the passwords, websites and online accounts that you use
+every day, and that your loved ones will need one day. How can they avoid losing 30 years of digital photos? How do they
+renew the Microsoft 365 subscription? How do they get into the life insurance account?
+
+Not easy, is it? Hard to think of everything at the first try? This tour is here to help. No panic, no anxiety: you have
+time, and what you are doing matters.
+
+It covers what is digital: what your loved ones must sign in to, switch on or open. Your will and your papers are not
+here. Think of a serious accident as much as of death: somebody must then keep your life running until you come back.
+
+### First, look around
+
+Read the whole page once. It has four **families**, the most important first, such as "Keys to everything". Each family
+holds **categories**, such as "Computers". Each category holds **assistants**, such as "Open your computer": they are
+usually short and very specific. A family may also show a decision tree, which says where your loved ones start.
+
+During this first visit, something will come to mind. Write it down on a sheet of paper, even if you do not know yet
+whether it matters or what the answer is (what is the password of that hiking website again?). Write **what you have to
+look up, never a password**.
+
+### Then, go around again
+
+Read the page from top to bottom, follow the decision trees, and for each category ask yourself: **what must I leave to
+my loved ones?** When in doubt, read the assistants: they hold a **TODO** for you. If you wrote something down,
+well done: you have the first entry to type in your vault.
+
 - 🔴 start here, 🟠 important, 🟢 can wait. It is an advice: you know your life better.
 - For each account, say also what to do with it afterwards: close, keep or transfer.
 
-Count two or three months to find everything. Today, one entry is enough: start with your computer.
+You will need time, and you will come back to this page often. Do not be surprised if it takes two or three months to
+find everything: we all have hundreds of accounts and passwords, and we do not use them all every day. For today, one
+entry is enough: start with your computer.
 
 {% capture tree %}
 

@@ -1,0 +1,12 @@
+{%- comment -%}
+Links to the families of the 360 degree tour, in the order of _data/categories.yml, named in the language of the page.
+The anchors are written by assistant_list.html.
+{%- endcomment -%}
+{%- include lang.html -%}
+{%- comment -%} In one line: Markdown would show indented HTML as code. {%- endcomment -%}
+{%- capture toc -%}
+{%- for group in site.data.categories -%}
+  <li><a href="#family-{{ group.family }}">{{ t.families[group.family] | escape }}</a></li>
+{%- endfor -%}
+{%- endcapture %}
+<ul>{{ toc | strip_newlines }}</ul>

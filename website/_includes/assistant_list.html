@@ -43,7 +43,7 @@ include.tree: Markdown shown in the family "keys", under its drawing: the decisi
     {%- endfor -%}
   {%- endcapture -%}
   {%- if family_html != "" -%}
-    <h2>{{ t.families[group.family] | escape }}</h2>
+    <h2 id="family-{{ group.family }}">{{ t.families[group.family] | escape }}</h2>
     {%- if include.all -%}<img class="art" src="../../assets/art/family-{{ group.family }}.svg" alt="">{%- endif -%}
     {%- comment -%} One line, so that Markdown keeps the block around it whole. {%- endcomment -%}
     {%- if include.tree and group.family == "keys" -%}{{ include.tree | markdownify | normalize_whitespace }}{%- endif -%}
