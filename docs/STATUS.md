@@ -53,8 +53,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: review the families and categories of the 360 degree tour; once "Keys to everything" is stable, its assistants
-(`computer_windows` and `computer_mac` among them) and the French tour. A test sheet (10
+Next: the introduction of the 360 degree tour, then a last check of the categories of "Keys to everything", then its
+assistants (`computer_windows` and `computer_mac` among them) and the French tour. A test sheet (10
 situations, 3 testers) to check the families was proposed. To verify: a new SIM card with the number of the owner after
 a death (Orange).
 
@@ -77,13 +77,16 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 
 Example: writing `computer_windows` now could be wasted if the families or categories move. So:
 
-1. The guide, from the top: the introduction of the 360 degree tour, then the families, then the categories. No
-   assistant is written or rewritten meanwhile.
-2. What this asks of the assistants is noted as comments in `website/assistants/template_assistant.md`.
-3. Once the guide is satisfying, write or rewrite the assistants of "Keys to everything" only.
-4. Stop there: those assistants ship with `0.1.0`.
+The four families are reviewed and stay as they are for now. In order of priority:
 
-Until step 3, the tour may promise what the existing pages do not do yet.
+1. The introduction of the 360 degree tour: make the reader want to read, explain the method, reassure. In progress,
+   the author is rereading it.
+2. Check once more that "Keys to everything" holds the necessary and sufficient categories. Probably nothing to
+   change, and one can be added later.
+3. Write or rewrite the assistants of those categories: all of it is still to do. Then stop: they ship with `0.1.0`.
+
+No assistant is written before step 3. What the guide asks of them is noted meanwhile as comments in
+`website/assistants/template_assistant.md`, and the tour may promise what the existing pages do not do yet.
 
 ## Decided on 2026-12-31: two rules for every assistant
 
