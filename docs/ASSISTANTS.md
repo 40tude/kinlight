@@ -34,6 +34,14 @@ Three rules follow from this:
 What the owner has to do starts with **TODO:**, in capitals and in bold, as in the comments of a program:
 `**TODO:** create an entry...`. Not "To do". A translation may use its own word, also in capitals and bold.
 
+Every written assistant follows two rules:
+
+- **At least one TODO:**. With nothing for the owner to do, the page has no reason to exist. An announced page (see
+  below) is not written yet.
+- **Keep, transfer or close**: the page helps the owner decide what becomes of the account or digital service. If it
+  goes on, the owner writes whether it is free or paid, and if paid, how the payment and the renewal go on (which
+  card, which bank account, when). Never a full card number.
+
 An assistant may be **short**. One page on one subject is better than a long one that nobody finishes.
 
 ## Who reads what
@@ -136,7 +144,8 @@ All are mandatory, so that a reader always finds the same page.
 | Section | Holds | Tip |
 |---|---|---|
 | Why it matters | What the family loses without it | A concrete case, three or four lines |
-| What to collect | The list to gather **on paper** | One line per `[...]`. Never a password. For an account: close, keep or transfer it afterwards |
+| Keep, transfer or close | The choice the owner has to make, then the payment of what goes on | Two **TODO:** lines, ready in the template |
+| What to collect | The list to gather **on paper** | One line per `[...]`. Never a password. Includes the choice and the payment above |
 | Copy into your vault: Title | The title of the entry | Starts with the prefix of the subject (`Computer -`, `Phone -`), the same in all assistants of a subject: the owner searches it and ticks them all for one person |
 | Copy into your vault: Procedure | The steps for the loved one, one per line | Short sentences, in the order of the actions |
 | Copy into your vault: Notes | What has no place elsewhere | The vault shows plain text only: no link, no image, no formatting |

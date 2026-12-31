@@ -41,8 +41,8 @@ update it (and commit) at the end.
 - Online assistants (`docs/open/assistants.md`): skeleton with fake content, published with "under construction"
   banners. New tree and first text of the 360 degree tour tried by the author and merged (2026-12-29). Decision tree in
   the tour, `computer_owner`, `computer_other`, the announced `wallet_ledger` and `docs/ASSISTANTS.md` merged and
-  published (2026-12-30). Left: `computer_windows`, `computer_mac` and the other assistants in English, then in French.
-  To settle: three choices made while coding, the fake assistants.
+  published (2026-12-30). Now: the guide only, top-down (decided on 2026-12-31). To settle: three choices made while
+  coding, the fake assistants.
 - User guide (#3) in `website/guide/`: home, owner, beneficiary and Q&A pages, a page about CSV files, 13 screenshots taken by a script, one diagram,
   publication workflow. Built with the Jekyll image of GitHub and checked at 360 px and on A4 (the beneficiary page
   holds on one sheet). Published on 2026-12-23 at https://www.40tude.fr/kinlight/. Tried with people on 2026-12-24:
@@ -53,7 +53,8 @@ update it (and commit) at the end.
 
 Still to try: report a problem with a GitHub issue (the e-mail way is tried).
 
-Next: `computer_windows` and `computer_mac`; once "Keys to everything" is stable, the French tour. A test sheet (10
+Next: review the families and categories of the 360 degree tour; once "Keys to everything" is stable, its assistants
+(`computer_windows` and `computer_mac` among them) and the French tour. A test sheet (10
 situations, 3 testers) to check the families was proposed. To verify: a new SIM card with the number of the owner after
 a death (Orange).
 
@@ -69,7 +70,28 @@ The roadmap page of the guide is published. The answers "I have a JSON file", "i
 2. To try on a phone: the update of a vault (tried on a PC only), above all finding the old file in the file picker.
 3. Beta tests left (`docs/open/ROADMAP.md`): 2 (icon in Safari on a Mac) and 13 (the beneficiary opens the vault one
    week later).
-4. Online assistants: write them in English, then translate them into French by following `docs/LOCALIZATION.md`.
+4. Online assistants of "Keys to everything", after the guide: write them in English, then translate them into French
+   by following `docs/LOCALIZATION.md`.
+
+## Decided on 2026-12-31: top-down, the guide first, the assistants after
+
+Example: writing `computer_windows` now could be wasted if the families or categories move. So:
+
+1. The guide, from the top: the introduction of the 360 degree tour, then the families, then the categories. No
+   assistant is written or rewritten meanwhile.
+2. What this asks of the assistants is noted as comments in `website/assistants/template_assistant.md`.
+3. Once the guide is satisfying, write or rewrite the assistants of "Keys to everything" only.
+4. Stop there: those assistants ship with `0.1.0`.
+
+Until step 3, the tour may promise what the existing pages do not do yet.
+
+## Decided on 2026-12-31: two rules for every assistant
+
+- An assistant holds at least one **TODO:**, else it has no reason to exist.
+- It helps the owner decide: keep, transfer or close. If kept: free or paid. If paid: how payment and renewal go on
+  (card, bank account, date).
+- Both are in `website/assistants/template_assistant.md` and `docs/ASSISTANTS.md`. The existing pages do not follow
+  them yet.
 
 ## Decided on 2026-12-30: the rule to place an assistant
 
@@ -271,6 +293,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 ## Open decisions
 
 - Assistants: a decision tree inside a broad category (for example an iPhone at Free). Idea still vague, not now.
+- Assistants: does "keep, transfer or close" apply to the pages about a device (`computer_owner`, `computer_other`)?
+  Proposed: only to pages about an account or a service. To settle when the assistants are rewritten.
 
 - Printing (issue #10): how to block it, and whether the 6 words drawn at creation are blocked too.
 - Web site: the three choices made while coding (`docs/open/assistants.md`), the emoji of the "under construction"
@@ -280,6 +304,8 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-31: Two rules for every assistant added to the template; introduction of the tour reworded; top-down order
+  decided.
 - 2026-12-30: 360 degree tour: links to the families built from the tree, and a new introduction by the author (look
   around first, then decide what to leave), merged and published.
 - 2026-12-30: `feat/keys_tree` merged into `main` and published: rule to place an assistant, short pages per
