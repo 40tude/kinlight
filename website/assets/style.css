@@ -82,6 +82,8 @@ summary { cursor: pointer; font-weight: 600; color: #183b56; }
 }
 /* The decision tree of the tour: no wider than a phone, so that its numbers stay large. */
 .tree img { display: block; width: 100%; max-width: 18rem; margin: 0 auto; }
+/* The place of a decision tree that is not drawn yet. */
+.tree-slot { max-width: 18rem; margin: 1rem auto; padding: 2rem 1rem; text-align: center; border: 2px dashed currentColor; border-radius: .5rem; }
 pre { overflow-x: auto; }
 main img { max-width: 100%; }
 /* The blocks to copy must be read whole on a phone. */

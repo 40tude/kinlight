@@ -179,6 +179,10 @@ than words**, and put the legend in the text: nobody has to redraw anything.
 The tour (`en/tour.md`) shows the whole tree, empty categories included, so that the owner gets ideas. Under its first
 lines, `{% include family_toc.html %}` links to each family: the links are built from the tree, never typed.
 
+Under its drawing, each family states its goal, then shows a decision tree. Both are written in `en/tour.md`, between
+`{% capture <family> %}` and `{% endcapture %}`. Only "Keys to everything" is written so far: the other families hold
+placeholders.
+
 In the family "Keys to everything", a decision tree shows where a loved one starts. The goal: **be at a computer, able
 to sign in, and able to confirm the second step with a phone.** Without the owner's computer, use another one; without
 their phone, set up another one with their number.
@@ -206,7 +210,7 @@ To change it:
      Out-Null
    ```
 
-3. The legend is the numbered list in `en/tour.md`, between `{% capture tree %}` and `{% endcapture %}`. Change the
+3. The legend is the numbered list in `en/tour.md`, between `{% capture keys %}` and `{% endcapture %}`. Change the
    drawing and the list together, in every language that has the tour.
 
 The drawing holds no word, so one image serves every language.
@@ -218,7 +222,7 @@ GitHub builds the site with Jekyll, which turns text files into web pages. Nothi
 - `_includes/assistant_list.html` walks all the pages under `assistants/en/` that have a `category`, and sorts them into
   the tree. The list (`index.md`) shows only what holds an assistant; the tour shows everything.
 - A category gets an anchor from its `id` (`#phone_lines`), so a page can link to it.
-- The tour passes its decision tree to that include, which puts it under the drawing of "Keys to everything".
+- The tour passes one block per family to that include, which puts it under the drawing of the family.
 - The language of a page comes from its folder (`en/`, `fr/`). A missing translation shows the English page. One that is
   older than the English page shows a banner.
 

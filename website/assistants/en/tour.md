@@ -1,6 +1,6 @@
 ---
 title: 360° guided tour
-last_modified_date: 2026-12-31 11:55:25
+last_modified_date: 2026-12-31 17:02:29
 ---
 
 <h2 align="center"><span style="color:#F87115"><b> 🚧 This post is under construction 🚧</b></span></h2>
@@ -55,7 +55,7 @@ You will need time, and you will come back to this page often. Do not be surpris
 find everything: we all have hundreds of accounts and passwords, and we do not use them all every day. For today, one
 entry is enough: start with your computer.
 
-{% capture tree %}
+{% capture keys %}
 
 **The goal:** one day, your beneficiary must be able to sit at a computer, sign in to your accounts, and confirm with a
 phone that they may enter. This is the most important step: if they cannot sign in, or cannot confirm, your digital
@@ -94,4 +94,25 @@ account.
    **TODO:** create one entry for each mailbox you want to give, and say in the notes which address is the main one.
 {% endcapture %}
 
-{% include assistant_list.html all=true tree=tree %}
+{% capture digital %}
+**The goal:** to be written.
+
+*Decision tree: to come.*
+{: .tree-slot}
+{% endcapture %}
+
+{% capture money %}
+**The goal:** to be written.
+
+*Decision tree: to come.*
+{: .tree-slot}
+{% endcapture %}
+
+{% capture home %}
+**The goal:** to be written.
+
+*Decision tree: to come.*
+{: .tree-slot}
+{% endcapture %}
+
+{% include assistant_list.html all=true keys=keys digital=digital money=money home=home %}

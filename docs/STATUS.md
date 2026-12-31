@@ -88,6 +88,11 @@ The four families are reviewed and stay as they are for now. In order of priorit
 No assistant is written before step 3. What the guide asks of them is noted meanwhile as comments in
 `website/assistants/template_assistant.md`, and the tour may promise what the existing pages do not do yet.
 
+## Decided on 2026-12-31: a goal and a decision tree for every family
+
+On the 360 degree tour, each family starts like "Keys to everything": a paragraph "The goal:", then a decision tree.
+"Digital life", "Money and administration" and "Home and devices" hold placeholders for now.
+
 ## Decided on 2026-12-31: two rules for every assistant
 
 - An assistant holds at least one **TODO:**, else it has no reason to exist.
@@ -307,6 +312,7 @@ first written here in a "Decided on" section, and moves there at the next tag. O
 
 The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
 
+- 2026-12-31: 360 degree tour: placeholders for the goal and the decision tree of the three other families.
 - 2026-12-31: Two rules for every assistant added to the template; introduction of the tour reworded; top-down order
   decided.
 - 2026-12-30: 360 degree tour: links to the families built from the tree, and a new introduction by the author (look
@@ -327,7 +333,6 @@ The 10 newest entries. Older ones: `docs/archive/log_from_status.md`.
   `website/guide/<code>/`. New addresses, links of the page and documents updated.
 - 2026-12-29: STATUS.md kept short: at each tag, 10 log entries and 20 decision lines stay; older log entries are in
   `docs/archive/log_from_status.md`.
-- 2026-12-29: French guide: "digital legacy vault" is now "coffre d'héritage numérique".
 - 2026-12-29: Tag `v0.1.0-beta.7`: user guide in French, one folder per language, screenshots in the language of the
   page, new addresses of the guide. Page tests green (92) on a PC. Decisions moved to the archive.
 - 2026-12-29: Branch `feat/guide_layout`: one folder per language in `guide/`, screenshots in French. Tried locally by the

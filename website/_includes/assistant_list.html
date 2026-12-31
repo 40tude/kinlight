@@ -2,7 +2,7 @@
 The assistants, by family and category. An assistant is an English page under assistants/en/ with a category.
 include.all: the 360° tour. Also show the families and categories that hold nothing, a drawing per family and a hint
 per category.
-include.tree: Markdown shown in the family "keys", under its drawing: the decision tree of the tour.
+include.<family> (keys, digital, ...): Markdown shown under the drawing of that family: its goal and its decision tree.
 {%- endcomment -%}
 {%- include lang.html -%}
 {%- assign with_category = site.pages | where_exp: "p", "p.category != nil" -%}
@@ -46,7 +46,7 @@ include.tree: Markdown shown in the family "keys", under its drawing: the decisi
     <h2 id="family-{{ group.family }}">{{ t.families[group.family] | escape }}</h2>
     {%- if include.all -%}<img class="art" src="../../assets/art/family-{{ group.family }}.svg" alt="">{%- endif -%}
     {%- comment -%} One line, so that Markdown keeps the block around it whole. {%- endcomment -%}
-    {%- if include.tree and group.family == "keys" -%}{{ include.tree | markdownify | normalize_whitespace }}{%- endif -%}
+    {%- if include[group.family] -%}{{ include[group.family] | markdownify | normalize_whitespace }}{%- endif -%}
     {{ family_html }}
   {%- endif -%}
 {%- endfor -%}

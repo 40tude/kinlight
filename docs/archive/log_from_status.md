@@ -11,6 +11,7 @@ Status: decided
 
 Newest first. The 10 newest are in `docs/STATUS.md`.
 
+- 2026-12-29: French guide: "digital legacy vault" is now "coffre d'héritage numérique".
 - 2026-12-29: `docs/LOCALIZATION.md` explains how to translate the web site; every page of the guide got
   `last_modified_date`, so that a translation behind shows its banner.
 - 2026-12-29: Online assistants and languages of the web site, on branch `feat/assistants`: decisions taken one by one,
